@@ -43,6 +43,12 @@
             --err-soft: #fef2f2;
             --err-border: #fecaca;
             --salah-border: #fed7aa;
+            --forest-grass: #e8f3e8;
+            --forest-grass-alt: #dfeedf;
+            --forest-path: #f3e8d2;
+            --forest-water: #dbeafe;
+            --forest-tree: #d4e8d6;
+            --forest-rock: #e2e8f0;
             --shadow: 0 2px 10px rgba(11, 45, 82, 0.05);
         }
 
@@ -73,6 +79,12 @@
             --err-soft: rgba(239, 68, 68, 0.14);
             --err-border: rgba(248, 113, 113, 0.35);
             --salah-border: rgba(249, 115, 22, 0.35);
+            --forest-grass: #132820;
+            --forest-grass-alt: #10231b;
+            --forest-path: #272219;
+            --forest-water: #13294b;
+            --forest-tree: #0e1e18;
+            --forest-rock: #1e293b;
             --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
         }
 
@@ -1185,6 +1197,653 @@
             text-decoration: underline;
         }
 
+        /* ===== ADVENTURE GAME (2D FOREST EXPLORATION) ===== */
+        .adv-container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .adv-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .adv-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .adv-meta-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 12px;
+        }
+
+        .adv-hearts {
+            font-weight: 700;
+            color: var(--err);
+            letter-spacing: 1px;
+        }
+
+        .adv-panel {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+            padding: 18px;
+        }
+
+        /* 2D Walkable Forest Map */
+        .adv-world-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--forest-grass);
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .adv-tile-grid {
+            display: grid;
+            grid-template-columns: repeat(11, minmax(0, 1fr));
+            width: 100%;
+        }
+
+        .adv-tile {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            cursor: pointer;
+            transition: filter 120ms;
+        }
+
+        .adv-tile.grass { background: var(--forest-grass); }
+        .adv-tile.grass-alt { background: var(--forest-grass-alt); }
+        .adv-tile.path { background: var(--forest-path); }
+        .adv-tile.water { background: var(--forest-water); cursor: not-allowed; }
+        .adv-tile.tree { background: var(--forest-tree); cursor: not-allowed; }
+        .adv-tile.rock { background: var(--forest-rock); cursor: not-allowed; }
+
+        .adv-tile.walkable:hover {
+            filter: brightness(0.95);
+        }
+
+        .adv-tile svg {
+            width: 80%;
+            height: 80%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .adv-tile-tag {
+            position: absolute;
+            bottom: 2px;
+            right: 3px;
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--heading);
+            pointer-events: none;
+        }
+
+        .adv-hero-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .adv-hero-token {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: calc(100% / 11);
+            height: calc(100% / 7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 105ms linear;
+            will-change: transform;
+        }
+
+        .adv-hero-bob {
+            width: 84%;
+            height: 84%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 90ms ease;
+        }
+
+        .adv-hero-token.step .adv-hero-bob {
+            transform: translateY(-3px);
+        }
+
+        .adv-hero-token.face-left .adv-hero-bob svg {
+            transform: scaleX(-1);
+        }
+
+        .adv-hero-bob svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+        }
+
+        .adv-map-status {
+            margin-top: 12px;
+            min-height: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--heading);
+            text-align: center;
+        }
+
+        .adv-map-footer {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .adv-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-subtle);
+        }
+
+        .adv-dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 44px);
+            grid-template-rows: repeat(2, 44px);
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .adv-dpad-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--heading);
+            font-size: 15px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 120ms, background-color 120ms, transform 100ms;
+        }
+
+        .adv-dpad-btn:hover {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .adv-dpad-btn:active {
+            transform: scale(0.95);
+        }
+
+        .adv-dpad-up { grid-column: 2; grid-row: 1; }
+        .adv-dpad-left { grid-column: 1; grid-row: 2; }
+        .adv-dpad-down { grid-column: 2; grid-row: 2; }
+        .adv-dpad-right { grid-column: 3; grid-row: 2; }
+
+        .adv-preview-head {
+            margin-bottom: 14px;
+        }
+
+        .adv-preview-head h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 4px;
+        }
+
+        .adv-preview-head p {
+            font-size: 14px;
+            color: var(--text-subtle);
+        }
+
+        .adv-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .adv-preview-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .adv-preview-jp {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.3;
+        }
+
+        .adv-preview-hira {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .adv-preview-arti {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--orange);
+        }
+
+        .adv-voice-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .adv-mic-btn {
+            min-height: 48px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--heading);
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: border-color 150ms, background-color 150ms, color 150ms, transform 120ms;
+        }
+
+        .adv-mic-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .adv-mic-btn:hover:not(:disabled) {
+            border-color: var(--orange);
+        }
+
+        .adv-mic-btn.listening {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #ffffff;
+        }
+
+        .adv-mic-btn.disabled-state {
+            opacity: 0.6;
+        }
+
+        .adv-mic-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+            display: none;
+        }
+
+        .adv-mic-btn.listening .adv-mic-dot {
+            display: inline-block;
+            animation: advPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes advPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.75); }
+        }
+
+        .adv-mic-lang {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-subtle);
+        }
+
+        .adv-mic-transcript {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--heading);
+            min-height: 20px;
+            word-break: break-word;
+        }
+
+        .adv-encounter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .adv-actor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .adv-sprite-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--navy-soft);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            flex-shrink: 0;
+            transition: transform 120ms ease;
+        }
+
+        .adv-sprite-box.monster {
+            background: var(--orange-soft);
+            border-color: var(--salah-border);
+        }
+
+        .adv-sprite-box.hit {
+            transform: translateX(5px);
+        }
+
+        .adv-sprite-box svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .adv-guardian-meta {
+            flex: 1 1 210px;
+            max-width: 280px;
+        }
+
+        .adv-guardian-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 5px;
+        }
+
+        .adv-hp-track {
+            height: 8px;
+            width: 100%;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .adv-hp-fill {
+            height: 100%;
+            background: var(--orange);
+            transition: width 180ms ease;
+        }
+
+        .adv-prompt-box {
+            text-align: center;
+            padding: 22px 16px;
+            background: var(--navy-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .adv-dir-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-bottom: 8px;
+        }
+
+        .adv-word-main {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: clamp(26px, 4.5vw, 42px);
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.25;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+
+        .adv-word-sub {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 18px;
+            color: var(--text-muted);
+            min-height: 26px;
+        }
+
+        .adv-hint-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .adv-hint-btn {
+            min-height: 36px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 150ms, color 150ms;
+        }
+
+        .adv-hint-btn:hover:not(:disabled) {
+            border-color: var(--orange);
+            color: var(--heading);
+        }
+
+        .adv-hint-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .adv-status-line {
+            min-height: 22px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ok);
+        }
+
+        .adv-correction {
+            padding: 18px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--salah-border);
+            background: var(--orange-soft);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .adv-correction-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--err);
+            margin-bottom: 8px;
+        }
+
+        .adv-correction-word {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 2px;
+        }
+
+        .adv-correction-hira {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .adv-correction-arti {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .adv-correction-note {
+            font-size: 12px;
+            color: var(--text-subtle);
+            margin-bottom: 14px;
+        }
+
+        .adv-center-box {
+            text-align: center;
+            padding: 12px 8px;
+        }
+
+        .adv-center-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 6px;
+        }
+
+        .adv-center-box p {
+            font-size: 14px;
+            color: var(--text-subtle);
+            margin-bottom: 18px;
+        }
+
+        .adv-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .adv-star {
+            width: 30px;
+            height: 30px;
+            color: var(--border);
+        }
+
+        .adv-star.earned {
+            color: var(--orange);
+        }
+
+        .adv-metrics-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .adv-metric-card {
+            padding: 14px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .adv-metric-val {
+            font-size: 24px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--heading);
+        }
+
+        .adv-metric-lbl {
+            font-size: 12px;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+
+        .adv-missed-wrap {
+            text-align: left;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .adv-missed-head {
+            padding: 10px 14px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .adv-missed-list {
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .adv-missed-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 14px;
+        }
+
+        .adv-missed-row:last-child {
+            border-bottom: none;
+        }
+
+        .adv-missed-jp {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .adv-missed-arti {
+            color: var(--text-muted);
+            text-align: right;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -1210,8 +1869,18 @@
                 height: 30px;
             }
             .options-grid,
-            .result-grid {
+            .result-grid,
+            .adv-preview-grid {
                 grid-template-columns: 1fr;
+            }
+            .adv-metrics-3 {
+                grid-template-columns: 1fr;
+            }
+            .adv-panel {
+                padding: 14px 10px;
+            }
+            .adv-map-footer {
+                justify-content: center;
             }
             .exam-grid {
                 grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -1292,6 +1961,7 @@
                     <div class="segmented" role="tablist" aria-label="Aktivitas belajar">
                         <button class="seg-btn active" id="tabQuizBtn" type="button" role="tab" aria-selected="true">Ujian Kuis</button>
                         <button class="seg-btn" id="tabFlashcardBtn" type="button" role="tab" aria-selected="false">Flashcard</button>
+                        <button class="seg-btn" id="tabAdventureBtn" type="button" role="tab" aria-selected="false">Petualangan</button>
                     </div>
                     <div class="mode-wrap" id="examModeWrap">
                         <label for="examMode">Mode</label>
@@ -1505,6 +2175,165 @@
             </div>
         </section>
 
+        <!-- ===== ADVENTURE GAME ===== -->
+        <section id="adventureSection" class="hidden">
+            <div class="adv-container">
+                <div class="adv-top">
+                    <div>
+                        <div class="chapter-label" id="advTitle">Petualangan Hutan · Bab 1</div>
+                        <div class="quiz-progress" id="advSubTitle">Hutan Timur · Monster tersisa 5</div>
+                    </div>
+                    <div class="adv-top-actions">
+                        <button class="fc-btn" id="advSoundBtn" type="button">Suara: Nyala</button>
+                        <button class="quit-btn" id="quitAdventureBtn" type="button">Kembali</button>
+                    </div>
+                </div>
+
+                <div class="adv-meta-strip">
+                    <span>Nyawa: <span class="adv-hearts" id="advHearts">♥♥♥</span> <span id="advHeartsText">(3/3)</span></span>
+                    <span>Monster: <strong id="advMonstersLeft">0/5</strong> · Hafal bab: <strong id="advMasteredStat">0/0</strong> · Runtun: <strong id="advStreakStat">0×</strong></span>
+                </div>
+
+                <!-- 2D Walkable Forest Exploration -->
+                <div class="adv-panel" id="advExplorePanel">
+                    <div class="adv-world-wrap">
+                        <div class="adv-tile-grid" id="advTileGrid" aria-label="Peta hutan petualangan"></div>
+                        <div class="adv-hero-layer">
+                            <div class="adv-hero-token" id="advHeroToken">
+                                <div class="adv-hero-bob" id="advHeroBob"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adv-map-status" id="advMapStatus" aria-live="polite">
+                        Jelajahi hutan: buka peti bekal kata, kalahkan semua monster dengan suara mikrofon, lalu masuk gerbang.
+                    </div>
+
+                    <div class="adv-map-footer">
+                        <div class="adv-legend">
+                            <span>Gerak: tombol Panah / WASD atau klik petak tujuan di peta.</span>
+                            <span>Peti = hafalkan kata &amp; pulihkan nyawa · Monster = ucapkan kosakata lewat mikrofon.</span>
+                        </div>
+                        <div class="adv-dpad" aria-label="Kendali arah karakter">
+                            <button type="button" class="adv-dpad-btn adv-dpad-up" data-dx="0" data-dy="-1" aria-label="Jalan ke atas">▲</button>
+                            <button type="button" class="adv-dpad-btn adv-dpad-left" data-dx="-1" data-dy="0" aria-label="Jalan ke kiri">◀</button>
+                            <button type="button" class="adv-dpad-btn adv-dpad-down" data-dx="0" data-dy="1" aria-label="Jalan ke bawah">▼</button>
+                            <button type="button" class="adv-dpad-btn adv-dpad-right" data-dx="1" data-dy="0" aria-label="Jalan ke kanan">▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chest: Bekal Kosakata -->
+                <div class="adv-panel hidden" id="advChestPanel">
+                    <div class="adv-preview-head">
+                        <h3 id="advChestTitle">Gulungan Bekal Kata</h3>
+                        <p id="advChestDesc">Hafalkan kosakata berikut sebelum melawan monster di hutan.</p>
+                    </div>
+                    <div class="adv-preview-grid" id="advChestGrid"></div>
+                    <div class="gameover-actions" style="margin-top: 8px;">
+                        <button class="btn-retry" id="advCloseChestBtn" type="button">Simpan &amp; Lanjut Jelajah</button>
+                    </div>
+                </div>
+
+                <!-- Monster Battle (Voice Only, No ABC) -->
+                <div class="adv-panel hidden" id="advBattlePanel">
+                    <div class="adv-encounter-bar">
+                        <div class="adv-actor">
+                            <span class="adv-sprite-box" id="advBattleHeroSprite" aria-hidden="true"></span>
+                            <div>
+                                <strong style="color:var(--heading);">Penjelajah</strong>
+                                <div id="advBattleModeText">Jepang → Indonesia</div>
+                            </div>
+                        </div>
+                        <div class="adv-guardian-meta">
+                            <div class="adv-guardian-label">
+                                <span id="advMonsterName">Slime Lumut</span>
+                                <span id="advMonsterHpText">4 / 4 kata</span>
+                            </div>
+                            <div class="adv-hp-track">
+                                <div class="adv-hp-fill" id="advMonsterHpBar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <span class="adv-sprite-box monster" id="advBattleMonsterSprite" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="adv-prompt-box">
+                        <div class="adv-dir-label" id="advPromptDir">Ucapkan arti bahasa Indonesia lewat mikrofon</div>
+                        <div class="adv-word-main" id="advWordMain"></div>
+                        <div class="adv-word-sub" id="advWordSub"></div>
+                        <div class="adv-hint-row">
+                            <button class="adv-hint-btn" id="advHintBtn" type="button">Petunjuk (P)</button>
+                        </div>
+                    </div>
+
+                    <div class="adv-voice-stage" id="advVoiceStage">
+                        <div class="adv-mic-lang" id="advMicLang">Suara: Bahasa Indonesia</div>
+                        <button type="button" class="adv-mic-btn" id="advMicBtn">
+                            <span class="adv-mic-dot" aria-hidden="true"></span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                            <span id="advMicBtnLabel">Mendengarkan...</span>
+                        </button>
+                        <div class="adv-mic-transcript" id="advMicTranscript" aria-live="polite">Ucapkan jawaban Anda ke mikrofon...</div>
+                    </div>
+
+                    <div class="adv-status-line" id="advStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-correction hidden" id="advCorrectionBox">
+                        <div class="adv-correction-title">Perlu Diingat · Nyawa -1</div>
+                        <div class="adv-correction-word" id="advCorrMain"></div>
+                        <div class="adv-correction-hira" id="advCorrHira"></div>
+                        <div class="adv-correction-arti" id="advCorrArti"></div>
+                        <div class="adv-correction-note" id="advCorrNote">Kata ini dimasukkan kembali ke HP monster agar Anda hafal.</div>
+                        <button class="btn-retry" id="advContinueBtn" type="button">Paham, Lanjut</button>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <span class="key-hint">Pintasan: Ucapkan ke mikrofon · M mikrofon · P petunjuk · Enter lanjut</span>
+                        <button class="quit-btn" id="advRetreatBtn" type="button">Mundur ke Peta</button>
+                    </div>
+                </div>
+
+                <!-- Adventure Summary -->
+                <div class="adv-panel hidden" id="advSummaryPanel">
+                    <div class="adv-center-box">
+                        <div class="adv-stars" id="advStarsRow" aria-hidden="true"></div>
+                        <h3 id="advSummaryTitle">Petualangan Selesai</h3>
+                        <p id="advSummarySub">Bab 1 selesai</p>
+
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Akurasi</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advSumHafal">0</div>
+                                <div class="adv-metric-lbl">Kata Dihafal</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advSumStreak">0×</div>
+                                <div class="adv-metric-lbl">Runtun Terbaik</div>
+                            </div>
+                        </div>
+
+                        <div class="adv-missed-wrap hidden" id="advMissedWrap">
+                            <div class="adv-missed-head" id="advMissedHead">Daftar Kata Perlu Diulang</div>
+                            <div class="adv-missed-list" id="advMissedList"></div>
+                        </div>
+
+                        <div class="gameover-actions" style="margin-top: 8px;">
+                            <button class="btn-retry hidden" id="advPracticeMissedBtn" type="button">Latih Kata Sulit</button>
+                            <button class="btn-retry" id="advReplayBtn" type="button">Jelajah Ulang</button>
+                            <button class="btn-dashboard" id="advBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <footer class="app-footer">
             <a href="https://riv13.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">https://riv13.vercel.app</a>
         </footer>
@@ -1526,9 +2355,10 @@
         const state = {
             view: 'login',
             user: null,
-            activityTab: 'quiz', // 'quiz' | 'flashcard'
+            activityTab: 'quiz', // 'quiz' | 'flashcard' | 'adventure'
             currentExam: null,
             flashcard: null,
+            adventure: null,
             filteredBab: 'all',
             searchQuery: '',
             pageSize: 25,
@@ -1545,6 +2375,7 @@
         const flashcardSection = $('flashcardSection');
         const quizSection = $('quizSection');
         const gameoverSection = $('gameoverSection');
+        const adventureSection = $('adventureSection');
         const userBadge = $('userBadge');
         const themeToggleBtn = $('themeToggleBtn');
         const themeIcon = $('themeIcon');
@@ -1560,6 +2391,7 @@
         const accessInfo = $('accessInfo');
         const tabQuizBtn = $('tabQuizBtn');
         const tabFlashcardBtn = $('tabFlashcardBtn');
+        const tabAdventureBtn = $('tabAdventureBtn');
         const examModeWrap = $('examModeWrap');
         const examMode = $('examMode');
         const examGrid = $('examGrid');
@@ -1616,6 +2448,64 @@
         const countSalah = $('countSalah');
         const retryBtn = $('retryBtn');
         const goDashboardBtn = $('goDashboardBtn');
+
+        // Adventure DOM
+        const advTitle = $('advTitle');
+        const advSubTitle = $('advSubTitle');
+        const advSoundBtn = $('advSoundBtn');
+        const quitAdventureBtn = $('quitAdventureBtn');
+        const advHearts = $('advHearts');
+        const advHeartsText = $('advHeartsText');
+        const advMonstersLeft = $('advMonstersLeft');
+        const advMasteredStat = $('advMasteredStat');
+        const advStreakStat = $('advStreakStat');
+        const advExplorePanel = $('advExplorePanel');
+        const advTileGrid = $('advTileGrid');
+        const advHeroToken = $('advHeroToken');
+        const advHeroBob = $('advHeroBob');
+        const advMapStatus = $('advMapStatus');
+        const advChestPanel = $('advChestPanel');
+        const advChestTitle = $('advChestTitle');
+        const advChestDesc = $('advChestDesc');
+        const advChestGrid = $('advChestGrid');
+        const advCloseChestBtn = $('advCloseChestBtn');
+        const advBattlePanel = $('advBattlePanel');
+        const advBattleHeroSprite = $('advBattleHeroSprite');
+        const advBattleMonsterSprite = $('advBattleMonsterSprite');
+        const advBattleModeText = $('advBattleModeText');
+        const advMonsterName = $('advMonsterName');
+        const advMonsterHpText = $('advMonsterHpText');
+        const advMonsterHpBar = $('advMonsterHpBar');
+        const advPromptDir = $('advPromptDir');
+        const advWordMain = $('advWordMain');
+        const advWordSub = $('advWordSub');
+        const advHintBtn = $('advHintBtn');
+        const advVoiceStage = $('advVoiceStage');
+        const advMicBtn = $('advMicBtn');
+        const advMicBtnLabel = $('advMicBtnLabel');
+        const advMicLang = $('advMicLang');
+        const advMicTranscript = $('advMicTranscript');
+        const advStatusLine = $('advStatusLine');
+        const advCorrectionBox = $('advCorrectionBox');
+        const advCorrMain = $('advCorrMain');
+        const advCorrHira = $('advCorrHira');
+        const advCorrArti = $('advCorrArti');
+        const advCorrNote = $('advCorrNote');
+        const advContinueBtn = $('advContinueBtn');
+        const advRetreatBtn = $('advRetreatBtn');
+        const advSummaryPanel = $('advSummaryPanel');
+        const advStarsRow = $('advStarsRow');
+        const advSummaryTitle = $('advSummaryTitle');
+        const advSummarySub = $('advSummarySub');
+        const advSumAcc = $('advSumAcc');
+        const advSumHafal = $('advSumHafal');
+        const advSumStreak = $('advSumStreak');
+        const advMissedWrap = $('advMissedWrap');
+        const advMissedHead = $('advMissedHead');
+        const advMissedList = $('advMissedList');
+        const advPracticeMissedBtn = $('advPracticeMissedBtn');
+        const advReplayBtn = $('advReplayBtn');
+        const advBackBtn = $('advBackBtn');
 
         let deltaTimeoutId = null;
 
@@ -1784,25 +2674,34 @@
             flashcardSection.classList.toggle('hidden', view !== 'flashcard');
             quizSection.classList.toggle('hidden', view !== 'quiz');
             gameoverSection.classList.toggle('hidden', view !== 'gameover');
+            adventureSection.classList.toggle('hidden', view !== 'adventure');
             userBadge.classList.toggle('hidden', view === 'login');
         }
 
         // ===== RENDER: DASHBOARD =====
         function renderActivityTabs() {
-            const isQuiz = state.activityTab === 'quiz';
-            tabQuizBtn.classList.toggle('active', isQuiz);
-            tabQuizBtn.setAttribute('aria-selected', String(isQuiz));
-            tabFlashcardBtn.classList.toggle('active', !isQuiz);
-            tabFlashcardBtn.setAttribute('aria-selected', String(!isQuiz));
-            dashboardTitle.textContent = isQuiz ? 'Pilih Ujian' : 'Flashcard Belajar';
-            examModeWrap.classList.toggle('hidden', !isQuiz);
+            const tab = state.activityTab;
+            tabQuizBtn.classList.toggle('active', tab === 'quiz');
+            tabQuizBtn.setAttribute('aria-selected', String(tab === 'quiz'));
+            tabFlashcardBtn.classList.toggle('active', tab === 'flashcard');
+            tabFlashcardBtn.setAttribute('aria-selected', String(tab === 'flashcard'));
+            tabAdventureBtn.classList.toggle('active', tab === 'adventure');
+            tabAdventureBtn.setAttribute('aria-selected', String(tab === 'adventure'));
+
+            if (tab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
+            else if (tab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
+            else dashboardTitle.textContent = 'Petualangan Hafalan';
+
+            examModeWrap.classList.toggle('hidden', tab !== 'quiz');
         }
 
         function renderExamGrid() {
             if (!state.user) return;
             const maxBab = state.user.maxBab;
-            const mode = state.activityTab === 'flashcard' ? 'perBab' : examMode.value;
+            const tab = state.activityTab;
+            const mode = tab === 'quiz' ? examMode.value : 'perBab';
             const babGroups = getBabListForMode(mode, maxBab);
+            const advProg = tab === 'adventure' ? getAdventureRoleProgress() : null;
 
             if (babGroups.length === 0) {
                 examGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-subtle);padding:16px;">Tidak ada bab tersedia</div>';
@@ -1816,12 +2715,29 @@
                 card.type = 'button';
                 card.className = 'exam-card';
                 const totalWords = countVocabForBabList(group);
+                let subText = totalWords + ' kosakata';
+
+                if (tab === 'adventure' && advProg) {
+                    const babNum = group[0];
+                    const babInfo = advProg.babs && advProg.babs[String(babNum)];
+                    const masteredList = (advProg.mastered && advProg.mastered[String(babNum)]) || [];
+                    if (babInfo && babInfo.stars) {
+                        subText = masteredList.length + '/' + totalWords + ' hafal · ★' + babInfo.stars;
+                    } else if (masteredList.length > 0) {
+                        subText = masteredList.length + '/' + totalWords + ' hafal';
+                    } else {
+                        subText = totalWords + ' kata · 5 Pos';
+                    }
+                }
+
                 card.innerHTML =
                     '<div class="exam-title">' + escapeHtml(formatRangeLabel(group)) + '</div>' +
-                    '<div class="exam-sub">' + totalWords + ' kosakata</div>';
+                    '<div class="exam-sub">' + escapeHtml(subText) + '</div>';
                 card.addEventListener('click', () => {
                     if (state.activityTab === 'flashcard') {
                         startFlashcard(group[0]);
+                    } else if (state.activityTab === 'adventure') {
+                        startAdventure(group[0]);
                     } else {
                         startQuiz(group);
                     }
@@ -2305,6 +3221,1212 @@
             countSalah.textContent = exam.wrongCount + ' dari ' + totalAnswered + ' soal';
         }
 
+        // ===== ADVENTURE GAME LOGIC (2D FOREST + VOICE-ONLY BATTLE) =====
+        const ADV_STORAGE_KEY = 'csi_adventure_v1';
+        const ADV_SOUND_KEY = 'csi_adv_sound';
+        const MAP_W = 11;
+        const MAP_H = 7;
+
+        const HERO_SVG = '<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6" fill="#fde68a" stroke="#0b2d52" stroke-width="1.6"/><path d="M9.5 10c1-4.5 12-4.5 13 0" fill="#0b2d52"/><rect x="10" y="9" width="12" height="2.4" rx="1" fill="#e86e1b"/><circle cx="14" cy="12" r="1" fill="#0b2d52"/><circle cx="18.2" cy="12" r="1" fill="#0b2d52"/><path d="M10 18c0-2 12-2 12 0l1.5 9h-15z" fill="#0b2d52"/><path d="M13 18h6l1 9h-8z" fill="#e86e1b"/><circle cx="7.5" cy="21" r="3" fill="#94a3b8" stroke="#0b2d52" stroke-width="1.3"/><path d="M24 14l2 10" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/></svg>';
+        const TREE_SVG = '<svg viewBox="0 0 32 32"><rect x="14" y="22" width="4" height="6" rx="1" fill="#78350f"/><polygon points="16,4 6,16 26,16" fill="#0f766e"/><polygon points="16,10 5,23 27,23" fill="#115e59"/></svg>';
+        const WATER_SVG = '<svg viewBox="0 0 32 32"><path d="M4 12c3-2 6 2 9 0s6 2 9 0 4 1 6 0M4 21c3-2 6 2 9 0s6 2 9 0 4 1 6 0" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" opacity="0.65"/></svg>';
+        const ROCK_SVG = '<svg viewBox="0 0 32 32"><polygon points="6,24 10,12 19,10 26,18 24,25" fill="#64748b" stroke="#334155" stroke-width="1.5"/><polygon points="10,12 19,10 17,17 9,18" fill="#94a3b8" opacity="0.65"/></svg>';
+        const CHEST_CLOSED_SVG = '<svg viewBox="0 0 32 32"><rect x="5" y="11" width="22" height="15" rx="3" fill="#b45309" stroke="#451a03" stroke-width="1.5"/><path d="M5 16h22" stroke="#451a03" stroke-width="1.8"/><rect x="14" y="14" width="4" height="5" rx="1" fill="#fbbf24"/></svg>';
+        const CHEST_OPEN_SVG = '<svg viewBox="0 0 32 32" opacity="0.55"><rect x="6" y="15" width="20" height="11" rx="2" fill="#92400e" stroke="#451a03" stroke-width="1.5"/><path d="M6 15l3-6h14l3 6" fill="#b45309" stroke="#451a03" stroke-width="1.5"/></svg>';
+        const GATE_LOCKED_SVG = '<svg viewBox="0 0 32 32"><path d="M6 27V13a10 10 0 0 1 20 0v14" fill="none" stroke="#64748b" stroke-width="3.5"/><path d="M10 27V14a6 6 0 0 1 12 0v13" fill="#334155" opacity="0.35"/><circle cx="16" cy="18" r="2.2" fill="#94a3b8"/></svg>';
+        const GATE_OPEN_SVG = '<svg viewBox="0 0 32 32"><path d="M6 27V13a10 10 0 0 1 20 0v14" fill="none" stroke="#e86e1b" stroke-width="3.5"/><path d="M10 27V14a6 6 0 0 1 12 0v13" fill="#10b981" opacity="0.45"/><circle cx="16" cy="17" r="3" fill="#fbbf24"/></svg>';
+
+        const MONSTER_TYPES = [
+            {
+                name: 'Slime Lumut', mode: 'jp-id', count: 4,
+                svg: '<svg viewBox="0 0 32 32"><path d="M6 23c0-8 4-13 10-13s10 5 10 13c0 3-4 4-10 4s-10-1-10-4z" fill="#10b981" stroke="#065f46" stroke-width="1.6"/><path d="M16 10c0-4 3-6 5-5-1 3-3 4-5 5z" fill="#34d399"/><circle cx="12.5" cy="18" r="1.6" fill="#064e3b"/><circle cx="19.5" cy="18" r="1.6" fill="#064e3b"/></svg>'
+            },
+            {
+                name: 'Kelelawar Hutan', mode: 'jp-id', count: 4,
+                svg: '<svg viewBox="0 0 32 32"><path d="M3 14c4-4 7 0 9 2 1-3 7-3 8 0 2-2 5-6 9-2-2 5-5 6-8 5-2 4-8 4-10 0-3 1-6 0-8-5z" fill="#4338ca" stroke="#1e1b4b" stroke-width="1.4"/><circle cx="13.5" cy="16" r="1.4" fill="#fbbf24"/><circle cx="18.5" cy="16" r="1.4" fill="#fbbf24"/></svg>'
+            },
+            {
+                name: 'Rubah Kanji', mode: 'id-jp', count: 4,
+                svg: '<svg viewBox="0 0 32 32"><polygon points="8,14 10,6 15,11" fill="#e86e1b"/><polygon points="24,14 22,6 17,11" fill="#e86e1b"/><circle cx="16" cy="18" r="8" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/><circle cx="13" cy="17" r="1.4" fill="#0f172a"/><circle cx="19" cy="17" r="1.4" fill="#0f172a"/><polygon points="14.5,20 17.5,20 16,22" fill="#0f172a"/></svg>'
+            },
+            {
+                name: 'Golem Batu', mode: 'id-jp', count: 4,
+                svg: '<svg viewBox="0 0 32 32"><rect x="7" y="8" width="18" height="19" rx="4" fill="#475569" stroke="#1e293b" stroke-width="1.6"/><rect x="11" y="13" width="3.5" height="2.5" fill="#fbbf24"/><rect x="17.5" y="13" width="3.5" height="2.5" fill="#fbbf24"/><rect x="12" y="20" width="8" height="3" rx="1" fill="#e86e1b"/></svg>'
+            },
+            {
+                name: 'Raja Hutan', mode: 'mixed', count: 5,
+                svg: '<svg viewBox="0 0 32 32"><polygon points="7,11 9,4 14,9" fill="#fbbf24"/><polygon points="25,11 23,4 18,9" fill="#fbbf24"/><circle cx="16" cy="18" r="9.5" fill="#0b2d52" stroke="#e86e1b" stroke-width="2"/><circle cx="12.5" cy="16.5" r="1.7" fill="#f97316"/><circle cx="19.5" cy="16.5" r="1.7" fill="#f97316"/><path d="M12 22h8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/></svg>'
+            }
+        ];
+
+        const FOREST_MAPS = [
+            {
+                name: 'Hutan Timur',
+                grid: [
+                    'TT==..T.=.T',
+                    'T.=.....=..',
+                    '..=.T~~.=T.',
+                    '===..~..=.=',
+                    '.T..T..T...',
+                    'T........T.',
+                    'TT.T.==.T.T'
+                ],
+                spawn: [0, 3],
+                gate: [10, 3],
+                chests: [[4, 0], [7, 1]],
+                monsters: [[2, 1], [5, 5], [8, 2], [6, 6], [9, 3]]
+            },
+            {
+                name: 'Danau Rimba',
+                grid: [
+                    'T..==.T...T',
+                    '..T=....T..',
+                    '...=.~~....',
+                    '====.~~.===',
+                    'T.......=T.',
+                    'T.T.===.=..',
+                    'T...=T....T'
+                ],
+                spawn: [0, 3],
+                gate: [10, 3],
+                chests: [[1, 1], [7, 1]],
+                monsters: [[3, 2], [4, 5], [8, 3], [9, 5], [9, 3]]
+            },
+            {
+                name: 'Lembah Batu',
+                grid: [
+                    'TT...R...TT',
+                    'T..R...R..T',
+                    '....T.T....',
+                    '===.....===',
+                    '.R...R...R.',
+                    '...T...T...',
+                    'T...===...T'
+                ],
+                spawn: [0, 3],
+                gate: [10, 3],
+                chests: [[2, 0], [7, 2]],
+                monsters: [[2, 2], [4, 5], [7, 0], [8, 5], [9, 3]]
+            }
+        ];
+
+        const STAR_SVG = '<svg class="adv-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.5.94-4.7 4.58 1.1 6.46L12 17.3l-5.8 3.06 1.1-6.46-4.7-4.58 6.5-.94L12 2.5z"/></svg>';
+
+        let advAudioCtx = null;
+        let advSoundEnabled = true;
+        try {
+            advSoundEnabled = localStorage.getItem(ADV_SOUND_KEY) !== 'off';
+        } catch (_e) {}
+
+        const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        let advRecInstance = null;
+        let advMicListening = false;
+        let advMicRestartTimer = null;
+        let advMicQuietCount = 0;
+
+        function syncAdvSoundBtn() {
+            advSoundBtn.textContent = advSoundEnabled ? 'Suara: Nyala' : 'Suara: Mati';
+        }
+        syncAdvSoundBtn();
+
+        function playTone(freqs, dur) {
+            if (!advSoundEnabled) return;
+            try {
+                const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtor) return;
+                if (!advAudioCtx) advAudioCtx = new AudioCtor();
+                if (advAudioCtx.state === 'suspended') advAudioCtx.resume();
+                const now = advAudioCtx.currentTime;
+                for (let i = 0; i < freqs.length; i++) {
+                    const osc = advAudioCtx.createOscillator();
+                    const gain = advAudioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freqs[i];
+                    gain.gain.setValueAtTime(0.055, now + i * dur);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (i + 1) * dur);
+                    osc.connect(gain);
+                    gain.connect(advAudioCtx.destination);
+                    osc.start(now + i * dur);
+                    osc.stop(now + (i + 1) * dur);
+                }
+            } catch (_e) {}
+        }
+
+        // ===== VOICE RECOGNITION & DIRECT ANSWER CHECKING =====
+        const KANA_ROMAJI_MAP = {
+            'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
+            'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+            'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
+            'りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+            'じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo',
+            'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo',
+            'あ':'a','い':'i','う':'u','え':'e','お':'o',
+            'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+            'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+            'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+            'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+            'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+            'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+            'や':'ya','ゆ':'yu','よ':'yo',
+            'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+            'わ':'wa','を':'wo','ん':'n',
+            'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+            'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+            'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+            'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+            'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+            'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'
+        };
+
+        function katakanaToHiragana(str) {
+            return String(str || '').replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+        }
+
+        function normalizeJpText(str) {
+            return katakanaToHiragana(str)
+                .toLowerCase()
+                .replace(/[～~〜・\s.,!?。、「」()（）]/g, '')
+                .replace(/ー/g, '');
+        }
+
+        function kanaToRomaji(hira) {
+            const s = katakanaToHiragana(hira).replace(/[～~〜・\s.,!?。、「」()（）ー]/g, '');
+            let out = '';
+            for (let i = 0; i < s.length; i++) {
+                if (s[i] === 'っ') {
+                    const next2 = KANA_ROMAJI_MAP[s.slice(i + 1, i + 3)] || KANA_ROMAJI_MAP[s[i + 1]] || '';
+                    if (next2) out += next2[0];
+                    continue;
+                }
+                const pair = s.slice(i, i + 2);
+                if (KANA_ROMAJI_MAP[pair]) {
+                    out += KANA_ROMAJI_MAP[pair];
+                    i++;
+                } else if (KANA_ROMAJI_MAP[s[i]]) {
+                    out += KANA_ROMAJI_MAP[s[i]];
+                } else {
+                    out += s[i];
+                }
+            }
+            return out.toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function relaxRomaji(rom) {
+            return String(rom || '')
+                .replace(/ou/g, 'o')
+                .replace(/uu/g, 'u')
+                .replace(/ee/g, 'e')
+                .replace(/ii/g, 'i')
+                .replace(/oo/g, 'o');
+        }
+
+        function normalizeIndoText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/\([^)]*\)?/g, ' ')
+                .replace(/[.,!?~～…"'`\-_]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function checkVoiceAnswer(alternatives, currentQ) {
+            if (!alternatives || alternatives.length === 0 || !currentQ || !currentQ.item) return false;
+            const item = currentQ.item;
+
+            if (currentQ.dir === 'jp-id') {
+                const rawArti = item.arti || '';
+                const cleanArti = rawArti.replace(/\([^)]*\)?/g, ' ');
+                const parts = cleanArti.split(/[,/;]+/).map(normalizeIndoText).filter(Boolean);
+                const fullNorm = normalizeIndoText(rawArti);
+                if (fullNorm && parts.indexOf(fullNorm) === -1) parts.unshift(fullNorm);
+
+                for (let a = 0; a < alternatives.length; a++) {
+                    const spoken = normalizeIndoText(alternatives[a])
+                        .replace(/^(?:artinya|jawabannya|yaitu|adalah)\s+/, '');
+                    if (!spoken) continue;
+                    for (let p = 0; p < parts.length; p++) {
+                        const cand = parts[p];
+                        if (!cand) continue;
+                        if (spoken === cand) return true;
+                        if (cand.length >= 3 && spoken.indexOf(cand) !== -1) return true;
+                        if (spoken.length >= 3 && cand.indexOf(spoken) !== -1 && spoken.length >= cand.length * 0.65) return true;
+                    }
+                }
+                return false;
+            } else {
+                const jpVariants = [];
+                const rawParts = []
+                    .concat((item.jp || '').split(/[、,／/]+/))
+                    .concat((item.kanji || '').split(/[、,／/]+/));
+                for (let i = 0; i < rawParts.length; i++) {
+                    const nj = normalizeJpText(rawParts[i]);
+                    if (nj && jpVariants.indexOf(nj) === -1) jpVariants.push(nj);
+                }
+
+                const romVariants = [];
+                const jpReadParts = (item.jp || '').split(/[、,／/]+/);
+                for (let i = 0; i < jpReadParts.length; i++) {
+                    const r = kanaToRomaji(jpReadParts[i]);
+                    if (r) {
+                        if (romVariants.indexOf(r) === -1) romVariants.push(r);
+                        const rel = relaxRomaji(r);
+                        if (rel && romVariants.indexOf(rel) === -1) romVariants.push(rel);
+                    }
+                }
+
+                for (let a = 0; a < alternatives.length; a++) {
+                    const spokenRaw = String(alternatives[a] || '');
+                    const spokenJp = normalizeJpText(spokenRaw);
+                    const spokenRom = spokenRaw.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const spokenRomRel = relaxRomaji(spokenRom);
+
+                    if (spokenJp) {
+                        for (let j = 0; j < jpVariants.length; j++) {
+                            const target = jpVariants[j];
+                            if (spokenJp === target) return true;
+                            if (target.length >= 2 && spokenJp.indexOf(target) !== -1) return true;
+                        }
+                    }
+                    if (spokenRom) {
+                        for (let r = 0; r < romVariants.length; r++) {
+                            const rt = romVariants[r];
+                            if (spokenRom === rt || spokenRomRel === rt) return true;
+                            if (rt.length >= 3 && (spokenRom.indexOf(rt) !== -1 || spokenRomRel.indexOf(rt) !== -1)) return true;
+                        }
+                    }
+                }
+                return false;
+            }
+        }
+
+        function setMicUIState(mode, msg) {
+            advMicBtn.classList.remove('listening', 'disabled-state');
+            if (!SpeechRecognitionCtor) {
+                advMicBtn.disabled = true;
+                advMicBtn.classList.add('disabled-state');
+                advMicBtnLabel.textContent = 'Mikrofon Tidak Didukung';
+                if (msg) advMicTranscript.textContent = msg;
+                return;
+            }
+            advMicBtn.disabled = false;
+            if (mode === 'listening') {
+                advMicBtn.classList.add('listening');
+                advMicBtnLabel.textContent = 'Mendengarkan... (Ketuk Jeda)';
+            } else {
+                advMicBtnLabel.textContent = 'Ketuk untuk Bicara (M)';
+            }
+            if (msg) advMicTranscript.textContent = msg;
+        }
+
+        function stopAdventureMic() {
+            if (advMicRestartTimer) {
+                clearTimeout(advMicRestartTimer);
+                advMicRestartTimer = null;
+            }
+            advMicListening = false;
+            if (advRecInstance) {
+                try {
+                    advRecInstance.onstart = null;
+                    advRecInstance.onresult = null;
+                    advRecInstance.onerror = null;
+                    advRecInstance.onend = null;
+                    advRecInstance.abort();
+                } catch (_e) {}
+                advRecInstance = null;
+            }
+            if (advMicBtn) {
+                advMicBtn.classList.remove('listening');
+            }
+        }
+
+        function startAdventureMic(isAuto) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue || !adv.currentQ) return;
+            if (!SpeechRecognitionCtor) {
+                setMicUIState('idle', 'Browser ini tidak mendukung pengenalan suara mikrofon.');
+                return;
+            }
+
+            stopAdventureMic();
+
+            let fatalError = false;
+            let gotFinalResult = false;
+            let rec;
+            try {
+                rec = new SpeechRecognitionCtor();
+            } catch (_e) {
+                setMicUIState('idle', 'Gagal mengaktifkan mikrofon — ketuk tombol mikrofon untuk mencoba lagi.');
+                return;
+            }
+
+            rec.lang = adv.currentQ.dir === 'jp-id' ? 'id-ID' : 'ja-JP';
+            rec.interimResults = true;
+            rec.maxAlternatives = 5;
+            rec.continuous = false;
+            advRecInstance = rec;
+
+            rec.onstart = () => {
+                if (advRecInstance !== rec) return;
+                advMicListening = true;
+                setMicUIState('listening', 'Ucapkan jawaban kosakata ke mikrofon...');
+            };
+
+            rec.onresult = (event) => {
+                if (advRecInstance !== rec) return;
+                const curAdv = state.adventure;
+                if (!curAdv || curAdv.phase !== 'battle' || curAdv.isLocked || curAdv.isWaitingContinue) return;
+
+                const result = event.results[event.results.length - 1];
+                if (!result) return;
+
+                const alts = [];
+                for (let i = 0; i < result.length; i++) {
+                    if (result[i] && result[i].transcript) alts.push(result[i].transcript);
+                }
+                const topText = (alts[0] || '').trim();
+
+                if (!result.isFinal) {
+                    if (topText) advMicTranscript.textContent = 'Terdengar: "' + topText + '"...';
+                    return;
+                }
+
+                if (!topText) return;
+                advMicQuietCount = 0;
+                gotFinalResult = true;
+                const isCorrect = checkVoiceAnswer(alts, curAdv.currentQ);
+                advMicTranscript.textContent = 'Terdengar: "' + topText + '"';
+                stopAdventureMic();
+                handleVoiceBattleResult(isCorrect, topText);
+            };
+
+            rec.onerror = (event) => {
+                if (advRecInstance !== rec) return;
+                const err = event && event.error;
+                if (err === 'not-allowed' || err === 'service-not-allowed') {
+                    fatalError = true;
+                    advMicListening = false;
+                    setMicUIState('idle', 'Izin mikrofon ditolak — izinkan akses mikrofon di browser lalu ketuk tombol di atas.');
+                } else if (err === 'audio-capture') {
+                    fatalError = true;
+                    advMicListening = false;
+                    setMicUIState('idle', 'Perangkat mikrofon tidak ditemukan.');
+                } else if (err === 'no-speech') {
+                    advMicQuietCount++;
+                }
+            };
+
+            rec.onend = () => {
+                if (advRecInstance !== rec) return;
+                advRecInstance = null;
+                advMicListening = false;
+                const curAdv = state.adventure;
+                if (!curAdv || curAdv.phase !== 'battle' || curAdv.isLocked || curAdv.isWaitingContinue || gotFinalResult) {
+                    return;
+                }
+                if (fatalError) return;
+                if (advMicQuietCount < 2) {
+                    advMicRestartTimer = setTimeout(() => {
+                        if (state.adventure && state.adventure.phase === 'battle' && !state.adventure.isLocked && !state.adventure.isWaitingContinue) {
+                            startAdventureMic(true);
+                        }
+                    }, 180);
+                } else {
+                    setMicUIState('idle', 'Belum ada suara terdeteksi — ketuk tombol Mikrofon (M) untuk bicara.');
+                }
+            };
+
+            try {
+                rec.start();
+            } catch (_e) {
+                advRecInstance = null;
+                advMicListening = false;
+                if (!isAuto) {
+                    setMicUIState('idle', 'Ketuk tombol Mikrofon (M) untuk mulai berbicara.');
+                } else {
+                    setMicUIState('idle', 'Ketuk tombol Mikrofon (M) lalu ucapkan jawaban Anda.');
+                }
+            }
+        }
+
+        function loadAdventureStore() {
+            try {
+                const raw = localStorage.getItem(ADV_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (_e) {
+                return {};
+            }
+        }
+
+        function saveAdventureStore(store) {
+            try {
+                localStorage.setItem(ADV_STORAGE_KEY, JSON.stringify(store));
+            } catch (_e) {}
+        }
+
+        function getAdventureRoleProgress() {
+            if (!state.user) return { babs: {}, mastered: {} };
+            const store = loadAdventureStore();
+            return store[state.user.role] || { babs: {}, mastered: {} };
+        }
+
+        function markWordMasteredInStore(bab, wordJp) {
+            if (!state.user || !wordJp) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            const babKey = String(bab);
+            if (!store[roleKey].mastered[babKey]) store[roleKey].mastered[babKey] = [];
+            const arr = store[roleKey].mastered[babKey];
+            if (arr.indexOf(wordJp) === -1) {
+                arr.push(wordJp);
+                saveAdventureStore(store);
+            }
+        }
+
+        function saveBabStarsInStore(bab, stars, acc) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            const babKey = String(bab);
+            const prev = store[roleKey].babs[babKey] || { stars: 0, bestAcc: 0 };
+            store[roleKey].babs[babKey] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestAcc: Math.max(prev.bestAcc || 0, acc)
+            };
+            saveAdventureStore(store);
+        }
+
+        function stopAdventureWalk() {
+            if (state.adventure && state.adventure.walkTimerId) {
+                clearTimeout(state.adventure.walkTimerId);
+                state.adventure.walkTimerId = null;
+            }
+            if (state.adventure) state.adventure.walkPath = [];
+        }
+
+        function showAdvSubPanel(panelName) {
+            advExplorePanel.classList.toggle('hidden', panelName !== 'map');
+            advChestPanel.classList.toggle('hidden', panelName !== 'chest');
+            advBattlePanel.classList.toggle('hidden', panelName !== 'battle');
+            advSummaryPanel.classList.toggle('hidden', panelName !== 'summary');
+        }
+
+        function updateAdvMetaStrip() {
+            const adv = state.adventure;
+            if (!adv) return;
+
+            const remainingMonsters = adv.monsters.filter((m) => !m.defeated).length;
+            const totalMonsters = adv.monsters.length;
+            advTitle.textContent = adv.isDrill
+                ? 'Latihan Kata Sulit · Bab ' + adv.bab
+                : 'Petualangan Hutan · Bab ' + adv.bab;
+            advSubTitle.textContent = adv.isDrill
+                ? 'Arena Ulang Kata Sulit'
+                : adv.mapName + ' · ' + (remainingMonsters > 0 ? remainingMonsters + ' monster tersisa' : 'Gerbang keluar terbuka');
+
+            let heartsStr = '';
+            for (let i = 0; i < 3; i++) heartsStr += i < adv.hearts ? '♥' : '♡';
+            advHearts.textContent = heartsStr;
+            advHeartsText.textContent = '(' + adv.hearts + '/3)';
+            advMonstersLeft.textContent = (totalMonsters - remainingMonsters) + '/' + totalMonsters;
+
+            const prog = getAdventureRoleProgress();
+            const masteredList = (prog.mastered && prog.mastered[String(adv.bab)]) || [];
+            const totalBabWords = (VOCAB_BY_BAB.get(adv.bab) || []).length;
+            advMasteredStat.textContent = masteredList.length + '/' + totalBabWords;
+            advStreakStat.textContent = adv.streak + '×';
+        }
+
+        function isTerrainWalkable(grid, x, y) {
+            if (x < 0 || x >= MAP_W || y < 0 || y >= MAP_H) return false;
+            const ch = grid[y][x];
+            return ch === '.' || ch === '=';
+        }
+
+        function getMonsterAt(adv, x, y) {
+            for (let i = 0; i < adv.monsters.length; i++) {
+                const m = adv.monsters[i];
+                if (!m.defeated && m.x === x && m.y === y) return m;
+            }
+            return null;
+        }
+
+        function getChestAt(adv, x, y) {
+            for (let i = 0; i < adv.chests.length; i++) {
+                const c = adv.chests[i];
+                if (!c.opened && c.x === x && c.y === y) return c;
+            }
+            return null;
+        }
+
+        function updateHeroTransform(animateStep) {
+            const adv = state.adventure;
+            if (!adv) return;
+            advHeroToken.style.transform = 'translate(' + (adv.px * 100) + '%, ' + (adv.py * 100) + '%)';
+            advHeroToken.classList.toggle('face-left', adv.facing === 'left');
+            if (animateStep) {
+                advHeroToken.classList.add('step');
+                setTimeout(() => advHeroToken.classList.remove('step'), 95);
+            }
+        }
+
+        function renderForestMap() {
+            const adv = state.adventure;
+            if (!adv) return;
+            const grid = adv.grid;
+            const frag = document.createDocumentFragment();
+            adv.tileEls = [];
+
+            for (let y = 0; y < MAP_H; y++) {
+                const rowEls = [];
+                for (let x = 0; x < MAP_W; x++) {
+                    const ch = grid[y][x];
+                    const cell = document.createElement('div');
+                    let cls = 'adv-tile ';
+                    if (ch === 'T') cls += 'tree';
+                    else if (ch === '~') cls += 'water';
+                    else if (ch === 'R') cls += 'rock';
+                    else if (ch === '=') cls += 'path walkable';
+                    else cls += ((x + y) % 2 === 0 ? 'grass' : 'grass-alt') + ' walkable';
+
+                    cell.className = cls;
+                    cell.dataset.x = String(x);
+                    cell.dataset.y = String(y);
+                    cell.addEventListener('click', () => handleTileClick(x, y));
+
+                    if (ch === 'T') cell.innerHTML = TREE_SVG;
+                    else if (ch === '~') cell.innerHTML = WATER_SVG;
+                    else if (ch === 'R') cell.innerHTML = ROCK_SVG;
+
+                    rowEls.push(cell);
+                    frag.appendChild(cell);
+                }
+                adv.tileEls.push(rowEls);
+            }
+
+            advTileGrid.innerHTML = '';
+            advTileGrid.appendChild(frag);
+            advHeroBob.innerHTML = HERO_SVG;
+
+            syncMapEntities();
+            updateHeroTransform(false);
+        }
+
+        function syncMapEntities() {
+            const adv = state.adventure;
+            if (!adv || !adv.tileEls) return;
+            const allMonstersDone = adv.monsters.every((m) => m.defeated);
+
+            for (let y = 0; y < MAP_H; y++) {
+                for (let x = 0; x < MAP_W; x++) {
+                    const ch = adv.grid[y][x];
+                    if (ch === '.' || ch === '=') {
+                        adv.tileEls[y][x].innerHTML = '';
+                    }
+                }
+            }
+
+            for (let i = 0; i < adv.chests.length; i++) {
+                const c = adv.chests[i];
+                const tile = adv.tileEls[c.y][c.x];
+                tile.innerHTML = c.opened ? CHEST_OPEN_SVG : CHEST_CLOSED_SVG;
+            }
+
+            const gateTile = adv.tileEls[adv.gate.y][adv.gate.x];
+            gateTile.innerHTML = allMonstersDone ? GATE_OPEN_SVG : GATE_LOCKED_SVG;
+
+            for (let i = 0; i < adv.monsters.length; i++) {
+                const m = adv.monsters[i];
+                if (!m.defeated) {
+                    const mTile = adv.tileEls[m.y][m.x];
+                    mTile.innerHTML = m.svg + '<span class="adv-tile-tag">' + (m.isBoss ? 'BOS' : m.words.length) + '</span>';
+                }
+            }
+        }
+
+        function findPathBFS(adv, sx, sy, tx, ty) {
+            if (sx === tx && sy === ty) return [];
+            if (!isTerrainWalkable(adv.grid, tx, ty)) return null;
+
+            const queue = [[sx, sy]];
+            const visited = new Set([sx + ',' + sy]);
+            const parent = new Map();
+            const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+            while (queue.length > 0) {
+                const cur = queue.shift();
+                const cx = cur[0];
+                const cy = cur[1];
+                if (cx === tx && cy === ty) {
+                    const path = [];
+                    let key = tx + ',' + ty;
+                    while (key !== sx + ',' + sy) {
+                        const parts = key.split(',');
+                        path.push([parseInt(parts[0], 10), parseInt(parts[1], 10)]);
+                        key = parent.get(key);
+                    }
+                    path.reverse();
+                    return path;
+                }
+                for (let i = 0; i < dirs.length; i++) {
+                    const nx = cx + dirs[i][0];
+                    const ny = cy + dirs[i][1];
+                    const nKey = nx + ',' + ny;
+                    if (visited.has(nKey)) continue;
+                    if (!isTerrainWalkable(adv.grid, nx, ny)) continue;
+                    if (!(nx === tx && ny === ty) && getMonsterAt(adv, nx, ny)) continue;
+                    visited.add(nKey);
+                    parent.set(nKey, cx + ',' + cy);
+                    queue.push([nx, ny]);
+                }
+            }
+            return null;
+        }
+
+        function handleTileClick(tx, ty) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'map') return;
+            stopAdventureWalk();
+            const path = findPathBFS(adv, adv.px, adv.py, tx, ty);
+            if (!path || path.length === 0) {
+                if (!isTerrainWalkable(adv.grid, tx, ty)) {
+                    advMapStatus.textContent = 'Terhalang pepohonan atau air — pilih jalan setapak atau rumput.';
+                }
+                return;
+            }
+            adv.walkPath = path;
+            stepAlongPath();
+        }
+
+        function stepAlongPath() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'map' || !adv.walkPath || adv.walkPath.length === 0) return;
+            const next = adv.walkPath.shift();
+            const moved = moveHeroBy(next[0] - adv.px, next[1] - adv.py);
+            if (moved && adv.phase === 'map' && adv.walkPath.length > 0) {
+                adv.walkTimerId = setTimeout(stepAlongPath, 110);
+            }
+        }
+
+        function moveHeroBy(dx, dy) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'map') return false;
+            const nx = adv.px + dx;
+            const ny = adv.py + dy;
+
+            if (dx < 0) adv.facing = 'left';
+            else if (dx > 0) adv.facing = 'right';
+
+            if (!isTerrainWalkable(adv.grid, nx, ny)) {
+                updateHeroTransform(false);
+                advMapStatus.textContent = 'Jalan terhalang pohon atau air.';
+                return false;
+            }
+
+            adv.px = nx;
+            adv.py = ny;
+            updateHeroTransform(true);
+
+            // Check chest
+            const chest = getChestAt(adv, nx, ny);
+            if (chest) {
+                stopAdventureWalk();
+                openChestEncounter(chest);
+                return false;
+            }
+
+            // Check monster
+            const monster = getMonsterAt(adv, nx, ny);
+            if (monster) {
+                stopAdventureWalk();
+                startMonsterBattle(monster);
+                return false;
+            }
+
+            // Check gate
+            if (nx === adv.gate.x && ny === adv.gate.y) {
+                stopAdventureWalk();
+                const left = adv.monsters.filter((m) => !m.defeated).length;
+                if (left === 0) {
+                    playTone([523, 659, 784], 0.085);
+                    finishAdventure(true);
+                } else {
+                    advMapStatus.textContent = 'Gerbang masih terkunci · Kalahkan ' + left + ' monster lagi di hutan!';
+                }
+                return false;
+            }
+
+            advMapStatus.textContent = 'Menjelajahi ' + adv.mapName + '...';
+            return true;
+        }
+
+        function startAdventure(bab) {
+            if (!state.user || bab > state.user.maxBab) return;
+            const babWords = (VOCAB_BY_BAB.get(bab) || []).slice();
+            if (babWords.length === 0) return;
+
+            stopAdventureWalk();
+            stopAdventureMic();
+
+            const prog = getAdventureRoleProgress();
+            const masteredSet = new Set((prog.mastered && prog.mastered[String(bab)]) || []);
+            const unmastered = shuffle(babWords.filter((w) => !masteredSet.has(w.jp)));
+            const mastered = shuffle(babWords.filter((w) => masteredSet.has(w.jp)));
+            const orderedPool = unmastered.concat(mastered);
+
+            const mapTpl = FOREST_MAPS[(bab - 1) % FOREST_MAPS.length];
+            let cursor = 0;
+            const monsters = [];
+            for (let i = 0; i < MONSTER_TYPES.length; i++) {
+                const tpl = MONSTER_TYPES[i];
+                const words = [];
+                for (let k = 0; k < tpl.count; k++) {
+                    if (cursor >= orderedPool.length) cursor = 0;
+                    words.push(orderedPool[cursor++]);
+                }
+                const pos = mapTpl.monsters[i];
+                monsters.push({
+                    id: i,
+                    x: pos[0],
+                    y: pos[1],
+                    name: tpl.name,
+                    mode: tpl.mode,
+                    svg: tpl.svg,
+                    isBoss: i === MONSTER_TYPES.length - 1,
+                    words: words,
+                    defeated: false
+                });
+            }
+
+            const chests = [
+                {
+                    id: 0,
+                    x: mapTpl.chests[0][0],
+                    y: mapTpl.chests[0][1],
+                    opened: false,
+                    words: monsters[0].words.slice(0, 2).concat(monsters[1].words.slice(0, 2))
+                },
+                {
+                    id: 1,
+                    x: mapTpl.chests[1][0],
+                    y: mapTpl.chests[1][1],
+                    opened: false,
+                    words: monsters[2].words.slice(0, 2).concat(monsters[3].words.slice(0, 2))
+                }
+            ];
+
+            state.adventure = {
+                bab: bab,
+                babWords: babWords,
+                isDrill: false,
+                mapName: mapTpl.name,
+                grid: mapTpl.grid,
+                px: mapTpl.spawn[0],
+                py: mapTpl.spawn[1],
+                facing: 'right',
+                gate: { x: mapTpl.gate[0], y: mapTpl.gate[1] },
+                chests: chests,
+                monsters: monsters,
+                tileEls: null,
+                walkPath: [],
+                walkTimerId: null,
+                hearts: 3,
+                streak: 0,
+                bestStreak: 0,
+                correctCount: 0,
+                wrongCount: 0,
+                memorizedSet: new Set(),
+                missedMap: new Map(),
+                activeMonster: null,
+                queue: [],
+                totalInBattle: 0,
+                currentQ: null,
+                isWaitingContinue: false,
+                isLocked: false,
+                hintUsed: false,
+                phase: 'map'
+            };
+
+            showView('adventure');
+            updateAdvMetaStrip();
+            renderForestMap();
+            advMapStatus.textContent = 'Jelajahi ' + mapTpl.name + ': temukan peti kata, lawan monster, lalu ke gerbang!';
+            showAdvSubPanel('map');
+        }
+
+        function startMissedDrill(bab, missedItems) {
+            if (!missedItems || missedItems.length === 0) return;
+            stopAdventureWalk();
+            stopAdventureMic();
+            const babWords = (VOCAB_BY_BAB.get(bab) || []).slice();
+            const drillMonster = {
+                id: 99,
+                x: 0,
+                y: 0,
+                name: 'Roh Kata Sulit',
+                mode: 'mixed',
+                svg: MONSTER_TYPES[4].svg,
+                isBoss: true,
+                words: shuffle(missedItems.slice()),
+                defeated: false
+            };
+
+            state.adventure = {
+                bab: bab,
+                babWords: babWords,
+                isDrill: true,
+                mapName: 'Arena Ulasan',
+                grid: FOREST_MAPS[0].grid,
+                px: 0,
+                py: 3,
+                facing: 'right',
+                gate: { x: 10, y: 3 },
+                chests: [],
+                monsters: [drillMonster],
+                tileEls: null,
+                walkPath: [],
+                walkTimerId: null,
+                hearts: 3,
+                streak: 0,
+                bestStreak: 0,
+                correctCount: 0,
+                wrongCount: 0,
+                memorizedSet: new Set(),
+                missedMap: new Map(),
+                activeMonster: drillMonster,
+                queue: [],
+                totalInBattle: 0,
+                currentQ: null,
+                isWaitingContinue: false,
+                isLocked: false,
+                hintUsed: false,
+                phase: 'battle'
+            };
+
+            showView('adventure');
+            startMonsterBattle(drillMonster);
+        }
+
+        function openChestEncounter(chest) {
+            const adv = state.adventure;
+            if (!adv) return;
+            adv.phase = 'chest';
+            chest.opened = true;
+            playTone([523, 659], 0.08);
+
+            const prevHearts = adv.hearts;
+            adv.hearts = Math.min(3, adv.hearts + 1);
+            const healed = adv.hearts > prevHearts;
+
+            advChestTitle.textContent = 'Peti Gulungan Kosakata';
+            advChestDesc.textContent = healed
+                ? 'Nyawa dipulihkan +1 (' + adv.hearts + '/3). Hafalkan 4 kata ini untuk melawan monster terdekat!'
+                : 'Hafalkan 4 kosakata ini agar lebih siap melawan monster di sekitar hutan.';
+
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < chest.words.length; i++) {
+                const w = chest.words[i];
+                const card = document.createElement('div');
+                card.className = 'adv-preview-item';
+                card.innerHTML =
+                    '<div class="adv-preview-jp">' + escapeHtml(w.kanji || w.jp) + '</div>' +
+                    (w.kanji && w.kanji !== w.jp ? '<div class="adv-preview-hira">' + escapeHtml(w.jp) + '</div>' : '') +
+                    '<div class="adv-preview-arti">' + escapeHtml(w.arti) + '</div>';
+                frag.appendChild(card);
+            }
+            advChestGrid.innerHTML = '';
+            advChestGrid.appendChild(frag);
+
+            updateAdvMetaStrip();
+            syncMapEntities();
+            showAdvSubPanel('chest');
+        }
+
+        function closeChestEncounter() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'chest') return;
+            adv.phase = 'map';
+            advMapStatus.textContent = 'Bekal kata tersimpan · Lanjutkan perjalanan Anda!';
+            showAdvSubPanel('map');
+        }
+
+        function startMonsterBattle(monster) {
+            const adv = state.adventure;
+            if (!adv) return;
+            adv.activeMonster = monster;
+            adv.phase = 'battle';
+
+            // For Boss, mix in words previously missed during this forest run
+            let battleWords = monster.words.slice();
+            if (!adv.isDrill && monster.isBoss && adv.missedMap.size > 0) {
+                const missedArr = Array.from(adv.missedMap.values());
+                const bossList = [];
+                const seen = new Set();
+                for (let i = 0; i < missedArr.length && bossList.length < 5; i++) {
+                    bossList.push(missedArr[i]);
+                    seen.add(missedArr[i]._id);
+                }
+                for (let i = 0; i < battleWords.length && bossList.length < 5; i++) {
+                    if (!seen.has(battleWords[i]._id)) {
+                        bossList.push(battleWords[i]);
+                        seen.add(battleWords[i]._id);
+                    }
+                }
+                battleWords = shuffle(bossList);
+            }
+
+            adv.queue = battleWords;
+            adv.totalInBattle = battleWords.length;
+            adv.isWaitingContinue = false;
+            adv.isLocked = false;
+            advStatusLine.textContent = '';
+
+            advBattleHeroSprite.innerHTML = HERO_SVG;
+            advBattleMonsterSprite.innerHTML = monster.svg;
+            advMonsterName.textContent = monster.name;
+
+            updateAdvMetaStrip();
+            showAdvSubPanel('battle');
+            renderBattleQuestion();
+        }
+
+        function renderBattleQuestion() {
+            const adv = state.adventure;
+            if (!adv || !adv.activeMonster) return;
+            if (adv.queue.length === 0) {
+                defeatActiveMonster();
+                return;
+            }
+
+            const monster = adv.activeMonster;
+            const item = adv.queue[0];
+            let dir = monster.mode;
+            if (dir === 'mixed') dir = Math.random() < 0.5 ? 'jp-id' : 'id-jp';
+
+            adv.currentQ = { item: item, dir: dir };
+            adv.isWaitingContinue = false;
+            adv.isLocked = false;
+            adv.hintUsed = false;
+            advMicQuietCount = 0;
+
+            const remaining = adv.queue.length;
+            const hpPct = Math.max(0, Math.round((remaining / Math.max(1, adv.totalInBattle)) * 100));
+            advMonsterHpText.textContent = remaining + ' / ' + adv.totalInBattle + ' kata';
+            advMonsterHpBar.style.width = hpPct + '%';
+
+            advBattleModeText.textContent = dir === 'jp-id' ? 'Jepang → Indonesia' : 'Indonesia → Jepang';
+            advRetreatBtn.classList.toggle('hidden', adv.isDrill);
+            advCorrectionBox.classList.add('hidden');
+            advVoiceStage.classList.remove('hidden');
+
+            if (dir === 'jp-id') {
+                advPromptDir.textContent = 'Ucapkan arti bahasa Indonesia yang tepat ke mikrofon';
+                advWordMain.textContent = item.kanji || item.jp;
+                advWordSub.textContent = '';
+                advHintBtn.disabled = false;
+                advHintBtn.textContent = item.kanji && item.kanji !== item.jp ? 'Petunjuk Hiragana (P)' : 'Petunjuk Huruf Awal (P)';
+                advMicLang.textContent = 'Suara: Bahasa Indonesia';
+            } else {
+                advPromptDir.textContent = 'Ucapkan kosakata bahasa Jepang yang tepat ke mikrofon';
+                advWordMain.textContent = item.arti;
+                advWordSub.textContent = '';
+                advHintBtn.disabled = false;
+                advHintBtn.textContent = 'Petunjuk Awal Kata (P)';
+                advMicLang.textContent = 'Suara: Bahasa Jepang';
+            }
+
+            startAdventureMic(true);
+        }
+
+        function useAdventureHint() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.hintUsed || !adv.currentQ) return;
+            adv.hintUsed = true;
+            advHintBtn.disabled = true;
+
+            const q = adv.currentQ;
+            if (q.dir === 'jp-id') {
+                if (q.item.kanji && q.item.kanji !== q.item.jp) {
+                    advWordSub.textContent = 'Bacaan: ' + q.item.jp;
+                } else {
+                    const first = q.item.arti.trim().slice(0, 2);
+                    advWordSub.textContent = 'Petunjuk: "' + first + '..."';
+                }
+            } else {
+                const reading = q.item.jp;
+                advWordSub.textContent = 'Petunjuk: ' + reading.slice(0, Math.min(2, reading.length)) + '...';
+            }
+        }
+
+        function handleVoiceBattleResult(isCorrect, spokenText) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue) return;
+
+            stopAdventureMic();
+            adv.isLocked = true;
+            const item = adv.queue.shift();
+
+            if (isCorrect) {
+                adv.correctCount++;
+                adv.streak++;
+                if (adv.streak > adv.bestStreak) adv.bestStreak = adv.streak;
+                adv.memorizedSet.add(item.jp);
+                if (!adv.hintUsed) {
+                    markWordMasteredInStore(adv.bab, item.jp);
+                }
+                playTone([523, 659], 0.075);
+                advBattleMonsterSprite.classList.add('hit');
+                setTimeout(() => advBattleMonsterSprite.classList.remove('hit'), 150);
+
+                advStatusLine.textContent = adv.streak >= 3
+                    ? 'Tepat! ("' + spokenText + '") · Serangan telak ' + adv.streak + '×'
+                    : 'Tepat! ("' + spokenText + '") · Monster terkena serangan';
+                updateAdvMetaStrip();
+
+                setTimeout(() => {
+                    if (!state.adventure || state.adventure.phase !== 'battle') return;
+                    advStatusLine.textContent = '';
+                    renderBattleQuestion();
+                }, 420);
+            } else {
+                adv.wrongCount++;
+                adv.streak = 0;
+                adv.hearts = Math.max(0, adv.hearts - 1);
+                adv.missedMap.set(item._id, item);
+
+                // Re-queue missed word so player recalls and memorizes it before defeating the monster
+                const reinsertAt = Math.min(2, adv.queue.length);
+                adv.queue.splice(reinsertAt, 0, item);
+
+                playTone([220, 175], 0.1);
+                advBattleHeroSprite.classList.add('hit');
+                setTimeout(() => advBattleHeroSprite.classList.remove('hit'), 150);
+
+                advStatusLine.textContent = '';
+                updateAdvMetaStrip();
+
+                adv.isWaitingContinue = true;
+                advCorrMain.textContent = item.kanji || item.jp;
+                advCorrHira.textContent = item.kanji && item.kanji !== item.jp ? item.jp : '';
+                advCorrArti.textContent = item.arti;
+                advCorrNote.textContent = 'Terdengar: "' + spokenText + '" · Kata ini dimasukkan kembali ke HP monster agar Anda hafal.';
+                advVoiceStage.classList.add('hidden');
+                advCorrectionBox.classList.remove('hidden');
+                advContinueBtn.textContent = adv.hearts <= 0 ? 'Lihat Ringkasan' : 'Paham, Lanjut';
+            }
+        }
+
+        function continueAfterCorrection() {
+            const adv = state.adventure;
+            if (!adv || !adv.isWaitingContinue) return;
+            adv.isWaitingContinue = false;
+            if (adv.hearts <= 0) {
+                finishAdventure(false);
+            } else {
+                renderBattleQuestion();
+            }
+        }
+
+        function retreatFromBattle() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isDrill) return;
+            stopAdventureMic();
+            adv.activeMonster = null;
+            adv.phase = 'map';
+            advMapStatus.textContent = 'Anda mundur dari pertarungan. Cari peti kata atau jelajahi area lain!';
+            showAdvSubPanel('map');
+        }
+
+        function defeatActiveMonster() {
+            const adv = state.adventure;
+            if (!adv || !adv.activeMonster) return;
+            stopAdventureMic();
+            const defeatedName = adv.activeMonster.name;
+            adv.activeMonster.defeated = true;
+            adv.activeMonster = null;
+            playTone([523, 659, 784], 0.08);
+
+            if (adv.isDrill) {
+                finishAdventure(true);
+                return;
+            }
+
+            adv.phase = 'map';
+            syncMapEntities();
+            updateAdvMetaStrip();
+            const remaining = adv.monsters.filter((m) => !m.defeated).length;
+            if (remaining === 0) {
+                advMapStatus.textContent = defeatedName + ' kalah! Semua monster dikalahkan — masuk ke Gerbang Keluar di kanan!';
+            } else {
+                advMapStatus.textContent = defeatedName + ' berhasil dikalahkan! Sisa ' + remaining + ' monster di hutan.';
+            }
+            showAdvSubPanel('map');
+        }
+
+        function finishAdventure(won) {
+            const adv = state.adventure;
+            if (!adv) return;
+            stopAdventureWalk();
+            stopAdventureMic();
+            adv.phase = 'summary';
+
+            const total = adv.correctCount + adv.wrongCount;
+            const acc = total > 0 ? Math.round((adv.correctCount / total) * 100) : 0;
+            let stars = 0;
+            if (won) {
+                stars = acc >= 90 ? 3 : (acc >= 70 ? 2 : 1);
+                if (!adv.isDrill) saveBabStarsInStore(adv.bab, stars, acc);
+            }
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advStarsRow.innerHTML = starsHtml;
+
+            if (won) {
+                advSummaryTitle.textContent = adv.isDrill
+                    ? 'Latihan Kata Sulit Selesai'
+                    : 'Petualangan Bab ' + adv.bab + ' Selesai';
+                advSummarySub.textContent = 'Bintang ' + stars + ' dari 3 · Kosakata berhasil dihafalkan';
+            } else {
+                advSummaryTitle.textContent = 'Nyawa Habis di Hutan';
+                advSummarySub.textContent = 'Ulas kata yang terlewat di bawah lalu coba lagi.';
+            }
+
+            advSumAcc.textContent = acc + '%';
+            advSumHafal.textContent = String(adv.memorizedSet.size);
+            advSumStreak.textContent = adv.bestStreak + '×';
+
+            const missedItems = Array.from(adv.missedMap.values());
+            if (missedItems.length > 0) {
+                advMissedWrap.classList.remove('hidden');
+                advMissedHead.textContent = 'Daftar Kata Perlu Diulang (' + missedItems.length + ')';
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < missedItems.length; i++) {
+                    const m = missedItems[i];
+                    const row = document.createElement('div');
+                    row.className = 'adv-missed-row';
+                    const jpLabel = m.kanji && m.kanji !== m.jp ? m.kanji + ' (' + m.jp + ')' : m.jp;
+                    row.innerHTML =
+                        '<span class="adv-missed-jp">' + escapeHtml(jpLabel) + '</span>' +
+                        '<span class="adv-missed-arti">' + escapeHtml(m.arti) + '</span>';
+                    frag.appendChild(row);
+                }
+                advMissedList.innerHTML = '';
+                advMissedList.appendChild(frag);
+                advPracticeMissedBtn.classList.remove('hidden');
+                advPracticeMissedBtn.textContent = 'Latih Kata Sulit (' + missedItems.length + ')';
+            } else {
+                advMissedWrap.classList.add('hidden');
+                advPracticeMissedBtn.classList.add('hidden');
+            }
+
+            updateAdvMetaStrip();
+            showAdvSubPanel('summary');
+        }
+
         // ===== AUTH & NAVIGATION =====
         function handleLogin() {
             const role = loginLevel.value;
@@ -2347,9 +4469,12 @@
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
             }
+            stopAdventureWalk();
+            stopAdventureMic();
             state.user = null;
             state.currentExam = null;
             state.flashcard = null;
+            state.adventure = null;
             state.cachedTableItems = null;
             loginPassword.value = '';
             loginError.textContent = '';
@@ -2361,9 +4486,13 @@
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
             }
+            stopAdventureWalk();
+            stopAdventureMic();
             state.currentExam = null;
             state.flashcard = null;
+            state.adventure = null;
             showView('dashboard');
+            renderExamGrid();
         }
 
         function retryQuiz() {
@@ -2383,6 +4512,7 @@
         logoutBtn.addEventListener('click', handleLogout);
         quitQuizBtn.addEventListener('click', goToDashboard);
         quitFlashcardBtn.addEventListener('click', goToDashboard);
+        quitAdventureBtn.addEventListener('click', goToDashboard);
         retryBtn.addEventListener('click', retryQuiz);
         goDashboardBtn.addEventListener('click', goToDashboard);
 
@@ -2398,7 +4528,52 @@
             renderExamGrid();
         });
 
+        tabAdventureBtn.addEventListener('click', () => {
+            state.activityTab = 'adventure';
+            renderActivityTabs();
+            renderExamGrid();
+        });
+
         examMode.addEventListener('change', renderExamGrid);
+
+        // Adventure events
+        advMicBtn.addEventListener('click', () => {
+            if (!SpeechRecognitionCtor || !state.adventure || state.adventure.phase !== 'battle') return;
+            advMicQuietCount = 0;
+            if (advMicListening) {
+                stopAdventureMic();
+                setMicUIState('idle', 'Mikrofon dijeda — ketuk lagi atau tekan M untuk berbicara.');
+            } else {
+                startAdventureMic(false);
+            }
+        });
+        advSoundBtn.addEventListener('click', () => {
+            advSoundEnabled = !advSoundEnabled;
+            try {
+                localStorage.setItem(ADV_SOUND_KEY, advSoundEnabled ? 'on' : 'off');
+            } catch (_e) {}
+            syncAdvSoundBtn();
+        });
+        document.querySelectorAll('.adv-dpad-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!state.adventure || state.adventure.phase !== 'map') return;
+                stopAdventureWalk();
+                moveHeroBy(parseInt(btn.dataset.dx, 10), parseInt(btn.dataset.dy, 10));
+            });
+        });
+        advCloseChestBtn.addEventListener('click', closeChestEncounter);
+        advHintBtn.addEventListener('click', useAdventureHint);
+        advContinueBtn.addEventListener('click', continueAfterCorrection);
+        advRetreatBtn.addEventListener('click', retreatFromBattle);
+        advReplayBtn.addEventListener('click', () => {
+            if (state.adventure) startAdventure(state.adventure.bab);
+        });
+        advBackBtn.addEventListener('click', goToDashboard);
+        advPracticeMissedBtn.addEventListener('click', () => {
+            if (!state.adventure) return;
+            const missed = Array.from(state.adventure.missedMap.values());
+            startMissedDrill(state.adventure.bab, missed);
+        });
 
         // Data table controls
         tableSearch.addEventListener('input', function () {
@@ -2498,6 +4673,44 @@
                     const btns = optionsGrid.querySelectorAll('.option-btn');
                     if (btns[num - 1] && !btns[num - 1].disabled) {
                         btns[num - 1].click();
+                    }
+                }
+            } else if (state.view === 'adventure' && state.adventure) {
+                const adv = state.adventure;
+                if (adv.phase === 'map') {
+                    const key = e.key.toLowerCase();
+                    if (e.key === 'ArrowUp' || key === 'w') {
+                        e.preventDefault();
+                        stopAdventureWalk();
+                        moveHeroBy(0, -1);
+                    } else if (e.key === 'ArrowDown' || key === 's') {
+                        e.preventDefault();
+                        stopAdventureWalk();
+                        moveHeroBy(0, 1);
+                    } else if (e.key === 'ArrowLeft' || key === 'a') {
+                        e.preventDefault();
+                        stopAdventureWalk();
+                        moveHeroBy(-1, 0);
+                    } else if (e.key === 'ArrowRight' || key === 'd') {
+                        e.preventDefault();
+                        stopAdventureWalk();
+                        moveHeroBy(1, 0);
+                    }
+                } else if (adv.phase === 'chest' && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    closeChestEncounter();
+                } else if (adv.phase === 'battle') {
+                    if (adv.isWaitingContinue && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        continueAfterCorrection();
+                    } else if (!adv.isWaitingContinue && !adv.isLocked) {
+                        if (e.key === 'p' || e.key === 'P') {
+                            e.preventDefault();
+                            useAdventureHint();
+                        } else if (e.key === 'm' || e.key === 'M') {
+                            e.preventDefault();
+                            advMicBtn.click();
+                        }
                     }
                 }
             } else if (state.view === 'flashcard' && state.flashcard) {
