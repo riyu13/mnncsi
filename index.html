@@ -1691,6 +1691,33 @@
             color: var(--ok);
         }
 
+        .option-btn.adv-opt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-height: 58px;
+        }
+
+        .option-btn.adv-opt.correct {
+            background: var(--ok-soft);
+            border-color: var(--ok);
+            color: var(--ok);
+        }
+
+        .option-btn.adv-opt.wrong {
+            background: var(--err-soft);
+            border-color: var(--err);
+            color: var(--err);
+        }
+
+        .adv-opt-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
         .adv-correction {
             padding: 18px 16px;
             border-radius: 12px;
@@ -2235,7 +2262,7 @@
                     </div>
                 </div>
 
-                <!-- Monster Battle (Voice Only, No ABC) -->
+                <!-- Monster Battle (Mixed Multiple Choice & Japanese Voice) -->
                 <div class="adv-panel hidden" id="advBattlePanel">
                     <div class="adv-encounter-bar">
                         <div class="adv-actor">
@@ -2258,7 +2285,7 @@
                     </div>
 
                     <div class="adv-prompt-box">
-                        <div class="adv-dir-label" id="advPromptDir">Ucapkan arti bahasa Indonesia lewat mikrofon</div>
+                        <div class="adv-dir-label" id="advPromptDir">Pilih jawaban yang tepat</div>
                         <div class="adv-word-main" id="advWordMain"></div>
                         <div class="adv-word-sub" id="advWordSub"></div>
                         <div class="adv-hint-row">
@@ -2266,8 +2293,10 @@
                         </div>
                     </div>
 
-                    <div class="adv-voice-stage" id="advVoiceStage">
-                        <div class="adv-mic-lang" id="advMicLang">Suara: Bahasa Indonesia</div>
+                    <div class="options-grid hidden" id="advOptionsGrid"></div>
+
+                    <div class="adv-voice-stage hidden" id="advVoiceStage">
+                        <div class="adv-mic-lang" id="advMicLang">Suara: Bahasa Jepang (ja-JP · min. 70% mirip)</div>
                         <button type="button" class="adv-mic-btn" id="advMicBtn">
                             <span class="adv-mic-dot" aria-hidden="true"></span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2277,7 +2306,7 @@
                             </svg>
                             <span id="advMicBtnLabel">Mendengarkan...</span>
                         </button>
-                        <div class="adv-mic-transcript" id="advMicTranscript" aria-live="polite">Ucapkan jawaban Anda ke mikrofon...</div>
+                        <div class="adv-mic-transcript" id="advMicTranscript" aria-live="polite">Ucapkan kosakata Jepang ke mikrofon...</div>
                     </div>
 
                     <div class="adv-status-line" id="advStatusLine" aria-live="polite"></div>
@@ -2292,7 +2321,7 @@
                     </div>
 
                     <div class="quiz-footer">
-                        <span class="key-hint">Pintasan: Ucapkan ke mikrofon · M mikrofon · P petunjuk · Enter lanjut</span>
+                        <span class="key-hint" id="advBattleKeyHint">Pintasan: 1–4 pilih · M mikrofon · P petunjuk · Enter lanjut</span>
                         <button class="quit-btn" id="advRetreatBtn" type="button">Mundur ke Peta</button>
                     </div>
                 </div>
@@ -2480,6 +2509,7 @@
         const advWordMain = $('advWordMain');
         const advWordSub = $('advWordSub');
         const advHintBtn = $('advHintBtn');
+        const advOptionsGrid = $('advOptionsGrid');
         const advVoiceStage = $('advVoiceStage');
         const advMicBtn = $('advMicBtn');
         const advMicBtnLabel = $('advMicBtnLabel');
@@ -2492,6 +2522,7 @@
         const advCorrArti = $('advCorrArti');
         const advCorrNote = $('advCorrNote');
         const advContinueBtn = $('advContinueBtn');
+        const advBattleKeyHint = $('advBattleKeyHint');
         const advRetreatBtn = $('advRetreatBtn');
         const advSummaryPanel = $('advSummaryPanel');
         const advStarsRow = $('advStarsRow');
@@ -3352,7 +3383,7 @@
             } catch (_e) {}
         }
 
-        // ===== VOICE RECOGNITION & DIRECT ANSWER CHECKING =====
+        // ===== JAPANESE VOICE RECOGNITION (~70% SIMILARITY MATCHING) =====
         const KANA_ROMAJI_MAP = {
             'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
             'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
@@ -3377,6 +3408,8 @@
             'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
             'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'
         };
+
+        const VOICE_SIMILARITY_THRESHOLD = 0.70;
 
         function katakanaToHiragana(str) {
             return String(str || '').replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
@@ -3411,92 +3444,155 @@
             return out.toLowerCase().replace(/[^a-z0-9]/g, '');
         }
 
-        function relaxRomaji(rom) {
-            return String(rom || '')
+        function toPhoneticRomaji(input) {
+            let r = /[\u3040-\u30ff]/.test(input) ? kanaToRomaji(input) : String(input || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            r = r
+                .replace(/shi/g, 'si')
+                .replace(/chi/g, 'ti')
+                .replace(/tsu/g, 'tu')
+                .replace(/fu/g, 'hu')
+                .replace(/sha/g, 'sya')
+                .replace(/shu/g, 'syu')
+                .replace(/sho/g, 'syo')
+                .replace(/cha/g, 'tya')
+                .replace(/chu/g, 'tyu')
+                .replace(/cho/g, 'tyo')
+                .replace(/dzu/g, 'zu')
+                .replace(/dji/g, 'zi')
+                .replace(/ji/g, 'zi')
+                .replace(/ja/g, 'zya')
+                .replace(/ju/g, 'zyu')
+                .replace(/jo/g, 'zyo')
+                .replace(/m(?=[bp])/g, 'n')
+                .replace(/([bcdfghjklmnpqrstvwxyz])\1+/g, '$1')
                 .replace(/ou/g, 'o')
+                .replace(/oo/g, 'o')
                 .replace(/uu/g, 'u')
                 .replace(/ee/g, 'e')
+                .replace(/ei/g, 'e')
                 .replace(/ii/g, 'i')
-                .replace(/oo/g, 'o');
+                .replace(/aa/g, 'a');
+            return r;
         }
 
-        function normalizeIndoText(str) {
-            return String(str || '')
-                .toLowerCase()
-                .replace(/\([^)]*\)?/g, ' ')
-                .replace(/[.,!?~～…"'`\-_]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
+        function levenshteinSimilarity(a, b) {
+            if (!a || !b) return 0;
+            if (a === b) return 1;
+            const m = a.length;
+            const n = b.length;
+            const prev = new Array(n + 1);
+            const curr = new Array(n + 1);
+            for (let j = 0; j <= n; j++) prev[j] = j;
+            for (let i = 1; i <= m; i++) {
+                curr[0] = i;
+                const ca = a.charCodeAt(i - 1);
+                for (let j = 1; j <= n; j++) {
+                    const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+                    let v = prev[j] + 1;
+                    if (curr[j - 1] + 1 < v) v = curr[j - 1] + 1;
+                    if (prev[j - 1] + cost < v) v = prev[j - 1] + cost;
+                    curr[j] = v;
+                }
+                for (let j = 0; j <= n; j++) prev[j] = curr[j];
+            }
+            const maxLen = Math.max(m, n);
+            return maxLen === 0 ? 1 : (maxLen - prev[n]) / maxLen;
+        }
+
+        function buildJpReadingParts(raw) {
+            const out = [];
+            const segments = String(raw || '').split(/[、,／/]+/);
+            for (let i = 0; i < segments.length; i++) {
+                const seg = segments[i].trim();
+                if (!seg) continue;
+                const noParens = seg.replace(/（[^）]*）?/g, '').replace(/\([^)]*\)?/g, '');
+                const withParens = seg.replace(/[（）()]/g, '');
+                if (noParens) out.push(noParens);
+                if (withParens && withParens !== noParens) out.push(withParens);
+            }
+            return out;
         }
 
         function checkVoiceAnswer(alternatives, currentQ) {
-            if (!alternatives || alternatives.length === 0 || !currentQ || !currentQ.item) return false;
+            if (!alternatives || alternatives.length === 0 || !currentQ || !currentQ.item) {
+                return { match: false, score: 0 };
+            }
             const item = currentQ.item;
 
-            if (currentQ.dir === 'jp-id') {
-                const rawArti = item.arti || '';
-                const cleanArti = rawArti.replace(/\([^)]*\)?/g, ' ');
-                const parts = cleanArti.split(/[,/;]+/).map(normalizeIndoText).filter(Boolean);
-                const fullNorm = normalizeIndoText(rawArti);
-                if (fullNorm && parts.indexOf(fullNorm) === -1) parts.unshift(fullNorm);
+            const jpReadParts = buildJpReadingParts(item.jp);
+            const kanjiParts = buildJpReadingParts(item.kanji);
 
-                for (let a = 0; a < alternatives.length; a++) {
-                    const spoken = normalizeIndoText(alternatives[a])
-                        .replace(/^(?:artinya|jawabannya|yaitu|adalah)\s+/, '');
-                    if (!spoken) continue;
-                    for (let p = 0; p < parts.length; p++) {
-                        const cand = parts[p];
-                        if (!cand) continue;
-                        if (spoken === cand) return true;
-                        if (cand.length >= 3 && spoken.indexOf(cand) !== -1) return true;
-                        if (spoken.length >= 3 && cand.indexOf(spoken) !== -1 && spoken.length >= cand.length * 0.65) return true;
-                    }
-                }
-                return false;
-            } else {
-                const jpVariants = [];
-                const rawParts = []
-                    .concat((item.jp || '').split(/[、,／/]+/))
-                    .concat((item.kanji || '').split(/[、,／/]+/));
-                for (let i = 0; i < rawParts.length; i++) {
-                    const nj = normalizeJpText(rawParts[i]);
-                    if (nj && jpVariants.indexOf(nj) === -1) jpVariants.push(nj);
-                }
+            const jpTargets = [];
+            const allParts = jpReadParts.concat(kanjiParts);
+            for (let i = 0; i < allParts.length; i++) {
+                const nj = normalizeJpText(allParts[i]);
+                if (nj && jpTargets.indexOf(nj) === -1) jpTargets.push(nj);
+            }
 
-                const romVariants = [];
-                const jpReadParts = (item.jp || '').split(/[、,／/]+/);
-                for (let i = 0; i < jpReadParts.length; i++) {
-                    const r = kanaToRomaji(jpReadParts[i]);
-                    if (r) {
-                        if (romVariants.indexOf(r) === -1) romVariants.push(r);
-                        const rel = relaxRomaji(r);
-                        if (rel && romVariants.indexOf(rel) === -1) romVariants.push(rel);
-                    }
-                }
+            const romTargets = [];
+            const phonTargets = [];
+            for (let i = 0; i < jpReadParts.length; i++) {
+                const r = kanaToRomaji(jpReadParts[i]);
+                if (r && romTargets.indexOf(r) === -1) romTargets.push(r);
+                const p = toPhoneticRomaji(jpReadParts[i]);
+                if (p && phonTargets.indexOf(p) === -1) phonTargets.push(p);
+            }
 
-                for (let a = 0; a < alternatives.length; a++) {
-                    const spokenRaw = String(alternatives[a] || '');
-                    const spokenJp = normalizeJpText(spokenRaw);
-                    const spokenRom = spokenRaw.toLowerCase().replace(/[^a-z0-9]/g, '');
-                    const spokenRomRel = relaxRomaji(spokenRom);
+            let bestScore = 0;
+
+            for (let a = 0; a < alternatives.length; a++) {
+                const raw = String(alternatives[a] || '').trim();
+                if (!raw) continue;
+
+                const cleanVariants = [raw];
+                const noPolite = raw.replace(/^(?:えーと|えっと|あのー|あの)\s*/, '').replace(/(?:です|だよ|ね|よ)[。！？!?]*$/, '');
+                if (noPolite && noPolite !== raw) cleanVariants.push(noPolite);
+
+                for (let v = 0; v < cleanVariants.length; v++) {
+                    const spokenStr = cleanVariants[v];
+                    const spokenJp = normalizeJpText(spokenStr);
+                    const spokenRom = /[\u3040-\u30ff]/.test(spokenStr)
+                        ? kanaToRomaji(spokenStr)
+                        : spokenStr.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const spokenPhon = toPhoneticRomaji(spokenStr);
 
                     if (spokenJp) {
-                        for (let j = 0; j < jpVariants.length; j++) {
-                            const target = jpVariants[j];
-                            if (spokenJp === target) return true;
-                            if (target.length >= 2 && spokenJp.indexOf(target) !== -1) return true;
+                        for (let j = 0; j < jpTargets.length; j++) {
+                            const t = jpTargets[j];
+                            if (spokenJp === t) return { match: true, score: 1 };
+                            if (t.length >= 2 && spokenJp.indexOf(t) !== -1 && (t.length / spokenJp.length) >= 0.6) {
+                                bestScore = Math.max(bestScore, Math.min(0.95, Math.max(0.75, t.length / spokenJp.length)));
+                            }
+                            const s = levenshteinSimilarity(spokenJp, t);
+                            if (s > bestScore) bestScore = s;
                         }
                     }
+
                     if (spokenRom) {
-                        for (let r = 0; r < romVariants.length; r++) {
-                            const rt = romVariants[r];
-                            if (spokenRom === rt || spokenRomRel === rt) return true;
-                            if (rt.length >= 3 && (spokenRom.indexOf(rt) !== -1 || spokenRomRel.indexOf(rt) !== -1)) return true;
+                        for (let r = 0; r < romTargets.length; r++) {
+                            const t = romTargets[r];
+                            if (spokenRom === t) return { match: true, score: 1 };
+                            const s = levenshteinSimilarity(spokenRom, t);
+                            if (s > bestScore) bestScore = s;
                         }
+                    }
+
+                    if (spokenPhon) {
+                        for (let p = 0; p < phonTargets.length; p++) {
+                            const t = phonTargets[p];
+                            if (spokenPhon === t) return { match: true, score: 1 };
+                            const s = levenshteinSimilarity(spokenPhon, t);
+                            if (s > bestScore) bestScore = s;
+                        }
+                    }
+
+                    if (bestScore >= VOICE_SIMILARITY_THRESHOLD) {
+                        return { match: true, score: bestScore };
                     }
                 }
-                return false;
             }
+
+            return { match: bestScore >= VOICE_SIMILARITY_THRESHOLD, score: bestScore };
         }
 
         function setMicUIState(mode, msg) {
@@ -3511,9 +3607,9 @@
             advMicBtn.disabled = false;
             if (mode === 'listening') {
                 advMicBtn.classList.add('listening');
-                advMicBtnLabel.textContent = 'Mendengarkan... (Ketuk Jeda)';
+                advMicBtnLabel.textContent = 'Mendengarkan Bahasa Jepang... (Ketuk Jeda)';
             } else {
-                advMicBtnLabel.textContent = 'Ketuk untuk Bicara (M)';
+                advMicBtnLabel.textContent = 'Ketuk untuk Bicara Jepang (M)';
             }
             if (msg) advMicTranscript.textContent = msg;
         }
@@ -3542,6 +3638,7 @@
         function startAdventureMic(isAuto) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue || !adv.currentQ) return;
+            if (adv.currentQ.inputType !== 'voice') return;
             if (!SpeechRecognitionCtor) {
                 setMicUIState('idle', 'Browser ini tidak mendukung pengenalan suara mikrofon.');
                 return;
@@ -3559,7 +3656,8 @@
                 return;
             }
 
-            rec.lang = adv.currentQ.dir === 'jp-id' ? 'id-ID' : 'ja-JP';
+            // Always listen using Japanese voice recognition (ja-JP)
+            rec.lang = 'ja-JP';
             rec.interimResults = true;
             rec.maxAlternatives = 5;
             rec.continuous = false;
@@ -3568,13 +3666,14 @@
             rec.onstart = () => {
                 if (advRecInstance !== rec) return;
                 advMicListening = true;
-                setMicUIState('listening', 'Ucapkan jawaban kosakata ke mikrofon...');
+                setMicUIState('listening', 'Ucapkan kosakata bahasa Jepang ke mikrofon...');
             };
 
             rec.onresult = (event) => {
                 if (advRecInstance !== rec) return;
                 const curAdv = state.adventure;
                 if (!curAdv || curAdv.phase !== 'battle' || curAdv.isLocked || curAdv.isWaitingContinue) return;
+                if (!curAdv.currentQ || curAdv.currentQ.inputType !== 'voice') return;
 
                 const result = event.results[event.results.length - 1];
                 if (!result) return;
@@ -3593,10 +3692,10 @@
                 if (!topText) return;
                 advMicQuietCount = 0;
                 gotFinalResult = true;
-                const isCorrect = checkVoiceAnswer(alts, curAdv.currentQ);
+                const verdict = checkVoiceAnswer(alts, curAdv.currentQ);
                 advMicTranscript.textContent = 'Terdengar: "' + topText + '"';
                 stopAdventureMic();
-                handleVoiceBattleResult(isCorrect, topText);
+                handleVoiceBattleResult(verdict, topText);
             };
 
             rec.onerror = (event) => {
@@ -4151,6 +4250,87 @@
             showAdvSubPanel('map');
         }
 
+        function buildBattleQueueEntries(words, monster) {
+            const total = words.length;
+            const voiceTarget = total <= 1 ? 1 : (total === 5 ? 3 : Math.floor(total / 2));
+            const inputModes = [];
+            for (let i = 0; i < total; i++) {
+                inputModes.push(i < voiceTarget ? 'voice' : 'choice');
+            }
+            const shuffledModes = shuffle(inputModes);
+
+            const entries = [];
+            for (let i = 0; i < total; i++) {
+                const inputType = shuffledModes[i];
+                let dir;
+                if (inputType === 'voice') {
+                    // Microphone challenges always ask for Japanese pronunciation (ja-JP)
+                    dir = 'id-jp';
+                } else {
+                    dir = monster.mode === 'mixed'
+                        ? (Math.random() < 0.5 ? 'jp-id' : 'id-jp')
+                        : monster.mode;
+                }
+                entries.push({ item: words[i], dir: dir, inputType: inputType });
+            }
+            return entries;
+        }
+
+        function buildAdvOptions(qEntry, babWords) {
+            const correctItem = qEntry.item;
+            const pool = babWords && babWords.length >= 4 ? babWords : state.vocab;
+            const distractors = [];
+            const seenValues = new Set();
+
+            if (qEntry.dir === 'jp-id') {
+                seenValues.add(correctItem.arti.trim().toLowerCase());
+                const candidates = shuffle(pool.slice());
+                for (let i = 0; i < candidates.length && distractors.length < 3; i++) {
+                    const cand = candidates[i];
+                    const key = (cand.arti || '').trim().toLowerCase();
+                    if (!key || seenValues.has(key)) continue;
+                    seenValues.add(key);
+                    distractors.push(cand);
+                }
+                if (distractors.length < 3) {
+                    const fallback = shuffle(state.vocab.slice());
+                    for (let i = 0; i < fallback.length && distractors.length < 3; i++) {
+                        const cand = fallback[i];
+                        const key = (cand.arti || '').trim().toLowerCase();
+                        if (!key || seenValues.has(key)) continue;
+                        seenValues.add(key);
+                        distractors.push(cand);
+                    }
+                }
+            } else {
+                seenValues.add(correctItem.jp.trim().toLowerCase());
+                const candidates = shuffle(pool.slice());
+                for (let i = 0; i < candidates.length && distractors.length < 3; i++) {
+                    const cand = candidates[i];
+                    const key = (cand.jp || '').trim().toLowerCase();
+                    if (!key || seenValues.has(key)) continue;
+                    seenValues.add(key);
+                    distractors.push(cand);
+                }
+                if (distractors.length < 3) {
+                    const fallback = shuffle(state.vocab.slice());
+                    for (let i = 0; i < fallback.length && distractors.length < 3; i++) {
+                        const cand = fallback[i];
+                        const key = (cand.jp || '').trim().toLowerCase();
+                        if (!key || seenValues.has(key)) continue;
+                        seenValues.add(key);
+                        distractors.push(cand);
+                    }
+                }
+            }
+
+            const opts = [{ item: correctItem, isCorrect: true }];
+            for (let i = 0; i < distractors.length; i++) {
+                opts.push({ item: distractors[i], isCorrect: false });
+            }
+            return shuffle(opts);
+        }
+
         function startMonsterBattle(monster) {
             const adv = state.adventure;
             if (!adv) return;
@@ -4176,8 +4356,8 @@
                 battleWords = shuffle(bossList);
             }
 
-            adv.queue = battleWords;
-            adv.totalInBattle = battleWords.length;
+            adv.queue = buildBattleQueueEntries(battleWords, monster);
+            adv.totalInBattle = adv.queue.length;
             adv.isWaitingContinue = false;
             adv.isLocked = false;
             advStatusLine.textContent = '';
@@ -4199,12 +4379,12 @@
                 return;
             }
 
-            const monster = adv.activeMonster;
-            const item = adv.queue[0];
-            let dir = monster.mode;
-            if (dir === 'mixed') dir = Math.random() < 0.5 ? 'jp-id' : 'id-jp';
+            const qEntry = adv.queue[0];
+            const item = qEntry.item;
+            const dir = qEntry.dir;
+            const inputType = qEntry.inputType;
 
-            adv.currentQ = { item: item, dir: dir };
+            adv.currentQ = { item: item, dir: dir, inputType: inputType, options: [] };
             adv.isWaitingContinue = false;
             adv.isLocked = false;
             adv.hintUsed = false;
@@ -4215,28 +4395,70 @@
             advMonsterHpText.textContent = remaining + ' / ' + adv.totalInBattle + ' kata';
             advMonsterHpBar.style.width = hpPct + '%';
 
-            advBattleModeText.textContent = dir === 'jp-id' ? 'Jepang → Indonesia' : 'Indonesia → Jepang';
             advRetreatBtn.classList.toggle('hidden', adv.isDrill);
             advCorrectionBox.classList.add('hidden');
-            advVoiceStage.classList.remove('hidden');
+            advWordSub.textContent = '';
+            advHintBtn.disabled = false;
 
-            if (dir === 'jp-id') {
-                advPromptDir.textContent = 'Ucapkan arti bahasa Indonesia yang tepat ke mikrofon';
-                advWordMain.textContent = item.kanji || item.jp;
-                advWordSub.textContent = '';
-                advHintBtn.disabled = false;
-                advHintBtn.textContent = item.kanji && item.kanji !== item.jp ? 'Petunjuk Hiragana (P)' : 'Petunjuk Huruf Awal (P)';
-                advMicLang.textContent = 'Suara: Bahasa Indonesia';
-            } else {
+            if (inputType === 'voice') {
+                stopAdventureMic();
+                advOptionsGrid.classList.add('hidden');
+                advOptionsGrid.innerHTML = '';
+                advVoiceStage.classList.remove('hidden');
+
+                advBattleModeText.textContent = 'Mikrofon · Suara Jepang';
                 advPromptDir.textContent = 'Ucapkan kosakata bahasa Jepang yang tepat ke mikrofon';
                 advWordMain.textContent = item.arti;
-                advWordSub.textContent = '';
-                advHintBtn.disabled = false;
                 advHintBtn.textContent = 'Petunjuk Awal Kata (P)';
-                advMicLang.textContent = 'Suara: Bahasa Jepang';
-            }
+                advMicLang.textContent = 'Suara: Bahasa Jepang (ja-JP · min. 70% mirip)';
+                advBattleKeyHint.textContent = 'Pintasan: Bicara bahasa Jepang · M mikrofon · P petunjuk · Enter lanjut';
 
-            startAdventureMic(true);
+                startAdventureMic(true);
+            } else {
+                stopAdventureMic();
+                advVoiceStage.classList.add('hidden');
+                advOptionsGrid.classList.remove('hidden');
+
+                if (dir === 'jp-id') {
+                    advBattleModeText.textContent = 'Pilihan Ganda · Jepang → ID';
+                    advPromptDir.textContent = 'Pilih arti bahasa Indonesia yang tepat';
+                    advWordMain.textContent = item.kanji || item.jp;
+                    advHintBtn.textContent = item.kanji && item.kanji !== item.jp ? 'Petunjuk Hiragana (P)' : 'Petunjuk Huruf Awal (P)';
+                } else {
+                    advBattleModeText.textContent = 'Pilihan Ganda · ID → Jepang';
+                    advPromptDir.textContent = 'Pilih kosakata bahasa Jepang yang tepat';
+                    advWordMain.textContent = item.arti;
+                    advHintBtn.textContent = 'Petunjuk Awal Kata (P)';
+                }
+
+                const opts = buildAdvOptions(qEntry, adv.babWords);
+                adv.currentQ.options = opts;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < opts.length; i++) {
+                    const opt = opts[i];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn adv-opt';
+                    if (dir === 'jp-id') {
+                        btn.textContent = opt.item.arti;
+                    } else {
+                        const mainSpan = document.createElement('span');
+                        mainSpan.textContent = opt.item.kanji || opt.item.jp;
+                        btn.appendChild(mainSpan);
+                        if (opt.item.kanji && opt.item.kanji !== opt.item.jp) {
+                            const subSpan = document.createElement('span');
+                            subSpan.className = 'adv-opt-sub';
+                            subSpan.textContent = opt.item.jp;
+                            btn.appendChild(subSpan);
+                        }
+                    }
+                    btn.addEventListener('click', () => handleChoiceBattleAnswer(i));
+                    frag.appendChild(btn);
+                }
+                advOptionsGrid.innerHTML = '';
+                advOptionsGrid.appendChild(frag);
+                advBattleKeyHint.textContent = 'Pintasan: 1–4 pilih opsi · P petunjuk · Enter lanjut';
+            }
         }
 
         function useAdventureHint() {
@@ -4259,13 +4481,12 @@
             }
         }
 
-        function handleVoiceBattleResult(isCorrect, spokenText) {
+        function resolveBattleOutcome(isCorrect, okMsg, failNote) {
             const adv = state.adventure;
-            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue) return;
+            if (!adv || adv.phase !== 'battle') return;
 
-            stopAdventureMic();
-            adv.isLocked = true;
-            const item = adv.queue.shift();
+            const qEntry = adv.queue.shift();
+            const item = qEntry.item;
 
             if (isCorrect) {
                 adv.correctCount++;
@@ -4280,8 +4501,8 @@
                 setTimeout(() => advBattleMonsterSprite.classList.remove('hit'), 150);
 
                 advStatusLine.textContent = adv.streak >= 3
-                    ? 'Tepat! ("' + spokenText + '") · Serangan telak ' + adv.streak + '×'
-                    : 'Tepat! ("' + spokenText + '") · Monster terkena serangan';
+                    ? okMsg + ' · Serangan telak ' + adv.streak + '×'
+                    : okMsg;
                 updateAdvMetaStrip();
 
                 setTimeout(() => {
@@ -4297,7 +4518,7 @@
 
                 // Re-queue missed word so player recalls and memorizes it before defeating the monster
                 const reinsertAt = Math.min(2, adv.queue.length);
-                adv.queue.splice(reinsertAt, 0, item);
+                adv.queue.splice(reinsertAt, 0, qEntry);
 
                 playTone([220, 175], 0.1);
                 advBattleHeroSprite.classList.add('hit');
@@ -4310,10 +4531,56 @@
                 advCorrMain.textContent = item.kanji || item.jp;
                 advCorrHira.textContent = item.kanji && item.kanji !== item.jp ? item.jp : '';
                 advCorrArti.textContent = item.arti;
-                advCorrNote.textContent = 'Terdengar: "' + spokenText + '" · Kata ini dimasukkan kembali ke HP monster agar Anda hafal.';
+                advCorrNote.textContent = failNote;
+                advOptionsGrid.classList.add('hidden');
                 advVoiceStage.classList.add('hidden');
                 advCorrectionBox.classList.remove('hidden');
                 advContinueBtn.textContent = adv.hearts <= 0 ? 'Lihat Ringkasan' : 'Paham, Lanjut';
+            }
+        }
+
+        function handleChoiceBattleAnswer(index) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue) return;
+            if (!adv.currentQ || adv.currentQ.inputType !== 'choice') return;
+            const chosen = adv.currentQ.options[index];
+            if (!chosen) return;
+
+            adv.isLocked = true;
+            const btns = advOptionsGrid.querySelectorAll('.option-btn');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].disabled = true;
+                if (i === index) {
+                    btns[i].classList.add(chosen.isCorrect ? 'correct' : 'wrong');
+                }
+            }
+
+            if (chosen.isCorrect) {
+                resolveBattleOutcome(true, 'Tepat! Monster terkena serangan', '');
+            } else {
+                setTimeout(() => {
+                    if (!state.adventure || state.adventure.phase !== 'battle') return;
+                    resolveBattleOutcome(false, '', 'Pilihan belum tepat · Kata ini dimasukkan kembali ke HP monster agar Anda hafal.');
+                }, 260);
+            }
+        }
+
+        function handleVoiceBattleResult(verdict, spokenText) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue) return;
+
+            stopAdventureMic();
+            adv.isLocked = true;
+            const pct = Math.round((verdict.score || 0) * 100);
+
+            if (verdict.match) {
+                resolveBattleOutcome(true, 'Tepat! ("' + spokenText + '" · ~' + pct + '% mirip)', '');
+            } else {
+                resolveBattleOutcome(
+                    false,
+                    '',
+                    'Terdengar: "' + spokenText + '" (kemiripan ~' + pct + '%, butuh min. 70%) · Kata dimasukkan kembali ke HP monster.'
+                );
             }
         }
 
@@ -4704,10 +4971,20 @@
                         e.preventDefault();
                         continueAfterCorrection();
                     } else if (!adv.isWaitingContinue && !adv.isLocked) {
+                        if (adv.currentQ && adv.currentQ.inputType === 'choice') {
+                            const num = parseInt(e.key, 10);
+                            if (num >= 1 && num <= 4) {
+                                const btns = advOptionsGrid.querySelectorAll('.option-btn');
+                                if (btns[num - 1] && !btns[num - 1].disabled) {
+                                    btns[num - 1].click();
+                                }
+                                return;
+                            }
+                        }
                         if (e.key === 'p' || e.key === 'P') {
                             e.preventDefault();
                             useAdventureHint();
-                        } else if (e.key === 'm' || e.key === 'M') {
+                        } else if ((e.key === 'm' || e.key === 'M') && adv.currentQ && adv.currentQ.inputType === 'voice') {
                             e.preventDefault();
                             advMicBtn.click();
                         }
