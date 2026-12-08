@@ -1625,7 +1625,7 @@
             if (VOCAB_DATA.length > 0) return Promise.resolve();
             if (dataPromise) return dataPromise;
 
-            dataPromise = fetch('/data.json')
+            dataPromise = fetch('./data.json')
                 .then((res) => {
                     if (!res.ok) throw new Error('Gagal memuat kosakata');
                     return res.json();
@@ -1655,6 +1655,10 @@
                         }
                     }
                     UNIQUE_ARTI = artiList;
+                })
+                .catch((err) => {
+                    dataPromise = null;
+                    throw err;
                 });
 
             return dataPromise;
