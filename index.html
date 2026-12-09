@@ -1346,30 +1346,17 @@
             filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
         }
 
-        .adv-map-status {
-            margin-top: 12px;
-            min-height: 24px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--heading);
-            text-align: center;
-        }
-
         .adv-map-footer {
             margin-top: 12px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
         }
 
-        .adv-legend {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 12px;
-            color: var(--text-subtle);
+        .adv-footer-end {
+            justify-content: flex-end;
         }
 
         .adv-dpad {
@@ -1527,22 +1514,6 @@
             50% { opacity: 0.35; transform: scale(0.75); }
         }
 
-        .adv-mic-lang {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-subtle);
-        }
-
-        .adv-mic-transcript {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--heading);
-            min-height: 20px;
-            word-break: break-word;
-        }
-
         .adv-encounter-bar {
             display: flex;
             justify-content: space-between;
@@ -1642,13 +1613,6 @@
             line-height: 1.25;
             margin-bottom: 6px;
             word-break: break-word;
-        }
-
-        .adv-word-sub {
-            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
-            font-size: 18px;
-            color: var(--text-muted);
-            min-height: 26px;
         }
 
         .adv-hint-row {
@@ -2509,7 +2473,6 @@
                 <div class="adv-top">
                     <div>
                         <div class="chapter-label" id="advTitle">Petualangan Hutan · Bab 1</div>
-                        <div class="quiz-progress" id="advSubTitle">Hutan Timur · Monster tersisa 5</div>
                     </div>
                     <div class="adv-top-actions">
                         <button class="fc-btn" id="advModeSwitchBtn" type="button">Percakapan</button>
@@ -2534,15 +2497,7 @@
                         </div>
                     </div>
 
-                    <div class="adv-map-status" id="advMapStatus" aria-live="polite">
-                        Jelajahi hutan: buka peti bekal kata, kalahkan semua monster dengan suara mikrofon, lalu masuk gerbang.
-                    </div>
-
                     <div class="adv-map-footer">
-                        <div class="adv-legend">
-                            <span>Gerak: tombol Panah / WASD atau klik petak tujuan di peta.</span>
-                            <span>Peti = hafalkan kata &amp; pulihkan nyawa · Monster = ucapkan kosakata lewat mikrofon.</span>
-                        </div>
                         <div class="adv-dpad" aria-label="Kendali arah karakter">
                             <button type="button" class="adv-dpad-btn adv-dpad-up" data-dx="0" data-dy="-1" aria-label="Jalan ke atas">▲</button>
                             <button type="button" class="adv-dpad-btn adv-dpad-left" data-dx="-1" data-dy="0" aria-label="Jalan ke kiri">◀</button>
@@ -2555,12 +2510,11 @@
                 <!-- Chest: Bekal Kosakata -->
                 <div class="adv-panel hidden" id="advChestPanel">
                     <div class="adv-preview-head">
-                        <h3 id="advChestTitle">Gulungan Bekal Kata</h3>
-                        <p id="advChestDesc">Hafalkan kosakata berikut sebelum melawan monster di hutan.</p>
+                        <h3 id="advChestTitle">Peti Kosakata</h3>
                     </div>
                     <div class="adv-preview-grid" id="advChestGrid"></div>
                     <div class="gameover-actions" style="margin-top: 8px;">
-                        <button class="btn-retry" id="advCloseChestBtn" type="button">Simpan &amp; Lanjut Jelajah</button>
+                        <button class="btn-retry" id="advCloseChestBtn" type="button">Lanjut</button>
                     </div>
                 </div>
 
@@ -2571,7 +2525,6 @@
                             <span class="adv-sprite-box" id="advBattleHeroSprite" aria-hidden="true"></span>
                             <div>
                                 <strong style="color:var(--heading);">Penjelajah</strong>
-                                <div id="advBattleModeText">Jepang → Indonesia</div>
                             </div>
                         </div>
                         <div class="adv-guardian-meta">
@@ -2587,18 +2540,12 @@
                     </div>
 
                     <div class="adv-prompt-box" id="advPromptBox">
-                        <div class="adv-dir-label" id="advPromptDir">Pilih jawaban yang tepat</div>
                         <div class="adv-word-main" id="advWordMain"></div>
-                        <div class="adv-word-sub" id="advWordSub"></div>
-                        <div class="adv-hint-row">
-                            <button class="adv-hint-btn" id="advHintBtn" type="button">Petunjuk (P)</button>
-                        </div>
                     </div>
 
                     <div class="options-grid hidden" id="advOptionsGrid"></div>
 
                     <div class="adv-voice-stage hidden" id="advVoiceStage">
-                        <div class="adv-mic-lang" id="advMicLang">Suara: Bahasa Jepang (ja-JP · min. 70% mirip)</div>
                         <button type="button" class="adv-mic-btn" id="advMicBtn">
                             <span class="adv-mic-dot" aria-hidden="true"></span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2606,29 +2553,24 @@
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                                 <line x1="12" y1="19" x2="12" y2="22"/>
                             </svg>
-                            <span id="advMicBtnLabel">Mendengarkan...</span>
+                            <span id="advMicBtnLabel">Mikrofon</span>
                         </button>
-                        <div class="adv-mic-transcript" id="advMicTranscript" aria-live="polite">Ucapkan kosakata Jepang ke mikrofon...</div>
                     </div>
 
                     <!-- Final Boss Long Story Reading Stage (1-3 Paragraphs per Bab) -->
                     <div class="adv-story-box hidden" id="advBossStoryBox">
                         <div class="adv-story-head">
                             <div>
-                                <div class="adv-story-badge" id="advStoryBadge">Ujian Membaca Raja Hutan · Bab 1</div>
                                 <div class="adv-story-title" id="advStoryTitle">Cerita Akhir</div>
                             </div>
                             <div class="adv-story-controls">
-                                <button type="button" class="adv-speak-btn" id="advStorySpeakBtn">Dengar (S)</button>
-                                <button type="button" class="adv-hint-btn" id="advStoryHiraBtn">Bacaan (P)</button>
-                                <button type="button" class="adv-hint-btn" id="advStoryArtiBtn">Terjemahan</button>
+                                <button type="button" class="adv-speak-btn" id="advStorySpeakBtn">Dengar</button>
                             </div>
                         </div>
 
                         <div class="adv-story-paragraphs" id="advStoryParagraphs"></div>
 
                         <div class="adv-voice-stage" id="advStoryReadArea">
-                            <div class="adv-mic-lang" id="advStoryReadPrompt">Bacalah Paragraf 1 dengan suara bahasa Jepang (ja-JP · min. 70% mirip)</div>
                             <button type="button" class="adv-mic-btn" id="advStoryMicBtn">
                                 <span class="adv-mic-dot" aria-hidden="true"></span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2636,16 +2578,14 @@
                                     <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                                     <line x1="12" y1="19" x2="12" y2="22"/>
                                 </svg>
-                                <span id="advStoryMicBtnLabel">Ketuk untuk Membaca Paragraf (M)</span>
+                                <span id="advStoryMicBtnLabel">Mikrofon</span>
                             </button>
-                            <div class="adv-mic-transcript" id="advStoryMicTranscript" aria-live="polite">Ucapkan kalimat pada paragraf yang disorot...</div>
                             <div class="adv-hint-row">
-                                <button type="button" class="adv-hint-btn" id="advStorySkipBtn">Sudah Saya Baca → Lanjut</button>
+                                <button type="button" class="adv-hint-btn" id="advStorySkipBtn">Lanjut</button>
                             </div>
                         </div>
 
                         <div class="adv-story-quiz hidden" id="advStoryQuizArea">
-                            <div class="adv-dir-label" style="text-align:center;">Segel Terakhir Raja Hutan · Pemahaman Cerita</div>
                             <div class="adv-story-quiz-q" id="advStoryQuizPrompt"></div>
                             <div class="options-grid" id="advStoryQuizOptions"></div>
                         </div>
@@ -2654,16 +2594,14 @@
                     <div class="adv-status-line" id="advStatusLine" aria-live="polite"></div>
 
                     <div class="adv-correction hidden" id="advCorrectionBox">
-                        <div class="adv-correction-title">Perlu Diingat · Nyawa -1</div>
+                        <div class="adv-correction-title">Nyawa -1</div>
                         <div class="adv-correction-word" id="advCorrMain"></div>
                         <div class="adv-correction-hira" id="advCorrHira"></div>
                         <div class="adv-correction-arti" id="advCorrArti"></div>
-                        <div class="adv-correction-note" id="advCorrNote">Kata ini dimasukkan kembali ke HP monster agar Anda hafal.</div>
-                        <button class="btn-retry" id="advContinueBtn" type="button">Paham, Lanjut</button>
+                        <button class="btn-retry" id="advContinueBtn" type="button">Lanjut</button>
                     </div>
 
-                    <div class="quiz-footer">
-                        <span class="key-hint" id="advBattleKeyHint">Pintasan: 1–4 pilih · M mikrofon · P petunjuk · Enter lanjut</span>
+                    <div class="quiz-footer adv-footer-end">
                         <button class="quit-btn" id="advRetreatBtn" type="button">Mundur ke Peta</button>
                     </div>
                 </div>
@@ -2673,7 +2611,6 @@
                     <div class="adv-center-box">
                         <div class="adv-stars" id="advStarsRow" aria-hidden="true"></div>
                         <h3 id="advSummaryTitle">Petualangan Selesai</h3>
-                        <p id="advSummarySub">Bab 1 selesai</p>
 
                         <div class="adv-metrics-3">
                             <div class="adv-metric-card">
@@ -2706,7 +2643,7 @@
                 <!-- Children Japanese Conversation Practice (Per Bab, Randomized) -->
                 <div class="adv-panel hidden" id="advConvoPanel">
                     <div class="adv-convo-progress-row">
-                        <span id="advConvoProgressText">Kalimat 1 / 6 · Acak</span>
+                        <span id="advConvoProgressText">1 / 6</span>
                         <span>Benar: <strong id="advConvoScoreText">0</strong> · Runtun: <strong id="advConvoStreakText">0×</strong></span>
                     </div>
                     <div class="fc-progress-track" style="margin-bottom: 14px;">
@@ -2715,8 +2652,8 @@
 
                     <div class="adv-convo-card">
                         <div class="adv-convo-head">
-                            <span class="adv-convo-topic" id="advConvoTopic">Topik: Perkenalan</span>
-                            <button type="button" class="adv-speak-btn" id="advConvoSpeakBtn">Dengar (S)</button>
+                            <span class="adv-convo-topic" id="advConvoTopic">Perkenalan</span>
+                            <button type="button" class="adv-speak-btn" id="advConvoSpeakBtn">Dengar</button>
                         </div>
                         <div class="adv-convo-jp" id="advConvoTanyaKanji"></div>
                         <div class="adv-convo-hira" id="advConvoTanyaHira"></div>
@@ -2724,19 +2661,15 @@
                     </div>
 
                     <div class="adv-convo-reply-box">
-                        <div class="adv-dir-label" id="advConvoDirLabel">Balas dalam bahasa Jepang:</div>
                         <div class="adv-convo-target" id="advConvoTargetArti"></div>
-                        <div class="adv-word-sub" id="advConvoHintText"></div>
-                        <div class="adv-hint-row">
-                            <button class="adv-hint-btn" id="advConvoHintBtn" type="button">Petunjuk Bacaan (P)</button>
-                            <button class="adv-hint-btn hidden" id="advConvoUseChoiceBtn" type="button">Jawab Pakai Pilihan</button>
+                        <div class="adv-hint-row hidden" id="advConvoUseChoiceRow">
+                            <button class="adv-hint-btn" id="advConvoUseChoiceBtn" type="button">Pilihan Ganda</button>
                         </div>
                     </div>
 
                     <div class="options-grid hidden" id="advConvoOptionsGrid"></div>
 
                     <div class="adv-voice-stage hidden" id="advConvoVoiceStage">
-                        <div class="adv-mic-lang">Suara: Bahasa Jepang (ja-JP · min. 70% mirip)</div>
                         <button type="button" class="adv-mic-btn" id="advConvoMicBtn">
                             <span class="adv-mic-dot" aria-hidden="true"></span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2744,29 +2677,26 @@
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                                 <line x1="12" y1="19" x2="12" y2="22"/>
                             </svg>
-                            <span id="advConvoMicBtnLabel">Ketuk untuk Bicara Jepang (M)</span>
+                            <span id="advConvoMicBtnLabel">Mikrofon</span>
                         </button>
-                        <div class="adv-mic-transcript" id="advConvoMicTranscript" aria-live="polite">Ucapkan kalimat balasan Jepang ke mikrofon...</div>
                     </div>
 
                     <div class="adv-status-line" id="advConvoStatusLine" aria-live="polite"></div>
 
                     <div class="adv-correction hidden" id="advConvoCorrectionBox">
-                        <div class="adv-correction-title">Kalimat Balasan yang Tepat</div>
+                        <div class="adv-correction-title">Jawaban</div>
                         <div class="adv-correction-word" id="advConvoCorrMain"></div>
                         <div class="adv-correction-hira" id="advConvoCorrHira"></div>
                         <div class="adv-correction-arti" id="advConvoCorrArti"></div>
-                        <div class="adv-correction-note" id="advConvoCorrNote"></div>
                         <div class="gameover-actions" style="margin-top: 8px;">
-                            <button class="fc-btn" id="advConvoCorrSpeakBtn" type="button">Dengar Balasan</button>
-                            <button class="btn-retry" id="advConvoContinueBtn" type="button">Paham, Lanjut</button>
+                            <button class="fc-btn" id="advConvoCorrSpeakBtn" type="button">Dengar</button>
+                            <button class="btn-retry" id="advConvoContinueBtn" type="button">Lanjut</button>
                         </div>
                     </div>
 
                     <div class="adv-center-box hidden" id="advConvoSummaryBox">
                         <div class="adv-stars" id="advConvoStarsRow" aria-hidden="true"></div>
                         <h3 id="advConvoSummaryTitle">Latihan Percakapan Selesai</h3>
-                        <p id="advConvoSummarySub">Bab 1 selesai</p>
                         <div class="adv-metrics-3">
                             <div class="adv-metric-card">
                                 <div class="adv-metric-val" id="advConvoSumAcc">0%</div>
@@ -2788,8 +2718,7 @@
                         </div>
                     </div>
 
-                    <div class="quiz-footer" id="advConvoFooter">
-                        <span class="key-hint" id="advConvoKeyHint">Pintasan: S dengar · P bacaan · M mikrofon · 1–4 pilih · Enter lanjut</span>
+                    <div class="quiz-footer adv-footer-end" id="advConvoFooter">
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
                             <button class="fc-btn" id="advConvoReshuffleBtn" type="button">Acak Ulang</button>
                             <button class="fc-btn" id="advConvoJsonBtn" type="button">JSON Bab</button>
@@ -2803,12 +2732,9 @@
         <div class="adv-modal-backdrop hidden" id="jsonToolModal" role="dialog" aria-modal="true" aria-labelledby="jsonToolTitle">
             <div class="adv-modal-card">
                 <div class="adv-modal-head">
-                    <h3 id="jsonToolTitle">Template &amp; Impor JSON 1 Bab</h3>
+                    <h3 id="jsonToolTitle">JSON 1 Bab</h3>
                     <button class="quit-btn" id="closeJsonToolBtn" type="button">Tutup</button>
                 </div>
-                <p class="adv-modal-desc">
-                    Gunakan format JSON 1 bab di bawah ini untuk menambahkan atau mengubah kosakata (<code>vocab</code>) dan kalimat percakapan (<code>percakapan</code>) buatan sendiri.
-                </p>
                 <textarea id="jsonToolText" class="adv-json-textarea" spellcheck="false" aria-label="Editor JSON 1 Bab"></textarea>
                 <div class="adv-modal-actions">
                     <button class="fc-btn" id="jsonSampleBtn" type="button">Contoh Bab 1</button>
@@ -3301,7 +3227,6 @@
 
         // Adventure DOM
         const advTitle = $('advTitle');
-        const advSubTitle = $('advSubTitle');
         const advSoundBtn = $('advSoundBtn');
         const quitAdventureBtn = $('quitAdventureBtn');
         const advHearts = $('advHearts');
@@ -3313,51 +3238,36 @@
         const advTileGrid = $('advTileGrid');
         const advHeroToken = $('advHeroToken');
         const advHeroBob = $('advHeroBob');
-        const advMapStatus = $('advMapStatus');
         const advChestPanel = $('advChestPanel');
         const advChestTitle = $('advChestTitle');
-        const advChestDesc = $('advChestDesc');
         const advChestGrid = $('advChestGrid');
         const advCloseChestBtn = $('advCloseChestBtn');
         const advBattlePanel = $('advBattlePanel');
         const advBattleHeroSprite = $('advBattleHeroSprite');
         const advBattleMonsterSprite = $('advBattleMonsterSprite');
-        const advBattleModeText = $('advBattleModeText');
         const advMonsterName = $('advMonsterName');
         const advMonsterHpText = $('advMonsterHpText');
         const advMonsterHpBar = $('advMonsterHpBar');
-        const advPromptDir = $('advPromptDir');
         const advWordMain = $('advWordMain');
-        const advWordSub = $('advWordSub');
-        const advHintBtn = $('advHintBtn');
         const advOptionsGrid = $('advOptionsGrid');
         const advVoiceStage = $('advVoiceStage');
         const advMicBtn = $('advMicBtn');
         const advMicBtnLabel = $('advMicBtnLabel');
-        const advMicLang = $('advMicLang');
-        const advMicTranscript = $('advMicTranscript');
         const advStatusLine = $('advStatusLine');
         const advCorrectionBox = $('advCorrectionBox');
         const advCorrMain = $('advCorrMain');
         const advCorrHira = $('advCorrHira');
         const advCorrArti = $('advCorrArti');
-        const advCorrNote = $('advCorrNote');
         const advContinueBtn = $('advContinueBtn');
-        const advBattleKeyHint = $('advBattleKeyHint');
         const advRetreatBtn = $('advRetreatBtn');
         const advPromptBox = $('advPromptBox');
         const advBossStoryBox = $('advBossStoryBox');
-        const advStoryBadge = $('advStoryBadge');
         const advStoryTitle = $('advStoryTitle');
         const advStorySpeakBtn = $('advStorySpeakBtn');
-        const advStoryHiraBtn = $('advStoryHiraBtn');
-        const advStoryArtiBtn = $('advStoryArtiBtn');
         const advStoryParagraphs = $('advStoryParagraphs');
         const advStoryReadArea = $('advStoryReadArea');
-        const advStoryReadPrompt = $('advStoryReadPrompt');
         const advStoryMicBtn = $('advStoryMicBtn');
         const advStoryMicBtnLabel = $('advStoryMicBtnLabel');
-        const advStoryMicTranscript = $('advStoryMicTranscript');
         const advStorySkipBtn = $('advStorySkipBtn');
         const advStoryQuizArea = $('advStoryQuizArea');
         const advStoryQuizPrompt = $('advStoryQuizPrompt');
@@ -3365,7 +3275,6 @@
         const advSummaryPanel = $('advSummaryPanel');
         const advStarsRow = $('advStarsRow');
         const advSummaryTitle = $('advSummaryTitle');
-        const advSummarySub = $('advSummarySub');
         const advSumAcc = $('advSumAcc');
         const advSumHafal = $('advSumHafal');
         const advSumStreak = $('advSumStreak');
@@ -3391,28 +3300,23 @@
         const advConvoTanyaKanji = $('advConvoTanyaKanji');
         const advConvoTanyaHira = $('advConvoTanyaHira');
         const advConvoTanyaArti = $('advConvoTanyaArti');
-        const advConvoDirLabel = $('advConvoDirLabel');
         const advConvoTargetArti = $('advConvoTargetArti');
-        const advConvoHintText = $('advConvoHintText');
-        const advConvoHintBtn = $('advConvoHintBtn');
+        const advConvoUseChoiceRow = $('advConvoUseChoiceRow');
         const advConvoUseChoiceBtn = $('advConvoUseChoiceBtn');
         const advConvoOptionsGrid = $('advConvoOptionsGrid');
         const advConvoVoiceStage = $('advConvoVoiceStage');
         const advConvoMicBtn = $('advConvoMicBtn');
         const advConvoMicBtnLabel = $('advConvoMicBtnLabel');
-        const advConvoMicTranscript = $('advConvoMicTranscript');
         const advConvoStatusLine = $('advConvoStatusLine');
         const advConvoCorrectionBox = $('advConvoCorrectionBox');
         const advConvoCorrMain = $('advConvoCorrMain');
         const advConvoCorrHira = $('advConvoCorrHira');
         const advConvoCorrArti = $('advConvoCorrArti');
-        const advConvoCorrNote = $('advConvoCorrNote');
         const advConvoCorrSpeakBtn = $('advConvoCorrSpeakBtn');
         const advConvoContinueBtn = $('advConvoContinueBtn');
         const advConvoSummaryBox = $('advConvoSummaryBox');
         const advConvoStarsRow = $('advConvoStarsRow');
         const advConvoSummaryTitle = $('advConvoSummaryTitle');
-        const advConvoSummarySub = $('advConvoSummarySub');
         const advConvoSumAcc = $('advConvoSumAcc');
         const advConvoSumDone = $('advConvoSumDone');
         const advConvoSumStreak = $('advConvoSumStreak');
@@ -3420,7 +3324,6 @@
         const advConvoToForestBtn = $('advConvoToForestBtn');
         const advConvoBackBtn = $('advConvoBackBtn');
         const advConvoFooter = $('advConvoFooter');
-        const advConvoKeyHint = $('advConvoKeyHint');
         const advConvoReshuffleBtn = $('advConvoReshuffleBtn');
         const advConvoJsonBtn = $('advConvoJsonBtn');
         const jsonToolModal = $('jsonToolModal');
@@ -4757,7 +4660,6 @@
                     question: adv.currentQ,
                     btn: advMicBtn,
                     label: advMicBtnLabel,
-                    transcript: advMicTranscript,
                     onVerdict: handleVoiceBattleResult
                 };
             }
@@ -4768,7 +4670,6 @@
                     question: { isStoryParagraph: true, bossStory: adv.bossStory, paragraph: para },
                     btn: advStoryMicBtn,
                     label: advStoryMicBtnLabel,
-                    transcript: advStoryMicTranscript,
                     onVerdict: handleBossStoryVoiceResult
                 };
             }
@@ -4777,18 +4678,16 @@
                     question: adv.convo.currentQ,
                     btn: advConvoMicBtn,
                     label: advConvoMicBtnLabel,
-                    transcript: advConvoMicTranscript,
                     onVerdict: handleConvoVoiceResult
                 };
             }
             return null;
         }
 
-        function setMicUIState(mode, msg) {
+        function setMicUIState(mode) {
             const active = getActiveVoiceTarget();
             const btns = [advMicBtn, advConvoMicBtn, advStoryMicBtn];
             const labels = [advMicBtnLabel, advConvoMicBtnLabel, advStoryMicBtnLabel];
-            const transcripts = [advMicTranscript, advConvoMicTranscript, advStoryMicTranscript];
 
             for (let i = 0; i < btns.length; i++) {
                 if (!btns[i]) continue;
@@ -4796,32 +4695,21 @@
                 if (!SpeechRecognitionCtor) {
                     btns[i].disabled = true;
                     btns[i].classList.add('disabled-state');
-                    if (labels[i]) labels[i].textContent = 'Mikrofon Tidak Didukung';
+                    if (labels[i]) labels[i].textContent = 'Tidak Didukung';
                 } else {
                     btns[i].disabled = false;
                 }
             }
 
-            if (!SpeechRecognitionCtor) {
-                if (active && active.transcript && msg) active.transcript.textContent = msg;
-                else if (msg) {
-                    for (let i = 0; i < transcripts.length; i++) {
-                        if (transcripts[i]) transcripts[i].textContent = msg;
-                    }
-                }
-                return;
-            }
+            if (!SpeechRecognitionCtor) return;
 
             if (active && active.btn) {
                 if (mode === 'listening') {
                     active.btn.classList.add('listening');
-                    if (active.label) active.label.textContent = 'Mendengarkan Bahasa Jepang... (Ketuk Jeda)';
+                    if (active.label) active.label.textContent = 'Mendengarkan...';
                 } else {
-                    if (active.label) active.label.textContent = active.question && active.question.isStoryParagraph
-                        ? 'Ketuk untuk Membaca Paragraf (M)'
-                        : 'Ketuk untuk Bicara Jepang (M)';
+                    if (active.label) active.label.textContent = 'Mikrofon';
                 }
-                if (msg && active.transcript) active.transcript.textContent = msg;
             }
         }
 
@@ -4846,11 +4734,11 @@
             if (advStoryMicBtn) advStoryMicBtn.classList.remove('listening');
         }
 
-        function startAdventureMic(isAuto) {
+        function startAdventureMic(_isAuto) {
             const voiceCtx = getActiveVoiceTarget();
             if (!voiceCtx) return;
             if (!SpeechRecognitionCtor) {
-                setMicUIState('idle', 'Browser ini tidak mendukung mikrofon — gunakan tombol lanjut di bawah.');
+                setMicUIState('idle');
                 return;
             }
 
@@ -4862,7 +4750,7 @@
             try {
                 rec = new SpeechRecognitionCtor();
             } catch (_e) {
-                setMicUIState('idle', 'Gagal mengaktifkan mikrofon — ketuk tombol mikrofon untuk mencoba lagi.');
+                setMicUIState('idle');
                 return;
             }
 
@@ -4876,9 +4764,7 @@
             rec.onstart = () => {
                 if (advRecInstance !== rec) return;
                 advMicListening = true;
-                setMicUIState('listening', voiceCtx.question && voiceCtx.question.isStoryParagraph
-                    ? 'Bacakan kalimat pada paragraf yang disorot ke mikrofon...'
-                    : 'Ucapkan bahasa Jepang ke mikrofon...');
+                setMicUIState('listening');
             };
 
             rec.onresult = (event) => {
@@ -4896,7 +4782,6 @@
                 const topText = (alts[0] || '').trim();
 
                 if (!result.isFinal) {
-                    if (topText && active.transcript) active.transcript.textContent = 'Terdengar: "' + topText + '"...';
                     return;
                 }
 
@@ -4906,7 +4791,6 @@
                 const verdict = active.question && active.question.isStoryParagraph
                     ? checkStoryParagraphVoice(alts, active.question.bossStory, active.question.paragraph)
                     : checkVoiceAnswer(alts, active.question);
-                if (active.transcript) active.transcript.textContent = 'Terdengar: "' + topText + '"';
                 stopAdventureMic();
                 active.onVerdict(verdict, topText);
             };
@@ -4914,14 +4798,10 @@
             rec.onerror = (event) => {
                 if (advRecInstance !== rec) return;
                 const err = event && event.error;
-                if (err === 'not-allowed' || err === 'service-not-allowed') {
+                if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
                     fatalError = true;
                     advMicListening = false;
-                    setMicUIState('idle', 'Izin mikrofon ditolak — izinkan akses mikrofon di browser atau pakai pilihan.');
-                } else if (err === 'audio-capture') {
-                    fatalError = true;
-                    advMicListening = false;
-                    setMicUIState('idle', 'Perangkat mikrofon tidak ditemukan.');
+                    setMicUIState('idle');
                 } else if (err === 'no-speech') {
                     advMicQuietCount++;
                 }
@@ -4941,7 +4821,7 @@
                         }
                     }, 180);
                 } else {
-                    setMicUIState('idle', 'Belum ada suara terdeteksi — ketuk tombol Mikrofon (M) untuk bicara.');
+                    setMicUIState('idle');
                 }
             };
 
@@ -4950,11 +4830,7 @@
             } catch (_e) {
                 advRecInstance = null;
                 advMicListening = false;
-                if (!isAuto) {
-                    setMicUIState('idle', 'Ketuk tombol Mikrofon (M) untuk mulai berbicara.');
-                } else {
-                    setMicUIState('idle', 'Ketuk tombol Mikrofon (M) lalu ucapkan jawaban Anda.');
-                }
+                setMicUIState('idle');
             }
         }
 
@@ -5034,9 +4910,6 @@
             advTitle.textContent = adv.isDrill
                 ? 'Latihan Kata Sulit · Bab ' + adv.bab
                 : 'Petualangan Hutan · Bab ' + adv.bab;
-            advSubTitle.textContent = adv.isDrill
-                ? 'Arena Ulang Kata Sulit'
-                : adv.mapName + ' · ' + (remainingMonsters > 0 ? remainingMonsters + ' monster tersisa' : 'Gerbang keluar terbuka');
 
             let heartsStr = '';
             for (let i = 0; i < 3; i++) heartsStr += i < adv.hearts ? '♥' : '♡';
@@ -5203,9 +5076,6 @@
             stopAdventureWalk();
             const path = findPathBFS(adv, adv.px, adv.py, tx, ty);
             if (!path || path.length === 0) {
-                if (!isTerrainWalkable(adv.grid, tx, ty)) {
-                    advMapStatus.textContent = 'Terhalang pepohonan atau air — pilih jalan setapak atau rumput.';
-                }
                 return;
             }
             adv.walkPath = path;
@@ -5233,7 +5103,6 @@
 
             if (!isTerrainWalkable(adv.grid, nx, ny)) {
                 updateHeroTransform(false);
-                advMapStatus.textContent = 'Jalan terhalang pohon atau air.';
                 return false;
             }
 
@@ -5264,13 +5133,10 @@
                 if (left === 0) {
                     playTone([523, 659, 784], 0.085);
                     finishAdventure(true);
-                } else {
-                    advMapStatus.textContent = 'Gerbang masih terkunci · Kalahkan ' + left + ' monster lagi di hutan!';
                 }
                 return false;
             }
 
-            advMapStatus.textContent = 'Menjelajahi ' + adv.mapName + '...';
             return true;
         }
 
@@ -5366,7 +5232,6 @@
             showView('adventure');
             updateAdvMetaStrip();
             renderForestMap();
-            advMapStatus.textContent = 'Jelajahi ' + mapTpl.name + ': temukan peti kata, lawan monster, lalu ke gerbang!';
             showAdvSubPanel('map');
         }
 
@@ -5434,10 +5299,7 @@
             adv.hearts = Math.min(3, adv.hearts + 1);
             const healed = adv.hearts > prevHearts;
 
-            advChestTitle.textContent = 'Peti Gulungan Kosakata';
-            advChestDesc.textContent = healed
-                ? 'Nyawa dipulihkan +1 (' + adv.hearts + '/3). Hafalkan 4 kata ini untuk melawan monster terdekat!'
-                : 'Hafalkan 4 kosakata ini agar lebih siap melawan monster di sekitar hutan.';
+            advChestTitle.textContent = healed ? 'Peti Kosakata · Nyawa +1' : 'Peti Kosakata';
 
             const frag = document.createDocumentFragment();
             for (let i = 0; i < chest.words.length; i++) {
@@ -5462,7 +5324,6 @@
             const adv = state.adventure;
             if (!adv || adv.phase !== 'chest') return;
             adv.phase = 'map';
-            advMapStatus.textContent = 'Bekal kata tersimpan · Lanjutkan perjalanan Anda!';
             showAdvSubPanel('map');
         }
 
@@ -5622,8 +5483,6 @@
 
             advRetreatBtn.classList.toggle('hidden', adv.isDrill);
             advCorrectionBox.classList.add('hidden');
-            advWordSub.textContent = '';
-            advHintBtn.disabled = false;
 
             if (inputType === 'voice') {
                 stopAdventureMic();
@@ -5631,12 +5490,7 @@
                 advOptionsGrid.innerHTML = '';
                 advVoiceStage.classList.remove('hidden');
 
-                advBattleModeText.textContent = 'Mikrofon · Suara Jepang';
-                advPromptDir.textContent = 'Ucapkan kosakata bahasa Jepang yang tepat ke mikrofon';
                 advWordMain.textContent = item.arti;
-                advHintBtn.textContent = 'Petunjuk Awal Kata (P)';
-                advMicLang.textContent = 'Suara: Bahasa Jepang (ja-JP · min. 70% mirip)';
-                advBattleKeyHint.textContent = 'Pintasan: Bicara bahasa Jepang · M mikrofon · P petunjuk · Enter lanjut';
 
                 startAdventureMic(true);
             } else {
@@ -5645,15 +5499,9 @@
                 advOptionsGrid.classList.remove('hidden');
 
                 if (dir === 'jp-id') {
-                    advBattleModeText.textContent = 'Pilihan Ganda · Jepang → ID';
-                    advPromptDir.textContent = 'Pilih arti bahasa Indonesia yang tepat';
                     advWordMain.textContent = item.kanji || item.jp;
-                    advHintBtn.textContent = item.kanji && item.kanji !== item.jp ? 'Petunjuk Hiragana (P)' : 'Petunjuk Huruf Awal (P)';
                 } else {
-                    advBattleModeText.textContent = 'Pilihan Ganda · ID → Jepang';
-                    advPromptDir.textContent = 'Pilih kosakata bahasa Jepang yang tepat';
                     advWordMain.textContent = item.arti;
-                    advHintBtn.textContent = 'Petunjuk Awal Kata (P)';
                 }
 
                 const opts = buildAdvOptions(qEntry, adv.babWords);
@@ -5682,31 +5530,10 @@
                 }
                 advOptionsGrid.innerHTML = '';
                 advOptionsGrid.appendChild(frag);
-                advBattleKeyHint.textContent = 'Pintasan: 1–4 pilih opsi · P petunjuk · Enter lanjut';
             }
         }
 
-        function useAdventureHint() {
-            const adv = state.adventure;
-            if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.hintUsed || !adv.currentQ) return;
-            adv.hintUsed = true;
-            advHintBtn.disabled = true;
-
-            const q = adv.currentQ;
-            if (q.dir === 'jp-id') {
-                if (q.item.kanji && q.item.kanji !== q.item.jp) {
-                    advWordSub.textContent = 'Bacaan: ' + q.item.jp;
-                } else {
-                    const first = q.item.arti.trim().slice(0, 2);
-                    advWordSub.textContent = 'Petunjuk: "' + first + '..."';
-                }
-            } else {
-                const reading = q.item.jp;
-                advWordSub.textContent = 'Petunjuk: ' + reading.slice(0, Math.min(2, reading.length)) + '...';
-            }
-        }
-
-        function resolveBattleOutcome(isCorrect, okMsg, failNote) {
+        function resolveBattleOutcome(isCorrect, okMsg) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'battle') return;
 
@@ -5718,15 +5545,13 @@
                 adv.streak++;
                 if (adv.streak > adv.bestStreak) adv.bestStreak = adv.streak;
                 adv.memorizedSet.add(item.jp);
-                if (!adv.hintUsed) {
-                    markWordMasteredInStore(adv.bab, item.jp);
-                }
+                markWordMasteredInStore(adv.bab, item.jp);
                 playTone([523, 659], 0.075);
                 advBattleMonsterSprite.classList.add('hit');
                 setTimeout(() => advBattleMonsterSprite.classList.remove('hit'), 150);
 
                 advStatusLine.textContent = adv.streak >= 3
-                    ? okMsg + ' · Serangan telak ' + adv.streak + '×'
+                    ? okMsg + ' · ' + adv.streak + '×'
                     : okMsg;
                 updateAdvMetaStrip();
 
@@ -5756,11 +5581,10 @@
                 advCorrMain.textContent = item.kanji || item.jp;
                 advCorrHira.textContent = item.kanji && item.kanji !== item.jp ? item.jp : '';
                 advCorrArti.textContent = item.arti;
-                advCorrNote.textContent = failNote;
                 advOptionsGrid.classList.add('hidden');
                 advVoiceStage.classList.add('hidden');
                 advCorrectionBox.classList.remove('hidden');
-                advContinueBtn.textContent = adv.hearts <= 0 ? 'Lihat Ringkasan' : 'Paham, Lanjut';
+                advContinueBtn.textContent = adv.hearts <= 0 ? 'Lihat Ringkasan' : 'Lanjut';
             }
         }
 
@@ -5781,31 +5605,26 @@
             }
 
             if (chosen.isCorrect) {
-                resolveBattleOutcome(true, 'Tepat! Monster terkena serangan', '');
+                resolveBattleOutcome(true, 'Tepat!');
             } else {
                 setTimeout(() => {
                     if (!state.adventure || state.adventure.phase !== 'battle') return;
-                    resolveBattleOutcome(false, '', 'Pilihan belum tepat · Kata ini dimasukkan kembali ke HP monster agar Anda hafal.');
+                    resolveBattleOutcome(false, '');
                 }, 260);
             }
         }
 
-        function handleVoiceBattleResult(verdict, spokenText) {
+        function handleVoiceBattleResult(verdict) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'battle' || adv.isLocked || adv.isWaitingContinue) return;
 
             stopAdventureMic();
             adv.isLocked = true;
-            const pct = Math.round((verdict.score || 0) * 100);
 
             if (verdict.match) {
-                resolveBattleOutcome(true, 'Tepat! ("' + spokenText + '" · ~' + pct + '% mirip)', '');
+                resolveBattleOutcome(true, 'Tepat!');
             } else {
-                resolveBattleOutcome(
-                    false,
-                    '',
-                    'Terdengar: "' + spokenText + '" (kemiripan ~' + pct + '%, butuh min. 70%) · Kata dimasukkan kembali ke HP monster.'
-                );
+                resolveBattleOutcome(false, '');
             }
         }
 
@@ -5837,8 +5656,6 @@
             adv.bossStory = {
                 story: story,
                 paraIndex: 0,
-                showHira: false,
-                showArti: false,
                 spokenBuffer: '',
                 matchedSentences: new Set(),
                 stage: 'reading',
@@ -5852,7 +5669,7 @@
             advBossStoryBox.classList.remove('hidden');
             advRetreatBtn.classList.remove('hidden');
 
-            advStatusLine.textContent = 'Perisai kata hancur! Baca cerita Bab ' + adv.bab + ' untuk mengalahkan Raja Hutan!';
+            advStatusLine.textContent = '';
             showAdvSubPanel('boss-story');
             renderBossStory();
         }
@@ -5864,12 +5681,8 @@
             const story = bs.story;
             const totalParas = story.paragraf.length;
 
-            advBattleModeText.textContent = 'Raja Hutan · Fase 2/2: Baca Cerita';
-            advMonsterName.textContent = 'Raja Hutan (Segel Cerita)';
-            advStoryBadge.textContent = 'Cerita Bab ' + adv.bab + ' · ' + totalParas + ' Paragraf';
+            advMonsterName.textContent = 'Raja Hutan';
             advStoryTitle.textContent = story.judul;
-            advStoryHiraBtn.textContent = bs.showHira ? 'Sembunyi Bacaan (P)' : 'Bacaan Hiragana (P)';
-            advStoryArtiBtn.textContent = bs.showArti ? 'Sembunyi Arti' : 'Terjemahan';
 
             if (bs.stage === 'reading') {
                 const rem = totalParas - bs.paraIndex;
@@ -5877,7 +5690,7 @@
                 advMonsterHpText.textContent = 'Paragraf ' + (bs.paraIndex + 1) + ' / ' + totalParas;
                 advMonsterHpBar.style.width = pct + '%';
             } else {
-                advMonsterHpText.textContent = 'Segel Terakhir · 1 Soal';
+                advMonsterHpText.textContent = '1 / 1';
                 advMonsterHpBar.style.width = '18%';
             }
 
@@ -5890,17 +5703,9 @@
                     : (i === bs.paraIndex ? 'active' : '');
                 card.className = 'adv-story-para' + (stateCls ? ' ' + stateCls : '');
 
-                const badgeText = bs.stage === 'quiz' || i < bs.paraIndex
-                    ? 'Selesai Dibaca ✓'
-                    : (i === bs.paraIndex ? 'Sedang Dibaca' : 'Menunggu');
+                const badgeText = bs.stage === 'quiz' || i < bs.paraIndex ? '✓' : '';
                 let html = '<div class="adv-story-para-num"><span>Paragraf ' + (i + 1) + ' / ' + totalParas + '</span><span>' + badgeText + '</span></div>';
                 html += '<div class="adv-story-para-jp">' + escapeHtml(p.kanji) + '</div>';
-                if (bs.showHira && p.hira) {
-                    html += '<div class="adv-story-para-hira">' + escapeHtml(p.hira) + '</div>';
-                }
-                if (bs.showArti && p.arti) {
-                    html += '<div class="adv-story-para-arti">' + escapeHtml(p.arti) + '</div>';
-                }
                 card.innerHTML = html;
                 frag.appendChild(card);
             }
@@ -5910,9 +5715,6 @@
             if (bs.stage === 'reading') {
                 advStoryReadArea.classList.remove('hidden');
                 advStoryQuizArea.classList.add('hidden');
-                advStoryReadPrompt.textContent = 'Bacalah Paragraf ' + (bs.paraIndex + 1) + ' / ' + totalParas + ' dengan suara bahasa Jepang (ja-JP · min. 70% mirip)';
-                advStoryMicTranscript.textContent = 'Ucapkan kalimat pada Paragraf ' + (bs.paraIndex + 1) + ' ke mikrofon...';
-                advBattleKeyHint.textContent = 'Pintasan: M mikrofon · S dengar · P bacaan · Baca semua paragraf lalu jawab soal';
                 startAdventureMic(true);
             } else {
                 stopAdventureMic();
@@ -5938,11 +5740,10 @@
                 }
                 advStoryQuizOptions.innerHTML = '';
                 advStoryQuizOptions.appendChild(qFrag);
-                advBattleKeyHint.textContent = 'Pintasan: 1–4 pilih jawaban cerita · S dengar · P bacaan';
             }
         }
 
-        function advanceBossStoryParagraph(statusMsg) {
+        function advanceBossStoryParagraph() {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'boss-story' || !adv.bossStory) return;
             const bs = adv.bossStory;
@@ -5954,30 +5755,23 @@
             bs.spokenBuffer = '';
             bs.matchedSentences = new Set();
             advMicQuietCount = 0;
+            advStatusLine.textContent = '';
 
             if (bs.paraIndex >= bs.story.paragraf.length) {
                 bs.stage = 'quiz';
-                advStatusLine.textContent = statusMsg + ' Jawab pertanyaan cerita untuk mengalahkan Raja Hutan!';
-            } else {
-                advStatusLine.textContent = statusMsg + ' Lanjut ke Paragraf ' + (bs.paraIndex + 1) + '!';
             }
             renderBossStory();
         }
 
-        function handleBossStoryVoiceResult(verdict, spokenText) {
+        function handleBossStoryVoiceResult(verdict) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'boss-story' || !adv.bossStory || adv.bossStory.stage !== 'reading') return;
-            const bs = adv.bossStory;
-            const pct = Math.round((verdict.score || 0) * 100);
 
             if (verdict.match) {
-                advanceBossStoryParagraph('Paragraf ' + (bs.paraIndex + 1) + ' lancar dibaca! (~' + pct + '% cocok)');
+                advanceBossStoryParagraph();
             } else {
-                advStatusLine.textContent = '';
-                const progMsg = verdict.totalSentences > 1
-                    ? 'Terdengar: "' + spokenText + '" (' + verdict.matchedSentencesCount + '/' + verdict.totalSentences + ' kalimat · ~' + pct + '%). Lanjutkan membaca!'
-                    : 'Terdengar: "' + spokenText + '" (kemiripan ~' + pct + '%, butuh min. 70%). Coba ucapkan lagi!';
-                setMicUIState('idle', progMsg);
+                advStatusLine.textContent = 'Belum cocok';
+                setMicUIState('idle');
             }
         }
 
@@ -6001,7 +5795,7 @@
                 playTone([523, 659, 784], 0.09);
                 advBattleMonsterSprite.classList.add('hit');
                 setTimeout(() => advBattleMonsterSprite.classList.remove('hit'), 180);
-                advStatusLine.textContent = 'Serangan Terakhir Tepat! Cerita Bab ' + adv.bab + ' berhasil ditaklukkan!';
+                advStatusLine.textContent = 'Tepat!';
                 updateAdvMetaStrip();
 
                 setTimeout(() => {
@@ -6022,10 +5816,10 @@
                 updateAdvMetaStrip();
 
                 if (adv.hearts <= 0) {
-                    advStatusLine.textContent = 'Nyawa habis! Ulas kosakata dan baca cerita lagi.';
+                    advStatusLine.textContent = 'Nyawa habis';
                     setTimeout(() => finishAdventure(false), 450);
                 } else {
-                    advStatusLine.textContent = 'Belum tepat — baca kembali cerita di atas lalu pilih jawaban yang benar.';
+                    advStatusLine.textContent = 'Belum tepat';
                 }
             }
         }
@@ -6038,7 +5832,6 @@
             adv.activeMonster = null;
             adv.bossStory = null;
             adv.phase = 'map';
-            advMapStatus.textContent = 'Anda mundur dari pertarungan. Cari peti kata atau jelajahi area lain!';
             showAdvSubPanel('map');
         }
 
@@ -6047,7 +5840,6 @@
             if (!adv || !adv.activeMonster) return;
             stopAdventureMic();
             stopJapaneseSpeech();
-            const defeatedName = adv.activeMonster.name;
             adv.activeMonster.defeated = true;
             adv.activeMonster = null;
             adv.bossStory = null;
@@ -6061,12 +5853,6 @@
             adv.phase = 'map';
             syncMapEntities();
             updateAdvMetaStrip();
-            const remaining = adv.monsters.filter((m) => !m.defeated).length;
-            if (remaining === 0) {
-                advMapStatus.textContent = defeatedName + ' kalah! Semua monster dikalahkan — masuk ke Gerbang Keluar di kanan!';
-            } else {
-                advMapStatus.textContent = defeatedName + ' berhasil dikalahkan! Sisa ' + remaining + ' monster di hutan.';
-            }
             showAdvSubPanel('map');
         }
 
@@ -6095,10 +5881,8 @@
                 advSummaryTitle.textContent = adv.isDrill
                     ? 'Latihan Kata Sulit Selesai'
                     : 'Petualangan Bab ' + adv.bab + ' Selesai';
-                advSummarySub.textContent = 'Bintang ' + stars + ' dari 3 · Kosakata berhasil dihafalkan';
             } else {
-                advSummaryTitle.textContent = 'Nyawa Habis di Hutan';
-                advSummarySub.textContent = 'Ulas kata yang terlewat di bawah lalu coba lagi.';
+                advSummaryTitle.textContent = 'Nyawa Habis';
             }
 
             advSumAcc.textContent = acc + '%';
@@ -6233,7 +6017,6 @@
             };
 
             advTitle.textContent = 'Latihan Percakapan · Bab ' + bab;
-            advSubTitle.textContent = 'Soal kalimat acak untuk anak · ' + total + ' dialog';
 
             showView('adventure');
             showAdvSubPanel('convo');
@@ -6266,19 +6049,17 @@
             advMicQuietCount = 0;
 
             const pct = Math.round((idx / Math.max(1, convoState.total)) * 100);
-            advConvoProgressText.textContent = 'Kalimat ' + (idx + 1) + ' / ' + convoState.total + ' · Acak';
+            advConvoProgressText.textContent = (idx + 1) + ' / ' + convoState.total;
             advConvoScoreText.textContent = String(convoState.correct);
             advConvoStreakText.textContent = convoState.streak + '×';
             advConvoProgressFill.style.width = pct + '%';
 
-            advConvoTopic.textContent = 'Topik: ' + c.topik;
+            advConvoTopic.textContent = c.topik;
             advConvoTanyaKanji.textContent = c.tanya_kanji || c.tanya_jp;
             advConvoTanyaHira.textContent = c.tanya_kanji && c.tanya_kanji !== c.tanya_jp ? c.tanya_jp : '';
             advConvoTanyaArti.textContent = c.tanya_arti;
 
             advConvoTargetArti.textContent = '"' + c.jawab_arti + '"';
-            advConvoHintText.textContent = '';
-            advConvoHintBtn.disabled = false;
             advConvoStatusLine.textContent = '';
 
             advConvoSummaryBox.classList.add('hidden');
@@ -6292,16 +6073,13 @@
                 advConvoOptionsGrid.classList.add('hidden');
                 advConvoOptionsGrid.innerHTML = '';
                 advConvoVoiceStage.classList.remove('hidden');
-                advConvoUseChoiceBtn.classList.remove('hidden');
-                advConvoDirLabel.textContent = 'Ucapkan balasan dalam bahasa Jepang:';
-                advConvoKeyHint.textContent = 'Pintasan: S dengar · P bacaan · M mikrofon · Enter lanjut';
+                advConvoUseChoiceRow.classList.remove('hidden');
                 startAdventureMic(true);
             } else {
                 stopAdventureMic();
                 advConvoVoiceStage.classList.add('hidden');
-                advConvoUseChoiceBtn.classList.add('hidden');
+                advConvoUseChoiceRow.classList.add('hidden');
                 advConvoOptionsGrid.classList.remove('hidden');
-                advConvoDirLabel.textContent = 'Pilih balasan bahasa Jepang yang tepat:';
 
                 const opts = buildConvoChoices(c, adv.bab);
                 convoState.currentQ.options = opts;
@@ -6325,7 +6103,6 @@
                 }
                 advConvoOptionsGrid.innerHTML = '';
                 advConvoOptionsGrid.appendChild(frag);
-                advConvoKeyHint.textContent = 'Pintasan: S dengar · P bacaan · 1–4 pilih · Enter lanjut';
             }
 
             if (advSoundEnabled) {
@@ -6333,7 +6110,7 @@
             }
         }
 
-        function resolveConvoAnswer(isCorrect, okMsg, failNote) {
+        function resolveConvoAnswer(isCorrect, okMsg) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'convo' || !adv.convo || !adv.convo.currentQ) return;
             const cs = adv.convo;
@@ -6364,7 +6141,6 @@
                 advConvoCorrMain.textContent = c.jawab_kanji || c.jawab_jp;
                 advConvoCorrHira.textContent = c.jawab_kanji && c.jawab_kanji !== c.jawab_jp ? c.jawab_jp : '';
                 advConvoCorrArti.textContent = c.jawab_arti;
-                advConvoCorrNote.textContent = failNote;
                 advConvoOptionsGrid.classList.add('hidden');
                 advConvoVoiceStage.classList.add('hidden');
                 advConvoCorrectionBox.classList.remove('hidden');
@@ -6389,30 +6165,25 @@
             }
 
             if (chosen.isCorrect) {
-                resolveConvoAnswer(true, 'Hebat! Jawaban percakapan tepat.', '');
+                resolveConvoAnswer(true, 'Tepat!');
             } else {
                 setTimeout(() => {
                     if (!state.adventure || state.adventure.phase !== 'convo') return;
-                    resolveConvoAnswer(false, '', 'Pilihan belum tepat · Perhatikan contoh kalimat yang benar lalu coba ucapkan pelan-pelan.');
+                    resolveConvoAnswer(false, '');
                 }, 260);
             }
         }
 
-        function handleConvoVoiceResult(verdict, spokenText) {
+        function handleConvoVoiceResult(verdict) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'convo' || !adv.convo || adv.isLocked || adv.isWaitingContinue) return;
             stopAdventureMic();
             adv.isLocked = true;
-            const pct = Math.round((verdict.score || 0) * 100);
 
             if (verdict.match) {
-                resolveConvoAnswer(true, 'Bagus sekali! ("' + spokenText + '" · ~' + pct + '% mirip)', '');
+                resolveConvoAnswer(true, 'Tepat!');
             } else {
-                resolveConvoAnswer(
-                    false,
-                    '',
-                    'Terdengar: "' + spokenText + '" (kemiripan ~' + pct + '%, butuh min. 70%). Dengarkan contoh lalu lanjutkan.'
-                );
+                resolveConvoAnswer(false, '');
             }
         }
 
@@ -6437,7 +6208,7 @@
             const stars = acc >= 85 ? 3 : (acc >= 60 ? 2 : 1);
             saveConvoStarsInStore(adv.bab, stars, acc);
 
-            advConvoProgressText.textContent = 'Selesai · ' + cs.total + ' / ' + cs.total + ' Kalimat';
+            advConvoProgressText.textContent = cs.total + ' / ' + cs.total;
             advConvoProgressFill.style.width = '100%';
             advConvoStatusLine.textContent = '';
 
@@ -6454,7 +6225,6 @@
             }
             advConvoStarsRow.innerHTML = starsHtml;
             advConvoSummaryTitle.textContent = 'Latihan Percakapan Bab ' + adv.bab + ' Selesai';
-            advConvoSummarySub.textContent = 'Bintang ' + stars + ' dari 3 · Tekan Acak Soal Lagi untuk mengulang dengan urutan baru';
             advConvoSumAcc.textContent = acc + '%';
             advConvoSumDone.textContent = String(cs.total);
             advConvoSumStreak.textContent = cs.bestStreak + '×';
@@ -6798,7 +6568,7 @@
             advMicQuietCount = 0;
             if (advMicListening) {
                 stopAdventureMic();
-                setMicUIState('idle', 'Mikrofon dijeda — ketuk lagi atau tekan M untuk berbicara.');
+                setMicUIState('idle');
             } else {
                 startAdventureMic(false);
             }
@@ -6818,7 +6588,6 @@
             });
         });
         advCloseChestBtn.addEventListener('click', closeChestEncounter);
-        advHintBtn.addEventListener('click', useAdventureHint);
         advContinueBtn.addEventListener('click', continueAfterCorrection);
         advRetreatBtn.addEventListener('click', retreatFromBattle);
         advReplayBtn.addEventListener('click', () => {
@@ -6844,24 +6613,12 @@
                 speakJapaneseText(allJp);
             }
         });
-        advStoryHiraBtn.addEventListener('click', () => {
-            const adv = state.adventure;
-            if (!adv || adv.phase !== 'boss-story' || !adv.bossStory) return;
-            adv.bossStory.showHira = !adv.bossStory.showHira;
-            renderBossStory();
-        });
-        advStoryArtiBtn.addEventListener('click', () => {
-            const adv = state.adventure;
-            if (!adv || adv.phase !== 'boss-story' || !adv.bossStory) return;
-            adv.bossStory.showArti = !adv.bossStory.showArti;
-            renderBossStory();
-        });
         advStoryMicBtn.addEventListener('click', () => {
             if (!SpeechRecognitionCtor || !state.adventure || state.adventure.phase !== 'boss-story') return;
             advMicQuietCount = 0;
             if (advMicListening) {
                 stopAdventureMic();
-                setMicUIState('idle', 'Mikrofon dijeda — ketuk lagi atau tekan M untuk membaca paragraf.');
+                setMicUIState('idle');
             } else {
                 startAdventureMic(false);
             }
@@ -6870,7 +6627,7 @@
             const adv = state.adventure;
             if (!adv || adv.phase !== 'boss-story' || !adv.bossStory || adv.bossStory.stage !== 'reading') return;
             stopAdventureMic();
-            advanceBossStoryParagraph('Paragraf ' + (adv.bossStory.paraIndex + 1) + ' selesai dibaca!');
+            advanceBossStoryParagraph();
         });
 
         // Conversation practice events
@@ -6881,14 +6638,6 @@
         advConvoCorrSpeakBtn.addEventListener('click', () => {
             const c = state.adventure && state.adventure.convo && state.adventure.convo.currentQ && state.adventure.convo.currentQ.convo;
             if (c) speakJapaneseText(c.jawab_kanji || c.jawab_jp);
-        });
-        advConvoHintBtn.addEventListener('click', () => {
-            const adv = state.adventure;
-            if (!adv || adv.phase !== 'convo' || !adv.convo || !adv.convo.currentQ || adv.convo.hintUsed) return;
-            adv.convo.hintUsed = true;
-            advConvoHintBtn.disabled = true;
-            const c = adv.convo.currentQ.convo;
-            advConvoHintText.textContent = c.jawab_jp;
         });
         advConvoUseChoiceBtn.addEventListener('click', () => {
             const adv = state.adventure;
@@ -6901,7 +6650,7 @@
             advMicQuietCount = 0;
             if (advMicListening) {
                 stopAdventureMic();
-                setMicUIState('idle', 'Mikrofon dijeda — ketuk lagi atau tekan M untuk berbicara.');
+                setMicUIState('idle');
             } else {
                 startAdventureMic(false);
             }
@@ -7133,10 +6882,7 @@
                                 return;
                             }
                         }
-                        if (e.key === 'p' || e.key === 'P') {
-                            e.preventDefault();
-                            useAdventureHint();
-                        } else if ((e.key === 'm' || e.key === 'M') && adv.currentQ && adv.currentQ.inputType === 'voice') {
+                        if ((e.key === 'm' || e.key === 'M') && adv.currentQ && adv.currentQ.inputType === 'voice') {
                             e.preventDefault();
                             advMicBtn.click();
                         }
@@ -7159,9 +6905,6 @@
                         if (e.key === 's' || e.key === 'S') {
                             e.preventDefault();
                             advConvoSpeakBtn.click();
-                        } else if (e.key === 'p' || e.key === 'P') {
-                            e.preventDefault();
-                            advConvoHintBtn.click();
                         } else if ((e.key === 'm' || e.key === 'M') && adv.convo.currentQ && adv.convo.currentQ.inputType === 'voice') {
                             e.preventDefault();
                             advConvoMicBtn.click();
@@ -7181,9 +6924,6 @@
                     if (e.key === 's' || e.key === 'S') {
                         e.preventDefault();
                         advStorySpeakBtn.click();
-                    } else if (e.key === 'p' || e.key === 'P') {
-                        e.preventDefault();
-                        advStoryHiraBtn.click();
                     } else if ((e.key === 'm' || e.key === 'M') && adv.bossStory.stage === 'reading') {
                         e.preventDefault();
                         advStoryMicBtn.click();
