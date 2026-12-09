@@ -1659,6 +1659,48 @@
             color: var(--err);
         }
 
+        .adv-typing-stage {
+            margin: 12px 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .adv-type-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .adv-type-input {
+            flex: 1;
+            min-width: 0;
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--heading);
+            font-size: 15px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 150ms, box-shadow 150ms;
+        }
+
+        .adv-type-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px var(--orange-soft);
+        }
+
+        .adv-type-submit {
+            height: 44px;
+            padding: 0 18px;
+            white-space: nowrap;
+        }
+
         .option-btn.adv-opt {
             display: flex;
             flex-direction: column;
@@ -2559,9 +2601,13 @@
                             </svg>
                             <span id="advMicBtnLabel">Mikrofon</span>
                         </button>
-                        <div class="adv-hint-row hidden" id="advBattleUseChoiceRow">
-                            <button class="adv-hint-btn" id="advBattleUseChoiceBtn" type="button">Pilihan Ganda</button>
-                        </div>
+                    </div>
+
+                    <div class="adv-typing-stage hidden" id="advTypingStage">
+                        <form class="adv-type-form" id="advTypeForm">
+                            <input type="text" class="adv-type-input" id="advTypeInput" placeholder="Ketik bahasa Jepang (hiragana / romaji)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit" class="btn-retry adv-type-submit" id="advTypeSubmitBtn">Kirim</button>
+                        </form>
                     </div>
 
                     <!-- Final Boss Long Story Reading Stage (1-3 Paragraphs per Bab) -->
@@ -2587,6 +2633,12 @@
                                 </svg>
                                 <span id="advStoryMicBtnLabel">Mikrofon</span>
                             </button>
+                            <div class="adv-typing-stage hidden" id="advStoryTypingStage" style="width: 100%;">
+                                <form class="adv-type-form" id="advStoryTypeForm">
+                                    <input type="text" class="adv-type-input" id="advStoryTypeInput" placeholder="Ketik isi paragraf (hiragana / romaji)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                                    <button type="submit" class="btn-retry adv-type-submit" id="advStoryTypeSubmitBtn">Kirim</button>
+                                </form>
+                            </div>
                             <div class="adv-hint-row">
                                 <button type="button" class="adv-hint-btn" id="advStorySkipBtn">Lanjut</button>
                             </div>
@@ -2669,9 +2721,6 @@
 
                     <div class="adv-convo-reply-box">
                         <div class="adv-convo-target" id="advConvoTargetArti"></div>
-                        <div class="adv-hint-row hidden" id="advConvoUseChoiceRow">
-                            <button class="adv-hint-btn" id="advConvoUseChoiceBtn" type="button">Pilihan Ganda</button>
-                        </div>
                     </div>
 
                     <div class="options-grid hidden" id="advConvoOptionsGrid"></div>
@@ -2686,6 +2735,13 @@
                             </svg>
                             <span id="advConvoMicBtnLabel">Mikrofon</span>
                         </button>
+                    </div>
+
+                    <div class="adv-typing-stage hidden" id="advConvoTypingStage">
+                        <form class="adv-type-form" id="advConvoTypeForm">
+                            <input type="text" class="adv-type-input" id="advConvoTypeInput" placeholder="Ketik jawaban bahasa Jepang (hiragana / romaji)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit" class="btn-retry adv-type-submit" id="advConvoTypeSubmitBtn">Kirim</button>
+                        </form>
                     </div>
 
                     <div class="adv-status-line" id="advConvoStatusLine" aria-live="polite"></div>
@@ -3261,8 +3317,9 @@
         const advVoiceStage = $('advVoiceStage');
         const advMicBtn = $('advMicBtn');
         const advMicBtnLabel = $('advMicBtnLabel');
-        const advBattleUseChoiceRow = $('advBattleUseChoiceRow');
-        const advBattleUseChoiceBtn = $('advBattleUseChoiceBtn');
+        const advTypingStage = $('advTypingStage');
+        const advTypeForm = $('advTypeForm');
+        const advTypeInput = $('advTypeInput');
         const advStatusLine = $('advStatusLine');
         const advCorrectionBox = $('advCorrectionBox');
         const advCorrMain = $('advCorrMain');
@@ -3278,6 +3335,9 @@
         const advStoryReadArea = $('advStoryReadArea');
         const advStoryMicBtn = $('advStoryMicBtn');
         const advStoryMicBtnLabel = $('advStoryMicBtnLabel');
+        const advStoryTypingStage = $('advStoryTypingStage');
+        const advStoryTypeForm = $('advStoryTypeForm');
+        const advStoryTypeInput = $('advStoryTypeInput');
         const advStorySkipBtn = $('advStorySkipBtn');
         const advStoryQuizArea = $('advStoryQuizArea');
         const advStoryQuizPrompt = $('advStoryQuizPrompt');
@@ -3311,12 +3371,13 @@
         const advConvoTanyaHira = $('advConvoTanyaHira');
         const advConvoTanyaArti = $('advConvoTanyaArti');
         const advConvoTargetArti = $('advConvoTargetArti');
-        const advConvoUseChoiceRow = $('advConvoUseChoiceRow');
-        const advConvoUseChoiceBtn = $('advConvoUseChoiceBtn');
         const advConvoOptionsGrid = $('advConvoOptionsGrid');
         const advConvoVoiceStage = $('advConvoVoiceStage');
         const advConvoMicBtn = $('advConvoMicBtn');
         const advConvoMicBtnLabel = $('advConvoMicBtnLabel');
+        const advConvoTypingStage = $('advConvoTypingStage');
+        const advConvoTypeForm = $('advConvoTypeForm');
+        const advConvoTypeInput = $('advConvoTypeInput');
         const advConvoStatusLine = $('advConvoStatusLine');
         const advConvoCorrectionBox = $('advConvoCorrectionBox');
         const advConvoCorrMain = $('advConvoCorrMain');
@@ -4348,10 +4409,12 @@
         const IS_IOS = /iPad|iPhone|iPod/.test(ADV_UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         const IS_SAFARI = IS_IOS || /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(ADV_UA);
         const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        const MAX_MIC_FAILURES = 10;
         let advRecInstance = null;
         let advMicListening = false;
         let advMicRestartTimer = null;
         let advMicQuietCount = 0;
+        let advMicFailCount = 0;
         let advLastInterimAlts = [];
         let advLastInterimText = '';
 
@@ -4547,7 +4610,7 @@
             return s.replace(/1000|100|10|[0-9]/g, (m) => map[m] || m);
         }
 
-        const VOICE_SIMILARITY_THRESHOLD = 0.64;
+        const VOICE_SIMILARITY_THRESHOLD = 0.60;
 
         function katakanaToHiragana(str) {
             return String(str || '').replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
@@ -4979,12 +5042,253 @@
             };
         }
 
+        function normalizeExactJpText(str) {
+            return katakanaToHiragana(str)
+                .toLowerCase()
+                .replace(/[～~〜・\s.,!?。、「」()（）]/g, '');
+        }
+
+        function normalizeTypedRomaji(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        const EXACT_EXTRA_DIGRAPHS = {
+            'うぃ':'wi','うぇ':'we','うぉ':'wo',
+            'しぇ':'she','じぇ':'je','ちぇ':'che',
+            'てぃ':'ti','でぃ':'di','とぅ':'tu','どぅ':'du',
+            'ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo',
+            'ゔぁ':'va','ゔぃ':'vi','ゔ':'vu','ゔぇ':'ve','ゔぉ':'vo'
+        };
+
+        function kanaToExactRomajiVariants(hira) {
+            const base = katakanaToHiragana(hira).replace(/[～~〜・\s.,!?。、「」()（）]/g, '');
+            let results = [''];
+            const appendStr = (str) => {
+                for (let k = 0; k < results.length; k++) results[k] += str;
+            };
+            const appendPair = (a, b) => {
+                const next = [];
+                for (let k = 0; k < results.length; k++) {
+                    next.push(results[k] + a);
+                    next.push(results[k] + b);
+                }
+                results = next;
+            };
+
+            for (let i = 0; i < base.length; i++) {
+                const ch = base[i];
+                if (ch === 'ー') {
+                    for (let k = 0; k < results.length; k++) {
+                        const r = results[k];
+                        if (r && /[aeiou]$/.test(r)) results[k] = r + r[r.length - 1];
+                    }
+                    continue;
+                }
+                if (ch === 'っ') {
+                    const nextPair = base.slice(i + 1, i + 3);
+                    const nextRoma = EXACT_EXTRA_DIGRAPHS[nextPair] || KANA_ROMAJI_MAP[nextPair] || KANA_ROMAJI_MAP[base[i + 1]] || '';
+                    if (nextRoma) appendStr(nextRoma[0]);
+                    continue;
+                }
+                if (ch === 'を') {
+                    appendPair('wo', 'o');
+                    continue;
+                }
+                const pair = base.slice(i, i + 2);
+                if (EXACT_EXTRA_DIGRAPHS[pair]) {
+                    appendStr(EXACT_EXTRA_DIGRAPHS[pair]);
+                    i++;
+                } else if (KANA_ROMAJI_MAP[pair]) {
+                    appendStr(KANA_ROMAJI_MAP[pair]);
+                    i++;
+                } else if (KANA_ROMAJI_MAP[ch]) {
+                    appendStr(KANA_ROMAJI_MAP[ch]);
+                } else {
+                    appendStr(ch);
+                }
+            }
+
+            const uniq = [];
+            for (let k = 0; k < results.length; k++) {
+                const clean = results[k].toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (clean && uniq.indexOf(clean) === -1) uniq.push(clean);
+            }
+            return uniq;
+        }
+
+        function buildExactJpReadingParts(raw) {
+            const out = [];
+            const segments = String(raw || '').split(/[、,／/]+/);
+            let hasNaniPrefix = false;
+            const pushPart = (p) => {
+                if (p && out.indexOf(p) === -1) out.push(p);
+            };
+            for (let i = 0; i < segments.length; i++) {
+                const seg = segments[i].trim();
+                if (!seg) continue;
+                if (i === 0 && seg.indexOf('なになに') === 0) hasNaniPrefix = true;
+                const candidates = [];
+                const noParens = seg.replace(/（[^）]*）?/g, '').replace(/\([^)]*\)?/g, '').trim();
+                const withParens = seg.replace(/[（）()]/g, '').trim();
+                if (noParens) candidates.push(noParens);
+                if (withParens && withParens !== noParens) candidates.push(withParens);
+                for (let c = 0; c < candidates.length; c++) {
+                    pushPart(candidates[c]);
+                    if (hasNaniPrefix && candidates[c].indexOf('なになに') === -1) {
+                        pushPart('なになに' + candidates[c]);
+                    }
+                }
+            }
+            return out;
+        }
+
+        function checkTypedJpAnswer(typedRaw, item) {
+            const raw = String(typedRaw || '').trim();
+            if (!raw || !item) return { match: false, score: 0 };
+
+            const typedVariants = [raw];
+            const convRaw = convertKanjiTextToKana(raw);
+            if (convRaw && typedVariants.indexOf(convRaw) === -1) typedVariants.push(convRaw);
+
+            const jpReadParts = buildExactJpReadingParts(item.jp);
+            const kanjiParts = buildExactJpReadingParts(item.kanji);
+
+            const jpTargets = [];
+            const romTargets = [];
+            const allParts = jpReadParts.concat(kanjiParts);
+            for (let i = 0; i < allParts.length; i++) {
+                const nj = normalizeExactJpText(allParts[i]);
+                if (nj && jpTargets.indexOf(nj) === -1) jpTargets.push(nj);
+                const conv = convertKanjiTextToKana(allParts[i]);
+                const njConv = normalizeExactJpText(conv);
+                if (njConv && jpTargets.indexOf(njConv) === -1) jpTargets.push(njConv);
+            }
+            for (let i = 0; i < jpReadParts.length; i++) {
+                const conv = convertKanjiTextToKana(jpReadParts[i]);
+                const rList = kanaToExactRomajiVariants(conv);
+                for (let k = 0; k < rList.length; k++) {
+                    if (romTargets.indexOf(rList[k]) === -1) romTargets.push(rList[k]);
+                }
+            }
+
+            for (let i = 0; i < typedVariants.length; i++) {
+                const tv = typedVariants[i];
+                if (/[\u3040-\u30ff\u4e00-\u9faf\u3400-\u4dbf]/.test(tv)) {
+                    const tJp = normalizeExactJpText(tv);
+                    if (tJp && jpTargets.indexOf(tJp) !== -1) return { match: true, score: 1 };
+                } else {
+                    const tRom = normalizeTypedRomaji(tv);
+                    if (tRom && romTargets.indexOf(tRom) !== -1) return { match: true, score: 1 };
+                }
+            }
+
+            return { match: false, score: 0 };
+        }
+
+        function checkTypedStoryParagraph(typedRaw, paragraph) {
+            const raw = String(typedRaw || '').trim();
+            if (!raw || !paragraph) return { match: false, score: 0 };
+
+            const hiraBase = convertKanjiTextToKana(paragraph.hira || paragraph.kanji || '');
+            const targetHira = normalizeExactJpText(hiraBase);
+            const targetKanji = normalizeExactJpText(paragraph.kanji || '');
+            const romTargets = kanaToExactRomajiVariants(hiraBase);
+
+            const typedForms = [raw];
+            const convRaw = convertKanjiTextToKana(raw);
+            if (convRaw && typedForms.indexOf(convRaw) === -1) typedForms.push(convRaw);
+
+            for (let i = 0; i < typedForms.length; i++) {
+                const tf = typedForms[i];
+                if (/[\u3040-\u30ff\u4e00-\u9faf\u3400-\u4dbf]/.test(tf)) {
+                    const nj = normalizeExactJpText(tf);
+                    if (nj && ((targetHira && nj === targetHira) || (targetKanji && nj === targetKanji))) {
+                        return { match: true, score: 1 };
+                    }
+                } else {
+                    const tRom = normalizeTypedRomaji(tf);
+                    if (tRom && romTargets.indexOf(tRom) !== -1) {
+                        return { match: true, score: 1 };
+                    }
+                }
+            }
+            return { match: false, score: 0 };
+        }
+
         function setAdvVoiceStatus(msg, isError) {
             const adv = state.adventure;
             const targetEl = (adv && adv.phase === 'convo') ? advConvoStatusLine : advStatusLine;
             if (!targetEl) return;
             targetEl.textContent = msg || '';
             targetEl.classList.toggle('error', !!isError);
+        }
+
+        function isStrictLastBossActive() {
+            const adv = state.adventure;
+            return !!(adv && !adv.isDrill && adv.activeMonster && adv.activeMonster.isBoss);
+        }
+
+        function switchActiveVoiceToTyping() {
+            const adv = state.adventure;
+            if (!adv) return;
+            if (isStrictLastBossActive()) {
+                setMicUIState('idle');
+                setAdvVoiceStatus('Last Boss wajib menggunakan mikrofon!', true);
+                return;
+            }
+            stopAdventureMic();
+
+            if (adv.phase === 'battle' && adv.queue && adv.queue.length > 0 && adv.currentQ) {
+                adv.queue[0].inputType = 'typing';
+                adv.currentQ.inputType = 'typing';
+                advVoiceStage.classList.add('hidden');
+                advOptionsGrid.classList.add('hidden');
+                advTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('Mic tidak terdeteksi ' + MAX_MIC_FAILURES + '×. Ketik jawabanmu!', false);
+                if (advTypeInput) {
+                    advTypeInput.value = '';
+                    setTimeout(() => advTypeInput.focus(), 40);
+                }
+            } else if (adv.phase === 'convo' && adv.convo && !adv.convo.isFinished && adv.convo.currentQ) {
+                const entry = adv.convo.queue[adv.convo.index];
+                if (entry) entry.inputType = 'typing';
+                adv.convo.currentQ.inputType = 'typing';
+                advConvoVoiceStage.classList.add('hidden');
+                advConvoOptionsGrid.classList.add('hidden');
+                advConvoTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('Mic tidak terdeteksi ' + MAX_MIC_FAILURES + '×. Ketik jawabanmu!', false);
+                if (advConvoTypeInput) {
+                    advConvoTypeInput.value = '';
+                    setTimeout(() => advConvoTypeInput.focus(), 40);
+                }
+            } else if (adv.phase === 'boss-story' && adv.bossStory && adv.bossStory.stage === 'reading') {
+                adv.bossStory.inputType = 'typing';
+                if (advStoryMicBtn) advStoryMicBtn.classList.add('hidden');
+                if (advStoryTypingStage) advStoryTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('Mic tidak terdeteksi ' + MAX_MIC_FAILURES + '×. Ketik paragraf di atas!', false);
+                if (advStoryTypeInput) {
+                    advStoryTypeInput.value = '';
+                    setTimeout(() => advStoryTypeInput.focus(), 40);
+                }
+            }
+        }
+
+        function recordMicFailure(reasonMsg) {
+            advMicFailCount++;
+            if (isStrictLastBossActive()) {
+                const prefix = reasonMsg ? reasonMsg + ' ' : 'Suara tidak terdeteksi ';
+                setAdvVoiceStatus(prefix + '(' + advMicFailCount + '× · Wajib mic)', true);
+                return false;
+            }
+            if (advMicFailCount >= MAX_MIC_FAILURES) {
+                switchActiveVoiceToTyping();
+                return true;
+            }
+            const prefix = reasonMsg ? reasonMsg + ' ' : 'Suara tidak terdeteksi ';
+            setAdvVoiceStatus(prefix + '(' + advMicFailCount + '/' + MAX_MIC_FAILURES + ')', true);
+            return false;
         }
 
         function getActiveVoiceTarget() {
@@ -4998,7 +5302,7 @@
                     onVerdict: handleVoiceBattleResult
                 };
             }
-            if (adv.phase === 'boss-story' && adv.bossStory && adv.bossStory.stage === 'reading') {
+            if (adv.phase === 'boss-story' && adv.bossStory && adv.bossStory.stage === 'reading' && adv.bossStory.inputType !== 'typing') {
                 const para = adv.bossStory.story.paragraf[adv.bossStory.paraIndex];
                 if (!para) return null;
                 return {
@@ -5027,16 +5331,8 @@
             for (let i = 0; i < btns.length; i++) {
                 if (!btns[i]) continue;
                 btns[i].classList.remove('listening', 'disabled-state');
-                if (!SpeechRecognitionCtor) {
-                    btns[i].disabled = true;
-                    btns[i].classList.add('disabled-state');
-                    if (labels[i]) labels[i].textContent = 'Tidak Didukung';
-                } else {
-                    btns[i].disabled = false;
-                }
+                btns[i].disabled = false;
             }
-
-            if (!SpeechRecognitionCtor) return;
 
             if (active && active.btn) {
                 if (mode === 'listening') {
@@ -5090,9 +5386,11 @@
             const voiceCtx = getActiveVoiceTarget();
             if (!voiceCtx) return;
             if (!SpeechRecognitionCtor) {
-                setMicUIState('idle');
-                if (state.adventure && state.adventure.phase === 'battle' && advBattleUseChoiceRow) {
-                    advBattleUseChoiceRow.classList.remove('hidden');
+                if (isStrictLastBossActive()) {
+                    setMicUIState('idle');
+                    setAdvVoiceStatus('Mikrofon wajib aktif di Last Boss.', true);
+                } else {
+                    switchActiveVoiceToTyping();
                 }
                 return;
             }
@@ -5116,6 +5414,7 @@
 
             let fatalError = false;
             let gotFinalResult = false;
+            let sessionFailureCounted = false;
             advLastInterimAlts = [];
             advLastInterimText = '';
 
@@ -5124,10 +5423,7 @@
                 rec = new SpeechRecognitionCtor();
             } catch (_e) {
                 setMicUIState('idle');
-                setAdvVoiceStatus('Mikrofon gagal diinisialisasi di browser ini.', true);
-                if (state.adventure && state.adventure.phase === 'battle' && advBattleUseChoiceRow) {
-                    advBattleUseChoiceRow.classList.remove('hidden');
-                }
+                recordMicFailure('Mic gagal aktif');
                 return;
             }
 
@@ -5219,18 +5515,20 @@
                     fatalError = true;
                     advMicListening = false;
                     setMicUIState('idle');
-                    if (err === 'service-not-allowed') {
-                        setAdvVoiceStatus('Aktifkan Dikte/Siri di Pengaturan Safari untuk memakai mikrofon.', true);
-                    } else if (err === 'language-not-supported') {
-                        setAdvVoiceStatus('Bahasa Jepang belum didukung di mikrofon browser ini.', true);
-                    } else {
-                        setAdvVoiceStatus('Izin mikrofon diblokir. Izinkan akses mikrofon di browser.', true);
+                    if (!sessionFailureCounted) {
+                        sessionFailureCounted = true;
+                        const errLabel = err === 'service-not-allowed'
+                            ? 'Dikte/Siri Safari belum aktif'
+                            : (err === 'language-not-supported' ? 'Bahasa Jepang belum didukung' : 'Izin mikrofon diblokir');
+                        recordMicFailure(errLabel);
                     }
-                    if (state.adventure && state.adventure.phase === 'battle' && advBattleUseChoiceRow) {
-                        advBattleUseChoiceRow.classList.remove('hidden');
+                } else if (err === 'no-speech' || err === 'network' || err === 'aborted') {
+                    if (err === 'no-speech') advMicQuietCount++;
+                    if (!sessionFailureCounted) {
+                        sessionFailureCounted = true;
+                        const switched = recordMicFailure('Suara tidak terdeteksi');
+                        if (switched) fatalError = true;
                     }
-                } else if (err === 'no-speech') {
-                    advMicQuietCount++;
                 }
             };
 
@@ -5260,12 +5558,18 @@
                     return;
                 }
 
-                if (!IS_SAFARI && advMicQuietCount < 2) {
+                if (!sessionFailureCounted) {
+                    sessionFailureCounted = true;
+                    const switched = recordMicFailure('Suara tidak terdeteksi');
+                    if (switched) return;
+                }
+
+                if (!IS_SAFARI && advMicQuietCount < 2 && advMicFailCount < MAX_MIC_FAILURES) {
                     advMicRestartTimer = setTimeout(() => {
                         if (getActiveVoiceTarget()) {
                             startAdventureMic(true);
                         }
-                    }, 180);
+                    }, 220);
                 } else {
                     setMicUIState('idle');
                 }
@@ -5277,7 +5581,7 @@
                 advRecInstance = null;
                 advMicListening = false;
                 setMicUIState('idle');
-                setAdvVoiceStatus('Ketuk tombol Mikrofon lagi untuk mulai bicara.', true);
+                recordMicFailure('Mic gagal aktif');
             }
         }
 
@@ -5775,27 +6079,25 @@
         }
 
         function buildBattleQueueEntries(words, monster) {
-            const total = words.length;
-            const voiceTarget = total <= 1 ? 1 : (total === 5 ? 3 : Math.floor(total / 2));
-            const inputModes = [];
-            for (let i = 0; i < total; i++) {
-                inputModes.push(i < voiceTarget ? 'voice' : 'choice');
+            const total = Array.isArray(words) ? words.length : 0;
+            const isBossBattle = !!(monster && monster.isBoss && !(state.adventure && state.adventure.isDrill));
+            const modes = [];
+            if (isBossBattle) {
+                for (let i = 0; i < total; i++) modes.push('voice');
+            } else if (total === 1) {
+                modes.push(Math.random() < 0.5 ? 'voice' : 'typing');
+            } else if (total > 1) {
+                const half = Math.floor(total / 2);
+                const voiceCount = (total % 2 === 1 && Math.random() < 0.5) ? half + 1 : half;
+                for (let i = 0; i < total; i++) {
+                    modes.push(i < voiceCount ? 'voice' : 'typing');
+                }
+                shuffle(modes);
             }
-            const shuffledModes = shuffle(inputModes);
-
             const entries = [];
             for (let i = 0; i < total; i++) {
-                const inputType = shuffledModes[i];
-                let dir;
-                if (inputType === 'voice') {
-                    // Microphone challenges always ask for Japanese pronunciation (ja-JP)
-                    dir = 'id-jp';
-                } else {
-                    dir = monster.mode === 'mixed'
-                        ? (Math.random() < 0.5 ? 'jp-id' : 'id-jp')
-                        : monster.mode;
-                }
-                entries.push({ item: words[i], dir: dir, inputType: inputType });
+                // Last Boss strictly uses voice mic; regular monsters mix typed (100% strict) and voice (60% accuracy + 10x mic fail -> typing)
+                entries.push({ item: words[i], dir: 'id-jp', inputType: modes[i] || 'voice' });
             }
             return entries;
         }
@@ -5915,13 +6217,20 @@
             const qEntry = adv.queue[0];
             const item = qEntry.item;
             const dir = qEntry.dir;
-            const inputType = qEntry.inputType;
+            let inputType = qEntry.inputType || 'voice';
+            if (inputType === 'choice') inputType = 'voice';
+            if (isStrictLastBossActive()) {
+                inputType = 'voice';
+            } else if (!SpeechRecognitionCtor && inputType === 'voice') {
+                inputType = 'typing';
+            }
 
             adv.currentQ = { item: item, dir: dir, inputType: inputType, options: [] };
             adv.isWaitingContinue = false;
             adv.isLocked = false;
             adv.hintUsed = false;
             advMicQuietCount = 0;
+            advMicFailCount = 0;
 
             const remaining = adv.queue.length;
             const hpPct = Math.max(0, Math.round((remaining / Math.max(1, adv.totalInBattle)) * 100));
@@ -5930,58 +6239,26 @@
 
             advRetreatBtn.classList.toggle('hidden', adv.isDrill);
             advCorrectionBox.classList.add('hidden');
+            advOptionsGrid.classList.add('hidden');
+            advOptionsGrid.innerHTML = '';
+
+            advWordMain.textContent = item.arti;
 
             if (inputType === 'voice') {
                 stopAdventureMic();
-                advOptionsGrid.classList.add('hidden');
-                advOptionsGrid.innerHTML = '';
+                advTypingStage.classList.add('hidden');
                 advVoiceStage.classList.remove('hidden');
-                if (advBattleUseChoiceRow) {
-                    advBattleUseChoiceRow.classList.toggle('hidden', !!SpeechRecognitionCtor);
-                }
                 setAdvVoiceStatus('', false);
-
-                advWordMain.textContent = item.arti;
-
                 startAdventureMic(true);
             } else {
                 stopAdventureMic();
                 advVoiceStage.classList.add('hidden');
-                if (advBattleUseChoiceRow) advBattleUseChoiceRow.classList.add('hidden');
-                advOptionsGrid.classList.remove('hidden');
-
-                if (dir === 'jp-id') {
-                    advWordMain.textContent = item.kanji || item.jp;
-                } else {
-                    advWordMain.textContent = item.arti;
+                advTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('', false);
+                if (advTypeInput) {
+                    advTypeInput.value = '';
+                    setTimeout(() => advTypeInput.focus(), 40);
                 }
-
-                const opts = buildAdvOptions(qEntry, adv.babWords);
-                adv.currentQ.options = opts;
-                const frag = document.createDocumentFragment();
-                for (let i = 0; i < opts.length; i++) {
-                    const opt = opts[i];
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'option-btn adv-opt';
-                    if (dir === 'jp-id') {
-                        btn.textContent = opt.item.arti;
-                    } else {
-                        const mainSpan = document.createElement('span');
-                        mainSpan.textContent = opt.item.kanji || opt.item.jp;
-                        btn.appendChild(mainSpan);
-                        if (opt.item.kanji && opt.item.kanji !== opt.item.jp) {
-                            const subSpan = document.createElement('span');
-                            subSpan.className = 'adv-opt-sub';
-                            subSpan.textContent = opt.item.jp;
-                            btn.appendChild(subSpan);
-                        }
-                    }
-                    btn.addEventListener('click', () => handleChoiceBattleAnswer(i));
-                    frag.appendChild(btn);
-                }
-                advOptionsGrid.innerHTML = '';
-                advOptionsGrid.appendChild(frag);
             }
         }
 
@@ -6002,6 +6279,7 @@
                 advBattleMonsterSprite.classList.add('hit');
                 setTimeout(() => advBattleMonsterSprite.classList.remove('hit'), 150);
 
+                advStatusLine.classList.remove('error');
                 advStatusLine.textContent = adv.streak >= 3
                     ? okMsg + ' · ' + adv.streak + '×'
                     : okMsg;
@@ -6035,6 +6313,7 @@
                 advCorrArti.textContent = item.arti;
                 advOptionsGrid.classList.add('hidden');
                 advVoiceStage.classList.add('hidden');
+                advTypingStage.classList.add('hidden');
                 advCorrectionBox.classList.remove('hidden');
                 advContinueBtn.textContent = adv.hearts <= 0 ? 'Lihat Ringkasan' : 'Lanjut';
             }
@@ -6111,12 +6390,14 @@
                 spokenBuffer: '',
                 matchedSentences: new Set(),
                 stage: 'reading',
+                inputType: 'voice',
                 quizOptions: []
             };
 
             advPromptBox.classList.add('hidden');
             advOptionsGrid.classList.add('hidden');
             advVoiceStage.classList.add('hidden');
+            advTypingStage.classList.add('hidden');
             advCorrectionBox.classList.add('hidden');
             advBossStoryBox.classList.remove('hidden');
             advRetreatBtn.classList.remove('hidden');
@@ -6132,6 +6413,8 @@
             const bs = adv.bossStory;
             const story = bs.story;
             const totalParas = story.paragraf.length;
+            advMicQuietCount = 0;
+            advMicFailCount = 0;
 
             advMonsterName.textContent = 'Raja Hutan';
             advStoryTitle.textContent = story.judul;
@@ -6167,6 +6450,10 @@
             if (bs.stage === 'reading') {
                 advStoryReadArea.classList.remove('hidden');
                 advStoryQuizArea.classList.add('hidden');
+                if (advStorySkipBtn) advStorySkipBtn.classList.add('hidden');
+                if (advStoryMicBtn) advStoryMicBtn.classList.remove('hidden');
+                if (advStoryTypingStage) advStoryTypingStage.classList.add('hidden');
+                setAdvVoiceStatus('', false);
                 startAdventureMic(true);
             } else {
                 stopAdventureMic();
@@ -6206,7 +6493,9 @@
             bs.paraIndex++;
             bs.spokenBuffer = '';
             bs.matchedSentences = new Set();
+            bs.inputType = 'voice';
             advMicQuietCount = 0;
+            advMicFailCount = 0;
             advStatusLine.textContent = '';
 
             if (bs.paraIndex >= bs.story.paragraf.length) {
@@ -6413,16 +6702,11 @@
 
             const shuffledConvos = shuffle(babConvos);
             const total = shuffledConvos.length;
-            const voiceTarget = total <= 1 ? 1 : Math.ceil(total / 2);
-            const modes = [];
-            for (let i = 0; i < total; i++) {
-                modes.push(i < voiceTarget ? 'voice' : 'choice');
-            }
-            shuffle(modes);
 
             const queue = [];
             for (let i = 0; i < total; i++) {
-                queue.push({ convo: shuffledConvos[i], inputType: modes[i] });
+                // All conversation questions use microphone voice (no multiple choice); auto-falls back to typing after 3 failed mic detections
+                queue.push({ convo: shuffledConvos[i], inputType: 'voice' });
             }
 
             state.adventure = {
@@ -6488,17 +6772,22 @@
 
             const entry = convoState.queue[idx];
             const c = entry.convo;
+            let inputType = entry.inputType || 'voice';
+            if (inputType === 'choice') inputType = 'voice';
+            if (!SpeechRecognitionCtor && inputType === 'voice') inputType = 'typing';
+
             convoState.hintUsed = false;
             convoState.isFinished = false;
             convoState.currentQ = {
                 convo: c,
                 item: { jp: c.jawab_jp, kanji: c.jawab_kanji, arti: c.jawab_arti },
-                inputType: entry.inputType,
+                inputType: inputType,
                 options: []
             };
             adv.isWaitingContinue = false;
             adv.isLocked = false;
             advMicQuietCount = 0;
+            advMicFailCount = 0;
 
             const pct = Math.round((idx / Math.max(1, convoState.total)) * 100);
             advConvoProgressText.textContent = (idx + 1) + ' / ' + convoState.total;
@@ -6517,15 +6806,15 @@
             advConvoSummaryBox.classList.add('hidden');
             advConvoCorrectionBox.classList.add('hidden');
             advConvoFooter.classList.remove('hidden');
+            advConvoOptionsGrid.classList.add('hidden');
+            advConvoOptionsGrid.innerHTML = '';
             document.querySelector('#advConvoPanel .adv-convo-card').classList.remove('hidden');
             document.querySelector('#advConvoPanel .adv-convo-reply-box').classList.remove('hidden');
 
-            if (entry.inputType === 'voice') {
+            if (inputType === 'voice') {
                 stopAdventureMic();
-                advConvoOptionsGrid.classList.add('hidden');
-                advConvoOptionsGrid.innerHTML = '';
+                advConvoTypingStage.classList.add('hidden');
                 advConvoVoiceStage.classList.remove('hidden');
-                advConvoUseChoiceRow.classList.remove('hidden');
                 setAdvVoiceStatus('', false);
                 if (advSoundEnabled) {
                     setMicUIState('idle');
@@ -6538,32 +6827,12 @@
             } else {
                 stopAdventureMic();
                 advConvoVoiceStage.classList.add('hidden');
-                advConvoUseChoiceRow.classList.add('hidden');
-                advConvoOptionsGrid.classList.remove('hidden');
-
-                const opts = buildConvoChoices(c, adv.bab);
-                convoState.currentQ.options = opts;
-                const frag = document.createDocumentFragment();
-                for (let i = 0; i < opts.length; i++) {
-                    const opt = opts[i];
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'option-btn adv-opt';
-                    const mainSpan = document.createElement('span');
-                    mainSpan.textContent = opt.convo.jawab_kanji || opt.convo.jawab_jp;
-                    btn.appendChild(mainSpan);
-                    if (opt.convo.jawab_kanji && opt.convo.jawab_kanji !== opt.convo.jawab_jp) {
-                        const subSpan = document.createElement('span');
-                        subSpan.className = 'adv-opt-sub';
-                        subSpan.textContent = opt.convo.jawab_jp;
-                        btn.appendChild(subSpan);
-                    }
-                    btn.addEventListener('click', () => handleConvoChoiceAnswer(i));
-                    frag.appendChild(btn);
+                advConvoTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('Ketik jawaban bahasa Jepang', false);
+                if (advConvoTypeInput) {
+                    advConvoTypeInput.value = '';
+                    setTimeout(() => advConvoTypeInput.focus(), 40);
                 }
-                advConvoOptionsGrid.innerHTML = '';
-                advConvoOptionsGrid.appendChild(frag);
-
                 if (advSoundEnabled) {
                     speakJapaneseText(c.tanya_kanji || c.tanya_jp);
                 }
@@ -6584,6 +6853,7 @@
 
                 advConvoScoreText.textContent = String(cs.correct);
                 advConvoStreakText.textContent = cs.streak + '×';
+                advConvoStatusLine.classList.remove('error');
                 advConvoStatusLine.textContent = okMsg;
 
                 setTimeout(() => {
@@ -6603,6 +6873,7 @@
                 advConvoCorrArti.textContent = c.jawab_arti;
                 advConvoOptionsGrid.classList.add('hidden');
                 advConvoVoiceStage.classList.add('hidden');
+                advConvoTypingStage.classList.add('hidden');
                 advConvoCorrectionBox.classList.remove('hidden');
             }
         }
@@ -6676,6 +6947,7 @@
             document.querySelector('#advConvoPanel .adv-convo-reply-box').classList.add('hidden');
             advConvoOptionsGrid.classList.add('hidden');
             advConvoVoiceStage.classList.add('hidden');
+            advConvoTypingStage.classList.add('hidden');
             advConvoCorrectionBox.classList.add('hidden');
             advConvoFooter.classList.add('hidden');
 
@@ -7034,8 +7306,11 @@
         advMicBtn.addEventListener('click', () => {
             if (!state.adventure || state.adventure.phase !== 'battle') return;
             if (!SpeechRecognitionCtor) {
-                setAdvVoiceStatus('Mikrofon tidak didukung di browser ini.', true);
-                if (advBattleUseChoiceRow) advBattleUseChoiceRow.classList.remove('hidden');
+                if (isStrictLastBossActive()) {
+                    setAdvVoiceStatus('Mikrofon wajib aktif di Last Boss.', true);
+                } else {
+                    switchActiveVoiceToTyping();
+                }
                 return;
             }
             advMicQuietCount = 0;
@@ -7046,12 +7321,23 @@
                 startAdventureMic(false);
             }
         });
-        advBattleUseChoiceBtn.addEventListener('click', () => {
+        advTypeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
             const adv = state.adventure;
-            if (!adv || adv.phase !== 'battle' || !adv.queue || adv.queue.length === 0 || adv.isLocked || adv.isWaitingContinue) return;
+            if (!adv || adv.phase !== 'battle' || !adv.currentQ || adv.isLocked || adv.isWaitingContinue) return;
+            const val = advTypeInput.value.trim();
+            if (!val) {
+                advTypeInput.focus();
+                return;
+            }
             stopAdventureMic();
-            adv.queue[0].inputType = 'choice';
-            renderBattleQuestion();
+            adv.isLocked = true;
+            const verdict = checkTypedJpAnswer(val, adv.currentQ.item);
+            if (verdict.match) {
+                resolveBattleOutcome(true, 'Tepat!');
+            } else {
+                resolveBattleOutcome(false, '');
+            }
         });
         advSoundBtn.addEventListener('click', () => {
             advSoundEnabled = !advSoundEnabled;
@@ -7096,7 +7382,7 @@
         advStoryMicBtn.addEventListener('click', () => {
             if (!state.adventure || state.adventure.phase !== 'boss-story') return;
             if (!SpeechRecognitionCtor) {
-                setAdvVoiceStatus('Mikrofon tidak didukung di browser ini.', true);
+                setAdvVoiceStatus('Mikrofon wajib aktif di Last Boss.', true);
                 return;
             }
             advMicQuietCount = 0;
@@ -7107,9 +7393,31 @@
                 startAdventureMic(false);
             }
         });
+        advStoryTypeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'boss-story' || !adv.bossStory || adv.bossStory.stage !== 'reading') return;
+            const bs = adv.bossStory;
+            const para = bs.story.paragraf[bs.paraIndex];
+            const val = advStoryTypeInput.value.trim();
+            if (!val || !para) {
+                advStoryTypeInput.focus();
+                return;
+            }
+            const verdict = checkTypedStoryParagraph(val, para);
+            if (verdict.match) {
+                advanceBossStoryParagraph();
+            } else {
+                setAdvVoiceStatus('Belum cocok, periksa teks paragraf.', true);
+            }
+        });
         advStorySkipBtn.addEventListener('click', () => {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'boss-story' || !adv.bossStory || adv.bossStory.stage !== 'reading') return;
+            if (isStrictLastBossActive()) {
+                setAdvVoiceStatus('Last Boss wajib menggunakan mikrofon!', true);
+                return;
+            }
             stopAdventureMic();
             advanceBossStoryParagraph();
         });
@@ -7123,19 +7431,10 @@
             const c = state.adventure && state.adventure.convo && state.adventure.convo.currentQ && state.adventure.convo.currentQ.convo;
             if (c) speakJapaneseText(c.jawab_kanji || c.jawab_jp);
         });
-        advConvoUseChoiceBtn.addEventListener('click', () => {
-            const adv = state.adventure;
-            if (!adv || adv.phase !== 'convo' || !adv.convo || !adv.convo.currentQ || adv.isLocked || adv.isWaitingContinue) return;
-            stopAdventureMic();
-            const entry = adv.convo.queue[adv.convo.index];
-            if (entry) entry.inputType = 'choice';
-            adv.convo.currentQ.inputType = 'choice';
-            renderConvoQuestion();
-        });
         advConvoMicBtn.addEventListener('click', () => {
             if (!state.adventure || state.adventure.phase !== 'convo') return;
             if (!SpeechRecognitionCtor) {
-                setAdvVoiceStatus('Mikrofon tidak didukung di browser ini.', true);
+                switchActiveVoiceToTyping();
                 return;
             }
             advMicQuietCount = 0;
@@ -7144,6 +7443,24 @@
             } else {
                 setAdvVoiceStatus('', false);
                 startAdventureMic(false);
+            }
+        });
+        advConvoTypeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'convo' || !adv.convo || !adv.convo.currentQ || adv.isLocked || adv.isWaitingContinue) return;
+            const val = advConvoTypeInput.value.trim();
+            if (!val) {
+                advConvoTypeInput.focus();
+                return;
+            }
+            stopAdventureMic();
+            adv.isLocked = true;
+            const verdict = checkTypedJpAnswer(val, adv.convo.currentQ.item);
+            if (verdict.match) {
+                resolveConvoAnswer(true, 'Tepat!');
+            } else {
+                resolveConvoAnswer(false, '');
             }
         });
         advConvoContinueBtn.addEventListener('click', continueConvoAfterCorrection);
@@ -7335,6 +7652,7 @@
                     }
                 }
             } else if (state.view === 'adventure' && state.adventure) {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
                 const adv = state.adventure;
                 if (adv.phase === 'map') {
                     const key = e.key.toLowerCase();
