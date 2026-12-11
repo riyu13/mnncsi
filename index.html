@@ -2226,8 +2226,267 @@
             color: var(--text-muted);
         }
 
+        .adv-submode-wrap .segmented {
+            flex-wrap: wrap;
+        }
+
+        .fc-srs-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+
+        .adv-bunpou-card,
+        .adv-choukai-stage {
+            padding: 18px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--navy-soft);
+            margin-bottom: 14px;
+        }
+
+        .adv-bunpou-sentence {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.5;
+            margin: 10px 0 6px;
+            text-align: center;
+        }
+
+        .adv-bunpou-slot {
+            display: inline-block;
+            min-width: 48px;
+            padding: 1px 10px;
+            margin: 0 4px;
+            border-bottom: 2px solid var(--orange);
+            color: var(--orange);
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .adv-bunpou-meaning {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .adv-bunpou-tray,
+        .adv-bunpou-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            min-height: 54px;
+            margin-bottom: 10px;
+        }
+
+        .adv-bunpou-tray.empty {
+            color: var(--text-subtle);
+            font-size: 13px;
+            align-items: center;
+        }
+
+        .adv-chunk-btn {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            min-height: 40px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--heading);
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform 80ms, border-color 120ms, background-color 120ms;
+        }
+
+        .adv-chunk-btn:hover:not(:disabled) {
+            border-color: var(--orange);
+            background: var(--surface-hover);
+        }
+
+        .adv-chunk-btn.in-tray {
+            background: var(--navy-soft);
+            border-color: var(--navy);
+        }
+
+        .adv-bunpou-explain {
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            margin-bottom: 12px;
+        }
+
+        .adv-bunpou-explain.ok {
+            border-color: var(--ok-border);
+            background: var(--ok-soft);
+        }
+
+        .adv-bunpou-explain.err {
+            border-color: var(--err);
+            background: var(--err-soft);
+        }
+
+        .adv-bunpou-explain-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 4px;
+        }
+
+        .adv-bunpou-explain-body {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.55;
+            margin-bottom: 10px;
+        }
+
+        .adv-speed-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .adv-speed-btn {
+            min-height: 30px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .adv-speed-btn.active {
+            background: var(--orange);
+            color: #ffffff;
+        }
+
+        .adv-choukai-turn {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 10px 0 4px;
+            min-height: 20px;
+        }
+
+        .adv-choukai-transcript {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .adv-choukai-line {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        .adv-choukai-line-jp {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .adv-shadow-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .adv-diff-wrap {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            margin: 10px 0 12px;
+            text-align: left;
+        }
+
+        .adv-diff-summary {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .adv-diff-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .adv-diff-col {
+            padding-top: 4px;
+        }
+
+        .adv-diff-col-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-subtle);
+            margin-bottom: 6px;
+        }
+
+        .adv-diff-tokens {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .adv-diff-tok {
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .adv-diff-tok.ok {
+            background: var(--ok-soft);
+            border-color: var(--ok-border);
+            color: var(--ok);
+        }
+
+        .adv-diff-tok.miss {
+            background: var(--err-soft);
+            border-color: var(--err);
+            color: var(--err);
+            text-decoration: underline wavy var(--err);
+        }
+
+        .adv-diff-tok.diff {
+            background: rgba(232, 110, 27, 0.14);
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
         @media (max-width: 600px) {
-            .adv-blitz-grid {
+            .adv-blitz-grid,
+            .adv-diff-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -2583,6 +2842,8 @@
                         <div class="segmented" role="tablist" aria-label="Mode petualangan">
                             <button class="seg-btn active" id="advModeForestBtn" type="button" role="tab" aria-selected="true">Jelajah Hutan</button>
                             <button class="seg-btn" id="advModeConvoBtn" type="button" role="tab" aria-selected="false">Percakapan</button>
+                            <button class="seg-btn" id="advModeBunpouBtn" type="button" role="tab" aria-selected="false">Bunpou</button>
+                            <button class="seg-btn" id="advModeChoukaiBtn" type="button" role="tab" aria-selected="false">Choukai</button>
                             <button class="seg-btn" id="advModeMensetsuBtn" type="button" role="tab" aria-selected="false">Wawancara</button>
                             <button class="seg-btn" id="advModeBlitzBtn" type="button" role="tab" aria-selected="false">Dengar &amp; Tangkap</button>
                             <button class="seg-btn" id="advModeTimeAttackBtn" type="button" role="tab" aria-selected="false">Time Attack</button>
@@ -2675,6 +2936,7 @@
                     <div>
                         <div class="chapter-label" id="fcRange">Flashcard · Bab 1</div>
                         <div class="quiz-progress" id="fcProgress">Kartu 1 / 40 · Dikuasai 0</div>
+                        <div class="fc-srs-meta" id="fcSrsStatus"></div>
                     </div>
                     <button class="quit-btn" id="quitFlashcardBtn" type="button">Kembali</button>
                 </div>
@@ -2720,6 +2982,7 @@
                 <div class="fc-controls">
                     <button class="fc-btn" id="fcPrevBtn" type="button">Sebelumnya</button>
                     <div class="fc-nav-group">
+                        <button class="fc-btn" id="fcWeakBtn" type="button">Perlu Ulang</button>
                         <button class="fc-btn" id="fcMasteredBtn" type="button">Tandai Paham</button>
                         <button class="fc-btn primary" id="fcFlipBtn" type="button">Balik Kartu</button>
                     </div>
@@ -2985,8 +3248,22 @@
                         <span id="advConvoProgressText">1 / 10</span>
                         <span>Benar: <strong id="advConvoScoreText">0</strong> · Suara: <strong id="advConvoLiveAccText">0%</strong> · Runtun: <strong id="advConvoStreakText">0×</strong></span>
                     </div>
-                    <div class="fc-progress-track" style="margin-bottom: 14px;">
+                    <div class="fc-progress-track" style="margin-bottom: 10px;">
                         <div class="fc-progress-fill" id="advConvoProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="adv-shadow-toolbar" id="advConvoShadowBar">
+                        <div class="segmented" role="tablist" aria-label="Mode latihan percakapan">
+                            <button class="seg-btn active" id="advConvoModeQaBtn" type="button" role="tab" aria-selected="true">Tanya-Jawab</button>
+                            <button class="seg-btn" id="advConvoModeShadowBtn" type="button" role="tab" aria-selected="false">Shadowing Terarah</button>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <select class="select-control hidden" id="advConvoShadowPause" aria-label="Jeda shadowing">
+                                <option value="600">Jeda Otomatis: 0.6 dtk</option>
+                                <option value="1200">Jeda Otomatis: 1.2 dtk</option>
+                                <option value="2000">Jeda Otomatis: 2.0 dtk</option>
+                            </select>
+                            <button type="button" class="adv-speak-btn hidden" id="advConvoShadowRunBtn">Putar &amp; Ikuti</button>
+                        </div>
                     </div>
 
                     <div class="adv-convo-card">
@@ -3040,6 +3317,8 @@
                     </div>
 
                     <div class="adv-status-line" id="advConvoStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-diff-wrap hidden" id="advConvoDiffWrap"></div>
 
                     <div class="adv-correction hidden" id="advConvoCorrectionBox">
                         <div class="adv-correction-title">Jawaban</div>
@@ -3132,6 +3411,7 @@
                         <div class="adv-correction-arti" id="advMensetsuReviewQ"></div>
                         <div class="adv-correction-word" id="advMensetsuReviewSampleJp"></div>
                         <div class="adv-correction-arti" id="advMensetsuReviewSampleArti"></div>
+                        <div class="adv-diff-wrap hidden" id="advMensetsuDiffWrap"></div>
                         <div class="gameover-actions" style="margin-top: 8px;">
                             <button class="fc-btn" id="advMensetsuReviewSpeakBtn" type="button">Dengar Contoh</button>
                             <button class="btn-retry" id="advMensetsuContinueBtn" type="button">Lanjut</button>
@@ -3295,6 +3575,143 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Latihan Bunpou & Susun Kalimat Interaktif -->
+                <div class="adv-panel hidden" id="advBunpouPanel">
+                    <div class="adv-convo-progress-row">
+                        <span id="advBunpouProgressText">1 / 10</span>
+                        <span>Benar: <strong id="advBunpouScoreText">0</strong> · Runtun: <strong id="advBunpouStreakText">0×</strong></span>
+                    </div>
+                    <div class="fc-progress-track" style="margin-bottom: 12px;">
+                        <div class="fc-progress-fill" id="advBunpouProgressFill" style="width: 0%"></div>
+                    </div>
+
+                    <div class="adv-shadow-toolbar">
+                        <select class="select-control" id="advBunpouFormatSelect" aria-label="Format latihan bunpou">
+                            <option value="mixed">Campur (Partikel + Susun)</option>
+                            <option value="particle">Fokus Partikel (は/が/を/に/で/へ)</option>
+                            <option value="arrange">Fokus Susun Kalimat</option>
+                        </select>
+                        <button type="button" class="adv-speak-btn" id="advBunpouSpeakBtn">Dengar Kalimat</button>
+                    </div>
+
+                    <div class="adv-bunpou-card" id="advBunpouStage">
+                        <div class="adv-convo-head" style="justify-content: space-between;">
+                            <span class="adv-convo-topic" id="advBunpouTopic">Bab 1 · Pola Dasar</span>
+                            <span class="adv-convo-arti" id="advBunpouTypeLabel">Isi Partikel</span>
+                        </div>
+                        <div class="adv-bunpou-sentence" id="advBunpouSentence"></div>
+                        <div class="adv-bunpou-meaning" id="advBunpouMeaning"></div>
+                    </div>
+
+                    <div class="options-grid" id="advBunpouOptionsGrid"></div>
+
+                    <div class="hidden" id="advBunpouArrangeWrap">
+                        <div class="adv-bunpou-tray empty" id="advBunpouTray">Ketuk potongan kata di bawah sesuai urutan kalimat</div>
+                        <div class="adv-bunpou-bank" id="advBunpouBank"></div>
+                        <div class="gameover-actions" style="margin-bottom: 10px;">
+                            <button class="fc-btn" id="advBunpouResetBtn" type="button">Reset Urutan</button>
+                            <button class="btn-retry" id="advBunpouCheckBtn" type="button" style="min-height: 40px; padding: 6px 18px; font-size: 14px;">Periksa Kalimat</button>
+                        </div>
+                    </div>
+
+                    <div class="adv-bunpou-explain hidden" id="advBunpouExplainBox">
+                        <div class="adv-bunpou-explain-title" id="advBunpouExplainTitle">Penjelasan</div>
+                        <div class="adv-bunpou-explain-body" id="advBunpouExplainBody"></div>
+                        <button class="btn-retry" id="advBunpouNextBtn" type="button">Soal Berikutnya</button>
+                    </div>
+
+                    <div class="adv-status-line" id="advBunpouStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-center-box hidden" id="advBunpouSummaryBox">
+                        <div class="adv-stars" id="advBunpouStarsRow" aria-hidden="true"></div>
+                        <h3 id="advBunpouSummaryTitle">Latihan Bunpou Selesai</h3>
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBunpouSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Akurasi</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBunpouSumDone">0</div>
+                                <div class="adv-metric-lbl">Kalimat Tepat</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBunpouSumStreak">0×</div>
+                                <div class="adv-metric-lbl">Runtun Terbaik</div>
+                            </div>
+                        </div>
+                        <div class="adv-convo-result-list hidden" id="advBunpouResultList"></div>
+                        <div class="gameover-actions">
+                            <button class="btn-retry" id="advBunpouReplayBtn" type="button">Latih Lagi</button>
+                            <button class="quit-btn" id="advBunpouBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Choukai (Menyimak Situasi & Pertanyaan) -->
+                <div class="adv-panel hidden" id="advChoukaiPanel">
+                    <div class="adv-convo-progress-row">
+                        <span id="advChoukaiProgressText">1 / 6</span>
+                        <span>Benar: <strong id="advChoukaiScoreText">0</strong> · Runtun: <strong id="advChoukaiStreakText">0×</strong></span>
+                    </div>
+                    <div class="fc-progress-track" style="margin-bottom: 12px;">
+                        <div class="fc-progress-fill" id="advChoukaiProgressFill" style="width: 0%"></div>
+                    </div>
+
+                    <div class="adv-choukai-stage" id="advChoukaiStage">
+                        <div class="adv-convo-head" style="justify-content: space-between;">
+                            <span class="adv-convo-topic" id="advChoukaiCategory">Situasi: Di Kantor</span>
+                            <div class="adv-speed-group" role="group" aria-label="Kecepatan putar audio">
+                                <button type="button" class="adv-speed-btn" id="advChoukaiSpeed08Btn">0.8×</button>
+                                <button type="button" class="adv-speed-btn active" id="advChoukaiSpeed10Btn">1.0×</button>
+                            </div>
+                        </div>
+                        <div style="text-align:center;margin:8px 0;">
+                            <div class="adv-mensetsu-role" id="advChoukaiTitle">Jadwal Rapat</div>
+                            <div class="adv-choukai-turn" id="advChoukaiTurnText">Tekan Putar Dialog untuk menyimak percakapan</div>
+                            <button type="button" class="adv-speak-btn" id="advChoukaiPlayBtn" style="margin-top:6px;">Putar Dialog</button>
+                        </div>
+                        <div class="adv-convo-target" id="advChoukaiQuestionText" style="text-align:center;margin-top:12px;"></div>
+                        <div class="adv-mensetsu-prompt-hint" id="advChoukaiQuestionHint" style="text-align:center;"></div>
+                    </div>
+
+                    <div class="options-grid" id="advChoukaiOptionsGrid"></div>
+
+                    <div class="adv-bunpou-explain hidden" id="advChoukaiFeedbackBox">
+                        <div class="adv-bunpou-explain-title" id="advChoukaiFeedbackTitle">Pembahasan</div>
+                        <div class="adv-bunpou-explain-body" id="advChoukaiFeedbackBody"></div>
+                        <div class="adv-choukai-transcript" id="advChoukaiTranscriptWrap"></div>
+                        <div style="margin-top:12px;">
+                            <button class="btn-retry" id="advChoukaiNextBtn" type="button">Situasi Berikutnya</button>
+                        </div>
+                    </div>
+
+                    <div class="adv-status-line" id="advChoukaiStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-center-box hidden" id="advChoukaiSummaryBox">
+                        <div class="adv-stars" id="advChoukaiStarsRow" aria-hidden="true"></div>
+                        <h3 id="advChoukaiSummaryTitle">Latihan Choukai Selesai</h3>
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advChoukaiSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Pemahaman</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advChoukaiSumDone">0</div>
+                                <div class="adv-metric-lbl">Situasi Tepat</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advChoukaiSumStreak">0×</div>
+                                <div class="adv-metric-lbl">Runtun Terbaik</div>
+                            </div>
+                        </div>
+                        <div class="adv-convo-result-list hidden" id="advChoukaiResultList"></div>
+                        <div class="gameover-actions">
+                            <button class="btn-retry" id="advChoukaiReplayBtn" type="button">Ulangi Choukai</button>
+                            <button class="quit-btn" id="advChoukaiBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -3350,7 +3767,9 @@
             view: 'login',
             user: null,
             activityTab: 'quiz', // 'quiz' | 'flashcard' | 'adventure'
-            advSubMode: 'forest', // 'forest' | 'convo'
+            advSubMode: 'forest', // 'forest' | 'convo' | 'bunpou' | 'choukai' | 'mensetsu' | 'blitz' | 'timeattack'
+            convoMode: 'qa', // 'qa' | 'shadow'
+            shadowPauseMs: 600,
             currentExam: null,
             flashcard: null,
             adventure: null,
@@ -3363,6 +3782,8 @@
             sortDir: 'asc',
             cachedTableItems: null
         };
+        let advConvoSeqToken = 0;
+        let advChoukaiSeqToken = 0;
 
         const $ = (id) => document.getElementById(id);
         const loginSection = $('loginSection');
@@ -3419,9 +3840,11 @@
         const fcBackMain = $('fcBackMain');
         const fcBackSub = $('fcBackSub');
         const fcPrevBtn = $('fcPrevBtn');
+        const fcWeakBtn = $('fcWeakBtn');
         const fcMasteredBtn = $('fcMasteredBtn');
         const fcFlipBtn = $('fcFlipBtn');
         const fcNextBtn = $('fcNextBtn');
+        const fcSrsStatus = $('fcSrsStatus');
 
         // Quiz DOM
         const quizRange = $('quizRange');
@@ -3512,6 +3935,8 @@
         const advSubModeWrap = $('advSubModeWrap');
         const advModeForestBtn = $('advModeForestBtn');
         const advModeConvoBtn = $('advModeConvoBtn');
+        const advModeBunpouBtn = $('advModeBunpouBtn');
+        const advModeChoukaiBtn = $('advModeChoukaiBtn');
         const advModeMensetsuBtn = $('advModeMensetsuBtn');
         const advModeBlitzBtn = $('advModeBlitzBtn');
         const advModeTimeAttackBtn = $('advModeTimeAttackBtn');
@@ -3523,6 +3948,11 @@
         const advConvoScoreText = $('advConvoScoreText');
         const advConvoStreakText = $('advConvoStreakText');
         const advConvoProgressFill = $('advConvoProgressFill');
+        const advConvoModeQaBtn = $('advConvoModeQaBtn');
+        const advConvoModeShadowBtn = $('advConvoModeShadowBtn');
+        const advConvoShadowPause = $('advConvoShadowPause');
+        const advConvoShadowRunBtn = $('advConvoShadowRunBtn');
+        const advConvoDiffWrap = $('advConvoDiffWrap');
         const advConvoTopic = $('advConvoTopic');
         const advConvoSpeakBtn = $('advConvoSpeakBtn');
         const advConvoTanyaKanji = $('advConvoTanyaKanji');
@@ -3588,6 +4018,7 @@
         const advMensetsuReviewQ = $('advMensetsuReviewQ');
         const advMensetsuReviewSampleJp = $('advMensetsuReviewSampleJp');
         const advMensetsuReviewSampleArti = $('advMensetsuReviewSampleArti');
+        const advMensetsuDiffWrap = $('advMensetsuDiffWrap');
         const advMensetsuReviewSpeakBtn = $('advMensetsuReviewSpeakBtn');
         const advMensetsuContinueBtn = $('advMensetsuContinueBtn');
         const advMensetsuSummaryBox = $('advMensetsuSummaryBox');
@@ -3650,6 +4081,68 @@
         const advTaMissedList = $('advTaMissedList');
         const advTaReplayBtn = $('advTaReplayBtn');
         const advTaBackBtn = $('advTaBackBtn');
+        const advBunpouPanel = $('advBunpouPanel');
+        const advBunpouProgressText = $('advBunpouProgressText');
+        const advBunpouScoreText = $('advBunpouScoreText');
+        const advBunpouStreakText = $('advBunpouStreakText');
+        const advBunpouProgressFill = $('advBunpouProgressFill');
+        const advBunpouFormatSelect = $('advBunpouFormatSelect');
+        const advBunpouSpeakBtn = $('advBunpouSpeakBtn');
+        const advBunpouStage = $('advBunpouStage');
+        const advBunpouTopic = $('advBunpouTopic');
+        const advBunpouTypeLabel = $('advBunpouTypeLabel');
+        const advBunpouSentence = $('advBunpouSentence');
+        const advBunpouMeaning = $('advBunpouMeaning');
+        const advBunpouOptionsGrid = $('advBunpouOptionsGrid');
+        const advBunpouArrangeWrap = $('advBunpouArrangeWrap');
+        const advBunpouTray = $('advBunpouTray');
+        const advBunpouBank = $('advBunpouBank');
+        const advBunpouResetBtn = $('advBunpouResetBtn');
+        const advBunpouCheckBtn = $('advBunpouCheckBtn');
+        const advBunpouExplainBox = $('advBunpouExplainBox');
+        const advBunpouExplainTitle = $('advBunpouExplainTitle');
+        const advBunpouExplainBody = $('advBunpouExplainBody');
+        const advBunpouNextBtn = $('advBunpouNextBtn');
+        const advBunpouStatusLine = $('advBunpouStatusLine');
+        const advBunpouSummaryBox = $('advBunpouSummaryBox');
+        const advBunpouStarsRow = $('advBunpouStarsRow');
+        const advBunpouSummaryTitle = $('advBunpouSummaryTitle');
+        const advBunpouSumAcc = $('advBunpouSumAcc');
+        const advBunpouSumDone = $('advBunpouSumDone');
+        const advBunpouSumStreak = $('advBunpouSumStreak');
+        const advBunpouResultList = $('advBunpouResultList');
+        const advBunpouReplayBtn = $('advBunpouReplayBtn');
+        const advBunpouBackBtn = $('advBunpouBackBtn');
+        const advChoukaiPanel = $('advChoukaiPanel');
+        const advChoukaiProgressText = $('advChoukaiProgressText');
+        const advChoukaiScoreText = $('advChoukaiScoreText');
+        const advChoukaiStreakText = $('advChoukaiStreakText');
+        const advChoukaiProgressFill = $('advChoukaiProgressFill');
+        const advChoukaiStage = $('advChoukaiStage');
+        const advChoukaiCategory = $('advChoukaiCategory');
+        const advChoukaiSpeed08Btn = $('advChoukaiSpeed08Btn');
+        const advChoukaiSpeed10Btn = $('advChoukaiSpeed10Btn');
+        const advChoukaiTitle = $('advChoukaiTitle');
+        const advChoukaiTurnText = $('advChoukaiTurnText');
+        const advChoukaiPlayBtn = $('advChoukaiPlayBtn');
+        const advChoukaiQuestionText = $('advChoukaiQuestionText');
+        const advChoukaiQuestionHint = $('advChoukaiQuestionHint');
+        const advChoukaiOptionsGrid = $('advChoukaiOptionsGrid');
+        const advChoukaiFeedbackBox = $('advChoukaiFeedbackBox');
+        const advChoukaiFeedbackTitle = $('advChoukaiFeedbackTitle');
+        const advChoukaiFeedbackBody = $('advChoukaiFeedbackBody');
+        const advChoukaiTranscriptWrap = $('advChoukaiTranscriptWrap');
+        const advChoukaiNextBtn = $('advChoukaiNextBtn');
+        const advChoukaiStatusLine = $('advChoukaiStatusLine');
+        const advChoukaiSummaryBox = $('advChoukaiSummaryBox');
+        const advChoukaiStarsRow = $('advChoukaiStarsRow');
+        const advChoukaiSummaryTitle = $('advChoukaiSummaryTitle');
+        const advChoukaiSumAcc = $('advChoukaiSumAcc');
+        const advChoukaiSumDone = $('advChoukaiSumDone');
+        const advChoukaiSumStreak = $('advChoukaiSumStreak');
+        const advChoukaiResultList = $('advChoukaiResultList');
+        const advChoukaiReplayBtn = $('advChoukaiReplayBtn');
+        const advChoukaiBackBtn = $('advChoukaiBackBtn');
         const jsonToolModal = $('jsonToolModal');
         const closeJsonToolBtn = $('closeJsonToolBtn');
         const jsonToolText = $('jsonToolText');
@@ -4005,7 +4498,9 @@
 
             if (tab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
             else if (tab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
-            else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan';
+            else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan & Shadowing';
+            else if (state.advSubMode === 'bunpou') dashboardTitle.textContent = 'Latihan Bunpou & Susun Kalimat';
+            else if (state.advSubMode === 'choukai') dashboardTitle.textContent = 'Mode Choukai (Menyimak)';
             else if (state.advSubMode === 'mensetsu') dashboardTitle.textContent = 'Simulasi Wawancara (Mensetsu)';
             else if (state.advSubMode === 'blitz') dashboardTitle.textContent = 'Dengar & Tangkap (5 Detik)';
             else if (state.advSubMode === 'timeattack') dashboardTitle.textContent = 'Duel Bos Waktu Nyata (60 Detik)';
@@ -4018,6 +4513,14 @@
             advModeForestBtn.setAttribute('aria-selected', String(state.advSubMode === 'forest'));
             advModeConvoBtn.classList.toggle('active', state.advSubMode === 'convo');
             advModeConvoBtn.setAttribute('aria-selected', String(state.advSubMode === 'convo'));
+            if (advModeBunpouBtn) {
+                advModeBunpouBtn.classList.toggle('active', state.advSubMode === 'bunpou');
+                advModeBunpouBtn.setAttribute('aria-selected', String(state.advSubMode === 'bunpou'));
+            }
+            if (advModeChoukaiBtn) {
+                advModeChoukaiBtn.classList.toggle('active', state.advSubMode === 'choukai');
+                advModeChoukaiBtn.setAttribute('aria-selected', String(state.advSubMode === 'choukai'));
+            }
             if (advModeMensetsuBtn) {
                 advModeMensetsuBtn.classList.toggle('active', state.advSubMode === 'mensetsu');
                 advModeMensetsuBtn.setAttribute('aria-selected', String(state.advSubMode === 'mensetsu'));
@@ -4041,7 +4544,7 @@
             const maxBab = state.user.maxBab;
             const tab = state.activityTab;
             const mode = tab === 'quiz' ? examMode.value : 'perBab';
-            const advProg = tab === 'adventure' ? getAdventureRoleProgress() : null;
+            const advProg = getAdventureRoleProgress();
 
             if (tab === 'adventure' && state.advSubMode === 'mensetsu') {
                 const frag = document.createDocumentFragment();
@@ -4066,6 +4569,57 @@
                 return;
             }
 
+            if (tab === 'adventure' && state.advSubMode === 'bunpou') {
+                const packs = getAvailableBunpouPacks(maxBab);
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < packs.length; i++) {
+                    const p = packs[i];
+                    const items = getBunpouQuestionsForPack(p, maxBab);
+                    const info = advProg && advProg.bunpou && advProg.bunpou[p.id];
+                    const srsStats = getSrsStatsForList(items.map((x) => getSrsKey('b', x.bab, x.id)));
+                    let subText = items.length + ' pola · Partikel & Susun';
+                    if (info && typeof info.bestAcc === 'number') {
+                        subText = items.length + ' pola · Terbaik ' + info.bestAcc + '% · ★' + (info.stars || 1);
+                    }
+                    if (srsStats.weak > 0) subText += ' · ' + srsStats.weak + ' perlu ulang';
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'exam-card';
+                    card.innerHTML =
+                        '<div class="exam-title">' + escapeHtml(p.title) + '</div>' +
+                        '<div class="exam-sub">' + escapeHtml(subText) + '</div>';
+                    card.addEventListener('click', () => startBunpouPractice(p.id));
+                    frag.appendChild(card);
+                }
+                examGrid.innerHTML = '';
+                examGrid.appendChild(frag);
+                return;
+            }
+
+            if (tab === 'adventure' && state.advSubMode === 'choukai') {
+                const packs = getAvailableChoukaiPacks(maxBab);
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < packs.length; i++) {
+                    const p = packs[i];
+                    const items = getChoukaiItemsForPack(p.id, maxBab);
+                    const info = advProg && advProg.choukai && advProg.choukai[p.id];
+                    const subText = info && typeof info.bestAcc === 'number'
+                        ? (items.length + ' situasi · Pemahaman ' + info.bestAcc + '% · ★' + (info.stars || 1))
+                        : (items.length + ' dialog situasi · 0.8× / 1.0×');
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'exam-card';
+                    card.innerHTML =
+                        '<div class="exam-title">' + escapeHtml(p.title) + '</div>' +
+                        '<div class="exam-sub">' + escapeHtml(subText) + '</div>';
+                    card.addEventListener('click', () => startChoukaiPractice(p.id));
+                    frag.appendChild(card);
+                }
+                examGrid.innerHTML = '';
+                examGrid.appendChild(frag);
+                return;
+            }
+
             const babGroups = getBabListForMode(mode, maxBab);
 
             if (babGroups.length === 0) {
@@ -4080,10 +4634,16 @@
                 card.type = 'button';
                 card.className = 'exam-card';
                 const totalWords = countVocabForBabList(group);
+                const babNum = group[0];
                 let subText = totalWords + ' kosakata';
 
-                if (tab === 'adventure' && advProg) {
-                    const babNum = group[0];
+                if (tab === 'flashcard') {
+                    const vList = VOCAB_BY_BAB.get(babNum) || [];
+                    const srsStats = getSrsStatsForList(vList.map((w) => getSrsKey('v', babNum, w.jp)));
+                    if (srsStats.weak > 0) subText = totalWords + ' kosakata · ' + srsStats.weak + ' perlu ulang';
+                } else if (tab === 'adventure' && advProg) {
+                    const vList = VOCAB_BY_BAB.get(babNum) || [];
+                    const vSrs = getSrsStatsForList(vList.map((w) => getSrsKey('v', babNum, w.jp)));
                     if (state.advSubMode === 'convo') {
                         const convoCount = (CONVO_BY_BAB.get(babNum) || []).length;
                         const sessionCount = convoCount > 0 ? Math.max(10, Math.min(10, convoCount)) : 0;
@@ -4109,6 +4669,7 @@
                         } else {
                             subText = '60 detik · Duel monster';
                         }
+                        if (vSrs.weak > 0) subText += ' · ' + vSrs.weak + ' prioritas SRS';
                     } else {
                         const babInfo = advProg.babs && advProg.babs[String(babNum)];
                         const masteredList = (advProg.mastered && advProg.mastered[String(babNum)]) || [];
@@ -4119,6 +4680,7 @@
                         } else {
                             subText = totalWords + ' kata · 5 Pos';
                         }
+                        if (vSrs.weak > 0) subText += ' · ' + vSrs.weak + ' perlu ulang';
                     }
                 }
 
@@ -4357,10 +4919,11 @@
             const original = (VOCAB_BY_BAB.get(bab) || []).slice();
             if (original.length === 0) return;
 
+            const srsDeck = sortItemsBySrs(original, (w) => getSrsKey('v', bab, w.jp));
             state.flashcard = {
                 bab: bab,
                 original: original,
-                deck: original.slice(),
+                deck: srsDeck,
                 index: 0,
                 isFlipped: false,
                 masteredIds: new Set()
@@ -4381,6 +4944,17 @@
             fcRange.textContent = 'Flashcard · Bab ' + fc.bab;
             fcProgress.textContent =
                 'Kartu ' + (fc.index + 1) + ' / ' + total + ' · Dikuasai ' + masteredCount;
+
+            if (fcSrsStatus) {
+                const rec = getSrsEntry(getSrsKey('v', fc.bab, item.jp));
+                if (!rec) {
+                    fcSrsStatus.textContent = 'SRS: Item Baru';
+                } else {
+                    const label = getSrsMasteryLabel(rec);
+                    const accInfo = typeof rec.lastVoiceAcc === 'number' ? (' · Suara ' + rec.lastVoiceAcc + '%') : '';
+                    fcSrsStatus.textContent = 'SRS: ' + label + ' (' + (rec.ok || 0) + ' benar / ' + (rec.fail || 0) + ' salah' + accInfo + ')';
+                }
+            }
 
             const pct = Math.round(((fc.index + 1) / total) * 100);
             fcProgressFill.style.width = pct + '%';
@@ -4534,6 +5108,11 @@
             if (!selected) {
                 exam.isAnswering = false;
                 return;
+            }
+
+            const currentQItem = exam.questions[exam.currentIndex];
+            if (currentQItem && currentQItem.jp) {
+                recordSrsResult(getSrsKey('v', currentQItem.bab, currentQItem.jp), !!selected.isCorrect, null);
             }
 
             if (selected.isCorrect) {
@@ -5225,7 +5804,7 @@
             return { match: bestScore >= VOICE_SIMILARITY_THRESHOLD, score: bestScore };
         }
 
-        function speakJapaneseText(text, onEnd) {
+        function speakJapaneseText(text, onEnd, rate) {
             if (!text || typeof window.speechSynthesis === 'undefined') {
                 if (typeof onEnd === 'function') onEnd();
                 return;
@@ -5235,7 +5814,7 @@
                 const cleanText = replaceTildeInJp(String(text));
                 const utt = new SpeechSynthesisUtterance(cleanText);
                 utt.lang = 'ja-JP';
-                utt.rate = 0.88;
+                utt.rate = typeof rate === 'number' && rate > 0 ? rate : 0.88;
                 if (typeof onEnd === 'function') {
                     let called = false;
                     const finish = () => {
@@ -5995,18 +6574,131 @@
             if (state.adventure) state.adventure.walkPath = [];
         }
 
+        // ===== SMART SPACED REPETITION (SRS) ENGINE =====
+        const SRS_INTERVAL_STEPS = [0, 1, 2, 4, 7, 14, 30];
+        const DAY_MS = 86400000;
+
+        function getSrsKey(kind, bab, identifier) {
+            return String(kind || 'v') + ':' + String(bab || 0) + ':' + String(identifier || '').trim();
+        }
+
+        function getSrsEntry(key) {
+            if (!state.user || !key) return null;
+            const prog = getAdventureRoleProgress();
+            return (prog.srs && prog.srs[key]) || null;
+        }
+
+        function getSrsMasteryLabel(rec) {
+            if (!rec) return 'Baru';
+            if ((rec.fail || 0) > (rec.ok || 0) || (typeof rec.lastVoiceAcc === 'number' && rec.lastVoiceAcc < 70) || (rec.streak || 0) === 0) {
+                return 'Lemah · Perlu Ulang';
+            }
+            if ((rec.streak || 0) >= 3 && (rec.lastVoiceAcc === null || rec.lastVoiceAcc >= 80)) {
+                return 'Kuat';
+            }
+            return 'Sedang Belajar';
+        }
+
+        function recordSrsResult(key, isCorrect, voicePct) {
+            if (!state.user || !key) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].srs) store[roleKey].srs = {};
+
+            const now = Date.now();
+            const prev = store[roleKey].srs[key] || {
+                ok: 0,
+                fail: 0,
+                streak: 0,
+                intervalIdx: 0,
+                lastVoiceAcc: null,
+                nextDue: 0,
+                lastSeen: 0
+            };
+
+            const nextVoice = typeof voicePct === 'number' && !isNaN(voicePct) ? Math.round(voicePct) : prev.lastVoiceAcc;
+            const lowVoice = typeof voicePct === 'number' && voicePct < 70;
+
+            if (!isCorrect || lowVoice) {
+                prev.fail = (prev.fail || 0) + (isCorrect ? 0 : 1);
+                prev.streak = 0;
+                prev.intervalIdx = 0;
+                prev.nextDue = now;
+            } else {
+                prev.ok = (prev.ok || 0) + 1;
+                prev.streak = (prev.streak || 0) + 1;
+                prev.intervalIdx = Math.min(SRS_INTERVAL_STEPS.length - 1, (prev.intervalIdx || 0) + 1);
+                const days = SRS_INTERVAL_STEPS[prev.intervalIdx] || 1;
+                prev.nextDue = now + days * DAY_MS;
+            }
+
+            prev.lastVoiceAcc = nextVoice;
+            prev.lastSeen = now;
+            store[roleKey].srs[key] = prev;
+            saveAdventureStore(store);
+        }
+
+        function computeSrsPriority(key, nowMs) {
+            const rec = getSrsEntry(key);
+            if (!rec) return 35; // Unseen items rank behind weak/due items, ahead of mastered
+            const now = nowMs || Date.now();
+            const failCount = rec.fail || 0;
+            const okCount = rec.ok || 0;
+            const streak = rec.streak || 0;
+            const dueScore = (rec.nextDue || 0) <= now ? 45 : -25;
+            const errScore = Math.max(0, failCount * 18 - okCount * 4);
+            const voicePenalty = typeof rec.lastVoiceAcc === 'number' && rec.lastVoiceAcc < 80
+                ? Math.round((85 - rec.lastVoiceAcc) * 0.7)
+                : 0;
+            const masteryPenalty = streak >= 3 ? -35 : 0;
+            return 50 + dueScore + errScore + voicePenalty + masteryPenalty;
+        }
+
+        function sortItemsBySrs(items, keyFn) {
+            if (!Array.isArray(items) || items.length === 0) return [];
+            const now = Date.now();
+            const decorated = items.map((item) => ({
+                item: item,
+                score: computeSrsPriority(keyFn(item), now),
+                tie: Math.random() * 8
+            }));
+            decorated.sort((a, b) => (b.score + b.tie) - (a.score + a.tie));
+            return decorated.map((d) => d.item);
+        }
+
+        function getSrsStatsForList(keys) {
+            const now = Date.now();
+            let weak = 0;
+            let due = 0;
+            let mastered = 0;
+            for (let i = 0; i < keys.length; i++) {
+                const rec = getSrsEntry(keys[i]);
+                if (!rec) continue;
+                if ((rec.nextDue || 0) <= now) due++;
+                if ((rec.fail || 0) > (rec.ok || 0) || (typeof rec.lastVoiceAcc === 'number' && rec.lastVoiceAcc < 70) || (rec.streak || 0) === 0) {
+                    weak++;
+                } else if ((rec.streak || 0) >= 3) {
+                    mastered++;
+                }
+            }
+            return { weak: weak, due: due, mastered: mastered };
+        }
+
         function showAdvSubPanel(panelName) {
             advExplorePanel.classList.toggle('hidden', panelName !== 'map');
             advChestPanel.classList.toggle('hidden', panelName !== 'chest');
             advBattlePanel.classList.toggle('hidden', panelName !== 'battle' && panelName !== 'boss-story');
             advSummaryPanel.classList.toggle('hidden', panelName !== 'summary');
             advConvoPanel.classList.toggle('hidden', panelName !== 'convo');
+            if (advBunpouPanel) advBunpouPanel.classList.toggle('hidden', panelName !== 'bunpou');
+            if (advChoukaiPanel) advChoukaiPanel.classList.toggle('hidden', panelName !== 'choukai');
             if (advMensetsuPanel) advMensetsuPanel.classList.toggle('hidden', panelName !== 'mensetsu');
             if (advBlitzPanel) advBlitzPanel.classList.toggle('hidden', panelName !== 'blitz');
             if (advTimeAttackPanel) advTimeAttackPanel.classList.toggle('hidden', panelName !== 'timeattack');
             const isForestPanel = panelName === 'map' || panelName === 'chest' || panelName === 'battle' || panelName === 'boss-story' || panelName === 'summary';
             advMetaStrip.classList.toggle('hidden', !isForestPanel);
-            advModeSwitchBtn.classList.toggle('hidden', panelName === 'mensetsu' || panelName === 'blitz' || panelName === 'timeattack');
+            advModeSwitchBtn.classList.toggle('hidden', panelName !== 'map' && panelName !== 'convo');
             advModeSwitchBtn.textContent = panelName === 'convo' ? 'Jelajah Hutan' : 'Percakapan';
         }
 
@@ -6260,9 +6952,7 @@
 
             const prog = getAdventureRoleProgress();
             const masteredSet = new Set((prog.mastered && prog.mastered[String(bab)]) || []);
-            const unmastered = shuffle(babWords.filter((w) => !masteredSet.has(w.jp)));
-            const mastered = shuffle(babWords.filter((w) => masteredSet.has(w.jp)));
-            const orderedPool = unmastered.concat(mastered);
+            const orderedPool = sortItemsBySrs(babWords, (w) => getSrsKey('v', bab, w.jp));
 
             const mapTpl = FOREST_MAPS[(bab - 1) % FOREST_MAPS.length];
             let cursor = 0;
@@ -6621,12 +7311,15 @@
             }
         }
 
-        function resolveBattleOutcome(isCorrect, okMsg) {
+        function resolveBattleOutcome(isCorrect, okMsg, voicePct) {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'battle') return;
 
             const qEntry = adv.queue.shift();
             const item = qEntry.item;
+            if (item && item.jp) {
+                recordSrsResult(getSrsKey('v', adv.bab, item.jp), !!isCorrect, typeof voicePct === 'number' ? voicePct : null);
+            }
 
             if (isCorrect) {
                 adv.correctCount++;
@@ -6710,11 +7403,12 @@
 
             stopAdventureMic();
             adv.isLocked = true;
+            const voicePct = verdict && typeof verdict.score === 'number' ? Math.round(verdict.score * 100) : null;
 
             if (verdict.match) {
-                resolveBattleOutcome(true, 'Tepat!');
+                resolveBattleOutcome(true, 'Tepat!', voicePct);
             } else {
-                resolveBattleOutcome(false, '');
+                resolveBattleOutcome(false, '', voicePct);
             }
         }
 
@@ -7069,9 +7763,10 @@
             const hasPassage = !!(babStory && Array.isArray(babStory.paragraf) && babStory.paragraf.length > 0);
             const qaTargetCount = hasPassage ? (CONVO_SESSION_SIZE - 1) : CONVO_SESSION_SIZE;
 
-            let selectedConvos = shuffle(babConvos.slice()).slice(0, qaTargetCount);
+            const orderedConvos = sortItemsBySrs(babConvos, (c) => getSrsKey('c', bab, c.jawab_jp || c.tanya_jp));
+            let selectedConvos = orderedConvos.slice(0, qaTargetCount);
             while (selectedConvos.length < qaTargetCount) {
-                const extraPool = shuffle(babConvos.slice());
+                const extraPool = orderedConvos.slice();
                 for (let k = 0; k < extraPool.length && selectedConvos.length < qaTargetCount; k++) {
                     selectedConvos.push(extraPool[k]);
                 }
@@ -7126,6 +7821,8 @@
                     bestStreak: 0,
                     voiceScores: [],
                     records: [],
+                    mode: state.convoMode || 'qa',
+                    shadowPauseMs: state.shadowPauseMs || 600,
                     hintUsed: false,
                     currentQ: null,
                     isFinished: false
@@ -7208,6 +7905,295 @@
             return Math.round(sum / cs.voiceScores.length);
         }
 
+        function tokenizeJpForDiff(str) {
+            const cleaned = String(str || '')
+                .replace(/[。、！？!?.,・「」()（）「」『』[\]]+/g, ' ')
+                .trim();
+            if (!cleaned) return [];
+            const rawSegs = cleaned.split(/\s+/).filter(Boolean);
+            const tokens = [];
+            for (let i = 0; i < rawSegs.length; i++) {
+                let seg = rawSegs[i];
+                // Split kanji/katakana stems from particles and polite suffixes cleanly
+                seg = seg
+                    .replace(/([一-龯々ヶァ-ヶー])(から|まで|より|は|が|を|に|で|へ|と|も|の|か|ね|よ)(?=.)/g, '$1 $2 ')
+                    .replace(/([一-龯々ヶァ-ヶー])(から|まで|より|は|が|を|に|で|へ|と|も|の|か|ね|よ)$/g, '$1 $2')
+                    .replace(/(.)(ました|ません|でした|です|ます)$/g, '$1 $2')
+                    .trim();
+                const parts = seg.split(/\s+/).filter(Boolean);
+                for (let p = 0; p < parts.length; p++) {
+                    const disp = parts[p];
+                    const kana = normalizeJpText(convertKanjiTextToKana(digitsToJapaneseKana(disp)));
+                    tokens.push({
+                        display: disp,
+                        kana: kana,
+                        rom: kanaToRomaji(kana)
+                    });
+                }
+            }
+            return tokens;
+        }
+
+        function isDiffTokenEqual(targetKana, spokenSeg) {
+            if (!targetKana || !spokenSeg) return false;
+            if (targetKana === spokenSeg) return true;
+            if (targetKana === 'は' && spokenSeg === 'わ') return true;
+            if (targetKana === 'へ' && spokenSeg === 'え') return true;
+            if (targetKana === 'を' && spokenSeg === 'お') return true;
+            const tRom = kanaToRomaji(targetKana);
+            const sRom = kanaToRomaji(spokenSeg);
+            if (tRom && sRom && tRom === sRom) return true;
+            if (targetKana.length >= 2 && spokenSeg.length >= 2 && levenshteinSimilarity(targetKana, spokenSeg) >= 0.78) {
+                return true;
+            }
+            return false;
+        }
+
+        function sliceUnspacedSpokenSegments(spokenFullKana, spans) {
+            const segs = [];
+            let cursor = 0;
+            for (let i = 0; i < spans.length; i++) {
+                const sp = spans[i];
+                if (sp.start > cursor) {
+                    segs.push({ display: spokenFullKana.slice(cursor, sp.start), status: 'diff' });
+                }
+                segs.push({ display: spokenFullKana.slice(sp.start, sp.end), status: 'ok' });
+                cursor = sp.end;
+            }
+            if (cursor < spokenFullKana.length) {
+                segs.push({ display: spokenFullKana.slice(cursor), status: 'diff' });
+            }
+            return segs;
+        }
+
+        function analyzePronunciationDiff(targetKanji, targetKana, spokenRaw) {
+            const targetSrc = targetKanji || targetKana || '';
+            let targetTokens = tokenizeJpForDiff(targetSrc);
+            if (targetTokens.length <= 1 && targetKana && targetKana !== targetSrc) {
+                const altTokens = tokenizeJpForDiff(targetKana);
+                if (altTokens.length > targetTokens.length) targetTokens = altTokens;
+            }
+            const spokenClean = String(spokenRaw || '').trim();
+            const spokenFullKana = normalizeJpText(convertKanjiTextToKana(digitsToJapaneseKana(spokenClean)));
+            const rawSpokenTokens = tokenizeJpForDiff(spokenClean);
+
+            if (targetTokens.length === 0) {
+                return { target: [], spoken: [], matched: 0, total: 0, missing: [], extra: [] };
+            }
+            if (!spokenFullKana) {
+                const missedAll = targetTokens.map((t) => ({ display: t.display, status: 'miss' }));
+                return {
+                    target: missedAll,
+                    spoken: [{ display: '(tidak terdengar)', status: 'miss' }],
+                    matched: 0,
+                    total: targetTokens.length,
+                    missing: targetTokens.map((t) => t.display),
+                    extra: []
+                };
+            }
+
+            // Pass 1: Match content tokens (>=2 kana chars) sequentially in spokenFullKana
+            const targetMatchSpan = new Array(targetTokens.length).fill(null);
+            let searchFrom = 0;
+            for (let i = 0; i < targetTokens.length; i++) {
+                const tk = targetTokens[i].kana;
+                if (!tk || tk.length < 2) continue;
+                const foundIdx = spokenFullKana.indexOf(tk, searchFrom);
+                if (foundIdx !== -1) {
+                    targetMatchSpan[i] = { start: foundIdx, end: foundIdx + tk.length };
+                    searchFrom = foundIdx + tk.length;
+                }
+            }
+
+            // Pass 2: Match 1-char particles ONLY inside the bounded gap between matched neighbors
+            for (let i = 0; i < targetTokens.length; i++) {
+                if (targetMatchSpan[i]) continue;
+                const tk = targetTokens[i].kana;
+                if (!tk) continue;
+                let leftBound = 0;
+                for (let l = i - 1; l >= 0; l--) {
+                    if (targetMatchSpan[l]) {
+                        leftBound = targetMatchSpan[l].end;
+                        break;
+                    }
+                }
+                let rightBound = spokenFullKana.length;
+                for (let r = i + 1; r < targetTokens.length; r++) {
+                    if (targetMatchSpan[r]) {
+                        rightBound = targetMatchSpan[r].start;
+                        break;
+                    }
+                }
+                if (leftBound < rightBound) {
+                    const gapStr = spokenFullKana.slice(leftBound, rightBound);
+                    const altChars = tk === 'は' ? ['は', 'わ'] : (tk === 'へ' ? ['へ', 'え'] : (tk === 'を' ? ['を', 'お'] : [tk]));
+                    for (let c = 0; c < altChars.length; c++) {
+                        const pIdx = gapStr.indexOf(altChars[c]);
+                        if (pIdx !== -1) {
+                            targetMatchSpan[i] = { start: leftBound + pIdx, end: leftBound + pIdx + altChars[c].length };
+                            break;
+                        }
+                    }
+                }
+            }
+
+            const matchedSpans = [];
+            const targetOut = [];
+            const missing = [];
+            let matchedCount = 0;
+
+            for (let i = 0; i < targetTokens.length; i++) {
+                if (targetMatchSpan[i]) {
+                    matchedCount++;
+                    matchedSpans.push(targetMatchSpan[i]);
+                    targetOut.push({ display: targetTokens[i].display, status: 'ok' });
+                } else {
+                    missing.push(targetTokens[i].display);
+                    targetOut.push({ display: targetTokens[i].display, status: 'miss' });
+                }
+            }
+
+            // Build side-by-side spoken tokens (keep natural tokenization if multiple tokens, else slice by matched spans)
+            let spokenOut = [];
+            const extra = [];
+            if (rawSpokenTokens.length >= 2) {
+                let tIdx = 0;
+                for (let s = 0; s < rawSpokenTokens.length; s++) {
+                    const st = rawSpokenTokens[s];
+                    let foundMatch = false;
+                    for (let look = tIdx; look < targetTokens.length; look++) {
+                        if (isDiffTokenEqual(targetTokens[look].kana, st.kana)) {
+                            foundMatch = true;
+                            tIdx = look + 1;
+                            break;
+                        }
+                    }
+                    if (foundMatch) {
+                        spokenOut.push({ display: st.display, status: 'ok' });
+                    } else {
+                        extra.push(st.display);
+                        spokenOut.push({ display: st.display, status: 'diff' });
+                    }
+                }
+            } else {
+                matchedSpans.sort((a, b) => a.start - b.start);
+                spokenOut = sliceUnspacedSpokenSegments(spokenFullKana, matchedSpans);
+                for (let k = 0; k < spokenOut.length; k++) {
+                    if (spokenOut[k].status === 'diff') extra.push(spokenOut[k].display);
+                }
+            }
+
+            return {
+                target: targetOut,
+                spoken: spokenOut,
+                matched: matchedCount,
+                total: targetTokens.length,
+                missing: missing,
+                extra: extra
+            };
+        }
+
+        function renderPronunciationDiffHtml(diff) {
+            if (!diff || !diff.target || diff.target.length === 0) return '';
+            const renderChips = (list, statusTagMap) => list.map((tok) => {
+                const tag = statusTagMap[tok.status] || '';
+                const label = tag ? (' title="' + escapeHtml(tag) + '"') : '';
+                return '<span class="adv-diff-tok ' + tok.status + '"' + label + '>' + escapeHtml(tok.display) + '</span>';
+            }).join('');
+
+            const parts = ['Kecocokan: ' + diff.matched + '/' + diff.total + ' bagian'];
+            if (diff.missing.length > 0) parts.push('Terlewat: ' + diff.missing.join(', '));
+            if (diff.extra.length > 0) parts.push('Berbeda: ' + diff.extra.join(', '));
+
+            return '<div class="adv-diff-summary">' + escapeHtml(parts.join(' · ')) + '</div>' +
+                '<div class="adv-diff-grid">' +
+                '<div class="adv-diff-col"><div class="adv-diff-col-label">Target Kalimat</div>' +
+                '<div class="adv-diff-tokens">' + renderChips(diff.target, { ok: 'Cocok', miss: 'Terlewat', diff: 'Berbeda' }) + '</div></div>' +
+                '<div class="adv-diff-col"><div class="adv-diff-col-label">Transkrip Suara</div>' +
+                '<div class="adv-diff-tokens">' + renderChips(diff.spoken, { ok: 'Cocok', miss: 'Tidak terdengar', diff: 'Berbeda / tambahan' }) + '</div></div>' +
+                '</div>';
+        }
+
+        function syncConvoShadowToolbar() {
+            const cs = state.adventure && state.adventure.convo;
+            const mode = (cs && cs.mode) || state.convoMode || 'qa';
+            const pauseMs = (cs && cs.shadowPauseMs) || state.shadowPauseMs || 600;
+            if (advConvoModeQaBtn) {
+                advConvoModeQaBtn.classList.toggle('active', mode === 'qa');
+                advConvoModeQaBtn.setAttribute('aria-selected', String(mode === 'qa'));
+            }
+            if (advConvoModeShadowBtn) {
+                advConvoModeShadowBtn.classList.toggle('active', mode === 'shadow');
+                advConvoModeShadowBtn.setAttribute('aria-selected', String(mode === 'shadow'));
+            }
+            if (advConvoShadowPause) {
+                advConvoShadowPause.classList.toggle('hidden', mode !== 'shadow');
+                advConvoShadowPause.value = String(pauseMs);
+            }
+            if (advConvoShadowRunBtn) {
+                advConvoShadowRunBtn.classList.toggle('hidden', mode !== 'shadow');
+            }
+        }
+
+        function runConvoShadowingTurn() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'convo' || !adv.convo || !adv.convo.currentQ || adv.convo.isFinished || adv.isWaitingContinue) return;
+            const cs = adv.convo;
+            const cq = cs.currentQ;
+            const targetText = cq.isConvoPassage && cq.passageState
+                ? ((cq.passageState.story.paragraf[cq.passageState.paraIndex] && (cq.passageState.story.paragraf[cq.passageState.paraIndex].kanji || cq.passageState.story.paragraf[cq.passageState.paraIndex].hira)) || '')
+                : (cq.convo ? (cq.convo.jawab_kanji || cq.convo.jawab_jp) : '');
+            if (!targetText) return;
+
+            stopAdventureMic();
+            stopJapaneseSpeech();
+            if (advModeDelayTimerId) {
+                clearTimeout(advModeDelayTimerId);
+                advModeDelayTimerId = null;
+            }
+            const myToken = ++advConvoSeqToken;
+            const pauseMs = cs.shadowPauseMs || state.shadowPauseMs || 600;
+            setMicUIState('idle');
+            advConvoStatusLine.classList.remove('error');
+            advConvoStatusLine.textContent = 'Shadowing: dengarkan model, jeda ' + (pauseMs / 1000).toFixed(1) + ' dtk lalu tirukan';
+
+            let triggered = false;
+            let safetyTimer = null;
+            const afterModelDone = () => {
+                if (triggered) return;
+                triggered = true;
+                if (safetyTimer) {
+                    clearTimeout(safetyTimer);
+                    safetyTimer = null;
+                }
+                if (myToken !== advConvoSeqToken) return;
+                const cur = state.adventure;
+                if (!cur || cur.phase !== 'convo' || !cur.convo || cur.convo.isFinished || cur.isWaitingContinue) return;
+
+                advModeDelayTimerId = setTimeout(() => {
+                    advModeDelayTimerId = null;
+                    if (myToken !== advConvoSeqToken) return;
+                    const activeCur = state.adventure;
+                    if (!activeCur || activeCur.phase !== 'convo' || !activeCur.convo || activeCur.convo.isFinished || activeCur.isWaitingContinue) return;
+                    if (activeCur.convo.currentQ && activeCur.convo.currentQ.inputType === 'voice') {
+                        if (IS_SAFARI) {
+                            setMicUIState('idle');
+                            advConvoStatusLine.classList.remove('error');
+                            advConvoStatusLine.textContent = 'Audio selesai — ketuk Mikrofon untuk menirukan.';
+                        } else {
+                            advConvoStatusLine.classList.remove('error');
+                            advConvoStatusLine.textContent = 'Giliranmu! Ucapkan beriringan...';
+                            startAdventureMic(true);
+                        }
+                    }
+                }, pauseMs);
+            };
+
+            const estMs = Math.min(8000, Math.max(1800, targetText.length * 140));
+            safetyTimer = setTimeout(afterModelDone, estMs);
+            speakJapaneseText(targetText, afterModelDone, 0.92);
+        }
+
         function renderConvoQuestion() {
             const adv = state.adventure;
             if (!adv || adv.phase !== 'convo' || !adv.convo) return;
@@ -7242,10 +8228,15 @@
 
             advConvoSummaryBox.classList.add('hidden');
             advConvoCorrectionBox.classList.add('hidden');
+            if (advConvoDiffWrap) {
+                advConvoDiffWrap.classList.add('hidden');
+                advConvoDiffWrap.innerHTML = '';
+            }
             advConvoFooter.classList.remove('hidden');
             advConvoOptionsGrid.classList.add('hidden');
             advConvoOptionsGrid.innerHTML = '';
             if (advConvoPassageNextBtn) advConvoPassageNextBtn.classList.add('hidden');
+            syncConvoShadowToolbar();
 
             if (isPassage) {
                 const story = entry.story;
@@ -7275,7 +8266,11 @@
                     advConvoTypingStage.classList.add('hidden');
                     advConvoVoiceStage.classList.remove('hidden');
                     setAdvVoiceStatus('', false);
-                    startAdventureMic(true);
+                    if (convoState.mode === 'shadow') {
+                        runConvoShadowingTurn();
+                    } else {
+                        startAdventureMic(true);
+                    }
                 } else {
                     stopAdventureMic();
                     advConvoVoiceStage.classList.add('hidden');
@@ -7316,7 +8311,9 @@
                 advConvoTypingStage.classList.add('hidden');
                 advConvoVoiceStage.classList.remove('hidden');
                 setAdvVoiceStatus('', false);
-                if (advSoundEnabled) {
+                if (convoState.mode === 'shadow') {
+                    runConvoShadowingTurn();
+                } else if (advSoundEnabled) {
                     setMicUIState('idle');
                     speakJapaneseText(c.tanya_kanji || c.tanya_jp, () => {
                         if (getActiveVoiceTarget()) startAdventureMic(true);
@@ -7334,7 +8331,11 @@
                     setTimeout(() => advConvoTypeInput.focus(), 40);
                 }
                 if (advSoundEnabled) {
-                    speakJapaneseText(c.tanya_kanji || c.tanya_jp);
+                    speakJapaneseText(
+                        convoState.mode === 'shadow'
+                            ? (c.jawab_kanji || c.jawab_jp)
+                            : (c.tanya_kanji || c.tanya_jp)
+                    );
                 }
             }
         }
@@ -7345,6 +8346,7 @@
             const cs = adv.convo;
             const cq = cs.currentQ;
             const hasVoicePct = typeof voicePct === 'number' && !isNaN(voicePct);
+            const myToken = ++advConvoSeqToken;
 
             if (hasVoicePct) {
                 cs.voiceScores.push(voicePct);
@@ -7352,6 +8354,7 @@
             if (cq.isConvoPassage && cq.story) {
                 const totalParas = cq.story.paragraf.length;
                 const totalSents = countPassageSentences(cq.story);
+                recordSrsResult(getSrsKey('c', adv.bab, 'story:' + cq.story.judul), !!isCorrect, hasVoicePct ? voicePct : null);
                 cs.records.push({
                     jp: cq.story.judul + ' (' + totalParas + ' paragraf · ' + totalSents + ' kalimat)',
                     arti: 'Baca & ucapkan paragraf panjang',
@@ -7361,6 +8364,7 @@
                 });
             } else {
                 const c = cq.convo;
+                recordSrsResult(getSrsKey('c', adv.bab, c.jawab_jp || c.tanya_jp), !!isCorrect, hasVoicePct ? voicePct : null);
                 cs.records.push({
                     jp: c.jawab_kanji || c.jawab_jp,
                     arti: c.jawab_arti,
@@ -7371,6 +8375,20 @@
             }
             if (advConvoLiveAccText) {
                 advConvoLiveAccText.textContent = getConvoLiveVoiceAverage(cs) + '%';
+            }
+
+            let showedDiff = false;
+            if (advConvoDiffWrap) {
+                if (spokenText && String(spokenText).trim()) {
+                    const targetItem = cq.item || {};
+                    const diff = analyzePronunciationDiff(targetItem.kanji, targetItem.jp, spokenText);
+                    advConvoDiffWrap.innerHTML = renderPronunciationDiffHtml(diff);
+                    advConvoDiffWrap.classList.remove('hidden');
+                    showedDiff = true;
+                } else {
+                    advConvoDiffWrap.classList.add('hidden');
+                    advConvoDiffWrap.innerHTML = '';
+                }
             }
 
             if (isCorrect) {
@@ -7384,11 +8402,12 @@
                 advConvoStatusLine.classList.remove('error');
                 advConvoStatusLine.textContent = okMsg || (hasVoicePct ? 'Akurasi suara: ' + voicePct + '%' : 'Tepat!');
 
-                setTimeout(() => {
-                    if (!state.adventure || state.adventure.phase !== 'convo') return;
+                advModeDelayTimerId = setTimeout(() => {
+                    advModeDelayTimerId = null;
+                    if (myToken !== advConvoSeqToken || !state.adventure || state.adventure.phase !== 'convo') return;
                     cs.index++;
                     renderConvoQuestion();
-                }, 620);
+                }, showedDiff ? 1300 : 620);
             } else {
                 cs.streak = 0;
                 playTone([220, 175], 0.1);
@@ -7454,7 +8473,9 @@
                 renderConvoPassageCards();
                 if (cs.currentQ.inputType === 'voice') {
                     setMicUIState('idle');
-                    if (!IS_SAFARI) {
+                    if (cs.mode === 'shadow') {
+                        runConvoShadowingTurn();
+                    } else if (!IS_SAFARI) {
                         setTimeout(() => {
                             if (getActiveVoiceTarget()) startAdventureMic(true);
                         }, 320);
@@ -7477,12 +8498,12 @@
             if (passed) {
                 resolveConvoAnswer(true, msg, avgPct, spokenText || '');
             } else {
-                // Record final passage voice accuracy even when below 60% and finish cleanly
                 cs.streak = 0;
                 advConvoStreakText.textContent = '0×';
                 if (avgPct !== null) cs.voiceScores.push(avgPct);
                 const totalParas = ps.story.paragraf.length;
                 const totalSents = countPassageSentences(ps.story);
+                recordSrsResult(getSrsKey('c', adv.bab, 'story:' + ps.story.judul), false, avgPct);
                 cs.records.push({
                     jp: ps.story.judul + ' (' + totalParas + ' paragraf · ' + totalSents + ' kalimat)',
                     arti: 'Baca & ucapkan paragraf panjang',
@@ -7493,11 +8514,13 @@
                 if (advConvoLiveAccText) advConvoLiveAccText.textContent = getConvoLiveVoiceAverage(cs) + '%';
                 advConvoStatusLine.classList.add('error');
                 advConvoStatusLine.textContent = msg;
-                setTimeout(() => {
-                    if (!state.adventure || state.adventure.phase !== 'convo') return;
+                const myToken = ++advConvoSeqToken;
+                advModeDelayTimerId = setTimeout(() => {
+                    advModeDelayTimerId = null;
+                    if (myToken !== advConvoSeqToken || !state.adventure || state.adventure.phase !== 'convo') return;
                     cs.index++;
                     renderConvoQuestion();
-                }, 620);
+                }, 900);
             }
         }
 
@@ -7515,7 +8538,13 @@
             if (adv.convo.currentQ && adv.convo.currentQ.isConvoPassage && adv.convo.currentQ.passageState) {
                 const ps = adv.convo.currentQ.passageState;
                 const pNum = ps.paraIndex + 1;
+                const activePara = ps.story && ps.story.paragraf ? ps.story.paragraf[ps.paraIndex] : null;
                 ps.lastPct = voicePct;
+                if (advConvoDiffWrap && activePara && spokenText) {
+                    const pDiff = analyzePronunciationDiff(activePara.kanji, activePara.hira, spokenText);
+                    advConvoDiffWrap.innerHTML = renderPronunciationDiffHtml(pDiff);
+                    advConvoDiffWrap.classList.remove('hidden');
+                }
                 if (verdict && verdict.match) {
                     ps.paraScores[ps.paraIndex] = voicePct;
                     advConvoStatusLine.classList.remove('error');
@@ -7620,6 +8649,8 @@
         let advModeDelayTimerId = null;
 
         function stopAllModeTimers() {
+            advConvoSeqToken++;
+            advChoukaiSeqToken++;
             if (advModeTimerId) {
                 clearInterval(advModeTimerId);
                 advModeTimerId = null;
@@ -8099,6 +9130,16 @@
             advMensetsuReviewQ.textContent = 'Pertanyaan: ' + qObj.q_kanji + ' (' + qObj.q_arti + ')';
             advMensetsuReviewSampleJp.textContent = 'Contoh: ' + qObj.sample_kanji;
             advMensetsuReviewSampleArti.textContent = qObj.sample_arti;
+            if (advMensetsuDiffWrap) {
+                if (spokenText && String(spokenText).trim()) {
+                    const diff = analyzePronunciationDiff(qObj.sample_kanji, qObj.sample_jp, spokenText);
+                    advMensetsuDiffWrap.innerHTML = renderPronunciationDiffHtml(diff);
+                    advMensetsuDiffWrap.classList.remove('hidden');
+                } else {
+                    advMensetsuDiffWrap.classList.add('hidden');
+                    advMensetsuDiffWrap.innerHTML = '';
+                }
+            }
         }
 
         function handleMensetsuVoiceResult(verdict, spokenText) {
@@ -8256,14 +9297,16 @@
             const babWords = (VOCAB_BY_BAB.get(bab) || []).map((v) => ({
                 kanji: v.kanji || v.jp,
                 jp: v.jp,
-                arti: v.arti
+                arti: v.arti,
+                srsKey: getSrsKey('v', bab, v.jp)
             }));
             const babConvos = (CONVO_BY_BAB.get(bab) || []).slice(0, 4).map((c) => ({
                 kanji: c.jawab_kanji || c.jawab_jp,
                 jp: c.jawab_jp,
-                arti: c.jawab_arti
+                arti: c.jawab_arti,
+                srsKey: getSrsKey('c', bab, c.jawab_jp)
             }));
-            const pool = shuffle(babWords.concat(babConvos));
+            const pool = sortItemsBySrs(babWords.concat(babConvos), (x) => x.srsKey);
             if (pool.length === 0) return;
 
             const selected = [];
@@ -8452,6 +9495,9 @@
                 ? Math.min(BLITZ_TIME_PER_Q, Math.max(0.2, (Date.now() - bz.turnStartedAt) / 1000))
                 : BLITZ_TIME_PER_Q;
 
+            if (item && item.srsKey) {
+                recordSrsResult(item.srsKey, !!isCorrect, null);
+            }
             if (isCorrect) {
                 bz.correct++;
                 bz.streak++;
@@ -8616,8 +9662,9 @@
             const babWords = (VOCAB_BY_BAB.get(bab) || []).slice();
             if (babWords.length === 0) return;
 
+            const orderedWords = sortItemsBySrs(babWords, (w) => getSrsKey('v', bab, w.jp));
             const ta = {
-                babWords: shuffle(babWords.slice()),
+                babWords: orderedWords,
                 wordIdx: 0,
                 defeatedCount: 0,
                 combo: 0,
@@ -8748,6 +9795,9 @@
                 else if (i === index) btns[i].classList.add('wrong');
             }
 
+            if (q.item && q.item.jp) {
+                recordSrsResult(getSrsKey('v', adv.bab, q.item.jp), !!chosen.isCorrect, null);
+            }
             if (chosen.isCorrect) {
                 ta.correct++;
                 ta.combo++;
@@ -8837,6 +9887,1217 @@
             }
 
             advTaSummaryBox.classList.remove('hidden');
+            playTone([523, 659, 784], 0.085);
+        }
+
+        // ===== 4. LATIHAN BUNPOU & SUSUN KALIMAT INTERAKTIF (BAB 1-50) =====
+        const BUNPOU_PACKS = [
+            { id: 'bab1_10', title: 'Paket 1 · Dasar & Partikel Inti (Bab 1–10)', minBab: 1, maxBab: 10 },
+            { id: 'bab11_25', title: 'Paket 2 · Kata Kerja, Izin & Bentuk Biasa (Bab 11–25)', minBab: 11, maxBab: 25 },
+            { id: 'bab26_38', title: 'Paket 3 · Potensial, Syarat & Maksud (Bab 26–38)', minBab: 26, maxBab: 38 },
+            { id: 'bab39_50', title: 'Paket 4 · Pasif, Kausatif & Keigo (Bab 39–50)', minBab: 39, maxBab: 50 },
+            { id: 'all', title: 'Paket 5 · Campuran SRS Semua Bab Terbuka', minBab: 1, maxBab: 50 }
+        ];
+
+        const BUNPOU_BANK = [
+            // --- BAB 1-10 ---
+            {
+                id: 'b1_p1', bab: 1, topic: 'Bab 1 · Subjek (は)', type: 'particle',
+                before: 'わたし', after: ' がくせい です。', answer: 'は', options: ['は', 'が', 'を', 'に'],
+                fullJp: 'わたしは がくせい です。', fullHira: 'わたしは がくせい です',
+                meaning: 'Saya adalah pelajar.',
+                explain: 'Partikel は (dibaca wa) menandai topik/subjek kalimat ("わたし"). Partikel を dipakai untuk objek kata kerja, sedangkan に untuk tempat/tujuan.'
+            },
+            {
+                id: 'b3_p1', bab: 3, topic: 'Bab 3 · Kepemilikan (の)', type: 'particle',
+                before: 'これ は にほん', after: ' くるま です。', answer: 'の', options: ['の', 'は', 'を', 'で'],
+                fullJp: 'これは にほんの くるま です。', fullHira: 'これは にほんの くるま です',
+                meaning: 'Ini adalah mobil buatan Jepang.',
+                explain: 'Partikel の menghubungkan dua kata benda untuk menjelaskan kepemilikan, asal, atau keterangan ("にほん の くるま").'
+            },
+            {
+                id: 'b5_p1', bab: 5, topic: 'Bab 5 · Arah Tujuan (へ)', type: 'particle',
+                before: 'あした とうきょう', after: ' いきます。', answer: 'へ', options: ['へ', 'を', 'で', 'が'],
+                fullJp: 'あした とうきょうへ いきます。', fullHira: 'あした とうきょうへ いきます',
+                meaning: 'Besok saya pergi ke Tokyo.',
+                explain: 'Partikel へ (dibaca e) menandai arah atau tujuan gerakan bersama kata kerja pergi/datang/pulang (いきます・きます・かえります). Partikel で menandai lokasi aksi atau alat, bukan tujuan.'
+            },
+            {
+                id: 'b5_p2', bab: 5, topic: 'Bab 5 · Transportasi (で)', type: 'particle',
+                before: 'でんしゃ', after: ' かいしゃへ いきます。', answer: 'で', options: ['で', 'に', 'を', 'は'],
+                fullJp: 'でんしゃで かいしゃへ いきます。', fullHira: 'でんしゃで かいしゃへ いきます',
+                meaning: 'Saya pergi ke kantor naik kereta.',
+                explain: 'Partikel で menandai alat atau sarana transportasi ("でんしゃ で"). Partikel に dipakai untuk waktu atau tujuan spesifik.'
+            },
+            {
+                id: 'b6_p1', bab: 6, topic: 'Bab 6 · Objek Langsung (を)', type: 'particle',
+                before: 'まいあさ パン', after: ' たべます。', answer: 'を', options: ['を', 'は', 'に', 'で'],
+                fullJp: 'まいあさ パンを たべます。', fullHira: 'まいあさ パンを たべます',
+                meaning: 'Setiap pagi saya makan roti.',
+                explain: 'Partikel を (dibaca o) menandai objek langsung dari kata kerja transitif seperti たべます (makan), のみます (minum), dan よみます (membaca).'
+            },
+            {
+                id: 'b6_p2', bab: 6, topic: 'Bab 6 · Tempat Aksi (で)', type: 'particle',
+                before: 'としょかん', after: ' ほんを よみます。', answer: 'で', options: ['で', 'に', 'へ', 'を'],
+                fullJp: 'としょかんで ほんを よみます。', fullHira: 'としょかんで ほんを よみます',
+                meaning: 'Saya membaca buku di perpustakaan.',
+                explain: 'Partikel で menandai tempat berlangsungnya suatu aktivitas aktif (membaca, belajar, makan). Partikel に dipakai untuk keberadaan (います/あります) atau tujuan.'
+            },
+            {
+                id: 'b4_p1', bab: 4, topic: 'Bab 4 · Waktu Spesifik (に)', type: 'particle',
+                before: 'まいにち ろくじ', after: ' おきます。', answer: 'に', options: ['に', 'で', 'を', 'へ'],
+                fullJp: 'まいにち ろくじに おきます。', fullHira: 'まいにち ろくじに おきます',
+                meaning: 'Setiap hari saya bangun jam 6.',
+                explain: 'Partikel に diletakkan setelah angka waktu spesifik (jam, tanggal, hari) untuk menyatakan kapan aksi terjadi. Kata keterangan waktu umum seperti まいにち atau あした tidak memakai に.'
+            },
+            {
+                id: 'b10_p1', bab: 10, topic: 'Bab 10 · Keberadaan (が)', type: 'particle',
+                before: 'きょうしつに せんせい', after: ' います。', answer: 'が', options: ['が', 'を', 'で', 'へ'],
+                fullJp: 'きょうしつに せんせいが います。', fullHira: 'きょうしつに せんせいが います',
+                meaning: 'Di ruang kelas ada guru.',
+                explain: 'Dalam pola keberadaan "[Tempat] に [Benda/Orang] が います/あります", subjek yang berada di lokasi selalu ditandai partikel が.'
+            },
+            {
+                id: 'b5_a1', bab: 5, topic: 'Bab 5 · Susun Kalimat Pergi', type: 'arrange',
+                chunks: ['わたしは', 'ともだちと', 'バスで', 'えきへ', 'いきます'],
+                fullJp: 'わたしはともだちとバスでえきへいきます',
+                fullHira: 'わたしは ともだちと バスで えきへ いきます',
+                meaning: 'Saya pergi ke stasiun naik bus bersama teman.',
+                explain: 'Urutan kalimat Jepang yang natural: Topik (わたしは) → Keterangan penyerta (ともだちと) → Alat (バスで) → Tujuan (えきへ) → Kata kerja di akhir (いきます).'
+            },
+            {
+                id: 'b6_a1', bab: 6, topic: 'Bab 6 · Susun Kalimat Aktivitas', type: 'arrange',
+                chunks: ['きのう', 'しょくどうで', 'ひるごはんを', 'たべました'],
+                fullJp: 'きのうしょくどうでひるごはんをたべました',
+                fullHira: 'きのう しょくどうで ひるごはんを たべました',
+                meaning: 'Kemarin saya makan siang di kantin.',
+                explain: 'Waktu (きのう) diletakkan di awal, diikuti tempat aktivitas (しょくどうで), objek (ひるごはんを), dan kata kerja lampau (たべました).'
+            },
+            {
+                id: 'b7_a1', bab: 7, topic: 'Bab 7 · Susun Alat & Pemberian', type: 'arrange',
+                chunks: ['わたしは', 'はしで', 'ごはんを', 'たべます'],
+                fullJp: 'わたしははしでごはんをたべます',
+                fullHira: 'わたしは はしで ごはんを たべます',
+                meaning: 'Saya makan nasi memakai sumpit.',
+                explain: 'Partikel で menandai alat (はしで = dengan sumpit) dan を menandai objek (ごはんを).'
+            },
+            {
+                id: 'b10_a1', bab: 10, topic: 'Bab 10 · Susun Posisi Benda', type: 'arrange',
+                chunks: ['つくえの', 'うえに', 'じしょが', 'あります'],
+                fullJp: 'つくえのうえにじしょがあります',
+                fullHira: 'つくえの うえに じしょが あります',
+                meaning: 'Di atas meja ada kamus.',
+                explain: 'Lokasi posisi (つくえの うえに) mendahului subjek benda mati (じしょが) dan ditutup dengan あります.'
+            },
+
+            // --- BAB 11-25 ---
+            {
+                id: 'b13_p1', bab: 13, topic: 'Bab 13 · Keinginan (が)', type: 'particle',
+                before: 'わたしは あたらしい くるま', after: ' ほしいです。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'わたしは あたらしい くるまが ほしいです。', fullHira: 'わたしは あたらしい くるまが ほしいです',
+                meaning: 'Saya menginginkan mobil baru.',
+                explain: 'Kata sifat ほしい (ingin memiliki benda) menandai benda yang diinginkan dengan partikel が, bukan を.'
+            },
+            {
+                id: 'b14_p1', bab: 14, topic: 'Bab 14 · Naik Kendaraan (に)', type: 'particle',
+                before: 'えきで でんしゃ', after: ' のります。', answer: 'に', options: ['に', 'を', 'で', 'へ'],
+                fullJp: 'えきで でんしゃに のります。', fullHira: 'えきで でんしゃに のります',
+                meaning: 'Saya naik kereta di stasiun.',
+                explain: 'Kata kerja のります (naik kendaraan) memakai partikel に untuk kendaraannya ("でんしゃ に のります"). Sebaliknya, turun kendaraan (おります) memakai を.'
+            },
+            {
+                id: 'b16_p1', bab: 16, topic: 'Bab 16 · Turun Kendaraan (を)', type: 'particle',
+                before: 'つぎの えきで バス', after: ' おります。', answer: 'を', options: ['を', 'に', 'で', 'が'],
+                fullJp: 'つぎの えきで バスを おります。', fullHira: 'つぎの えきで バスを おります',
+                meaning: 'Saya turun dari bus di halte/stasiun berikutnya.',
+                explain: 'Kata kerja おります (turun) selalu memakai partikel を ("バス を おります"), berbeda dengan のります yang memakai に.'
+            },
+            {
+                id: 'b19_p1', bab: 19, topic: 'Bab 19 · Pengalaman (が)', type: 'particle',
+                before: 'わたしは にほんへ いった こと', after: ' あります。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'わたしは にほんへ いった ことが あります。', fullHira: 'わたしは にほんへ いった ことが あります',
+                meaning: 'Saya pernah pergi ke Jepang.',
+                explain: 'Pola pengalaman memakai kata kerja bentuk た + ことが あります. Partikel が wajib berada di antara こと dan あります.'
+            },
+            {
+                id: 'b22_p1', bab: 22, topic: 'Bab 22 · Anak Kalimat Modifikasi', type: 'particle',
+                before: 'これは きのう かった ほん', after: ' です。', answer: 'は', options: ['が', 'を', 'に', 'は'],
+                fullJp: 'これは きのう かった ほんです。', fullHira: 'これは きのう かった ほんです',
+                meaning: 'Ini adalah buku yang saya beli kemarin.',
+                explain: 'Wait—kalimat "きのう かった ほん" memodifikasi kata benda ほん langsung; jika subjek utama adalah これ ("これは"), maka sebelum です tidak memakai partikel extra—tetapi coba contoh modifikasi subjek dengan が: "わたし が きのう かった ほんです". Mari fokus ke partikel di dalam klausa modifikasi!'
+            },
+            {
+                id: 'b15_a1', bab: 15, topic: 'Bab 15 · Meminta Izin (~てもいいですか)', type: 'arrange',
+                chunks: ['ここで', 'しゃしんを', 'とっても', 'いいですか'],
+                fullJp: 'ここでしゃしんをとってもいいですか',
+                fullHira: 'ここで しゃしんを とっても いいですか',
+                meaning: 'Bolehkah saya memotret di sini?',
+                explain: 'Pola izin memakai [Tempat で] + [Objek を] + [Kata kerja bentuk て + もいいですか].'
+            },
+            {
+                id: 'b17_a1', bab: 17, topic: 'Bab 17 · Kewajiban (~なければなりません)', type: 'arrange',
+                chunks: ['まいにち', 'くすりを', 'のまなければ', 'なりません'],
+                fullJp: 'まいにちくすりをのまなければなりません',
+                fullHira: 'まいにち くすりを のまなければ なりません',
+                meaning: 'Setiap hari saya harus minum obat.',
+                explain: 'Bentuk ない (のまない) diubah menjadi のまなければなりません untuk menyatakan keharusan ("harus minum").'
+            },
+            {
+                id: 'b18_a1', bab: 18, topic: 'Bab 18 · Kemampuan (~ことができます)', type: 'arrange',
+                chunks: ['わたしは', 'かんじを', 'よむことが', 'できます'],
+                fullJp: 'わたしはかんじをよむことができます',
+                fullHira: 'わたしは かんじを よむことが できます',
+                meaning: 'Saya bisa membaca kanji.',
+                explain: 'Kata kerja bentuk kamus (よむ) digabung dengan ことができます di akhir kalimat untuk menyatakan kemampuan.'
+            },
+            {
+                id: 'b21_a1', bab: 21, topic: 'Bab 21 · Pendapat (~と思います)', type: 'arrange',
+                chunks: ['あしたは', 'あめが', 'ふると', 'おもいます'],
+                fullJp: 'あしたはあめがふるとおもいます',
+                fullHira: 'あしたは あめが ふると おもいます',
+                meaning: 'Menurut saya besok akan turun hujan.',
+                explain: 'Pernyataan bentuk biasa (ふります → ふる) disambung partikel kutipan と lalu diikuti おもいます.'
+            },
+            {
+                id: 'b25_a1', bab: 25, topic: 'Bab 25 · Pengandaian (~たら)', type: 'arrange',
+                chunks: ['にほんへ', 'いったら', 'さくらを', 'みたいです'],
+                fullJp: 'にほんへいったらさくらをみたいです',
+                fullHira: 'にほんへ いったら さくらを みたいです',
+                meaning: 'Kalau pergi ke Jepang, saya ingin melihat bunga sakura.',
+                explain: 'Klausa syarat (いったら = jika/setelah pergi) berada di bagian depan sebelum klausa utama (さくらを みたいです).'
+            },
+
+            // --- BAB 26-38 ---
+            {
+                id: 'b27_p1', bab: 27, topic: 'Bab 27 · Objek Potensial (が)', type: 'particle',
+                before: 'にほんご', after: ' すこし はなせます。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'にほんごが すこし はなせます。', fullHira: 'にほんごが すこし はなせます',
+                meaning: 'Saya bisa berbicara bahasa Jepang sedikit.',
+                explain: 'Pada kata kerja bentuk potensial/bisa (はなせます・よめます・かけます), objek kemampuan umumnya ditandai partikel が.'
+            },
+            {
+                id: 'b29_p1', bab: 29, topic: 'Bab 29 · Keadaan Benda (が)', type: 'particle',
+                before: 'まど', after: ' あいています。', answer: 'が', options: ['が', 'を', 'で', 'へ'],
+                fullJp: 'まどが あいています。', fullHira: 'まどが あいています',
+                meaning: 'Jendela dalam keadaan terbuka.',
+                explain: 'Untuk menyatakan kondisi hasil dari kata kerja intransitif (あいています・しまっています・ついています), subjek benda memakai partikel が.'
+            },
+            {
+                id: 'b30_p1', bab: 30, topic: 'Bab 30 · Persiapan di Lokasi (に)', type: 'particle',
+                before: 'つくえの うえ', after: ' メモが おいてあります。', answer: 'に', options: ['に', 'で', 'を', 'へ'],
+                fullJp: 'つくえの うえに メモが おいてあります。', fullHira: 'つくえの うえに メモが おいてあります',
+                meaning: 'Di atas meja sudah diletakkan catatan.',
+                explain: 'Pola ～てあります menyatakan benda yang sengaja ditempatkan seseorang di suatu lokasi, sehingga posisinya memakai partikel に.'
+            },
+            {
+                id: 'b35_p1', bab: 35, topic: 'Bab 35 · Kondisi Tempat (で)', type: 'particle',
+                before: 'じむしょ', after: ' そうだんすれば わかります。', answer: 'で', options: ['で', 'に', 'を', 'へ'],
+                fullJp: 'じむしょで そうだんすれば わかります。', fullHira: 'じむしょで そうだんすれば わかります',
+                meaning: 'Kalau berkonsultasi di kantor, Anda akan mengerti.',
+                explain: 'Partikel で menandai tempat terjadinya aktivitas berkonsultasi (そうだんすれば).'
+            },
+            {
+                id: 'b36_p1', bab: 36, topic: 'Bab 36 · Tujuan Aksi (に)', type: 'particle',
+                before: 'かいしゃへ はたらき', after: ' いきます。', answer: 'に', options: ['に', 'で', 'を', 'が'],
+                fullJp: 'かいしゃへ はたらきに いきます。', fullHira: 'かいしゃへ はたらきに いきます',
+                meaning: 'Saya pergi ke perusahaan untuk bekerja.',
+                explain: 'Partikel に setelah bentuk ます (tanpa ます) berarti "untuk melakukan [kata kerja]".'
+            },
+            {
+                id: 'b28_a1', bab: 28, topic: 'Bab 28 · Sambil Melakukan (~ながら)', type: 'arrange',
+                chunks: ['おんがくを', 'ききながら', 'べんきょう', 'します'],
+                fullJp: 'おんがくをききながらべんきょうします',
+                fullHira: 'おんがくを ききながら べんきょうします',
+                meaning: 'Saya belajar sambil mendengarkan musik.',
+                explain: 'Aksi sampingan ditaruh di depan dengan akhiran ながら (ききながら), sedangkan aksi utama berada di akhir kalimat (べんきょうします).'
+            },
+            {
+                id: 'b31_a1', bab: 31, topic: 'Bab 31 · Rencana (~つもりです)', type: 'arrange',
+                chunks: ['らいねん', 'にほんへ', 'いく', 'つもりです'],
+                fullJp: 'らいねんにほんへいくつもりです',
+                fullHira: 'らいねん にほんへ いく つもりです',
+                meaning: 'Tahun depan saya berencana pergi ke Jepang.',
+                explain: 'Kata kerja bentuk kamus (いく) langsung disambung dengan つもりです untuk menyatakan rencana atau niat.'
+            },
+            {
+                id: 'b32_a1', bab: 32, topic: 'Bab 32 · Saran (~たほうがいいです)', type: 'arrange',
+                chunks: ['はやく', 'びょういんへ', 'いったほうが', 'いいです'],
+                fullJp: 'はやくびょういんへいったほうがいいです',
+                fullHira: 'はやく びょういんへ いったほうが いいです',
+                meaning: 'Sebaiknya Anda segera pergi ke rumah sakit.',
+                explain: 'Memberi saran memakai kata kerja bentuk た (いった) + ほうがいいです.'
+            },
+            {
+                id: 'b34_a1', bab: 34, topic: 'Bab 34 · Sesuai Instruksi (~とおりに)', type: 'arrange',
+                chunks: ['せんせいの', 'とおりに', 'かいて', 'ください'],
+                fullJp: 'せんせいのとおりにかいてください',
+                fullHira: 'せんせいの とおりに かいて ください',
+                meaning: 'Tolong tulis sesuai contoh guru.',
+                explain: 'Kata benda + の + とおりに berarti "sesuai dengan ...", diikuti kata kerja instruksi (かいてください).'
+            },
+            {
+                id: 'b36_a1', bab: 36, topic: 'Bab 36 · Membiasakan (~ようにしています)', type: 'arrange',
+                chunks: ['まいにち', 'はやく', 'ねるように', 'しています'],
+                fullJp: 'まいにちはやくねるようにしています',
+                fullHira: 'まいにち はやく ねるように しています',
+                meaning: 'Setiap hari saya membiasakan diri tidur cepat.',
+                explain: 'Kata kerja bentuk kamus (ねる) + ようにしています menyatakan usaha atau kebiasaan rutin.'
+            },
+
+            // --- BAB 39-50 ---
+            {
+                id: 'b39_p1', bab: 39, topic: 'Bab 39 · Penyebab (で)', type: 'particle',
+                before: 'かぜ', after: ' かいしゃを やすみました。', answer: 'で', options: ['で', 'を', 'へ', 'が'],
+                fullJp: 'かぜで かいしゃを やすみました。', fullHira: 'かぜで かいしゃを やすみました',
+                meaning: 'Karena masuk angin/flu, saya absen bekerja.',
+                explain: 'Partikel で setelah kata benda dapat menyatakan penyebab/alasan suatu kejadian (かぜ で = karena flu).'
+            },
+            {
+                id: 'b40_p1', bab: 40, topic: 'Bab 40 · Mencoba (を)', type: 'particle',
+                before: 'あたらしい くつ', after: ' はいて みます。', answer: 'を', options: ['を', 'が', 'に', 'で'],
+                fullJp: 'あたらしい くつを はいて みます。', fullHira: 'あたらしい くつを はいて みます',
+                meaning: 'Saya mencoba memakai sepatu baru.',
+                explain: 'Kata kerja transitif はきます (memakai sepatu) dalam pola ～てみます tetap membutuhkan partikel objek を.'
+            },
+            {
+                id: 'b42_p1', bab: 42, topic: 'Bab 42 · Tujuan / Kegunaan (に)', type: 'particle',
+                before: 'この はさみは かみを きるの', after: ' つかいます。', answer: 'に', options: ['に', 'で', 'を', 'は'],
+                fullJp: 'この はさみは かみを きるのに つかいます。', fullHira: 'この はさみは かみを きるのに つかいます',
+                meaning: 'Gunting ini digunakan untuk memotong kertas.',
+                explain: 'Pola kegunaan memakai [Kata kerja kamus + のに つかいます]. Partikel に berfungsi menyatakan tujuan pemakaian alat.'
+            },
+            {
+                id: 'b47_p1', bab: 47, topic: 'Bab 47 · Subjek Kutipan Kabar (が)', type: 'particle',
+                before: 'ニュースによると、あした ゆき', after: ' ふるそうです。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'ニュースによると、あした ゆきが ふるそうです。', fullHira: 'ニュースによると、あした ゆきが ふるそうです',
+                meaning: 'Menurut berita, katanya besok akan turun salju.',
+                explain: 'Fenomena alam (あめ・ゆき) dengan kata kerja ふります selalu menjadi subjek dengan partikel が.'
+            },
+            {
+                id: 'b49_p1', bab: 49, topic: 'Bab 49 · Keigo Hormat (に)', type: 'particle',
+                before: 'ぶちょうは もう おうち', after: ' おかえりに なりました。', answer: 'に', options: ['に', 'を', 'が', 'で'],
+                fullJp: 'ぶちょうは もう おうちに おかえりに なりました。', fullHira: 'ぶちょうは もう おうちに おかえりに なりました',
+                meaning: 'Kepala bagian sudah pulang ke rumah (hormat).',
+                explain: 'Pada pola sonkeigo "お + [bentuk ます] + に なります", partikel に di antara kata kerja dan なります wajib ada (dan tempat tujuan pulang memakai に/へ).'
+            },
+            {
+                id: 'b41_a1', bab: 41, topic: 'Bab 41 · Diberi / Ditolong (~ていただきました)', type: 'arrange',
+                chunks: ['せんせいに', 'にほんごを', 'おしえて', 'いただきました'],
+                fullJp: 'せんせいににほんごをおしえていただきました',
+                fullHira: 'せんせいに にほんごを おしえて いただきました',
+                meaning: 'Saya diajari bahasa Jepang oleh guru (sopan).',
+                explain: 'Pemberi pertolongan bertingkat tinggi ditandai に (せんせいに), objek memakai を, lalu ditutup pola sopan ～ていただきました.'
+            },
+            {
+                id: 'b44_a1', bab: 44, topic: 'Bab 44 · Terlalu (~すぎます)', type: 'arrange',
+                chunks: ['きのう', 'おさけを', 'のみ', 'すぎました'],
+                fullJp: 'きのうおさけをのみすぎました',
+                fullHira: 'きのう おさけを のみ すぎました',
+                meaning: 'Kemarin saya minum alkohol terlalu banyak.',
+                explain: 'Bentuk ます tanpa ます (のみ) disambung dengan すぎました berarti "terlalu banyak minum".'
+            },
+            {
+                id: 'b45_a1', bab: 45, topic: 'Bab 45 · Jika Terjadi (~ばあいは)', type: 'arrange',
+                chunks: ['じかんに', 'おくれた', 'ばあいは', 'れんらくしてください'],
+                fullJp: 'じかんにおくれたばあいはれんらくしてください',
+                fullHira: 'じかんに おくれた ばあいは れんらくしてください',
+                meaning: 'Apabila terlambat dari waktunya, tolong hubungi saya.',
+                explain: 'Bentuk た (おくれた) + ばあいは menyatakan kondisi antisipasi ("jika terjadi ...") sebelum instruksi di akhir.'
+            },
+            {
+                id: 'b48_a1', bab: 48, topic: 'Bab 48 · Kausatif Izin (~させてください)', type: 'arrange',
+                chunks: ['きょうは', 'はやく', 'かえらせて', 'ください'],
+                fullJp: 'きょうははやくかえらせてください',
+                fullHira: 'きょうは はやく かえらせて ください',
+                meaning: 'Hari ini izinkan saya pulang lebih cepat.',
+                explain: 'Bentuk kausatif て (かえらせて) + ください digunakan secara sopan untuk meminta izin melakukan sesuatu.'
+            },
+            {
+                id: 'b50_a1', bab: 50, topic: 'Bab 50 · Keigo Merendah (けんじょうご)', type: 'arrange',
+                chunks: ['わたしが', 'しゃちょうに', 'おつたえ', 'します'],
+                fullJp: 'わたしがしゃちょうにおつたえします',
+                fullHira: 'わたしが しゃちょうに おつたえ します',
+                meaning: 'Saya yang akan menyampaikannya kepada direktur.',
+                explain: 'Kenjougo (merendahkan diri) memakai pola "お + [bentuk ます] + します" untuk tindakan kita kepada atasan.'
+            }
+        ];
+
+        // Patch item b22_p1 cleanly so the blank tests a genuine in-clause particle
+        (function normalizeBunpouBank() {
+            for (let i = 0; i < BUNPOU_BANK.length; i++) {
+                if (BUNPOU_BANK[i].id === 'b22_p1') {
+                    BUNPOU_BANK[i] = {
+                        id: 'b22_p1', bab: 22, topic: 'Bab 22 · Subjek Anak Kalimat (が)', type: 'particle',
+                        before: 'これは わたし', after: ' きのう かった ほんです。', answer: 'が', options: ['が', 'を', 'に', 'へ'],
+                        fullJp: 'これは わたしが きのう かった ほんです。', fullHira: 'これは わたしが きのう かった ほんです',
+                        meaning: 'Ini adalah buku yang saya beli kemarin.',
+                        explain: 'Di dalam anak kalimat yang menerangkan kata benda (わたしが きのう かった ほん), subjek anak kalimat memakai partikel が (bukan は).'
+                    };
+                    break;
+                }
+            }
+        })();
+
+        function getAvailableBunpouPacks(maxBab) {
+            return BUNPOU_PACKS.filter((p) => p.minBab <= maxBab);
+        }
+
+        function getBunpouQuestionsForPack(pack, maxBab) {
+            const p = typeof pack === 'string'
+                ? (BUNPOU_PACKS.find((x) => x.id === pack) || BUNPOU_PACKS[0])
+                : pack;
+            const upper = Math.min(maxBab || 50, p.maxBab || 50);
+            const lower = p.id === 'all' ? 1 : (p.minBab || 1);
+            return BUNPOU_BANK.filter((item) => item.bab >= lower && item.bab <= upper);
+        }
+
+        function saveBunpouScoreInStore(packId, stars, acc) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].bunpou) store[roleKey].bunpou = {};
+            const prev = store[roleKey].bunpou[packId] || { stars: 0, bestAcc: 0 };
+            store[roleKey].bunpou[packId] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestAcc: Math.max(prev.bestAcc || 0, acc)
+            };
+            saveAdventureStore(store);
+        }
+
+        function startBunpouPractice(packId) {
+            if (!state.user) return;
+            stopAllModeTimers();
+            stopAdventureWalk();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const pack = BUNPOU_PACKS.find((p) => p.id === packId) || BUNPOU_PACKS[0];
+            const format = advBunpouFormatSelect ? advBunpouFormatSelect.value : 'mixed';
+            let pool = getBunpouQuestionsForPack(pack, state.user.maxBab);
+            if (format === 'particle' || format === 'arrange') {
+                const filtered = pool.filter((q) => q.type === format);
+                if (filtered.length > 0) pool = filtered;
+            }
+            if (pool.length === 0) return;
+
+            const ordered = sortItemsBySrs(pool, (q) => getSrsKey('b', q.bab, q.id)).slice(0, 10);
+            state.adventure = {
+                bab: ordered[0].bab || 1,
+                isDrill: false,
+                isLocked: false,
+                isWaitingContinue: false,
+                phase: 'bunpou',
+                bunpou: {
+                    packId: pack.id,
+                    packTitle: pack.title,
+                    format: format,
+                    queue: ordered,
+                    index: 0,
+                    total: ordered.length,
+                    correct: 0,
+                    streak: 0,
+                    bestStreak: 0,
+                    records: [],
+                    currentQ: null,
+                    arrangePool: [],
+                    placedIndices: [],
+                    isFinished: false
+                }
+            };
+
+            advTitle.textContent = pack.title;
+            showView('adventure');
+            showAdvSubPanel('bunpou');
+            renderBunpouQuestion();
+        }
+
+        function renderBunpouArrangeUI() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou) return;
+            const bp = adv.bunpou;
+            const pool = bp.arrangePool || [];
+            const placed = bp.placedIndices || [];
+
+            if (advBunpouTray) {
+                if (placed.length === 0) {
+                    advBunpouTray.classList.add('empty');
+                    advBunpouTray.textContent = 'Ketuk potongan kata di bawah sesuai urutan kalimat';
+                } else {
+                    advBunpouTray.classList.remove('empty');
+                    advBunpouTray.innerHTML = '';
+                    for (let i = 0; i < placed.length; i++) {
+                        const poolIdx = placed[i];
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'adv-chunk-btn in-tray';
+                        btn.textContent = pool[poolIdx];
+                        btn.disabled = !!adv.isWaitingContinue || !!adv.isLocked;
+                        btn.addEventListener('click', () => {
+                            if (adv.isWaitingContinue || adv.isLocked) return;
+                            bp.placedIndices.splice(i, 1);
+                            renderBunpouArrangeUI();
+                        });
+                        advBunpouTray.appendChild(btn);
+                    }
+                }
+            }
+
+            if (advBunpouBank) {
+                advBunpouBank.innerHTML = '';
+                for (let i = 0; i < pool.length; i++) {
+                    const isUsed = placed.indexOf(i) !== -1;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'adv-chunk-btn';
+                    btn.textContent = pool[i];
+                    btn.disabled = isUsed || !!adv.isWaitingContinue || !!adv.isLocked;
+                    btn.style.opacity = isUsed ? '0.35' : '1';
+                    btn.addEventListener('click', () => {
+                        if (adv.isWaitingContinue || adv.isLocked) return;
+                        if (bp.placedIndices.indexOf(i) === -1) {
+                            bp.placedIndices.push(i);
+                            renderBunpouArrangeUI();
+                        }
+                    });
+                    advBunpouBank.appendChild(btn);
+                }
+            }
+
+            if (advBunpouCheckBtn) {
+                advBunpouCheckBtn.disabled = placed.length !== pool.length || !!adv.isWaitingContinue || !!adv.isLocked;
+            }
+            if (advBunpouResetBtn) {
+                advBunpouResetBtn.disabled = placed.length === 0 || !!adv.isWaitingContinue || !!adv.isLocked;
+            }
+        }
+
+        function renderBunpouQuestion() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou) return;
+            const bp = adv.bunpou;
+
+            if (bp.index >= bp.queue.length) {
+                finishBunpouPractice();
+                return;
+            }
+
+            const q = bp.queue[bp.index];
+            bp.currentQ = q;
+            bp.isFinished = false;
+            adv.isLocked = false;
+            adv.isWaitingContinue = false;
+
+            const pct = Math.round((bp.index / Math.max(1, bp.total)) * 100);
+            advBunpouProgressText.textContent = (bp.index + 1) + ' / ' + bp.total;
+            advBunpouScoreText.textContent = String(bp.correct);
+            advBunpouStreakText.textContent = bp.streak + '×';
+            advBunpouProgressFill.style.width = pct + '%';
+
+            advBunpouStage.classList.remove('hidden');
+            advBunpouExplainBox.classList.add('hidden');
+            advBunpouExplainBox.classList.remove('ok', 'err');
+            advBunpouSummaryBox.classList.add('hidden');
+            advBunpouStatusLine.textContent = '';
+            advBunpouStatusLine.classList.remove('error');
+
+            advBunpouTopic.textContent = q.topic;
+            advBunpouMeaning.textContent = '"' + q.meaning + '"';
+
+            if (q.type === 'particle') {
+                advBunpouTypeLabel.textContent = 'Isi Partikel';
+                advBunpouSentence.innerHTML =
+                    escapeHtml(q.before) +
+                    '<span class="adv-bunpou-slot" id="advBunpouSlot">＿</span>' +
+                    escapeHtml(q.after);
+                advBunpouArrangeWrap.classList.add('hidden');
+                advBunpouOptionsGrid.classList.remove('hidden');
+
+                const opts = shuffle(q.options.slice());
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < opts.length; i++) {
+                    const part = opts[i];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + escapeHtml(part) + '</span>';
+                    btn.dataset.particle = part;
+                    btn.addEventListener('click', () => handleBunpouParticleChoice(btn, part));
+                    frag.appendChild(btn);
+                }
+                advBunpouOptionsGrid.innerHTML = '';
+                advBunpouOptionsGrid.appendChild(frag);
+            } else {
+                advBunpouTypeLabel.textContent = 'Susun Kalimat';
+                advBunpouSentence.textContent = 'Susun potongan kata menjadi kalimat Jepang';
+                advBunpouOptionsGrid.classList.add('hidden');
+                advBunpouOptionsGrid.innerHTML = '';
+                advBunpouArrangeWrap.classList.remove('hidden');
+
+                let shuffled = shuffle(q.chunks.slice());
+                if (shuffled.length > 1 && shuffled.join('') === q.chunks.join('')) {
+                    shuffled = shuffled.slice(1).concat(shuffled[0]);
+                }
+                bp.arrangePool = shuffled;
+                bp.placedIndices = [];
+                renderBunpouArrangeUI();
+            }
+        }
+
+        function showBunpouFeedback(q, isCorrect) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou) return;
+            const bp = adv.bunpou;
+
+            recordSrsResult(getSrsKey('b', q.bab, q.id), isCorrect, null);
+            bp.records.push({
+                jp: q.fullJp,
+                arti: q.meaning,
+                isCorrect: !!isCorrect
+            });
+
+            if (isCorrect) {
+                bp.correct++;
+                bp.streak++;
+                if (bp.streak > bp.bestStreak) bp.bestStreak = bp.streak;
+                playTone([523, 659], 0.08);
+                advBunpouExplainBox.classList.remove('err');
+                advBunpouExplainBox.classList.add('ok');
+                advBunpouExplainTitle.textContent = 'Tepat! · ' + q.fullJp;
+            } else {
+                bp.streak = 0;
+                playTone([220, 175], 0.1);
+                advBunpouExplainBox.classList.remove('ok');
+                advBunpouExplainBox.classList.add('err');
+                advBunpouExplainTitle.textContent = 'Kurang Tepat · Jawaban: ' + q.fullJp;
+            }
+
+            advBunpouScoreText.textContent = String(bp.correct);
+            advBunpouStreakText.textContent = bp.streak + '×';
+            advBunpouExplainBody.textContent = q.explain;
+            advBunpouExplainBox.classList.remove('hidden');
+            adv.isWaitingContinue = true;
+
+            if (advSoundEnabled) speakJapaneseText(q.fullJp);
+        }
+
+        function handleBunpouParticleChoice(clickedBtn, chosenParticle) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou || adv.isLocked || adv.isWaitingContinue) return;
+            const q = adv.bunpou.currentQ;
+            if (!q || q.type !== 'particle') return;
+
+            adv.isLocked = true;
+            const isCorrect = chosenParticle === q.answer;
+            const slotEl = $('advBunpouSlot');
+            if (slotEl) slotEl.textContent = q.answer;
+
+            const btns = advBunpouOptionsGrid.querySelectorAll('.option-btn');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].disabled = true;
+                const val = btns[i].dataset.particle;
+                if (val === q.answer) btns[i].classList.add('correct');
+                else if (btns[i] === clickedBtn && !isCorrect) btns[i].classList.add('wrong');
+            }
+
+            showBunpouFeedback(q, isCorrect);
+        }
+
+        function checkBunpouArrangement() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou || adv.isLocked || adv.isWaitingContinue) return;
+            const bp = adv.bunpou;
+            const q = bp.currentQ;
+            if (!q || q.type !== 'arrange') return;
+            if (bp.placedIndices.length !== bp.arrangePool.length) return;
+
+            adv.isLocked = true;
+            const built = bp.placedIndices.map((idx) => bp.arrangePool[idx]).join('');
+            const target = q.chunks.join('');
+            const isCorrect = built === target;
+            renderBunpouArrangeUI();
+            showBunpouFeedback(q, isCorrect);
+        }
+
+        function advanceBunpouNext() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou || !adv.isWaitingContinue) return;
+            adv.isWaitingContinue = false;
+            adv.bunpou.index++;
+            renderBunpouQuestion();
+        }
+
+        function finishBunpouPractice() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'bunpou' || !adv.bunpou) return;
+            stopJapaneseSpeech();
+            const bp = adv.bunpou;
+            bp.isFinished = true;
+
+            const acc = bp.total > 0 ? Math.round((bp.correct / bp.total) * 100) : 0;
+            const stars = acc >= 85 ? 3 : (acc >= 60 ? 2 : 1);
+            saveBunpouScoreInStore(bp.packId, stars, acc);
+
+            advBunpouProgressText.textContent = bp.total + ' / ' + bp.total;
+            advBunpouProgressFill.style.width = '100%';
+            advBunpouStage.classList.add('hidden');
+            advBunpouOptionsGrid.classList.add('hidden');
+            advBunpouArrangeWrap.classList.add('hidden');
+            advBunpouExplainBox.classList.add('hidden');
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advBunpouStarsRow.innerHTML = starsHtml;
+            advBunpouSummaryTitle.textContent = bp.packTitle + ' Selesai';
+            advBunpouSumAcc.textContent = acc + '%';
+            advBunpouSumDone.textContent = bp.correct + ' / ' + bp.total;
+            advBunpouSumStreak.textContent = bp.bestStreak + '×';
+
+            if (advBunpouResultList && bp.records.length > 0) {
+                let html = '';
+                for (let i = 0; i < bp.records.length; i++) {
+                    const r = bp.records[i];
+                    html += '<div class="adv-convo-result-row">' +
+                        '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.jp) + '</div>' +
+                        '<div class="adv-convo-result-arti">' + escapeHtml(r.arti) + '</div></div>' +
+                        '<span class="adv-convo-result-pct' + (r.isCorrect ? '' : ' low') + '">' + (r.isCorrect ? 'Tepat' : 'Salah') + '</span>' +
+                        '</div>';
+                }
+                advBunpouResultList.innerHTML = html;
+                advBunpouResultList.classList.remove('hidden');
+            } else if (advBunpouResultList) {
+                advBunpouResultList.classList.add('hidden');
+            }
+
+            advBunpouSummaryBox.classList.remove('hidden');
+            playTone([523, 659, 784], 0.085);
+        }
+
+        // ===== 5. MODE CHOUKAI (MENYIMAK SITUASI & PERTANYAAN) =====
+        const CHOUKAI_PACKS = [
+            { id: 'kantor', title: 'Paket 1 · Di Kantor & Pabrik', minBab: 1 },
+            { id: 'toko', title: 'Paket 2 · Di Toko, Stasiun & Asrama', minBab: 1 },
+            { id: 'wawancara', title: 'Paket 3 · Wawancara & Instruksi Kerja', minBab: 1 },
+            { id: 'all', title: 'Paket 4 · Semua Situasi Choukai', minBab: 1 }
+        ];
+
+        const CHOUKAI_SCENARIOS = [
+            {
+                id: 'ck_kantor_1', pack: 'kantor', bab: 4, category: 'Di Kantor',
+                title: 'Jadwal Rapat Tim',
+                question: 'Pukul berapa rapat akan dimulai?',
+                hint: 'Simak jam yang disepakati kedua pembicara.',
+                lines: [
+                    { speaker: 'Staf A', jp: 'すみません。今日の会議は何時からですか。', arti: 'Permisi. Rapat hari ini mulai jam berapa?' },
+                    { speaker: 'Manajer', jp: '午後一時半からでしたが、二時に変わりました。', arti: 'Awalnya jam 1:30 siang, tetapi diubah menjadi jam 2.' },
+                    { speaker: 'Staf A', jp: '分かりました。二時に会議室へ行きます。', arti: 'Baik. Saya akan ke ruang rapat pukul 2.' }
+                ],
+                options: ['Pukul 1:00 siang', 'Pukul 1:30 siang', 'Pukul 2:00 siang', 'Pukul 2:30 siang'],
+                answerIdx: 2,
+                explain: 'Manajer menyampaikan rapat diubah dari pukul 1:30 menjadi pukul 2:00 siang (二時に変わりました).'
+            },
+            {
+                id: 'ck_kantor_2', pack: 'kantor', bab: 7, category: 'Di Pabrik',
+                title: 'Pinjam Peralatan Kerja',
+                question: 'Apa yang dipinjam oleh pembicara?',
+                hint: 'Perhatikan nama alat dan warna/jumlahnya.',
+                lines: [
+                    { speaker: 'Pekerja', jp: 'すみません、はさみを貸してください。', arti: 'Permisi, tolong pinjamkan gunting.' },
+                    { speaker: 'Senior', jp: 'いいですよ。青い箱の中にありますよ。', arti: 'Boleh. Ada di dalam kotak biru ya.' },
+                    { speaker: 'Pekerja', jp: 'ありがとうございます。あとで返します。', arti: 'Terima kasih. Nanti saya kembalikan.' }
+                ],
+                options: ['Kotak biru', 'Gunting', 'Stapler', 'Sarung tangan'],
+                answerIdx: 1,
+                explain: 'Pekerja meminta meminjam gunting (はさみを貸してください), yang berada di dalam kotak biru.'
+            },
+            {
+                id: 'ck_kantor_3', pack: 'kantor', bab: 14, category: 'Di Kantor',
+                title: 'Menyerahkan Laporan',
+                question: 'Kapan laporan harus dikumpulkan?',
+                hint: 'Dengarkan batas hari pengumpulan laporan.',
+                lines: [
+                    { speaker: 'Manajer', jp: 'このレポートは金曜日までに出してください。', arti: 'Tolong serahkan laporan ini paling lambat hari Jumat.' },
+                    { speaker: 'Staf', jp: 'すみません、木曜日は出張ですが、水曜日でもいいですか。', arti: 'Maaf, hari Kamis saya dinas luar, apakah boleh hari Rabu?' },
+                    { speaker: 'Manajer', jp: 'ええ、水曜日なら助かります。', arti: 'Ya, kalau hari Rabu justru sangat terbantu.' }
+                ],
+                options: ['Hari Rabu', 'Hari Kamis', 'Hari Jumat', 'Hari Senin'],
+                answerIdx: 0,
+                explain: 'Batas awal hari Jumat, namun staf mengajukan hari Rabu karena Kamis dinas, dan manajer menyetujui hari Rabu.'
+            },
+            {
+                id: 'ck_kantor_4', pack: 'kantor', bab: 17, category: 'Di Pabrik',
+                title: 'Aturan Area Produksi',
+                question: 'Hal apa yang dilarang di area pabrik menurut senior?',
+                hint: 'Perhatikan pola larangan (~てはいけません).',
+                lines: [
+                    { speaker: 'Senior', jp: '工場に入る前に、必ずヘルメットをかぶってください。', arti: 'Sebelum masuk pabrik, pastikan memakai helm.' },
+                    { speaker: 'Pekerja', jp: 'はい。写真を撮ってもいいですか。', arti: 'Baik. Apakah boleh memotret?' },
+                    { speaker: 'Senior', jp: 'いいえ、ここで写真を撮ってはいけません。', arti: 'Tidak, di sini dilarang mengambil foto.' }
+                ],
+                options: ['Memakai helm', 'Masuk pabrik pagi hari', 'Mengambil foto', 'Membawa catatan'],
+                answerIdx: 2,
+                explain: 'Senior melarang keras mengambil foto di area pabrik (写真を撮ってはいけません).'
+            },
+            {
+                id: 'ck_toko_1', pack: 'toko', bab: 3, category: 'Di Toko',
+                title: 'Membeli Sepatu',
+                question: 'Berapa harga barang yang dibeli pelanggan?',
+                hint: 'Simak angka yen yang disebut penjaga toko.',
+                lines: [
+                    { speaker: 'Pembeli', jp: 'すみません、この黒い靴はいくらですか。', arti: 'Permisi, sepatu hitam ini berapa harganya?' },
+                    { speaker: 'Penjaga', jp: '四千五百円です。今日は安いですよ。', arti: 'Empat ribu lima ratus yen. Hari ini sedang murah lho.' },
+                    { speaker: 'Pembeli', jp: 'じゃ、これをください。', arti: 'Kalau begitu, saya beli yang ini.' }
+                ],
+                options: ['3.500 yen', '4.000 yen', '4.500 yen', '5.400 yen'],
+                answerIdx: 2,
+                explain: 'Penjaga toko menyebutkan harga sepatu hitam tersebut adalah 4.500 yen (四千五百円).'
+            },
+            {
+                id: 'ck_toko_2', pack: 'toko', bab: 5, category: 'Di Stasiun',
+                title: 'Peron Kereta Ekspres',
+                question: 'Di jalur/peron nomor berapa kereta menuju Osaka berangkat?',
+                hint: 'Fokus pada kata 番線 (jalur nomor) untuk kereta ke Osaka.',
+                lines: [
+                    { speaker: 'Penumpang', jp: 'すみません、大阪行きの電車は何番線ですか。', arti: 'Permisi, kereta tujuan Osaka di peron nomor berapa?' },
+                    { speaker: 'Petugas', jp: '普通は二番線ですが、急行は四番線です。', arti: 'Kereta biasa di jalur 2, tetapi kereta ekspres di jalur 4.' },
+                    { speaker: 'Penumpang', jp: '急行に乗ります。ありがとうございます。', arti: 'Saya akan naik yang ekspres. Terima kasih.' }
+                ],
+                options: ['Jalur 1', 'Jalur 2', 'Jalur 3', 'Jalur 4'],
+                answerIdx: 3,
+                explain: 'Penumpang memilih kereta ekspres (急行), yang berangkat dari peron nomor 4 (四番線).'
+            },
+            {
+                id: 'ck_toko_3', pack: 'toko', bab: 6, category: 'Di Asrama',
+                title: 'Jadwal Sampah Asrama',
+                question: 'Hari apa sampah plastik dikumpulkan?',
+                hint: 'Simak jenis sampah dan nama hari dalam bahasa Jepang.',
+                lines: [
+                    { speaker: 'Pengelola', jp: 'ゴミの曜日を説明します。燃えるゴミは月曜日と木曜日です。', arti: 'Saya jelaskan jadwal sampah. Sampah bakar setiap Senin dan Kamis.' },
+                    { speaker: 'Penghuni', jp: 'プラスチックはいつですか。', arti: 'Sampah plastik kapan?' },
+                    { speaker: 'Pengelola', jp: 'プラスチックは毎週水曜日の朝八時までに出してください。', arti: 'Plastik tolong keluarkan setiap Rabu sebelum jam 8 pagi.' }
+                ],
+                options: ['Senin pagi', 'Rabu pagi', 'Kamis pagi', 'Sabtu pagi'],
+                answerIdx: 1,
+                explain: 'Sampah plastik dikeluarkan setiap hari Rabu sebelum jam 8 pagi (毎週水曜日の朝).'
+            },
+            {
+                id: 'ck_toko_4', pack: 'toko', bab: 14, category: 'Di Restoran',
+                title: 'Pesanan Makan Siang',
+                question: 'Apa yang dipesan oleh pembeli?',
+                hint: 'Perhatikan makanan dan minuman yang tidak mengandung daging babi.',
+                lines: [
+                    { speaker: 'Pelayan', jp: 'いらっしゃいませ。ご注文はお決まりですか。', arti: 'Selamat datang. Sudah menentukan pesanan?' },
+                    { speaker: 'Tamu', jp: '私は豚肉が食べられません。魚の定食とお茶をお願いします。', arti: 'Saya tidak bisa makan daging babi. Tolong paket ikan dan teh hijau.' },
+                    { speaker: 'Pelayan', jp: 'かしこまりました。少々お待ちください。', arti: 'Baik, dimengerti. Mohon tunggu sebentar.' }
+                ],
+                options: ['Paket daging sapi dan kopi', 'Paket ikan dan teh hijau', 'Paket ayam dan jus', 'Mi goreng dan air dingin'],
+                answerIdx: 1,
+                explain: 'Tamu memesan paket ikan dan teh hijau (魚の定食とお茶).'
+            },
+            {
+                id: 'ck_wawancara_1', pack: 'wawancara', bab: 5, category: 'Wawancara',
+                title: 'Lama Pengalaman Kerja',
+                question: 'Berapa lama kandidat pernah bekerja sebelumnya?',
+                hint: 'Perhatikan jumlah tahun kerja di perusahaan sebelumnya.',
+                lines: [
+                    { speaker: 'Pewawancara', jp: '今まで日本で働いたことがありますか。', arti: 'Apakah Anda pernah bekerja di Jepang sebelumnya?' },
+                    { speaker: 'Kandidat', jp: 'いいえ、日本はありませんが、インドネシアで二年半働きました。', arti: 'Belum di Jepang, tapi di Indonesia saya bekerja selama 2,5 tahun.' },
+                    { speaker: 'Pewawancara', jp: 'そうですか。どんな仕事でしたか。', arti: 'Oh begitu. Pekerjaan seperti apa itu?' }
+                ],
+                options: ['6 bulan', '1 tahun', '2 tahun setengah', '3 tahun'],
+                answerIdx: 2,
+                explain: 'Kandidat menjelaskan ia bekerja di Indonesia selama dua setengah tahun (二年半).'
+            },
+            {
+                id: 'ck_wawancara_2', pack: 'wawancara', bab: 9, category: 'Wawancara',
+                title: 'Kelebihan Diri Kandidat',
+                question: 'Apa kelebihan diri yang disampaikan kandidat?',
+                hint: 'Dengarkan kata sifat saat menjelaskan 長所 (kelebihan).',
+                lines: [
+                    { speaker: 'Pewawancara', jp: 'あなたの長所は何ですか。', arti: 'Apa kelebihan diri Anda?' },
+                    { speaker: 'Kandidat', jp: '私は時間をよく守って、毎日笑顔で挨拶することです。', arti: 'Saya selalu menepati waktu dan setiap hari menyapa dengan senyum.' },
+                    { speaker: 'Pewawancara', jp: '素晴らしいですね。挨拶は大切ですよ。', arti: 'Bagus sekali. Salam memang sangat penting.' }
+                ],
+                options: ['Pandai memasak masakan Jepang', 'Menepati waktu dan rajin menyapa', 'Bisa menyetir truk besar', 'Menyukai olahraga setiap malam'],
+                answerIdx: 1,
+                explain: 'Kandidat menekankan ketepatan waktu dan menyapa dengan senyum (時間をよく守って、毎日笑顔で挨拶する).'
+            },
+            {
+                id: 'ck_wawancara_3', pack: 'wawancara', bab: 15, category: 'Instruksi Kerja',
+                title: 'Pesan Keselamatan Kerja',
+                question: 'Apa yang harus dilakukan jika terjadi masalah pada mesin?',
+                hint: 'Perhatikan urutan instruksi saat mesin berhenti atau bermasalah.',
+                lines: [
+                    { speaker: 'Instruktur', jp: '機械が止まったら、自分で触らないでください。', arti: 'Jika mesin berhenti, jangan disentuh sendiri.' },
+                    { speaker: 'Peserta', jp: 'はい、まず何をすればいいですか。', arti: 'Baik, pertama apa yang harus dilakukan?' },
+                    { speaker: 'Instruktur', jp: 'すぐ赤いボタンを押して、リーダーを呼んでください。', arti: 'Segera tekan tombol merah lalu panggil pemimpin tim.' }
+                ],
+                options: ['Memperbaiki mesin sendiri', 'Mematikan lampu lalu pulang', 'Menekan tombol merah dan memanggil leader', 'Menunggu sampai jam istirahat'],
+                answerIdx: 2,
+                explain: 'Instruktur meminta menekan tombol merah lalu memanggil leader (すぐ赤いボタンを押して、リーダーを呼んでください).'
+            },
+            {
+                id: 'ck_wawancara_4', pack: 'wawancara', bab: 23, category: 'Wawancara',
+                title: 'Jadwal Keberangkatan Pelatihan',
+                question: 'Bulan apa kandidat dijadwalkan berangkat?',
+                hint: 'Dengarkan nama bulan yang disebut pewawancara.',
+                lines: [
+                    { speaker: 'Pewawancara', jp: '合格したら、十月に日本へ行く予定です。大丈夫ですか。', arti: 'Jika lulus, jadwal berangkat ke Jepang bulan Oktober. Apakah tidak masalah?' },
+                    { speaker: 'Kandidat', jp: 'はい、大丈夫です。家族も応援しています。', arti: 'Ya, tidak masalah. Keluarga saya juga mendukung.' }
+                ],
+                options: ['Bulan Agustus', 'Bulan September', 'Bulan Oktober', 'Bulan Desember'],
+                answerIdx: 2,
+                explain: 'Pewawancara menyebutkan rencana keberangkatan pada bulan Oktober (十月).'
+            }
+        ];
+
+        function getAvailableChoukaiPacks(_maxBab) {
+            return CHOUKAI_PACKS.slice();
+        }
+
+        function getChoukaiItemsForPack(packId, maxBab) {
+            const cap = maxBab || 50;
+            const list = CHOUKAI_SCENARIOS.filter((s) => (packId === 'all' || s.pack === packId) && s.bab <= cap);
+            if (list.length > 0) return list;
+            return CHOUKAI_SCENARIOS.filter((s) => packId === 'all' || s.pack === packId);
+        }
+
+        function saveChoukaiScoreInStore(packId, stars, acc) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].choukai) store[roleKey].choukai = {};
+            const prev = store[roleKey].choukai[packId] || { stars: 0, bestAcc: 0 };
+            store[roleKey].choukai[packId] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestAcc: Math.max(prev.bestAcc || 0, acc)
+            };
+            saveAdventureStore(store);
+        }
+
+        function syncChoukaiSpeedUI() {
+            const speed = (state.adventure && state.adventure.choukai && state.adventure.choukai.speed) || 1.0;
+            if (advChoukaiSpeed08Btn) advChoukaiSpeed08Btn.classList.toggle('active', Math.abs(speed - 0.8) < 0.05);
+            if (advChoukaiSpeed10Btn) advChoukaiSpeed10Btn.classList.toggle('active', Math.abs(speed - 1.0) < 0.05);
+        }
+
+        function startChoukaiPractice(packId) {
+            if (!state.user) return;
+            stopAllModeTimers();
+            stopAdventureWalk();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const pack = CHOUKAI_PACKS.find((p) => p.id === packId) || CHOUKAI_PACKS[0];
+            const pool = getChoukaiItemsForPack(pack.id, state.user.maxBab);
+            if (pool.length === 0) return;
+
+            const queue = sortItemsBySrs(pool, (s) => getSrsKey('k', s.bab, s.id));
+            state.adventure = {
+                bab: 1,
+                isDrill: false,
+                isLocked: false,
+                isWaitingContinue: false,
+                phase: 'choukai',
+                choukai: {
+                    packId: pack.id,
+                    packTitle: pack.title,
+                    speed: 1.0,
+                    queue: queue,
+                    index: 0,
+                    total: queue.length,
+                    correct: 0,
+                    streak: 0,
+                    bestStreak: 0,
+                    records: [],
+                    currentQ: null,
+                    isPlaying: false,
+                    isFinished: false
+                }
+            };
+
+            advTitle.textContent = pack.title;
+            showView('adventure');
+            showAdvSubPanel('choukai');
+            syncChoukaiSpeedUI();
+            renderChoukaiQuestion();
+        }
+
+        function playChoukaiDialogue() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'choukai' || !adv.choukai || !adv.choukai.currentQ || adv.choukai.isFinished) return;
+            const cs = adv.choukai;
+            const scenario = cs.currentQ;
+            const lines = scenario.lines || [];
+            if (lines.length === 0) return;
+
+            if (advModeDelayTimerId) {
+                clearTimeout(advModeDelayTimerId);
+                advModeDelayTimerId = null;
+            }
+            stopJapaneseSpeech();
+
+            const myToken = ++advChoukaiSeqToken;
+            cs.isPlaying = true;
+            if (advChoukaiPlayBtn) advChoukaiPlayBtn.textContent = 'Memutar...';
+
+            const speakStep = (lineIdx) => {
+                if (myToken !== advChoukaiSeqToken) return;
+                const cur = state.adventure;
+                if (!cur || cur.phase !== 'choukai' || !cur.choukai || cur.choukai.isFinished) return;
+                if (lineIdx >= lines.length) {
+                    cs.isPlaying = false;
+                    if (advChoukaiPlayBtn) advChoukaiPlayBtn.textContent = 'Putar Ulang';
+                    if (advChoukaiTurnText) advChoukaiTurnText.textContent = 'Dialog selesai — pilih jawaban yang tepat';
+                    return;
+                }
+
+                const line = lines[lineIdx];
+                if (advChoukaiTurnText) {
+                    advChoukaiTurnText.textContent = 'Baris ' + (lineIdx + 1) + '/' + lines.length + ' · ' + line.speaker + ' (' + cs.speed.toFixed(1) + '×)';
+                }
+
+                let advanced = false;
+                let lineGuard = null;
+                const onLineDone = () => {
+                    if (advanced) return;
+                    advanced = true;
+                    if (lineGuard) {
+                        clearTimeout(lineGuard);
+                        lineGuard = null;
+                    }
+                    if (myToken !== advChoukaiSeqToken) return;
+                    if (typeof window.speechSynthesis === 'undefined') {
+                        speakStep(lineIdx + 1);
+                    } else {
+                        advModeDelayTimerId = setTimeout(() => {
+                            advModeDelayTimerId = null;
+                            speakStep(lineIdx + 1);
+                        }, 260);
+                    }
+                };
+
+                if (typeof window.speechSynthesis !== 'undefined') {
+                    const estMs = Math.min(9000, Math.max(1800, Math.round((line.jp.length * 145) / cs.speed)));
+                    lineGuard = setTimeout(onLineDone, estMs);
+                }
+                speakJapaneseText(line.jp, onLineDone, cs.speed);
+            };
+
+            speakStep(0);
+        }
+
+        function renderChoukaiQuestion() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'choukai' || !adv.choukai) return;
+            const cs = adv.choukai;
+
+            if (cs.index >= cs.queue.length) {
+                finishChoukaiPractice();
+                return;
+            }
+
+            const scenario = cs.queue[cs.index];
+            cs.currentQ = scenario;
+            cs.isPlaying = false;
+            cs.isFinished = false;
+            adv.isLocked = false;
+            adv.isWaitingContinue = false;
+
+            const pct = Math.round((cs.index / Math.max(1, cs.total)) * 100);
+            advChoukaiProgressText.textContent = (cs.index + 1) + ' / ' + cs.total;
+            advChoukaiScoreText.textContent = String(cs.correct);
+            advChoukaiStreakText.textContent = cs.streak + '×';
+            advChoukaiProgressFill.style.width = pct + '%';
+
+            advChoukaiStage.classList.remove('hidden');
+            advChoukaiFeedbackBox.classList.add('hidden');
+            advChoukaiFeedbackBox.classList.remove('ok', 'err');
+            if (advChoukaiTranscriptWrap) advChoukaiTranscriptWrap.innerHTML = '';
+            advChoukaiSummaryBox.classList.add('hidden');
+            advChoukaiStatusLine.textContent = '';
+            advChoukaiStatusLine.classList.remove('error');
+
+            advChoukaiCategory.textContent = 'Situasi: ' + scenario.category;
+            advChoukaiTitle.textContent = scenario.title;
+            advChoukaiTurnText.textContent = 'Dengarkan dialog sebelum memilih jawaban';
+            if (advChoukaiPlayBtn) advChoukaiPlayBtn.textContent = 'Putar Dialog';
+            advChoukaiQuestionText.textContent = scenario.question;
+            advChoukaiQuestionHint.textContent = scenario.hint || '';
+            syncChoukaiSpeedUI();
+
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < scenario.options.length; i++) {
+                const opt = scenario.options[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + escapeHtml(opt) + '</span>';
+                btn.addEventListener('click', () => handleChoukaiChoice(i));
+                frag.appendChild(btn);
+            }
+            advChoukaiOptionsGrid.innerHTML = '';
+            advChoukaiOptionsGrid.appendChild(frag);
+            advChoukaiOptionsGrid.classList.remove('hidden');
+
+            if (advSoundEnabled) {
+                playChoukaiDialogue();
+            }
+        }
+
+        function renderChoukaiTranscript(scenario) {
+            if (!advChoukaiTranscriptWrap || !scenario || !scenario.lines) return;
+            advChoukaiTranscriptWrap.innerHTML = '';
+            for (let i = 0; i < scenario.lines.length; i++) {
+                const line = scenario.lines[i];
+                const row = document.createElement('div');
+                row.className = 'adv-choukai-line';
+                const top = document.createElement('div');
+                top.style.display = 'flex';
+                top.style.justifyContent = 'space-between';
+                top.style.alignItems = 'center';
+                top.style.gap = '8px';
+
+                const jpSpan = document.createElement('div');
+                jpSpan.className = 'adv-choukai-line-jp';
+                jpSpan.textContent = line.speaker + ': ' + line.jp;
+
+                const playLineBtn = document.createElement('button');
+                playLineBtn.type = 'button';
+                playLineBtn.className = 'adv-speak-btn';
+                playLineBtn.textContent = 'Putar';
+                playLineBtn.addEventListener('click', () => {
+                    const spd = (state.adventure && state.adventure.choukai && state.adventure.choukai.speed) || 1.0;
+                    speakJapaneseText(line.jp, null, spd);
+                });
+
+                top.appendChild(jpSpan);
+                top.appendChild(playLineBtn);
+
+                const artiDiv = document.createElement('div');
+                artiDiv.style.fontSize = '12px';
+                artiDiv.style.color = 'var(--text-subtle)';
+                artiDiv.textContent = line.arti;
+
+                row.appendChild(top);
+                row.appendChild(artiDiv);
+                advChoukaiTranscriptWrap.appendChild(row);
+            }
+        }
+
+        function handleChoukaiChoice(idx) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'choukai' || !adv.choukai || adv.isLocked || adv.isWaitingContinue) return;
+            const cs = adv.choukai;
+            const scenario = cs.currentQ;
+            if (!scenario) return;
+
+            adv.isLocked = true;
+            advChoukaiSeqToken++;
+            cs.isPlaying = false;
+            if (advModeDelayTimerId) {
+                clearTimeout(advModeDelayTimerId);
+                advModeDelayTimerId = null;
+            }
+            stopJapaneseSpeech();
+            if (advChoukaiPlayBtn) advChoukaiPlayBtn.textContent = 'Putar Ulang';
+
+            const isCorrect = idx === scenario.answerIdx;
+            const btns = advChoukaiOptionsGrid.querySelectorAll('.option-btn');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].disabled = true;
+                if (i === scenario.answerIdx) btns[i].classList.add('correct');
+                else if (i === idx && !isCorrect) btns[i].classList.add('wrong');
+            }
+
+            recordSrsResult(getSrsKey('k', scenario.bab, scenario.id), isCorrect, null);
+            cs.records.push({
+                title: scenario.title + ' (' + scenario.category + ')',
+                answer: scenario.options[scenario.answerIdx],
+                isCorrect: !!isCorrect
+            });
+
+            if (isCorrect) {
+                cs.correct++;
+                cs.streak++;
+                if (cs.streak > cs.bestStreak) cs.bestStreak = cs.streak;
+                playTone([523, 659], 0.08);
+                advChoukaiFeedbackBox.classList.remove('err');
+                advChoukaiFeedbackBox.classList.add('ok');
+                advChoukaiFeedbackTitle.textContent = 'Tepat! · ' + scenario.options[scenario.answerIdx];
+            } else {
+                cs.streak = 0;
+                playTone([220, 175], 0.1);
+                advChoukaiFeedbackBox.classList.remove('ok');
+                advChoukaiFeedbackBox.classList.add('err');
+                advChoukaiFeedbackTitle.textContent = 'Kurang Tepat · Jawaban: ' + scenario.options[scenario.answerIdx];
+            }
+
+            advChoukaiScoreText.textContent = String(cs.correct);
+            advChoukaiStreakText.textContent = cs.streak + '×';
+            advChoukaiFeedbackBody.textContent = scenario.explain;
+            renderChoukaiTranscript(scenario);
+            advChoukaiFeedbackBox.classList.remove('hidden');
+            adv.isWaitingContinue = true;
+        }
+
+        function advanceChoukaiNext() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'choukai' || !adv.choukai || !adv.isWaitingContinue) return;
+            adv.isWaitingContinue = false;
+            adv.choukai.index++;
+            renderChoukaiQuestion();
+        }
+
+        function finishChoukaiPractice() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'choukai' || !adv.choukai) return;
+            stopAllModeTimers();
+            stopJapaneseSpeech();
+            const cs = adv.choukai;
+            cs.isFinished = true;
+            cs.isPlaying = false;
+
+            const acc = cs.total > 0 ? Math.round((cs.correct / cs.total) * 100) : 0;
+            const stars = acc >= 85 ? 3 : (acc >= 60 ? 2 : 1);
+            saveChoukaiScoreInStore(cs.packId, stars, acc);
+
+            advChoukaiProgressText.textContent = cs.total + ' / ' + cs.total;
+            advChoukaiProgressFill.style.width = '100%';
+            advChoukaiStage.classList.add('hidden');
+            advChoukaiOptionsGrid.classList.add('hidden');
+            advChoukaiFeedbackBox.classList.add('hidden');
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advChoukaiStarsRow.innerHTML = starsHtml;
+            advChoukaiSummaryTitle.textContent = cs.packTitle + ' Selesai';
+            advChoukaiSumAcc.textContent = acc + '%';
+            advChoukaiSumDone.textContent = cs.correct + ' / ' + cs.total;
+            advChoukaiSumStreak.textContent = cs.bestStreak + '×';
+
+            if (advChoukaiResultList && cs.records.length > 0) {
+                let html = '';
+                for (let i = 0; i < cs.records.length; i++) {
+                    const r = cs.records[i];
+                    html += '<div class="adv-convo-result-row">' +
+                        '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.title) + '</div>' +
+                        '<div class="adv-convo-result-arti">Jawaban: ' + escapeHtml(r.answer) + '</div></div>' +
+                        '<span class="adv-convo-result-pct' + (r.isCorrect ? '' : ' low') + '">' + (r.isCorrect ? 'Tepat' : 'Salah') + '</span>' +
+                        '</div>';
+                }
+                advChoukaiResultList.innerHTML = html;
+                advChoukaiResultList.classList.remove('hidden');
+            } else if (advChoukaiResultList) {
+                advChoukaiResultList.classList.add('hidden');
+            }
+
+            advChoukaiSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
         }
 
@@ -9167,6 +11428,20 @@
             renderActivityTabs();
             renderExamGrid();
         });
+        if (advModeBunpouBtn) {
+            advModeBunpouBtn.addEventListener('click', () => {
+                state.advSubMode = 'bunpou';
+                renderActivityTabs();
+                renderExamGrid();
+            });
+        }
+        if (advModeChoukaiBtn) {
+            advModeChoukaiBtn.addEventListener('click', () => {
+                state.advSubMode = 'choukai';
+                renderActivityTabs();
+                renderExamGrid();
+            });
+        }
         if (advModeMensetsuBtn) {
             advModeMensetsuBtn.addEventListener('click', () => {
                 state.advSubMode = 'mensetsu';
@@ -9298,6 +11573,121 @@
             });
         }
         if (advTaBackBtn) advTaBackBtn.addEventListener('click', goToDashboard);
+
+        // Convo Shadowing toolbar events
+        if (advConvoModeQaBtn) {
+            advConvoModeQaBtn.addEventListener('click', () => {
+                state.convoMode = 'qa';
+                const adv = state.adventure;
+                if (adv && adv.phase === 'convo' && adv.convo && !adv.convo.isFinished) {
+                    adv.convo.mode = 'qa';
+                    stopAllModeTimers();
+                    stopAdventureMic();
+                    stopJapaneseSpeech();
+                    syncConvoShadowToolbar();
+                    if (!adv.isWaitingContinue) renderConvoQuestion();
+                } else {
+                    syncConvoShadowToolbar();
+                }
+            });
+        }
+        if (advConvoModeShadowBtn) {
+            advConvoModeShadowBtn.addEventListener('click', () => {
+                state.convoMode = 'shadow';
+                const adv = state.adventure;
+                if (adv && adv.phase === 'convo' && adv.convo && !adv.convo.isFinished) {
+                    adv.convo.mode = 'shadow';
+                    stopAllModeTimers();
+                    stopAdventureMic();
+                    stopJapaneseSpeech();
+                    syncConvoShadowToolbar();
+                    if (!adv.isWaitingContinue) renderConvoQuestion();
+                } else {
+                    syncConvoShadowToolbar();
+                }
+            });
+        }
+        if (advConvoShadowPause) {
+            advConvoShadowPause.addEventListener('change', () => {
+                const ms = parseInt(advConvoShadowPause.value, 10) || 600;
+                state.shadowPauseMs = ms;
+                if (state.adventure && state.adventure.convo) {
+                    state.adventure.convo.shadowPauseMs = ms;
+                }
+            });
+        }
+        if (advConvoShadowRunBtn) {
+            advConvoShadowRunBtn.addEventListener('click', () => {
+                if (state.adventure && state.adventure.phase === 'convo' && state.adventure.convo) {
+                    state.adventure.convo.mode = 'shadow';
+                    state.convoMode = 'shadow';
+                    syncConvoShadowToolbar();
+                    runConvoShadowingTurn();
+                }
+            });
+        }
+
+        // Bunpou events
+        if (advBunpouFormatSelect) {
+            advBunpouFormatSelect.addEventListener('change', () => {
+                const adv = state.adventure;
+                if (adv && adv.phase === 'bunpou' && adv.bunpou && !adv.bunpou.isFinished) {
+                    startBunpouPractice(adv.bunpou.packId);
+                }
+            });
+        }
+        if (advBunpouSpeakBtn) {
+            advBunpouSpeakBtn.addEventListener('click', () => {
+                const q = state.adventure && state.adventure.bunpou && state.adventure.bunpou.currentQ;
+                if (q) speakJapaneseText(q.fullJp);
+            });
+        }
+        if (advBunpouResetBtn) {
+            advBunpouResetBtn.addEventListener('click', () => {
+                const adv = state.adventure;
+                if (!adv || adv.phase !== 'bunpou' || !adv.bunpou || adv.isLocked || adv.isWaitingContinue) return;
+                adv.bunpou.placedIndices = [];
+                renderBunpouArrangeUI();
+            });
+        }
+        if (advBunpouCheckBtn) advBunpouCheckBtn.addEventListener('click', checkBunpouArrangement);
+        if (advBunpouNextBtn) advBunpouNextBtn.addEventListener('click', advanceBunpouNext);
+        if (advBunpouReplayBtn) {
+            advBunpouReplayBtn.addEventListener('click', () => {
+                if (state.adventure && state.adventure.bunpou) startBunpouPractice(state.adventure.bunpou.packId);
+            });
+        }
+        if (advBunpouBackBtn) advBunpouBackBtn.addEventListener('click', goToDashboard);
+
+        // Choukai events
+        if (advChoukaiSpeed08Btn) {
+            advChoukaiSpeed08Btn.addEventListener('click', () => {
+                const adv = state.adventure;
+                if (!adv || adv.phase !== 'choukai' || !adv.choukai) return;
+                adv.choukai.speed = 0.8;
+                syncChoukaiSpeedUI();
+                if (adv.choukai.isPlaying && !adv.isWaitingContinue) playChoukaiDialogue();
+            });
+        }
+        if (advChoukaiSpeed10Btn) {
+            advChoukaiSpeed10Btn.addEventListener('click', () => {
+                const adv = state.adventure;
+                if (!adv || adv.phase !== 'choukai' || !adv.choukai) return;
+                adv.choukai.speed = 1.0;
+                syncChoukaiSpeedUI();
+                if (adv.choukai.isPlaying && !adv.isWaitingContinue) playChoukaiDialogue();
+            });
+        }
+        if (advChoukaiPlayBtn) {
+            advChoukaiPlayBtn.addEventListener('click', playChoukaiDialogue);
+        }
+        if (advChoukaiNextBtn) advChoukaiNextBtn.addEventListener('click', advanceChoukaiNext);
+        if (advChoukaiReplayBtn) {
+            advChoukaiReplayBtn.addEventListener('click', () => {
+                if (state.adventure && state.adventure.choukai) startChoukaiPractice(state.adventure.choukai.packId);
+            });
+        }
+        if (advChoukaiBackBtn) advChoukaiBackBtn.addEventListener('click', goToDashboard);
 
         // Adventure events
         advMicBtn.addEventListener('click', () => {
@@ -9663,6 +12053,18 @@
             renderFlashcard();
         });
 
+        if (fcWeakBtn) {
+            fcWeakBtn.addEventListener('click', () => {
+                const fc = state.flashcard;
+                if (!fc) return;
+                const item = fc.deck[fc.index];
+                if (!item) return;
+                fc.masteredIds.delete(item._id);
+                recordSrsResult(getSrsKey('v', fc.bab, item.jp), false, null);
+                renderFlashcard();
+            });
+        }
+
         fcMasteredBtn.addEventListener('click', () => {
             const fc = state.flashcard;
             if (!fc) return;
@@ -9672,6 +12074,7 @@
                 fc.masteredIds.delete(item._id);
             } else {
                 fc.masteredIds.add(item._id);
+                recordSrsResult(getSrsKey('v', fc.bab, item.jp), true, null);
             }
             renderFlashcard();
         });
@@ -9814,6 +12217,40 @@
                     if (num >= 1 && num <= 4) {
                         const btns = advTaOptionsGrid.querySelectorAll('.option-btn');
                         if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
+                    }
+                } else if (adv.phase === 'bunpou' && adv.bunpou && !adv.bunpou.isFinished) {
+                    if (adv.isWaitingContinue && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        advanceBunpouNext();
+                    } else if (!adv.isWaitingContinue && !adv.isLocked) {
+                        if (adv.bunpou.currentQ && adv.bunpou.currentQ.type === 'particle') {
+                            const num = parseInt(e.key, 10);
+                            if (num >= 1 && num <= 4) {
+                                const btns = advBunpouOptionsGrid.querySelectorAll('.option-btn');
+                                if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
+                                return;
+                            }
+                        }
+                        if (e.key === 's' || e.key === 'S') {
+                            e.preventDefault();
+                            if (advBunpouSpeakBtn) advBunpouSpeakBtn.click();
+                        }
+                    }
+                } else if (adv.phase === 'choukai' && adv.choukai && !adv.choukai.isFinished) {
+                    if (adv.isWaitingContinue && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        advanceChoukaiNext();
+                    } else if (!adv.isWaitingContinue && !adv.isLocked) {
+                        const num = parseInt(e.key, 10);
+                        if (num >= 1 && num <= 4) {
+                            const btns = advChoukaiOptionsGrid.querySelectorAll('.option-btn');
+                            if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
+                            return;
+                        }
+                        if (e.key === 's' || e.key === 'S') {
+                            e.preventDefault();
+                            if (advChoukaiPlayBtn) advChoukaiPlayBtn.click();
+                        }
                     }
                 }
             } else if (state.view === 'flashcard' && state.flashcard) {
