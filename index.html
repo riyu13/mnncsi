@@ -2028,6 +2028,210 @@
             background: var(--ok-soft);
         }
 
+        .adv-submode-wrap .segmented {
+            flex-wrap: wrap;
+        }
+
+        .adv-timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            background: var(--navy-soft);
+            color: var(--heading);
+            border: 1px solid var(--border);
+        }
+
+        .adv-timer-badge.warn {
+            background: var(--orange-soft);
+            color: var(--warn);
+            border-color: var(--salah-border);
+        }
+
+        .adv-timer-badge.danger {
+            background: var(--err-soft);
+            color: var(--err);
+            border-color: var(--err-border);
+        }
+
+        .adv-timer-bar-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .adv-timer-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--orange);
+            transition: width 100ms linear, background-color 150ms;
+        }
+
+        .adv-timer-bar-fill.danger {
+            background: var(--err);
+        }
+
+        .adv-mensetsu-stage {
+            padding: 22px 16px;
+            border-radius: 12px;
+            background: var(--navy-soft);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .adv-interviewer-avatar {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adv-interviewer-avatar svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .adv-mensetsu-role {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 4px;
+        }
+
+        .adv-mensetsu-prompt-hint {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .adv-blitz-audio-card {
+            padding: 24px 16px;
+            border-radius: 12px;
+            background: var(--navy-soft);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .adv-blitz-wave {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 12px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 2px solid var(--orange);
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adv-blitz-wave svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .adv-blitz-reveal {
+            margin-top: 10px;
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .adv-blitz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .adv-blitz-opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            transition: border-color 120ms, background-color 120ms, transform 80ms;
+        }
+
+        .adv-blitz-opt:hover:not(:disabled) {
+            border-color: var(--orange);
+            background: var(--surface-hover);
+        }
+
+        .adv-blitz-opt.correct {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            color: var(--ok);
+        }
+
+        .adv-blitz-opt.wrong {
+            border-color: var(--err);
+            background: var(--err-soft);
+            color: var(--err);
+        }
+
+        .adv-blitz-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adv-blitz-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .adv-ta-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .adv-ta-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .adv-blitz-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .adv-convo-result-jp {
             font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
             font-weight: 700;
@@ -2379,6 +2583,9 @@
                         <div class="segmented" role="tablist" aria-label="Mode petualangan">
                             <button class="seg-btn active" id="advModeForestBtn" type="button" role="tab" aria-selected="true">Jelajah Hutan</button>
                             <button class="seg-btn" id="advModeConvoBtn" type="button" role="tab" aria-selected="false">Percakapan</button>
+                            <button class="seg-btn" id="advModeMensetsuBtn" type="button" role="tab" aria-selected="false">Wawancara</button>
+                            <button class="seg-btn" id="advModeBlitzBtn" type="button" role="tab" aria-selected="false">Dengar &amp; Tangkap</button>
+                            <button class="seg-btn" id="advModeTimeAttackBtn" type="button" role="tab" aria-selected="false">Time Attack</button>
                         </div>
                         <button class="fc-btn hidden" id="openJsonToolBtn" type="button">JSON Bab</button>
                     </div>
@@ -2877,6 +3084,217 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Simulasi Roleplay / Wawancara (Mensetsu) -->
+                <div class="adv-panel hidden" id="advMensetsuPanel">
+                    <div class="adv-convo-progress-row">
+                        <span id="advMensetsuProgressText">1 / 6</span>
+                        <span>Suara: <strong id="advMensetsuLiveAccText">0%</strong></span>
+                        <span class="adv-timer-badge" id="advMensetsuTimerBadge">15 dtk</span>
+                    </div>
+                    <div class="adv-timer-bar-track">
+                        <div class="adv-timer-bar-fill" id="advMensetsuTimerFill" style="width: 100%"></div>
+                    </div>
+
+                    <div class="adv-mensetsu-stage" id="advMensetsuStage">
+                        <div class="adv-convo-head" style="justify-content: space-between;">
+                            <span class="adv-convo-topic" id="advMensetsuTopic">Jikoshoukai</span>
+                            <button type="button" class="adv-speak-btn" id="advMensetsuSpeakBtn">Putar Suara</button>
+                        </div>
+                        <div class="adv-interviewer-avatar" id="advMensetsuAvatar" aria-hidden="true"></div>
+                        <div class="adv-mensetsu-role" id="advMensetsuRoleTitle">Pewawancara Jepang</div>
+                        <div class="adv-mensetsu-prompt-hint" id="advMensetsuPromptHint">Dengarkan pertanyaan lalu jawab dengan mikrofon</div>
+                    </div>
+
+                    <div class="adv-voice-stage" id="advMensetsuVoiceStage">
+                        <button type="button" class="adv-mic-btn" id="advMensetsuMicBtn">
+                            <span class="adv-mic-dot" aria-hidden="true"></span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                            <span id="advMensetsuMicBtnLabel">Mikrofon</span>
+                        </button>
+                    </div>
+
+                    <div class="adv-typing-stage hidden" id="advMensetsuTypingStage">
+                        <form class="adv-type-form" id="advMensetsuTypeForm">
+                            <input type="text" class="adv-type-input" id="advMensetsuTypeInput" placeholder="Ketik jawaban wawancara bahasa Jepang..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit" class="btn-retry adv-type-submit" id="advMensetsuTypeSubmitBtn">Kirim</button>
+                        </form>
+                    </div>
+
+                    <div class="adv-status-line" id="advMensetsuStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-correction hidden" id="advMensetsuReviewBox">
+                        <div class="adv-correction-title" id="advMensetsuReviewTitle">Evaluasi</div>
+                        <div class="adv-correction-arti" id="advMensetsuReviewQ"></div>
+                        <div class="adv-correction-word" id="advMensetsuReviewSampleJp"></div>
+                        <div class="adv-correction-arti" id="advMensetsuReviewSampleArti"></div>
+                        <div class="gameover-actions" style="margin-top: 8px;">
+                            <button class="fc-btn" id="advMensetsuReviewSpeakBtn" type="button">Dengar Contoh</button>
+                            <button class="btn-retry" id="advMensetsuContinueBtn" type="button">Lanjut</button>
+                        </div>
+                    </div>
+
+                    <div class="adv-center-box hidden" id="advMensetsuSummaryBox">
+                        <div class="adv-stars" id="advMensetsuStarsRow" aria-hidden="true"></div>
+                        <h3 id="advMensetsuSummaryTitle">Simulasi Wawancara Selesai</h3>
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advMensetsuSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Akurasi Suara</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advMensetsuSumDone">0</div>
+                                <div class="adv-metric-lbl">Terjawab Tepat Waktu</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advMensetsuSumPass">0</div>
+                                <div class="adv-metric-lbl">Lolos Evaluasi</div>
+                            </div>
+                        </div>
+                        <div class="adv-convo-result-list hidden" id="advMensetsuResultList"></div>
+                        <div class="gameover-actions">
+                            <button class="btn-retry" id="advMensetsuReplayBtn" type="button">Ulangi Wawancara</button>
+                            <button class="quit-btn" id="advMensetsuBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Dengar & Tangkap (Listening Blitz) -->
+                <div class="adv-panel hidden" id="advBlitzPanel">
+                    <div class="adv-convo-progress-row">
+                        <span id="advBlitzProgressText">1 / 10</span>
+                        <span>Benar: <strong id="advBlitzScoreText">0</strong> · Runtun: <strong id="advBlitzStreakText">0×</strong></span>
+                        <span class="adv-timer-badge" id="advBlitzTimerBadge">5.0 dtk</span>
+                    </div>
+                    <div class="adv-timer-bar-track">
+                        <div class="adv-timer-bar-fill" id="advBlitzTimerFill" style="width: 100%"></div>
+                    </div>
+
+                    <div class="adv-blitz-audio-card" id="advBlitzAudioCard">
+                        <div class="adv-convo-head" style="justify-content: space-between;">
+                            <select class="select-control" id="advBlitzInputMode" aria-label="Mode jawaban">
+                                <option value="choice">Pilih Gambar &amp; Arti</option>
+                                <option value="typing">Ketik Arti</option>
+                                <option value="mixed">Campur</option>
+                            </select>
+                            <button type="button" class="adv-speak-btn" id="advBlitzSpeakBtn">Putar Ulang</button>
+                        </div>
+                        <div class="adv-blitz-wave" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                            </svg>
+                        </div>
+                        <div class="adv-blitz-reveal hidden" id="advBlitzRevealText"></div>
+                    </div>
+
+                    <div class="adv-blitz-grid" id="advBlitzOptionsGrid"></div>
+
+                    <div class="adv-typing-stage hidden" id="advBlitzTypingStage">
+                        <form class="adv-type-form" id="advBlitzTypeForm">
+                            <input type="text" class="adv-type-input" id="advBlitzTypeInput" placeholder="Ketik arti dalam bahasa Indonesia..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button type="submit" class="btn-retry adv-type-submit" id="advBlitzTypeSubmitBtn">Kirim</button>
+                        </form>
+                    </div>
+
+                    <div class="adv-status-line" id="advBlitzStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-center-box hidden" id="advBlitzSummaryBox">
+                        <div class="adv-stars" id="advBlitzStarsRow" aria-hidden="true"></div>
+                        <h3 id="advBlitzSummaryTitle">Dengar &amp; Tangkap Selesai</h3>
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBlitzSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Akurasi</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBlitzSumCorrect">0</div>
+                                <div class="adv-metric-lbl">Tepat Waktu</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advBlitzSumSpeed">0 dtk</div>
+                                <div class="adv-metric-lbl">Rata-rata Respon</div>
+                            </div>
+                        </div>
+                        <div class="adv-convo-result-list hidden" id="advBlitzResultList"></div>
+                        <div class="gameover-actions">
+                            <button class="btn-retry" id="advBlitzReplayBtn" type="button">Main Lagi</button>
+                            <button class="quit-btn" id="advBlitzBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duel Bos Waktu Nyata (60s Time Attack) -->
+                <div class="adv-panel hidden" id="advTimeAttackPanel">
+                    <div class="adv-ta-hud">
+                        <div class="adv-ta-stats">
+                            <span>Monster Kalah: <strong id="advTaDefeatedText">0</strong></span>
+                            <span>Kombo: <strong id="advTaComboText">0×</strong></span>
+                            <span>Skor: <strong id="advTaScoreText">0</strong></span>
+                        </div>
+                        <span class="adv-timer-badge" id="advTaTimerBadge">60.0 dtk</span>
+                    </div>
+                    <div class="adv-timer-bar-track">
+                        <div class="adv-timer-bar-fill" id="advTaTimerFill" style="width: 100%"></div>
+                    </div>
+
+                    <div class="adv-encounter-bar" id="advTaEncounterBar">
+                        <div class="adv-actor">
+                            <span class="adv-sprite-box" id="advTaHeroSprite" aria-hidden="true"></span>
+                            <div><strong style="color:var(--heading);">Penjelajah</strong></div>
+                        </div>
+                        <div class="adv-guardian-meta">
+                            <div class="adv-guardian-label">
+                                <span id="advTaMonsterName">Slime Lumut</span>
+                                <span id="advTaMonsterHpText">2 / 2 HP</span>
+                            </div>
+                            <div class="adv-hp-track">
+                                <div class="adv-hp-fill" id="advTaMonsterHpBar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <span class="adv-sprite-box monster" id="advTaMonsterSprite" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="adv-prompt-box" id="advTaPromptBox">
+                        <div class="adv-word-main" id="advTaWordMain"></div>
+                        <div class="adv-convo-hira" id="advTaWordSub"></div>
+                    </div>
+
+                    <div class="options-grid" id="advTaOptionsGrid"></div>
+
+                    <div class="adv-status-line" id="advTaStatusLine" aria-live="polite"></div>
+
+                    <div class="adv-center-box hidden" id="advTaSummaryBox">
+                        <div class="adv-stars" id="advTaStarsRow" aria-hidden="true"></div>
+                        <h3 id="advTaSummaryTitle">Waktu Habis!</h3>
+                        <div class="adv-metrics-3">
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advTaSumMonsters">0</div>
+                                <div class="adv-metric-lbl">Monster Kalah</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advTaSumScore">0</div>
+                                <div class="adv-metric-lbl">Total Skor</div>
+                            </div>
+                            <div class="adv-metric-card">
+                                <div class="adv-metric-val" id="advTaSumAcc">0%</div>
+                                <div class="adv-metric-lbl">Akurasi</div>
+                            </div>
+                        </div>
+                        <div class="adv-missed-wrap hidden" id="advTaMissedWrap">
+                            <div class="adv-missed-list" id="advTaMissedList"></div>
+                        </div>
+                        <div class="gameover-actions">
+                            <button class="btn-retry" id="advTaReplayBtn" type="button">Duel Lagi</button>
+                            <button class="quit-btn" id="advTaBackBtn" type="button">Kembali</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -3094,6 +3512,9 @@
         const advSubModeWrap = $('advSubModeWrap');
         const advModeForestBtn = $('advModeForestBtn');
         const advModeConvoBtn = $('advModeConvoBtn');
+        const advModeMensetsuBtn = $('advModeMensetsuBtn');
+        const advModeBlitzBtn = $('advModeBlitzBtn');
+        const advModeTimeAttackBtn = $('advModeTimeAttackBtn');
         const openJsonToolBtn = $('openJsonToolBtn');
         const advModeSwitchBtn = $('advModeSwitchBtn');
         const advMetaStrip = $('advMetaStrip');
@@ -3144,6 +3565,91 @@
         const advConvoFooter = $('advConvoFooter');
         const advConvoReshuffleBtn = $('advConvoReshuffleBtn');
         const advConvoJsonBtn = $('advConvoJsonBtn');
+        const advMensetsuPanel = $('advMensetsuPanel');
+        const advMensetsuProgressText = $('advMensetsuProgressText');
+        const advMensetsuLiveAccText = $('advMensetsuLiveAccText');
+        const advMensetsuTimerBadge = $('advMensetsuTimerBadge');
+        const advMensetsuTimerFill = $('advMensetsuTimerFill');
+        const advMensetsuStage = $('advMensetsuStage');
+        const advMensetsuTopic = $('advMensetsuTopic');
+        const advMensetsuSpeakBtn = $('advMensetsuSpeakBtn');
+        const advMensetsuAvatar = $('advMensetsuAvatar');
+        const advMensetsuRoleTitle = $('advMensetsuRoleTitle');
+        const advMensetsuPromptHint = $('advMensetsuPromptHint');
+        const advMensetsuVoiceStage = $('advMensetsuVoiceStage');
+        const advMensetsuMicBtn = $('advMensetsuMicBtn');
+        const advMensetsuMicBtnLabel = $('advMensetsuMicBtnLabel');
+        const advMensetsuTypingStage = $('advMensetsuTypingStage');
+        const advMensetsuTypeForm = $('advMensetsuTypeForm');
+        const advMensetsuTypeInput = $('advMensetsuTypeInput');
+        const advMensetsuStatusLine = $('advMensetsuStatusLine');
+        const advMensetsuReviewBox = $('advMensetsuReviewBox');
+        const advMensetsuReviewTitle = $('advMensetsuReviewTitle');
+        const advMensetsuReviewQ = $('advMensetsuReviewQ');
+        const advMensetsuReviewSampleJp = $('advMensetsuReviewSampleJp');
+        const advMensetsuReviewSampleArti = $('advMensetsuReviewSampleArti');
+        const advMensetsuReviewSpeakBtn = $('advMensetsuReviewSpeakBtn');
+        const advMensetsuContinueBtn = $('advMensetsuContinueBtn');
+        const advMensetsuSummaryBox = $('advMensetsuSummaryBox');
+        const advMensetsuStarsRow = $('advMensetsuStarsRow');
+        const advMensetsuSummaryTitle = $('advMensetsuSummaryTitle');
+        const advMensetsuSumAcc = $('advMensetsuSumAcc');
+        const advMensetsuSumDone = $('advMensetsuSumDone');
+        const advMensetsuSumPass = $('advMensetsuSumPass');
+        const advMensetsuResultList = $('advMensetsuResultList');
+        const advMensetsuReplayBtn = $('advMensetsuReplayBtn');
+        const advMensetsuBackBtn = $('advMensetsuBackBtn');
+        const advBlitzPanel = $('advBlitzPanel');
+        const advBlitzProgressText = $('advBlitzProgressText');
+        const advBlitzScoreText = $('advBlitzScoreText');
+        const advBlitzStreakText = $('advBlitzStreakText');
+        const advBlitzTimerBadge = $('advBlitzTimerBadge');
+        const advBlitzTimerFill = $('advBlitzTimerFill');
+        const advBlitzAudioCard = $('advBlitzAudioCard');
+        const advBlitzInputMode = $('advBlitzInputMode');
+        const advBlitzSpeakBtn = $('advBlitzSpeakBtn');
+        const advBlitzRevealText = $('advBlitzRevealText');
+        const advBlitzOptionsGrid = $('advBlitzOptionsGrid');
+        const advBlitzTypingStage = $('advBlitzTypingStage');
+        const advBlitzTypeForm = $('advBlitzTypeForm');
+        const advBlitzTypeInput = $('advBlitzTypeInput');
+        const advBlitzStatusLine = $('advBlitzStatusLine');
+        const advBlitzSummaryBox = $('advBlitzSummaryBox');
+        const advBlitzStarsRow = $('advBlitzStarsRow');
+        const advBlitzSummaryTitle = $('advBlitzSummaryTitle');
+        const advBlitzSumAcc = $('advBlitzSumAcc');
+        const advBlitzSumCorrect = $('advBlitzSumCorrect');
+        const advBlitzSumSpeed = $('advBlitzSumSpeed');
+        const advBlitzResultList = $('advBlitzResultList');
+        const advBlitzReplayBtn = $('advBlitzReplayBtn');
+        const advBlitzBackBtn = $('advBlitzBackBtn');
+        const advTimeAttackPanel = $('advTimeAttackPanel');
+        const advTaDefeatedText = $('advTaDefeatedText');
+        const advTaComboText = $('advTaComboText');
+        const advTaScoreText = $('advTaScoreText');
+        const advTaTimerBadge = $('advTaTimerBadge');
+        const advTaTimerFill = $('advTaTimerFill');
+        const advTaEncounterBar = $('advTaEncounterBar');
+        const advTaHeroSprite = $('advTaHeroSprite');
+        const advTaMonsterName = $('advTaMonsterName');
+        const advTaMonsterHpText = $('advTaMonsterHpText');
+        const advTaMonsterHpBar = $('advTaMonsterHpBar');
+        const advTaMonsterSprite = $('advTaMonsterSprite');
+        const advTaPromptBox = $('advTaPromptBox');
+        const advTaWordMain = $('advTaWordMain');
+        const advTaWordSub = $('advTaWordSub');
+        const advTaOptionsGrid = $('advTaOptionsGrid');
+        const advTaStatusLine = $('advTaStatusLine');
+        const advTaSummaryBox = $('advTaSummaryBox');
+        const advTaStarsRow = $('advTaStarsRow');
+        const advTaSummaryTitle = $('advTaSummaryTitle');
+        const advTaSumMonsters = $('advTaSumMonsters');
+        const advTaSumScore = $('advTaSumScore');
+        const advTaSumAcc = $('advTaSumAcc');
+        const advTaMissedWrap = $('advTaMissedWrap');
+        const advTaMissedList = $('advTaMissedList');
+        const advTaReplayBtn = $('advTaReplayBtn');
+        const advTaBackBtn = $('advTaBackBtn');
         const jsonToolModal = $('jsonToolModal');
         const closeJsonToolBtn = $('closeJsonToolBtn');
         const jsonToolText = $('jsonToolText');
@@ -3499,7 +4005,10 @@
 
             if (tab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
             else if (tab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
-            else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan Anak';
+            else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan';
+            else if (state.advSubMode === 'mensetsu') dashboardTitle.textContent = 'Simulasi Wawancara (Mensetsu)';
+            else if (state.advSubMode === 'blitz') dashboardTitle.textContent = 'Dengar & Tangkap (5 Detik)';
+            else if (state.advSubMode === 'timeattack') dashboardTitle.textContent = 'Duel Bos Waktu Nyata (60 Detik)';
             else dashboardTitle.textContent = 'Petualangan Hafalan';
 
             examModeWrap.classList.toggle('hidden', tab !== 'quiz');
@@ -3509,6 +4018,18 @@
             advModeForestBtn.setAttribute('aria-selected', String(state.advSubMode === 'forest'));
             advModeConvoBtn.classList.toggle('active', state.advSubMode === 'convo');
             advModeConvoBtn.setAttribute('aria-selected', String(state.advSubMode === 'convo'));
+            if (advModeMensetsuBtn) {
+                advModeMensetsuBtn.classList.toggle('active', state.advSubMode === 'mensetsu');
+                advModeMensetsuBtn.setAttribute('aria-selected', String(state.advSubMode === 'mensetsu'));
+            }
+            if (advModeBlitzBtn) {
+                advModeBlitzBtn.classList.toggle('active', state.advSubMode === 'blitz');
+                advModeBlitzBtn.setAttribute('aria-selected', String(state.advSubMode === 'blitz'));
+            }
+            if (advModeTimeAttackBtn) {
+                advModeTimeAttackBtn.classList.toggle('active', state.advSubMode === 'timeattack');
+                advModeTimeAttackBtn.setAttribute('aria-selected', String(state.advSubMode === 'timeattack'));
+            }
 
             const isAdmin = !!(state.user && state.user.canManageJson);
             openJsonToolBtn.classList.toggle('hidden', !isAdmin);
@@ -3520,8 +4041,32 @@
             const maxBab = state.user.maxBab;
             const tab = state.activityTab;
             const mode = tab === 'quiz' ? examMode.value : 'perBab';
-            const babGroups = getBabListForMode(mode, maxBab);
             const advProg = tab === 'adventure' ? getAdventureRoleProgress() : null;
+
+            if (tab === 'adventure' && state.advSubMode === 'mensetsu') {
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < MENSETSU_PACKS.length; i++) {
+                    const pack = MENSETSU_PACKS[i];
+                    const info = advProg && advProg.mensetsu && advProg.mensetsu[pack.id];
+                    const countLabel = pack.id === 'full' ? 10 : pack.questions.length;
+                    const subText = info && typeof info.bestAcc === 'number'
+                        ? (countLabel + ' pertanyaan · Suara ' + info.bestAcc + '% · ★' + (info.stars || 1))
+                        : (countLabel + ' pertanyaan · ' + pack.timePerQ + ' dtk/soal');
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'exam-card';
+                    card.innerHTML =
+                        '<div class="exam-title">' + escapeHtml(pack.title) + '</div>' +
+                        '<div class="exam-sub">' + escapeHtml(subText) + '</div>';
+                    card.addEventListener('click', () => startMensetsuPractice(pack.id));
+                    frag.appendChild(card);
+                }
+                examGrid.innerHTML = '';
+                examGrid.appendChild(frag);
+                return;
+            }
+
+            const babGroups = getBabListForMode(mode, maxBab);
 
             if (babGroups.length === 0) {
                 examGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-subtle);padding:16px;">Tidak ada bab tersedia</div>';
@@ -3550,6 +4095,20 @@
                         } else {
                             subText = sessionCount + ' pertanyaan percakapan';
                         }
+                    } else if (state.advSubMode === 'blitz') {
+                        const bInfo = advProg.blitzBabs && advProg.blitzBabs[String(babNum)];
+                        if (bInfo && typeof bInfo.bestAcc === 'number') {
+                            subText = '10 soal · Terbaik ' + bInfo.bestAcc + '% · ★' + (bInfo.stars || 1);
+                        } else {
+                            subText = '10 soal · 5 dtk/soal';
+                        }
+                    } else if (state.advSubMode === 'timeattack') {
+                        const taInfo = advProg.timeAttackBabs && advProg.timeAttackBabs[String(babNum)];
+                        if (taInfo && typeof taInfo.bestMonsters === 'number') {
+                            subText = '60 dtk · Rekor ' + taInfo.bestMonsters + ' monster · ★' + (taInfo.stars || 1);
+                        } else {
+                            subText = '60 detik · Duel monster';
+                        }
                     } else {
                         const babInfo = advProg.babs && advProg.babs[String(babNum)];
                         const masteredList = (advProg.mastered && advProg.mastered[String(babNum)]) || [];
@@ -3572,6 +4131,10 @@
                     } else if (state.activityTab === 'adventure') {
                         if (state.advSubMode === 'convo') {
                             startConversationPractice(group[0]);
+                        } else if (state.advSubMode === 'blitz') {
+                            startListeningBlitz(group[0]);
+                        } else if (state.advSubMode === 'timeattack') {
+                            startTimeAttack(group[0]);
                         } else {
                             startAdventure(group[0]);
                         }
@@ -4969,7 +5532,9 @@
 
         function setAdvVoiceStatus(msg, isError) {
             const adv = state.adventure;
-            const targetEl = (adv && adv.phase === 'convo') ? advConvoStatusLine : advStatusLine;
+            let targetEl = advStatusLine;
+            if (adv && adv.phase === 'convo') targetEl = advConvoStatusLine;
+            else if (adv && adv.phase === 'mensetsu') targetEl = advMensetsuStatusLine;
             if (!targetEl) return;
             targetEl.textContent = msg || '';
             targetEl.classList.toggle('error', !!isError);
@@ -5016,6 +5581,15 @@
                 if (advConvoTypeInput) {
                     advConvoTypeInput.value = '';
                     setTimeout(() => advConvoTypeInput.focus(), 40);
+                }
+            } else if (adv.phase === 'mensetsu' && adv.mensetsu && !adv.mensetsu.isFinished && adv.mensetsu.currentQ) {
+                adv.mensetsu.currentQ.inputType = 'typing';
+                if (advMensetsuVoiceStage) advMensetsuVoiceStage.classList.add('hidden');
+                if (advMensetsuTypingStage) advMensetsuTypingStage.classList.remove('hidden');
+                setAdvVoiceStatus('Mic tidak terdeteksi ' + MAX_MIC_FAILURES + '×. Ketik jawaban wawancara!', false);
+                if (advMensetsuTypeInput) {
+                    advMensetsuTypeInput.value = '';
+                    setTimeout(() => advMensetsuTypeInput.focus(), 40);
                 }
             } else if (adv.phase === 'boss-story' && adv.bossStory && adv.bossStory.stage === 'reading') {
                 adv.bossStory.inputType = 'typing';
@@ -5066,6 +5640,14 @@
                     onVerdict: handleBossStoryVoiceResult
                 };
             }
+            if (adv.phase === 'mensetsu' && adv.mensetsu && !adv.mensetsu.isFinished && adv.mensetsu.currentQ && adv.mensetsu.currentQ.inputType === 'voice') {
+                return {
+                    question: adv.mensetsu.currentQ,
+                    btn: advMensetsuMicBtn,
+                    label: advMensetsuMicBtnLabel,
+                    onVerdict: handleMensetsuVoiceResult
+                };
+            }
             if (adv.phase === 'convo' && adv.convo && !adv.convo.isFinished && adv.convo.currentQ && adv.convo.currentQ.inputType === 'voice') {
                 if (adv.convo.currentQ.isConvoPassage && adv.convo.currentQ.passageState) {
                     const ps = adv.convo.currentQ.passageState;
@@ -5090,8 +5672,7 @@
 
         function setMicUIState(mode) {
             const active = getActiveVoiceTarget();
-            const btns = [advMicBtn, advConvoMicBtn, advStoryMicBtn];
-            const labels = [advMicBtnLabel, advConvoMicBtnLabel, advStoryMicBtnLabel];
+            const btns = [advMicBtn, advConvoMicBtn, advStoryMicBtn, advMensetsuMicBtn];
 
             for (let i = 0; i < btns.length; i++) {
                 if (!btns[i]) continue;
@@ -5130,6 +5711,7 @@
             if (advMicBtn) advMicBtn.classList.remove('listening');
             if (advConvoMicBtn) advConvoMicBtn.classList.remove('listening');
             if (advStoryMicBtn) advStoryMicBtn.classList.remove('listening');
+            if (advMensetsuMicBtn) advMensetsuMicBtn.classList.remove('listening');
         }
 
         function finishAdventureMicTurn() {
@@ -5208,12 +5790,16 @@
                 if (!active || !alts || alts.length === 0) return false;
                 const verdict = active.question && active.question.isStoryParagraph
                     ? checkStoryParagraphVoice(alts, active.question.bossStory, active.question.paragraph)
-                    : checkVoiceAnswer(alts, active.question);
+                    : (active.question && active.question.isMensetsu
+                        ? evaluateMensetsuVoice(alts, active.question.mensetsuQ)
+                        : checkVoiceAnswer(alts, active.question));
 
                 if (allowIncomplete) {
-                    const fastThreshold = (active.question && (active.question.isConvoSentence || active.question.isConvoPassage))
-                        ? 0.92
-                        : (active.question && active.question.isStoryParagraph ? VOICE_SIMILARITY_THRESHOLD : 0.80);
+                    const fastThreshold = (active.question && active.question.isMensetsu)
+                        ? 0.94
+                        : ((active.question && (active.question.isConvoSentence || active.question.isConvoPassage))
+                            ? 0.92
+                            : (active.question && active.question.isStoryParagraph ? VOICE_SIMILARITY_THRESHOLD : 0.80));
                     if (!verdict.match || verdict.score < fastThreshold) return false;
                 }
 
@@ -5317,7 +5903,9 @@
                 if (pendingAlts.length > 0 && pendingTop) {
                     const verdict = active.question && active.question.isStoryParagraph
                         ? checkStoryParagraphVoice(pendingAlts, active.question.bossStory, active.question.paragraph)
-                        : checkVoiceAnswer(pendingAlts, active.question);
+                        : (active.question && active.question.isMensetsu
+                            ? evaluateMensetsuVoice(pendingAlts, active.question.mensetsuQ)
+                            : checkVoiceAnswer(pendingAlts, active.question));
                     setMicUIState('idle');
                     active.onVerdict(verdict, pendingTop);
                     return;
@@ -5413,7 +6001,12 @@
             advBattlePanel.classList.toggle('hidden', panelName !== 'battle' && panelName !== 'boss-story');
             advSummaryPanel.classList.toggle('hidden', panelName !== 'summary');
             advConvoPanel.classList.toggle('hidden', panelName !== 'convo');
-            advMetaStrip.classList.toggle('hidden', panelName === 'convo');
+            if (advMensetsuPanel) advMensetsuPanel.classList.toggle('hidden', panelName !== 'mensetsu');
+            if (advBlitzPanel) advBlitzPanel.classList.toggle('hidden', panelName !== 'blitz');
+            if (advTimeAttackPanel) advTimeAttackPanel.classList.toggle('hidden', panelName !== 'timeattack');
+            const isForestPanel = panelName === 'map' || panelName === 'chest' || panelName === 'battle' || panelName === 'boss-story' || panelName === 'summary';
+            advMetaStrip.classList.toggle('hidden', !isForestPanel);
+            advModeSwitchBtn.classList.toggle('hidden', panelName === 'mensetsu' || panelName === 'blitz' || panelName === 'timeattack');
             advModeSwitchBtn.textContent = panelName === 'convo' ? 'Jelajah Hutan' : 'Percakapan';
         }
 
@@ -5661,6 +6254,7 @@
             const babWords = (VOCAB_BY_BAB.get(bab) || []).slice();
             if (babWords.length === 0) return;
 
+            stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
 
@@ -6466,6 +7060,7 @@
             const babConvos = (CONVO_BY_BAB.get(bab) || []).slice();
             if (babConvos.length === 0) return;
 
+            stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
             stopJapaneseSpeech();
@@ -7020,6 +7615,1231 @@
             playTone([523, 659, 784], 0.085);
         }
 
+        // ===== SHARED TIMER & AUDIO SAFETY CLEANUP =====
+        let advModeTimerId = null;
+        let advModeDelayTimerId = null;
+
+        function stopAllModeTimers() {
+            if (advModeTimerId) {
+                clearInterval(advModeTimerId);
+                advModeTimerId = null;
+            }
+            if (advModeDelayTimerId) {
+                clearTimeout(advModeDelayTimerId);
+                advModeDelayTimerId = null;
+            }
+        }
+
+        // ===== 1. SIMULASI ROLEPLAY / WAWANCARA (MENSETSU) =====
+        const INTERVIEWER_SVG = '<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5.5" fill="#fde68a" stroke="#0b2d52" stroke-width="1.6"/><path d="M10 10c1-4 11-4 12 0" fill="#1e293b"/><circle cx="14" cy="11.5" r="1" fill="#0b2d52"/><circle cx="18" cy="11.5" r="1" fill="#0b2d52"/><path d="M8.5 27c0-5 3.5-8 7.5-8s7.5 3 7.5 8z" fill="#0b2d52"/><polygon points="15,19 17,19 16.5,25 15.5,25" fill="#e86e1b"/></svg>';
+
+        const MENSETSU_PACKS = [
+            {
+                id: 'jikoshoukai',
+                title: 'Paket 1 · Jikoshoukai & Data Diri',
+                timePerQ: 15,
+                questions: [
+                    {
+                        topic: 'Jikoshoukai',
+                        q_kanji: '初めまして。自己紹介をお願いします。',
+                        q_arti: 'Perkenalkan diri Anda.',
+                        sample_kanji: '初めまして。インドネシアから来ました。どうぞよろしくお願いします。',
+                        sample_jp: 'はじめまして。インドネシアからきました。どうぞよろしくおねがいします。',
+                        sample_arti: 'Perkenalkan. Saya datang dari Indonesia. Senang bekerja sama dengan Anda.',
+                        keywords: ['はじめまして', 'よろしく', 'インドネシア', 'からき', 'もうします', 'です']
+                    },
+                    {
+                        topic: 'Usia & Asal',
+                        q_kanji: 'おいくつですか。どこから来ましたか。',
+                        q_arti: 'Berapa umur Anda dan berasal dari mana?',
+                        sample_kanji: '二十歳です。インドネシアのジャカルタから来ました。',
+                        sample_jp: 'はたちです。インドネシアのジャカルタからきました。',
+                        sample_arti: 'Saya berusia 20 tahun. Saya berasal dari Jakarta, Indonesia.',
+                        keywords: ['さい', 'はたち', 'からき', 'インドネシア', 'です']
+                    },
+                    {
+                        topic: 'Keluarga',
+                        q_kanji: 'ご家族は何人ですか。',
+                        q_arti: 'Berapa orang anggota keluarga Anda?',
+                        sample_kanji: '家族は四人です。両親と妹が一人います。',
+                        sample_jp: 'かぞくはよにんです。りょうしんといもうとがひとりいます。',
+                        sample_arti: 'Keluarga saya empat orang. Ada orang tua dan satu adik perempuan.',
+                        keywords: ['かぞく', 'にん', 'りょうしん', 'ちち', 'はは', 'います']
+                    },
+                    {
+                        topic: 'Hobi',
+                        q_kanji: '趣味は何ですか。',
+                        q_arti: 'Apa hobi Anda?',
+                        sample_kanji: '私の趣味はスポーツと料理を作ることです。',
+                        sample_jp: 'わたしのしゅみはスポーツとりょうりをつくることです。',
+                        sample_arti: 'Hobi saya olahraga dan memasak.',
+                        keywords: ['しゅみ', 'すき', 'ことです', 'です']
+                    },
+                    {
+                        topic: 'Belajar Bahasa',
+                        q_kanji: 'どのくらい日本語を勉強しましたか。',
+                        q_arti: 'Berapa lama Anda sudah belajar bahasa Jepang?',
+                        sample_kanji: '六か月ぐらい日本語を勉強しました。',
+                        sample_jp: 'ろっかげつぐらいにほんごをべんきょうしました。',
+                        sample_arti: 'Saya belajar bahasa Jepang sekitar enam bulan.',
+                        keywords: ['かげつ', 'ねん', 'べんきょう', 'にほんご', 'ました']
+                    },
+                    {
+                        topic: 'Kesehatan',
+                        q_kanji: '体は丈夫ですか。健康に気をつけていますか。',
+                        q_arti: 'Apakah tubuh Anda sehat dan menjaga kesehatan?',
+                        sample_kanji: 'はい、とても元気です。毎日運動しています。',
+                        sample_jp: 'はい、とてもげんきです。まいにちうんどうしています。',
+                        sample_arti: 'Ya, saya sangat sehat. Setiap hari saya berolahraga.',
+                        keywords: ['はい', 'げんき', 'じょうぶ', 'うんどう', 'けんこう', 'です']
+                    }
+                ]
+            },
+            {
+                id: 'motivasi',
+                title: 'Paket 2 · Alasan ke Jepang & Kerja',
+                timePerQ: 15,
+                questions: [
+                    {
+                        topic: 'Alasan ke Jepang',
+                        q_kanji: 'どうして日本へ来たいですか。',
+                        q_arti: 'Mengapa Anda ingin datang ke Jepang?',
+                        sample_kanji: '日本の技術を勉強して、たくさん働きたいからです。',
+                        sample_jp: 'にほんのぎじゅつをべんきょうして、たくさんはたらきたいからです。',
+                        sample_arti: 'Karena saya ingin belajar teknologi Jepang dan giat bekerja.',
+                        keywords: ['にほん', 'ぎじゅつ', 'べんきょう', 'はたら', 'たい', 'から']
+                    },
+                    {
+                        topic: 'Bidang Pekerjaan',
+                        q_kanji: '日本でどんな仕事をしたいですか。',
+                        q_arti: 'Pekerjaan seperti apa yang ingin Anda lakukan di Jepang?',
+                        sample_kanji: '工場でまじめに働いて、新しい仕事を覚えたいです。',
+                        sample_jp: 'こうじょうでまじめにはたらいて、あたらしいしごとをおぼえたいです。',
+                        sample_arti: 'Saya ingin bekerja serius di pabrik dan mempelajari pekerjaan baru.',
+                        keywords: ['しごと', 'はたら', 'おぼえ', 'がんば', 'たい']
+                    },
+                    {
+                        topic: 'Pengalaman',
+                        q_kanji: '今までどんな仕事をしたことがありますか。',
+                        q_arti: 'Pekerjaan apa yang pernah Anda lakukan sebelumnya?',
+                        sample_kanji: 'インドネシアで一年間工場で働いたことがあります。',
+                        sample_jp: 'インドネシアでいちねんかんこうじょうではたらいたことがあります。',
+                        sample_arti: 'Di Indonesia saya pernah bekerja di pabrik selama satu tahun.',
+                        keywords: ['はたら', 'けいけん', 'あります', 'ました', 'しごと']
+                    },
+                    {
+                        topic: 'Lama Bekerja',
+                        q_kanji: '日本で何年ぐらい働きたいですか。',
+                        q_arti: 'Sekitar berapa tahun Anda ingin bekerja di Jepang?',
+                        sample_kanji: '三年間から五年間ぐらい日本で働きたいです。',
+                        sample_jp: 'さんねんかんからごねんかんぐらいにほんではたらきたいです。',
+                        sample_arti: 'Saya ingin bekerja di Jepang sekitar tiga sampai lima tahun.',
+                        keywords: ['ねん', 'はたら', 'たい', 'です']
+                    },
+                    {
+                        topic: 'Tujuan Tabungan',
+                        q_kanji: '日本へ行って、お金を貯めて何をしたいですか。',
+                        q_arti: 'Setelah menabung di Jepang, apa yang ingin Anda lakukan?',
+                        sample_kanji: '家族を助けて、将来インドネシアで店を開きたいです。',
+                        sample_jp: 'かぞくをたすけて、しょうらいインドネシアでみせをひらきたいです。',
+                        sample_arti: 'Saya ingin membantu keluarga dan kelak membuka usaha di Indonesia.',
+                        keywords: ['かぞく', 'しょうらい', 'みせ', 'いえ', 'たい', 'です']
+                    },
+                    {
+                        topic: 'Kesan Jepang',
+                        q_kanji: '日本についてどう思いますか。',
+                        q_arti: 'Bagaimana pendapat Anda tentang Jepang?',
+                        sample_kanji: '日本はきれいで安全で、みんな時間が正確だと思います。',
+                        sample_jp: 'にほんはきれいであんぜんで、みんなじかんがせいかくだとおもいます。',
+                        sample_arti: 'Menurut saya Jepang bersih, aman, dan orang-orangnya tepat waktu.',
+                        keywords: ['にほん', 'きれい', 'あんぜん', 'すごい', 'おもいます', 'です']
+                    }
+                ]
+            },
+            {
+                id: 'kelebihan',
+                title: 'Paket 3 · Kelebihan Diri & Etos Kerja',
+                timePerQ: 15,
+                questions: [
+                    {
+                        topic: 'Kelebihan Diri',
+                        q_kanji: 'あなたの長所は何ですか。',
+                        q_arti: 'Apa kelebihan diri Anda?',
+                        sample_kanji: '私の長所はまじめで、あきらめないで頑張ることです。',
+                        sample_jp: 'わたしのちょうしょはまじめで、あきらめないでがんばることです。',
+                        sample_arti: 'Kelebihan saya adalah tekun dan berusaha pantang menyerah.',
+                        keywords: ['ちょうしょ', 'まじめ', 'げんき', 'がんば', 'せきにん', 'ことです']
+                    },
+                    {
+                        topic: 'Kekurangan Diri',
+                        q_kanji: 'あなたの短所は何ですか。',
+                        q_arti: 'Apa kekurangan diri Anda?',
+                        sample_kanji: '少し心配性ですが、いつもメモを取って気をつけています。',
+                        sample_jp: 'すこししんぱいしょうですが、いつもメモをとってきをつけています。',
+                        sample_arti: 'Saya agak mudah khawatir, tapi saya selalu mencatat dan berhati-hati.',
+                        keywords: ['たんしょ', 'きをつけ', 'がんば', 'メモ', 'です', 'います']
+                    },
+                    {
+                        topic: 'Kerja Tim',
+                        q_kanji: 'みんなで協力して働くことができますか。',
+                        q_arti: 'Apakah Anda bisa bekerja sama dalam tim?',
+                        sample_kanji: 'はい、友達や先輩と協力して働くことができます。',
+                        sample_jp: 'はい、ともだちやせんぱいときょうりょくしてはたらくことができます。',
+                        sample_arti: 'Ya, saya dapat bekerja sama dengan teman dan senior.',
+                        keywords: ['はい', 'きょうりょく', 'できます', 'はたら', 'いっしょ']
+                    },
+                    {
+                        topic: 'Aturan & Lembur',
+                        q_kanji: '残業やルールを守ることができますか。',
+                        q_arti: 'Apakah Anda sanggup lembur dan mematuhi aturan?',
+                        sample_kanji: 'はい、日本のルールをしっかり守って頑張ります。',
+                        sample_jp: 'はい、にほんのルールをしっかりまもってがんばります。',
+                        sample_arti: 'Ya, saya akan mematuhi aturan Jepang dengan baik dan berusaha keras.',
+                        keywords: ['はい', 'ルール', 'まも', 'だいじょうぶ', 'がんば', 'できます']
+                    },
+                    {
+                        topic: 'Atasi Masalah',
+                        q_kanji: '仕事で分からないことがあったら、どうしますか。',
+                        q_arti: 'Jika ada hal yang tidak dimengerti saat bekerja, apa yang Anda lakukan?',
+                        sample_kanji: 'すぐ先輩や先生に聞いて、メモを取ります。',
+                        sample_jp: 'すぐせんぱいやせんせいにきいて、メモをとります。',
+                        sample_arti: 'Saya langsung bertanya kepada senior atau atasan lalu mencatatnya.',
+                        keywords: ['きき', 'きいて', 'そうだん', 'せんぱい', 'メモ', 'ます']
+                    },
+                    {
+                        topic: 'Penutup',
+                        q_kanji: '最後に何か言いたいことはありますか。',
+                        q_arti: 'Terakhir, apakah ada yang ingin Anda sampaikan?',
+                        sample_kanji: 'チャンスをいただけたら、精一杯頑張ります。よろしくお願いします。',
+                        sample_jp: 'チャンスをいただけたら、せいいっぱいがんばります。よろしくおねがいします。',
+                        sample_arti: 'Jika diberi kesempatan, saya akan berusaha sebaik mungkin. Mohon bimbingannya.',
+                        keywords: ['よろしく', 'がんば', 'ありがとう', 'おねがい', 'ます']
+                    }
+                ]
+            },
+            {
+                id: 'full',
+                title: 'Paket 4 · Simulasi Mensetsu Lengkap',
+                timePerQ: 15,
+                questions: []
+            }
+        ];
+
+        function evaluateMensetsuVoice(alternatives, qObj) {
+            if (!alternatives || alternatives.length === 0 || !qObj) {
+                return { match: false, score: 0 };
+            }
+            const sampleVerdict = checkVoiceAnswer(alternatives, {
+                item: { jp: qObj.sample_jp, kanji: qObj.sample_kanji }
+            });
+            let bestScore = sampleVerdict ? sampleVerdict.score : 0;
+
+            const kws = Array.isArray(qObj.keywords) ? qObj.keywords : [];
+            let bestKwScore = 0;
+            for (let a = 0; a < alternatives.length; a++) {
+                const raw = String(alternatives[a] || '').trim();
+                if (!raw) continue;
+                const convKana = convertKanjiTextToKana(digitsToJapaneseKana(raw));
+                const normKana = normalizeJpText(convKana);
+                const rom = /[\u3040-\u30ff]/.test(convKana) ? kanaToRomaji(convKana) : raw.toLowerCase();
+
+                let hits = 0;
+                for (let k = 0; k < kws.length; k++) {
+                    const kw = normalizeJpText(kws[k]);
+                    const kwRom = kanaToRomaji(kws[k]);
+                    if ((kw && normKana.indexOf(kw) !== -1) || (kwRom && rom.indexOf(kwRom) !== -1)) {
+                        hits++;
+                    }
+                }
+                const hasPolite = /(です|ます|ました|たい|おねがい)/.test(normKana) || /(desu|masu|mashita|onegaishimasu)/.test(rom);
+                if (hits > 0 || (normKana.length >= 8 && hasPolite)) {
+                    const kwRatio = kws.length > 0 ? Math.min(1, (hits + (hasPolite ? 0.8 : 0)) / Math.min(3, kws.length)) : 0.7;
+                    const lenBonus = normKana.length >= 14 ? 0.12 : (normKana.length >= 8 ? 0.05 : 0);
+                    const computed = Math.min(0.96, 0.56 + kwRatio * 0.34 + lenBonus);
+                    if (computed > bestKwScore) bestKwScore = computed;
+                }
+            }
+
+            const finalScore = Math.max(bestScore, bestKwScore);
+            return {
+                match: finalScore >= VOICE_SIMILARITY_THRESHOLD,
+                score: finalScore
+            };
+        }
+
+        function saveMensetsuScoreInStore(packId, stars, acc) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].mensetsu) store[roleKey].mensetsu = {};
+            const prev = store[roleKey].mensetsu[packId] || { stars: 0, bestAcc: 0 };
+            store[roleKey].mensetsu[packId] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestAcc: Math.max(prev.bestAcc || 0, acc)
+            };
+            saveAdventureStore(store);
+        }
+
+        function buildMensetsuQueue(packId) {
+            if (packId === 'full') {
+                const allQ = [];
+                for (let i = 0; i < MENSETSU_PACKS.length; i++) {
+                    if (MENSETSU_PACKS[i].id !== 'full') {
+                        allQ.push(...MENSETSU_PACKS[i].questions);
+                    }
+                }
+                return shuffle(allQ).slice(0, 10);
+            }
+            const pack = MENSETSU_PACKS.find((p) => p.id === packId) || MENSETSU_PACKS[0];
+            return pack.questions.slice();
+        }
+
+        function startMensetsuPractice(packId) {
+            if (!state.user) return;
+            stopAllModeTimers();
+            stopAdventureWalk();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const pack = MENSETSU_PACKS.find((p) => p.id === packId) || MENSETSU_PACKS[0];
+            const queue = buildMensetsuQueue(pack.id);
+            if (queue.length === 0) return;
+
+            state.adventure = {
+                bab: 1,
+                isDrill: false,
+                phase: 'mensetsu',
+                mensetsu: {
+                    packId: pack.id,
+                    packTitle: pack.title,
+                    timeLimit: pack.timePerQ || 15,
+                    queue: queue,
+                    index: 0,
+                    total: queue.length,
+                    onTimeCount: 0,
+                    passCount: 0,
+                    voiceScores: [],
+                    records: [],
+                    timeLeft: pack.timePerQ || 15,
+                    currentQ: null,
+                    isFinished: false
+                }
+            };
+
+            advTitle.textContent = pack.title;
+            if (advMensetsuAvatar) advMensetsuAvatar.innerHTML = INTERVIEWER_SVG;
+            showView('adventure');
+            showAdvSubPanel('mensetsu');
+            renderMensetsuQuestion();
+        }
+
+        function updateMensetsuTimerUI(timeLeft, timeLimit) {
+            const clamped = Math.max(0, timeLeft);
+            const pct = Math.max(0, Math.min(100, (clamped / Math.max(1, timeLimit)) * 100));
+            if (advMensetsuTimerBadge) {
+                advMensetsuTimerBadge.textContent = Math.ceil(clamped) + ' dtk';
+                advMensetsuTimerBadge.classList.remove('warn', 'danger');
+                if (clamped <= 4) advMensetsuTimerBadge.classList.add('danger');
+                else if (clamped <= 8) advMensetsuTimerBadge.classList.add('warn');
+            }
+            if (advMensetsuTimerFill) {
+                advMensetsuTimerFill.style.width = pct + '%';
+                advMensetsuTimerFill.classList.toggle('danger', clamped <= 4);
+            }
+        }
+
+        function startMensetsuTurnTimer() {
+            stopAllModeTimers();
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || adv.isWaitingContinue || adv.isLocked) return;
+            const ms = adv.mensetsu;
+            const deadline = Date.now() + ms.timeLimit * 1000;
+            updateMensetsuTimerUI(ms.timeLimit, ms.timeLimit);
+
+            advModeTimerId = setInterval(() => {
+                const curAdv = state.adventure;
+                if (!curAdv || curAdv.phase !== 'mensetsu' || !curAdv.mensetsu || curAdv.isWaitingContinue || curAdv.mensetsu.isFinished) {
+                    stopAllModeTimers();
+                    return;
+                }
+                const remSec = Math.max(0, (deadline - Date.now()) / 1000);
+                curAdv.mensetsu.timeLeft = remSec;
+                updateMensetsuTimerUI(remSec, curAdv.mensetsu.timeLimit);
+                if (remSec <= 0) {
+                    stopAllModeTimers();
+                    handleMensetsuTimeout();
+                }
+            }, 100);
+        }
+
+        function renderMensetsuQuestion() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu) return;
+            const ms = adv.mensetsu;
+            stopAllModeTimers();
+
+            if (ms.index >= ms.queue.length) {
+                finishMensetsuPractice();
+                return;
+            }
+
+            const qObj = ms.queue[ms.index];
+            let inputType = SpeechRecognitionCtor ? 'voice' : 'typing';
+            ms.currentQ = {
+                mensetsuQ: qObj,
+                item: { jp: qObj.sample_jp, kanji: qObj.sample_kanji, arti: qObj.sample_arti },
+                isMensetsu: true,
+                inputType: inputType
+            };
+            ms.timeLeft = ms.timeLimit;
+            adv.isWaitingContinue = false;
+            adv.isLocked = false;
+            advMicQuietCount = 0;
+            advMicFailCount = 0;
+
+            advMensetsuProgressText.textContent = (ms.index + 1) + ' / ' + ms.total;
+            const liveAvg = ms.voiceScores.length > 0
+                ? Math.round(ms.voiceScores.reduce((a, b) => a + b, 0) / ms.voiceScores.length)
+                : 0;
+            advMensetsuLiveAccText.textContent = liveAvg + '%';
+            advMensetsuTopic.textContent = qObj.topic;
+            advMensetsuRoleTitle.textContent = 'Pewawancara Jepang';
+            advMensetsuPromptHint.textContent = 'Dengarkan pertanyaan tanpa teks bantuan, lalu jawab cepat';
+            advMensetsuStatusLine.textContent = '';
+            advMensetsuStatusLine.classList.remove('error');
+
+            advMensetsuStage.classList.remove('hidden');
+            advMensetsuReviewBox.classList.add('hidden');
+            advMensetsuSummaryBox.classList.add('hidden');
+            updateMensetsuTimerUI(ms.timeLimit, ms.timeLimit);
+
+            if (inputType === 'voice') {
+                stopAdventureMic();
+                advMensetsuTypingStage.classList.add('hidden');
+                advMensetsuVoiceStage.classList.remove('hidden');
+            } else {
+                stopAdventureMic();
+                advMensetsuVoiceStage.classList.add('hidden');
+                advMensetsuTypingStage.classList.remove('hidden');
+                if (advMensetsuTypeInput) {
+                    advMensetsuTypeInput.value = '';
+                    setTimeout(() => advMensetsuTypeInput.focus(), 40);
+                }
+            }
+
+            let started = false;
+            const beginAnswerWindow = () => {
+                if (started) return;
+                started = true;
+                if (advModeDelayTimerId) {
+                    clearTimeout(advModeDelayTimerId);
+                    advModeDelayTimerId = null;
+                }
+                const cur = state.adventure;
+                if (!cur || cur.phase !== 'mensetsu' || !cur.mensetsu || cur.isWaitingContinue || cur.mensetsu.index !== ms.index) return;
+                startMensetsuTurnTimer();
+                if (cur.mensetsu.currentQ && cur.mensetsu.currentQ.inputType === 'voice') {
+                    startAdventureMic(true);
+                }
+            };
+
+            speakJapaneseText(qObj.q_kanji || qObj.q_jp, beginAnswerWindow);
+            advModeDelayTimerId = setTimeout(beginAnswerWindow, 2400);
+        }
+
+        function resolveMensetsuTurn(passed, voicePct, spokenText, reasonLabel) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || !adv.mensetsu.currentQ) return;
+            stopAllModeTimers();
+            stopAdventureMic();
+
+            const ms = adv.mensetsu;
+            const qObj = ms.currentQ.mensetsuQ;
+            const hasVoice = typeof voicePct === 'number' && !isNaN(voicePct);
+            if (hasVoice) ms.voiceScores.push(voicePct);
+            if (reasonLabel !== 'timeout') ms.onTimeCount++;
+            if (passed) ms.passCount++;
+
+            ms.records.push({
+                topic: qObj.topic,
+                qText: qObj.q_kanji,
+                voicePct: hasVoice ? voicePct : null,
+                passed: !!passed,
+                spoken: spokenText || ''
+            });
+
+            const liveAvg = ms.voiceScores.length > 0
+                ? Math.round(ms.voiceScores.reduce((a, b) => a + b, 0) / ms.voiceScores.length)
+                : 0;
+            advMensetsuLiveAccText.textContent = liveAvg + '%';
+
+            adv.isWaitingContinue = true;
+            advMensetsuVoiceStage.classList.add('hidden');
+            advMensetsuTypingStage.classList.add('hidden');
+            advMensetsuReviewBox.classList.remove('hidden');
+
+            if (reasonLabel === 'timeout') {
+                playTone([220, 175], 0.1);
+                advMensetsuReviewTitle.textContent = 'Waktu Habis';
+                advMensetsuStatusLine.classList.add('error');
+                advMensetsuStatusLine.textContent = 'Waktu 15 detik habis';
+            } else if (passed) {
+                playTone([523, 659], 0.08);
+                advMensetsuReviewTitle.textContent = hasVoice ? ('Jawaban Baik · Suara ' + voicePct + '%') : 'Jawaban Diterima';
+                advMensetsuStatusLine.classList.remove('error');
+                advMensetsuStatusLine.textContent = hasVoice ? ('Akurasi suara: ' + voicePct + '%') : 'Tepat!';
+            } else {
+                playTone([260, 210], 0.09);
+                advMensetsuReviewTitle.textContent = hasVoice ? ('Perlu Latihan · Suara ' + voicePct + '%') : 'Perlu Latihan';
+                advMensetsuStatusLine.classList.add('error');
+                advMensetsuStatusLine.textContent = hasVoice ? ('Akurasi suara: ' + voicePct + '%') : 'Jawaban belum sesuai';
+            }
+
+            advMensetsuReviewQ.textContent = 'Pertanyaan: ' + qObj.q_kanji + ' (' + qObj.q_arti + ')';
+            advMensetsuReviewSampleJp.textContent = 'Contoh: ' + qObj.sample_kanji;
+            advMensetsuReviewSampleArti.textContent = qObj.sample_arti;
+        }
+
+        function handleMensetsuVoiceResult(verdict, spokenText) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || adv.isLocked || adv.isWaitingContinue) return;
+            const qObj = adv.mensetsu.currentQ && adv.mensetsu.currentQ.mensetsuQ;
+            if (!qObj) return;
+            adv.isLocked = true;
+            const evalRes = evaluateMensetsuVoice([spokenText].filter(Boolean), qObj);
+            const rawScore = Math.max(
+                verdict && typeof verdict.score === 'number' ? verdict.score : 0,
+                evalRes ? evalRes.score : 0
+            );
+            const voicePct = Math.round(Math.max(0, Math.min(1, rawScore)) * 100);
+            resolveMensetsuTurn(voicePct >= 60, voicePct, spokenText || '', 'voice');
+        }
+
+        function handleMensetsuTimeout() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || adv.isWaitingContinue) return;
+            adv.isLocked = true;
+            resolveMensetsuTurn(false, 0, '', 'timeout');
+        }
+
+        function continueMensetsuNext() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || !adv.isWaitingContinue) return;
+            adv.isWaitingContinue = false;
+            adv.mensetsu.index++;
+            renderMensetsuQuestion();
+        }
+
+        function finishMensetsuPractice() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu) return;
+            stopAllModeTimers();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+            const ms = adv.mensetsu;
+            ms.isFinished = true;
+
+            const total = Math.max(1, ms.total);
+            const avgAcc = ms.voiceScores.length > 0
+                ? Math.round(ms.voiceScores.reduce((a, b) => a + b, 0) / ms.voiceScores.length)
+                : Math.round((ms.passCount / total) * 100);
+            const stars = avgAcc >= 85 ? 3 : (avgAcc >= 60 ? 2 : 1);
+            saveMensetsuScoreInStore(ms.packId, stars, avgAcc);
+
+            advMensetsuStage.classList.add('hidden');
+            advMensetsuVoiceStage.classList.add('hidden');
+            advMensetsuTypingStage.classList.add('hidden');
+            advMensetsuReviewBox.classList.add('hidden');
+            advMensetsuStatusLine.textContent = '';
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advMensetsuStarsRow.innerHTML = starsHtml;
+            advMensetsuSummaryTitle.textContent = ms.packTitle + ' · ' + avgAcc + '%';
+            advMensetsuSumAcc.textContent = avgAcc + '%';
+            advMensetsuSumDone.textContent = ms.onTimeCount + ' / ' + ms.total;
+            advMensetsuSumPass.textContent = ms.passCount + ' / ' + ms.total;
+
+            if (advMensetsuResultList) {
+                let listHtml = '';
+                for (let i = 0; i < ms.records.length; i++) {
+                    const r = ms.records[i];
+                    const pctLabel = r.voicePct !== null ? (r.voicePct + '%') : (r.passed ? '100%' : '0%');
+                    const lowCls = !r.passed ? ' low' : '';
+                    listHtml += '<div class="adv-convo-result-row">' +
+                        '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.topic) + '</div>' +
+                        '<div class="adv-convo-result-arti">' + escapeHtml(r.qText) + '</div></div>' +
+                        '<span class="adv-convo-result-pct' + lowCls + '">' + escapeHtml(pctLabel) + '</span>' +
+                        '</div>';
+                }
+                advMensetsuResultList.innerHTML = listHtml;
+                advMensetsuResultList.classList.toggle('hidden', ms.records.length === 0);
+            }
+
+            advMensetsuSummaryBox.classList.remove('hidden');
+            playTone([523, 659, 784], 0.085);
+        }
+
+        // ===== 2. MODE DENGAR & TANGKAP (LISTENING BLITZ - 5 DETIK/SOAL) =====
+        const BLITZ_SESSION_SIZE = 10;
+        const BLITZ_TIME_PER_Q = 5.0;
+
+        const BLITZ_ICONS = {
+            food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+            time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+            place: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+            study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+            travel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M8 17l-2 4"/><path d="M16 17l2 4"/></svg>',
+            nature: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+            spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        };
+
+        function getVocabCategorySvg(arti) {
+            const s = String(arti || '').toLowerCase();
+            if (/(makan|minum|roti|nasi|ikan|kopi|teh|air|buah|restoran|masak|kue)/.test(s)) return BLITZ_ICONS.food;
+            if (/(jam|menit|hari|minggu|bulan|tahun|pagi|siang|malam|besok|kemarin|waktu|sekarang)/.test(s)) return BLITZ_ICONS.time;
+            if (/(saya|kamu|guru|siswa|dokter|teman|keluarga|ayah|ibu|adik|kakak|orang)/.test(s)) return BLITZ_ICONS.person;
+            if (/(kereta|bus|mobil|sepeda|pesawat|stasiun|bandara|pergi|datang|pulang|jalan)/.test(s)) return BLITZ_ICONS.travel;
+            if (/(sekolah|universitas|buku|belajar|kamus|pensil|kelas|ujian|bahasa|huruf|baca|tulis)/.test(s)) return BLITZ_ICONS.study;
+            if (/(rumah|kamar|kantor|toko|bank|taman|kota|jepang|indonesia|sana|sini)/.test(s)) return BLITZ_ICONS.place;
+            if (/(hujan|salju|panas|dingin|bunga|gunung|laut|angin|cuaca)/.test(s)) return BLITZ_ICONS.nature;
+            return BLITZ_ICONS.spark;
+        }
+
+        function checkTypedIdMeaning(typedRaw, targetArti) {
+            const norm = (str) => String(str || '')
+                .toLowerCase()
+                .replace(/\([^)]*\)/g, ' ')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            const t = norm(typedRaw);
+            if (!t) return false;
+            const cleanFull = norm(targetArti);
+            if (t === cleanFull) return true;
+            const parts = String(targetArti || '')
+                .split(/[;/,]+/)
+                .map((p) => norm(p))
+                .filter((p) => p.length >= 2);
+            for (let i = 0; i < parts.length; i++) {
+                if (t === parts[i]) return true;
+            }
+            return false;
+        }
+
+        function saveBlitzScoreInStore(bab, stars, acc) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].blitzBabs) store[roleKey].blitzBabs = {};
+            const k = String(bab);
+            const prev = store[roleKey].blitzBabs[k] || { stars: 0, bestAcc: 0 };
+            store[roleKey].blitzBabs[k] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestAcc: Math.max(prev.bestAcc || 0, acc)
+            };
+            saveAdventureStore(store);
+        }
+
+        function startListeningBlitz(bab) {
+            if (!state.user || bab > state.user.maxBab) return;
+            stopAllModeTimers();
+            stopAdventureWalk();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const babWords = (VOCAB_BY_BAB.get(bab) || []).map((v) => ({
+                kanji: v.kanji || v.jp,
+                jp: v.jp,
+                arti: v.arti
+            }));
+            const babConvos = (CONVO_BY_BAB.get(bab) || []).slice(0, 4).map((c) => ({
+                kanji: c.jawab_kanji || c.jawab_jp,
+                jp: c.jawab_jp,
+                arti: c.jawab_arti
+            }));
+            const pool = shuffle(babWords.concat(babConvos));
+            if (pool.length === 0) return;
+
+            const selected = [];
+            while (selected.length < BLITZ_SESSION_SIZE) {
+                const copy = shuffle(pool.slice());
+                for (let i = 0; i < copy.length && selected.length < BLITZ_SESSION_SIZE; i++) {
+                    selected.push(copy[i]);
+                }
+            }
+
+            state.adventure = {
+                bab: bab,
+                isDrill: false,
+                phase: 'blitz',
+                blitz: {
+                    queue: selected,
+                    index: 0,
+                    total: selected.length,
+                    correct: 0,
+                    streak: 0,
+                    bestStreak: 0,
+                    reactionTimes: [],
+                    records: [],
+                    currentQ: null,
+                    turnStartedAt: 0,
+                    timeLeft: BLITZ_TIME_PER_Q,
+                    isFinished: false
+                }
+            };
+
+            advTitle.textContent = 'Dengar & Tangkap · Bab ' + bab;
+            showView('adventure');
+            showAdvSubPanel('blitz');
+            renderBlitzQuestion();
+        }
+
+        function updateBlitzTimerUI(timeLeft) {
+            const clamped = Math.max(0, timeLeft);
+            const pct = Math.max(0, Math.min(100, (clamped / BLITZ_TIME_PER_Q) * 100));
+            if (advBlitzTimerBadge) {
+                advBlitzTimerBadge.textContent = clamped.toFixed(1) + ' dtk';
+                advBlitzTimerBadge.classList.remove('warn', 'danger');
+                if (clamped <= 1.5) advBlitzTimerBadge.classList.add('danger');
+                else if (clamped <= 2.8) advBlitzTimerBadge.classList.add('warn');
+            }
+            if (advBlitzTimerFill) {
+                advBlitzTimerFill.style.width = pct + '%';
+                advBlitzTimerFill.classList.toggle('danger', clamped <= 1.5);
+            }
+        }
+
+        function startBlitzTurnTimer() {
+            stopAllModeTimers();
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'blitz' || !adv.blitz || adv.isLocked || adv.blitz.isFinished) return;
+            const bz = adv.blitz;
+            bz.turnStartedAt = Date.now();
+            const deadline = bz.turnStartedAt + BLITZ_TIME_PER_Q * 1000;
+            updateBlitzTimerUI(BLITZ_TIME_PER_Q);
+
+            advModeTimerId = setInterval(() => {
+                const cur = state.adventure;
+                if (!cur || cur.phase !== 'blitz' || !cur.blitz || cur.isLocked || cur.blitz.isFinished) {
+                    stopAllModeTimers();
+                    return;
+                }
+                const rem = Math.max(0, (deadline - Date.now()) / 1000);
+                cur.blitz.timeLeft = rem;
+                updateBlitzTimerUI(rem);
+                if (rem <= 0) {
+                    stopAllModeTimers();
+                    resolveBlitzAnswer(false, 'Waktu habis!');
+                }
+            }, 80);
+        }
+
+        function buildBlitzOptions(targetItem, bab) {
+            const babPool = (VOCAB_BY_BAB.get(bab) || []).concat(
+                (CONVO_BY_BAB.get(bab) || []).map((c) => ({ arti: c.jawab_arti }))
+            );
+            const fallbackPool = UNIQUE_ARTI;
+            const seen = new Set([String(targetItem.arti || '').trim().toLowerCase()]);
+            const opts = [{ arti: targetItem.arti, isCorrect: true }];
+
+            const shuffledBab = shuffle(babPool.slice());
+            for (let i = 0; i < shuffledBab.length && opts.length < 4; i++) {
+                const a = String(shuffledBab[i].arti || '').trim();
+                const k = a.toLowerCase();
+                if (!a || seen.has(k)) continue;
+                seen.add(k);
+                opts.push({ arti: a, isCorrect: false });
+            }
+            for (let i = 0; i < 30 && opts.length < 4; i++) {
+                const a = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+                const k = String(a || '').toLowerCase();
+                if (!a || seen.has(k)) continue;
+                seen.add(k);
+                opts.push({ arti: a, isCorrect: false });
+            }
+            return shuffle(opts);
+        }
+
+        function renderBlitzQuestion() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'blitz' || !adv.blitz) return;
+            const bz = adv.blitz;
+            stopAllModeTimers();
+
+            if (bz.index >= bz.queue.length) {
+                finishListeningBlitz();
+                return;
+            }
+
+            const item = bz.queue[bz.index];
+            const pref = (advBlitzInputMode && advBlitzInputMode.value) ? advBlitzInputMode.value : 'choice';
+            const mode = pref === 'mixed' ? (bz.index % 2 === 0 ? 'choice' : 'typing') : (pref === 'typing' ? 'typing' : 'choice');
+            const options = mode === 'choice' ? buildBlitzOptions(item, adv.bab) : [];
+
+            bz.currentQ = { item: item, mode: mode, options: options };
+            bz.timeLeft = BLITZ_TIME_PER_Q;
+            bz.turnStartedAt = 0;
+            adv.isLocked = false;
+
+            advBlitzProgressText.textContent = (bz.index + 1) + ' / ' + bz.total;
+            advBlitzScoreText.textContent = String(bz.correct);
+            advBlitzStreakText.textContent = bz.streak + '×';
+            advBlitzRevealText.textContent = '';
+            advBlitzRevealText.classList.add('hidden');
+            advBlitzStatusLine.textContent = '';
+            advBlitzStatusLine.classList.remove('error');
+
+            advBlitzAudioCard.classList.remove('hidden');
+            advBlitzSummaryBox.classList.add('hidden');
+            updateBlitzTimerUI(BLITZ_TIME_PER_Q);
+
+            if (mode === 'choice') {
+                advBlitzTypingStage.classList.add('hidden');
+                advBlitzOptionsGrid.classList.remove('hidden');
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < options.length; i++) {
+                    const opt = options[i];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'adv-blitz-opt';
+                    btn.innerHTML =
+                        '<span class="adv-blitz-icon" aria-hidden="true">' + getVocabCategorySvg(opt.arti) + '</span>' +
+                        '<span>' + escapeHtml(opt.arti) + '</span>';
+                    btn.addEventListener('click', () => handleBlitzChoice(i));
+                    frag.appendChild(btn);
+                }
+                advBlitzOptionsGrid.innerHTML = '';
+                advBlitzOptionsGrid.appendChild(frag);
+            } else {
+                advBlitzOptionsGrid.classList.add('hidden');
+                advBlitzOptionsGrid.innerHTML = '';
+                advBlitzTypingStage.classList.remove('hidden');
+                if (advBlitzTypeInput) {
+                    advBlitzTypeInput.value = '';
+                    setTimeout(() => advBlitzTypeInput.focus(), 30);
+                }
+            }
+
+            let timerArmed = false;
+            const armTimer = () => {
+                if (timerArmed) return;
+                timerArmed = true;
+                if (advModeDelayTimerId) {
+                    clearTimeout(advModeDelayTimerId);
+                    advModeDelayTimerId = null;
+                }
+                startBlitzTurnTimer();
+            };
+            speakJapaneseText(item.kanji || item.jp, armTimer);
+            advModeDelayTimerId = setTimeout(armTimer, 1600);
+        }
+
+        function resolveBlitzAnswer(isCorrect, statusLabel) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'blitz' || !adv.blitz || !adv.blitz.currentQ || adv.isLocked) return;
+            stopAllModeTimers();
+            adv.isLocked = true;
+
+            const bz = adv.blitz;
+            const item = bz.currentQ.item;
+            const elapsed = bz.turnStartedAt > 0
+                ? Math.min(BLITZ_TIME_PER_Q, Math.max(0.2, (Date.now() - bz.turnStartedAt) / 1000))
+                : BLITZ_TIME_PER_Q;
+
+            if (isCorrect) {
+                bz.correct++;
+                bz.streak++;
+                if (bz.streak > bz.bestStreak) bz.bestStreak = bz.streak;
+                bz.reactionTimes.push(elapsed);
+                playTone([523, 659], 0.08);
+                advBlitzStatusLine.classList.remove('error');
+                advBlitzStatusLine.textContent = statusLabel || ('Tepat! (' + elapsed.toFixed(1) + ' dtk)');
+            } else {
+                bz.streak = 0;
+                playTone([220, 175], 0.1);
+                advBlitzStatusLine.classList.add('error');
+                advBlitzStatusLine.textContent = statusLabel || ('Salah! Arti: ' + item.arti);
+            }
+
+            bz.records.push({
+                jp: item.kanji || item.jp,
+                arti: item.arti,
+                isCorrect: !!isCorrect,
+                time: isCorrect ? elapsed : BLITZ_TIME_PER_Q
+            });
+
+            advBlitzScoreText.textContent = String(bz.correct);
+            advBlitzStreakText.textContent = bz.streak + '×';
+            advBlitzRevealText.textContent = (item.kanji || item.jp) + ' = ' + item.arti;
+            advBlitzRevealText.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (!state.adventure || state.adventure.phase !== 'blitz') return;
+                bz.index++;
+                renderBlitzQuestion();
+            }, isCorrect ? 650 : 1150);
+        }
+
+        function handleBlitzChoice(index) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'blitz' || !adv.blitz || !adv.blitz.currentQ || adv.isLocked) return;
+            const q = adv.blitz.currentQ;
+            if (q.mode !== 'choice') return;
+            const chosen = q.options[index];
+            if (!chosen) return;
+
+            const btns = advBlitzOptionsGrid.querySelectorAll('.adv-blitz-opt');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].disabled = true;
+                if (q.options[i] && q.options[i].isCorrect) btns[i].classList.add('correct');
+                else if (i === index) btns[i].classList.add('wrong');
+            }
+            resolveBlitzAnswer(chosen.isCorrect, chosen.isCorrect ? '' : ('Salah! Arti: ' + q.item.arti));
+        }
+
+        function finishListeningBlitz() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'blitz' || !adv.blitz) return;
+            stopAllModeTimers();
+            stopJapaneseSpeech();
+            const bz = adv.blitz;
+            bz.isFinished = true;
+
+            const total = Math.max(1, bz.total);
+            const acc = Math.round((bz.correct / total) * 100);
+            const avgSpd = bz.reactionTimes.length > 0
+                ? (bz.reactionTimes.reduce((a, b) => a + b, 0) / bz.reactionTimes.length).toFixed(1)
+                : BLITZ_TIME_PER_Q.toFixed(1);
+            const stars = acc >= 85 ? 3 : (acc >= 60 ? 2 : 1);
+            saveBlitzScoreInStore(adv.bab, stars, acc);
+
+            advBlitzAudioCard.classList.add('hidden');
+            advBlitzOptionsGrid.classList.add('hidden');
+            advBlitzTypingStage.classList.add('hidden');
+            advBlitzStatusLine.textContent = '';
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advBlitzStarsRow.innerHTML = starsHtml;
+            advBlitzSummaryTitle.textContent = 'Dengar & Tangkap Bab ' + adv.bab + ' · ' + acc + '%';
+            advBlitzSumAcc.textContent = acc + '%';
+            advBlitzSumCorrect.textContent = bz.correct + ' / ' + bz.total;
+            advBlitzSumSpeed.textContent = avgSpd + ' dtk';
+
+            if (advBlitzResultList) {
+                let listHtml = '';
+                for (let i = 0; i < bz.records.length; i++) {
+                    const r = bz.records[i];
+                    const badge = r.isCorrect ? (r.time.toFixed(1) + ' dtk') : 'Salah';
+                    const lowCls = r.isCorrect ? '' : ' low';
+                    listHtml += '<div class="adv-convo-result-row">' +
+                        '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.jp) + '</div>' +
+                        '<div class="adv-convo-result-arti">' + escapeHtml(r.arti) + '</div></div>' +
+                        '<span class="adv-convo-result-pct' + lowCls + '">' + escapeHtml(badge) + '</span>' +
+                        '</div>';
+                }
+                advBlitzResultList.innerHTML = listHtml;
+                advBlitzResultList.classList.toggle('hidden', bz.records.length === 0);
+            }
+
+            advBlitzSummaryBox.classList.remove('hidden');
+            playTone([523, 659, 784], 0.085);
+        }
+
+        // ===== 3. DUEL BOS WAKTU NYATA (TIME ATTACK - 60 DETIK) =====
+        const TIME_ATTACK_SECONDS = 60.0;
+        const TIME_ATTACK_MONSTER_HP = 2;
+
+        function saveTimeAttackScoreInStore(bab, stars, monstersDefeated, bestScore) {
+            if (!state.user) return;
+            const store = loadAdventureStore();
+            const roleKey = state.user.role;
+            if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
+            if (!store[roleKey].timeAttackBabs) store[roleKey].timeAttackBabs = {};
+            const k = String(bab);
+            const prev = store[roleKey].timeAttackBabs[k] || { stars: 0, bestMonsters: 0, bestScore: 0 };
+            store[roleKey].timeAttackBabs[k] = {
+                stars: Math.max(prev.stars || 0, stars),
+                bestMonsters: Math.max(prev.bestMonsters || 0, monstersDefeated),
+                bestScore: Math.max(prev.bestScore || 0, bestScore)
+            };
+            saveAdventureStore(store);
+        }
+
+        function spawnNextTimeAttackMonster(ta) {
+            const smallMonsters = MONSTER_TYPES.slice(0, 4);
+            const mType = smallMonsters[ta.defeatedCount % smallMonsters.length];
+            ta.monsterName = mType.name;
+            ta.monsterSvg = mType.svg;
+            ta.monsterHp = TIME_ATTACK_MONSTER_HP;
+            ta.monsterMaxHp = TIME_ATTACK_MONSTER_HP;
+            if (advTaMonsterName) advTaMonsterName.textContent = ta.monsterName;
+            if (advTaMonsterSprite) advTaMonsterSprite.innerHTML = ta.monsterSvg;
+            updateTimeAttackMonsterHpUI(ta);
+        }
+
+        function updateTimeAttackMonsterHpUI(ta) {
+            if (advTaMonsterHpText) advTaMonsterHpText.textContent = ta.monsterHp + ' / ' + ta.monsterMaxHp + ' HP';
+            if (advTaMonsterHpBar) advTaMonsterHpBar.style.width = Math.max(0, Math.round((ta.monsterHp / Math.max(1, ta.monsterMaxHp)) * 100)) + '%';
+        }
+
+        function updateTimeAttackTimerUI(timeLeft) {
+            const clamped = Math.max(0, timeLeft);
+            const pct = Math.max(0, Math.min(100, (clamped / TIME_ATTACK_SECONDS) * 100));
+            if (advTaTimerBadge) {
+                advTaTimerBadge.textContent = clamped.toFixed(1) + ' dtk';
+                advTaTimerBadge.classList.remove('warn', 'danger');
+                if (clamped <= 10) advTaTimerBadge.classList.add('danger');
+                else if (clamped <= 25) advTaTimerBadge.classList.add('warn');
+            }
+            if (advTaTimerFill) {
+                advTaTimerFill.style.width = pct + '%';
+                advTaTimerFill.classList.toggle('danger', clamped <= 10);
+            }
+        }
+
+        function startTimeAttack(bab) {
+            if (!state.user || bab > state.user.maxBab) return;
+            stopAllModeTimers();
+            stopAdventureWalk();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const babWords = (VOCAB_BY_BAB.get(bab) || []).slice();
+            if (babWords.length === 0) return;
+
+            const ta = {
+                babWords: shuffle(babWords.slice()),
+                wordIdx: 0,
+                defeatedCount: 0,
+                combo: 0,
+                bestCombo: 0,
+                score: 0,
+                correct: 0,
+                wrong: 0,
+                missedMap: new Map(),
+                monsterName: '',
+                monsterSvg: '',
+                monsterHp: TIME_ATTACK_MONSTER_HP,
+                monsterMaxHp: TIME_ATTACK_MONSTER_HP,
+                currentQ: null,
+                timeLeft: TIME_ATTACK_SECONDS,
+                isFinished: false
+            };
+
+            state.adventure = {
+                bab: bab,
+                isDrill: false,
+                isLocked: false,
+                phase: 'timeattack',
+                timeAttack: ta
+            };
+
+            advTitle.textContent = 'Duel Bos Waktu Nyata · Bab ' + bab;
+            if (advTaHeroSprite) advTaHeroSprite.innerHTML = HERO_SVG;
+            advTaDefeatedText.textContent = '0';
+            advTaComboText.textContent = '0×';
+            advTaScoreText.textContent = '0';
+            advTaEncounterBar.classList.remove('hidden');
+            advTaPromptBox.classList.remove('hidden');
+            advTaOptionsGrid.classList.remove('hidden');
+            advTaSummaryBox.classList.add('hidden');
+            advTaStatusLine.textContent = '';
+
+            spawnNextTimeAttackMonster(ta);
+            showView('adventure');
+            showAdvSubPanel('timeattack');
+            renderTimeAttackQuestion();
+
+            const deadline = Date.now() + TIME_ATTACK_SECONDS * 1000;
+            updateTimeAttackTimerUI(TIME_ATTACK_SECONDS);
+            advModeTimerId = setInterval(() => {
+                const cur = state.adventure;
+                if (!cur || cur.phase !== 'timeattack' || !cur.timeAttack || cur.timeAttack.isFinished) {
+                    stopAllModeTimers();
+                    return;
+                }
+                const rem = Math.max(0, (deadline - Date.now()) / 1000);
+                cur.timeAttack.timeLeft = rem;
+                updateTimeAttackTimerUI(rem);
+                if (rem <= 0) {
+                    stopAllModeTimers();
+                    finishTimeAttack();
+                }
+            }, 100);
+        }
+
+        function buildTimeAttackOptions(item, dir, babWords) {
+            if (dir === 'jp-id') {
+                return buildOptions(item.arti || '');
+            }
+            const targetJp = String(item.kanji || item.jp || '').trim();
+            const used = new Set([targetJp]);
+            const opts = [{ text: targetJp, isCorrect: true }];
+            const pool = shuffle((babWords || []).concat(VOCAB_DATA.slice(0, 60)));
+            for (let i = 0; i < pool.length && opts.length < 4; i++) {
+                const cand = String(pool[i].kanji || pool[i].jp || '').trim();
+                if (!cand || used.has(cand)) continue;
+                used.add(cand);
+                opts.push({ text: cand, isCorrect: false });
+            }
+            return shuffle(opts);
+        }
+
+        function renderTimeAttackQuestion() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'timeattack' || !adv.timeAttack || adv.timeAttack.isFinished) return;
+            const ta = adv.timeAttack;
+
+            if (ta.wordIdx >= ta.babWords.length) {
+                shuffle(ta.babWords);
+                ta.wordIdx = 0;
+            }
+            const item = ta.babWords[ta.wordIdx++];
+            const dir = (ta.correct + ta.wrong) % 2 === 0 ? 'jp-id' : 'id-jp';
+            const options = buildTimeAttackOptions(item, dir, ta.babWords);
+
+            ta.currentQ = { item: item, dir: dir, options: options };
+            adv.isLocked = false;
+
+            if (dir === 'jp-id') {
+                advTaWordMain.textContent = item.kanji || item.jp;
+                advTaWordSub.textContent = item.kanji && item.kanji !== item.jp ? item.jp : '';
+            } else {
+                advTaWordMain.textContent = item.arti;
+                advTaWordSub.textContent = '';
+            }
+
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < options.length; i++) {
+                const opt = options[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn adv-opt';
+                btn.textContent = opt.text;
+                btn.addEventListener('click', () => handleTimeAttackAnswer(i));
+                frag.appendChild(btn);
+            }
+            advTaOptionsGrid.innerHTML = '';
+            advTaOptionsGrid.appendChild(frag);
+        }
+
+        function handleTimeAttackAnswer(index) {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'timeattack' || !adv.timeAttack || adv.timeAttack.isFinished || adv.isLocked) return;
+            const ta = adv.timeAttack;
+            const q = ta.currentQ;
+            if (!q || !q.options[index]) return;
+            adv.isLocked = true;
+
+            const chosen = q.options[index];
+            const btns = advTaOptionsGrid.querySelectorAll('.option-btn');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].disabled = true;
+                if (q.options[i] && q.options[i].isCorrect) btns[i].classList.add('correct');
+                else if (i === index) btns[i].classList.add('wrong');
+            }
+
+            if (chosen.isCorrect) {
+                ta.correct++;
+                ta.combo++;
+                if (ta.combo > ta.bestCombo) ta.bestCombo = ta.combo;
+                const mult = Math.min(4, 1 + Math.floor(ta.combo / 3));
+                ta.score += 10 * mult;
+                ta.monsterHp--;
+                playTone([523, 659], 0.06);
+                if (advTaMonsterSprite) {
+                    advTaMonsterSprite.classList.add('hit');
+                    setTimeout(() => advTaMonsterSprite.classList.remove('hit'), 150);
+                }
+
+                if (ta.monsterHp <= 0) {
+                    ta.defeatedCount++;
+                    ta.score += 25;
+                    advTaStatusLine.classList.remove('error');
+                    advTaStatusLine.textContent = ta.monsterName + ' kalah! +25 skor';
+                    spawnNextTimeAttackMonster(ta);
+                } else {
+                    updateTimeAttackMonsterHpUI(ta);
+                    advTaStatusLine.classList.remove('error');
+                    advTaStatusLine.textContent = 'Serangan tepat!';
+                }
+            } else {
+                ta.wrong++;
+                ta.combo = 0;
+                ta.missedMap.set(q.item._id || q.item.jp, q.item);
+                playTone([220, 175], 0.08);
+                if (advTaHeroSprite) {
+                    advTaHeroSprite.classList.add('hit');
+                    setTimeout(() => advTaHeroSprite.classList.remove('hit'), 150);
+                }
+                advTaStatusLine.classList.add('error');
+                advTaStatusLine.textContent = (q.item.kanji || q.item.jp) + ' = ' + q.item.arti;
+            }
+
+            advTaDefeatedText.textContent = String(ta.defeatedCount);
+            advTaComboText.textContent = ta.combo + '×';
+            advTaScoreText.textContent = String(ta.score);
+
+            setTimeout(() => {
+                if (!state.adventure || state.adventure.phase !== 'timeattack' || state.adventure.timeAttack.isFinished) return;
+                renderTimeAttackQuestion();
+            }, chosen.isCorrect ? 180 : 420);
+        }
+
+        function finishTimeAttack() {
+            const adv = state.adventure;
+            if (!adv || adv.phase !== 'timeattack' || !adv.timeAttack || adv.timeAttack.isFinished) return;
+            stopAllModeTimers();
+            const ta = adv.timeAttack;
+            ta.isFinished = true;
+            adv.isLocked = true;
+
+            const totalAns = ta.correct + ta.wrong;
+            const acc = totalAns > 0 ? Math.round((ta.correct / totalAns) * 100) : 0;
+            const stars = ta.defeatedCount >= 8 ? 3 : (ta.defeatedCount >= 4 ? 2 : 1);
+            saveTimeAttackScoreInStore(adv.bab, stars, ta.defeatedCount, ta.score);
+
+            advTaEncounterBar.classList.add('hidden');
+            advTaPromptBox.classList.add('hidden');
+            advTaOptionsGrid.classList.add('hidden');
+            advTaStatusLine.textContent = '';
+
+            let starsHtml = '';
+            for (let i = 0; i < 3; i++) {
+                starsHtml += STAR_SVG.replace('class="adv-star"', 'class="adv-star' + (i < stars ? ' earned' : '') + '"');
+            }
+            advTaStarsRow.innerHTML = starsHtml;
+            advTaSummaryTitle.textContent = 'Duel Bos Bab ' + adv.bab + ' Selesai!';
+            advTaSumMonsters.textContent = String(ta.defeatedCount);
+            advTaSumScore.textContent = String(ta.score);
+            advTaSumAcc.textContent = acc + '%';
+
+            const missed = Array.from(ta.missedMap.values());
+            if (missed.length > 0 && advTaMissedWrap && advTaMissedList) {
+                advTaMissedWrap.classList.remove('hidden');
+                let html = '';
+                for (let i = 0; i < missed.length; i++) {
+                    const it = missed[i];
+                    html += '<span class="adv-missed-chip">' + escapeHtml(it.kanji || it.jp) + ' · ' + escapeHtml(it.arti) + '</span>';
+                }
+                advTaMissedList.innerHTML = html;
+            } else if (advTaMissedWrap) {
+                advTaMissedWrap.classList.add('hidden');
+            }
+
+            advTaSummaryBox.classList.remove('hidden');
+            playTone([523, 659, 784], 0.085);
+        }
+
         // ===== 1 BAB JSON TEMPLATE & IMPORTER =====
         function buildSampleBab1Json() {
             const vocab1 = (VOCAB_BY_BAB.get(1) || []).map((v) => ({
@@ -7264,6 +9084,7 @@
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
             }
+            stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
             stopJapaneseSpeech();
@@ -7283,6 +9104,7 @@
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
             }
+            stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
             stopJapaneseSpeech();
@@ -7345,6 +9167,27 @@
             renderActivityTabs();
             renderExamGrid();
         });
+        if (advModeMensetsuBtn) {
+            advModeMensetsuBtn.addEventListener('click', () => {
+                state.advSubMode = 'mensetsu';
+                renderActivityTabs();
+                renderExamGrid();
+            });
+        }
+        if (advModeBlitzBtn) {
+            advModeBlitzBtn.addEventListener('click', () => {
+                state.advSubMode = 'blitz';
+                renderActivityTabs();
+                renderExamGrid();
+            });
+        }
+        if (advModeTimeAttackBtn) {
+            advModeTimeAttackBtn.addEventListener('click', () => {
+                state.advSubMode = 'timeattack';
+                renderActivityTabs();
+                renderExamGrid();
+            });
+        }
         openJsonToolBtn.addEventListener('click', openJsonToolModal);
         advModeSwitchBtn.addEventListener('click', () => {
             if (!state.adventure) return;
@@ -7357,6 +9200,104 @@
                 startConversationPractice(bab);
             }
         });
+
+        // Mensetsu interview events
+        if (advMensetsuSpeakBtn) {
+            advMensetsuSpeakBtn.addEventListener('click', () => {
+                const q = state.adventure && state.adventure.mensetsu && state.adventure.mensetsu.currentQ && state.adventure.mensetsu.currentQ.mensetsuQ;
+                if (q) speakJapaneseText(q.q_kanji || q.q_jp);
+            });
+        }
+        if (advMensetsuReviewSpeakBtn) {
+            advMensetsuReviewSpeakBtn.addEventListener('click', () => {
+                const q = state.adventure && state.adventure.mensetsu && state.adventure.mensetsu.currentQ && state.adventure.mensetsu.currentQ.mensetsuQ;
+                if (q) speakJapaneseText(q.sample_kanji || q.sample_jp);
+            });
+        }
+        if (advMensetsuMicBtn) {
+            advMensetsuMicBtn.addEventListener('click', () => {
+                if (!state.adventure || state.adventure.phase !== 'mensetsu') return;
+                if (!SpeechRecognitionCtor) {
+                    switchActiveVoiceToTyping();
+                    return;
+                }
+                advMicQuietCount = 0;
+                if (advMicListening) {
+                    finishAdventureMicTurn();
+                } else {
+                    setAdvVoiceStatus('', false);
+                    startAdventureMic(false);
+                }
+            });
+        }
+        if (advMensetsuTypeForm) {
+            advMensetsuTypeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const adv = state.adventure;
+                if (!adv || adv.phase !== 'mensetsu' || !adv.mensetsu || !adv.mensetsu.currentQ || adv.isLocked || adv.isWaitingContinue) return;
+                const val = advMensetsuTypeInput.value.trim();
+                if (!val) {
+                    advMensetsuTypeInput.focus();
+                    return;
+                }
+                stopAdventureMic();
+                adv.isLocked = true;
+                const evalRes = evaluateMensetsuVoice([val], adv.mensetsu.currentQ.mensetsuQ);
+                resolveMensetsuTurn(evalRes.match, null, val, 'typed');
+            });
+        }
+        if (advMensetsuContinueBtn) advMensetsuContinueBtn.addEventListener('click', continueMensetsuNext);
+        if (advMensetsuReplayBtn) {
+            advMensetsuReplayBtn.addEventListener('click', () => {
+                if (state.adventure && state.adventure.mensetsu) startMensetsuPractice(state.adventure.mensetsu.packId);
+            });
+        }
+        if (advMensetsuBackBtn) advMensetsuBackBtn.addEventListener('click', goToDashboard);
+
+        // Listening Blitz events
+        if (advBlitzSpeakBtn) {
+            advBlitzSpeakBtn.addEventListener('click', () => {
+                const item = state.adventure && state.adventure.blitz && state.adventure.blitz.currentQ && state.adventure.blitz.currentQ.item;
+                if (item) speakJapaneseText(item.kanji || item.jp);
+            });
+        }
+        if (advBlitzInputMode) {
+            advBlitzInputMode.addEventListener('change', () => {
+                const adv = state.adventure;
+                if (adv && adv.phase === 'blitz' && adv.blitz && !adv.blitz.isFinished && !adv.isLocked) {
+                    renderBlitzQuestion();
+                }
+            });
+        }
+        if (advBlitzTypeForm) {
+            advBlitzTypeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const adv = state.adventure;
+                if (!adv || adv.phase !== 'blitz' || !adv.blitz || !adv.blitz.currentQ || adv.isLocked) return;
+                const val = advBlitzTypeInput.value.trim();
+                if (!val) {
+                    advBlitzTypeInput.focus();
+                    return;
+                }
+                const item = adv.blitz.currentQ.item;
+                const ok = checkTypedIdMeaning(val, item.arti);
+                resolveBlitzAnswer(ok, ok ? '' : ('Salah! Arti: ' + item.arti));
+            });
+        }
+        if (advBlitzReplayBtn) {
+            advBlitzReplayBtn.addEventListener('click', () => {
+                if (state.adventure) startListeningBlitz(state.adventure.bab);
+            });
+        }
+        if (advBlitzBackBtn) advBlitzBackBtn.addEventListener('click', goToDashboard);
+
+        // Time Attack events
+        if (advTaReplayBtn) {
+            advTaReplayBtn.addEventListener('click', () => {
+                if (state.adventure) startTimeAttack(state.adventure.bab);
+            });
+        }
+        if (advTaBackBtn) advTaBackBtn.addEventListener('click', goToDashboard);
 
         // Adventure events
         advMicBtn.addEventListener('click', () => {
@@ -7841,6 +9782,38 @@
                     } else if ((e.key === 'm' || e.key === 'M') && adv.bossStory.stage === 'reading') {
                         e.preventDefault();
                         advStoryMicBtn.click();
+                    }
+                } else if (adv.phase === 'mensetsu' && adv.mensetsu && !adv.mensetsu.isFinished) {
+                    if (adv.isWaitingContinue && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        continueMensetsuNext();
+                    } else if (!adv.isWaitingContinue && !adv.isLocked) {
+                        if (e.key === 's' || e.key === 'S') {
+                            e.preventDefault();
+                            if (advMensetsuSpeakBtn) advMensetsuSpeakBtn.click();
+                        } else if ((e.key === 'm' || e.key === 'M') && adv.mensetsu.currentQ && adv.mensetsu.currentQ.inputType === 'voice') {
+                            e.preventDefault();
+                            if (advMensetsuMicBtn) advMensetsuMicBtn.click();
+                        }
+                    }
+                } else if (adv.phase === 'blitz' && adv.blitz && !adv.blitz.isFinished && !adv.isLocked) {
+                    if (adv.blitz.currentQ && adv.blitz.currentQ.mode === 'choice') {
+                        const num = parseInt(e.key, 10);
+                        if (num >= 1 && num <= 4) {
+                            const btns = advBlitzOptionsGrid.querySelectorAll('.adv-blitz-opt');
+                            if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
+                            return;
+                        }
+                    }
+                    if (e.key === 's' || e.key === 'S') {
+                        e.preventDefault();
+                        if (advBlitzSpeakBtn) advBlitzSpeakBtn.click();
+                    }
+                } else if (adv.phase === 'timeattack' && adv.timeAttack && !adv.timeAttack.isFinished && !adv.isLocked) {
+                    const num = parseInt(e.key, 10);
+                    if (num >= 1 && num <= 4) {
+                        const btns = advTaOptionsGrid.querySelectorAll('.option-btn');
+                        if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
                     }
                 }
             } else if (state.view === 'flashcard' && state.flashcard) {
