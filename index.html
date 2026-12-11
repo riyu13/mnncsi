@@ -2760,6 +2760,231 @@
             .flashcard {
                 min-height: 240px;
             }
+            .monitor-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== CLOUD SYNC & TEACHER MONITORING ===== */
+        .login-cloud-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .login-cloud-status {
+            font-size: 12px;
+            color: var(--text-subtle);
+            margin-bottom: 8px;
+        }
+
+        .login-cloud-status.ok {
+            color: var(--ok);
+            font-weight: 600;
+        }
+
+        .google-auth-btn {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--heading);
+            font-size: 13px;
+            font-weight: 600;
+            transition: border-color 150ms, background-color 150ms;
+        }
+
+        .google-auth-btn:hover {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .cloud-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .cloud-banner.connected {
+            border-color: var(--ok-border);
+            background: var(--ok-soft);
+            color: var(--ok);
+        }
+
+        .cloud-save-status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-subtle);
+            text-align: center;
+        }
+
+        .cloud-save-status.ok {
+            color: var(--ok);
+            font-weight: 600;
+        }
+
+        .monitor-panel {
+            margin-top: 4px;
+        }
+
+        .monitor-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .monitor-kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .monitor-kpi-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .monitor-kpi-lbl {
+            font-size: 12px;
+            color: var(--text-subtle);
+            margin-top: 4px;
+        }
+
+        .monitor-admin-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .monitor-uid-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--heading);
+            user-select: all;
+        }
+
+        .monitor-grant-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .monitor-grant-input {
+            min-height: 34px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .monitor-table-wrap {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow-x: auto;
+            background: var(--surface);
+        }
+
+        .monitor-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .monitor-table th {
+            text-align: left;
+            padding: 10px 12px;
+            background: var(--surface-alt);
+            color: var(--text-subtle);
+            font-weight: 600;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .monitor-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .monitor-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .monitor-table tbody tr:hover {
+            background: var(--surface-hover);
+        }
+
+        .monitor-num {
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .monitor-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--navy-soft);
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        html.dark .monitor-tag {
+            background: var(--surface-alt);
+            color: var(--text);
+        }
+
+        .monitor-del-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--err);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .monitor-del-btn:hover {
+            background: var(--err-soft);
+            border-color: var(--err-border);
         }
     </style>
 </head>
@@ -2803,17 +3028,23 @@
                     onerror="this.style.display='none'"
                 />
                 <h2>Masuk</h2>
-                <p class="sub">Pilih level dan masukkan password</p>
-                <label class="field-label" for="loginLevel">Level</label>
+                <p class="sub">Isi nama, pilih kelas, dan masukkan password kelas</p>
+                <label class="field-label" for="loginStudentName">Nama Lengkap</label>
+                <input class="field-input" type="text" id="loginStudentName" maxlength="60" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+                <label class="field-label" for="loginLevel">Kelas / Akses</label>
                 <select class="field-input" id="loginLevel">
-                    <option value="kelas1">Kelas 1</option>
-                    <option value="kelas2">Kelas 2</option>
-                    <option value="sensei">Sensei</option>
+                    <option value="kelas1">Kelas 1 (Bab 1–25)</option>
+                    <option value="kelas2">Kelas 2 (Bab 1–50)</option>
+                    <option value="sensei">Sensei (Guru)</option>
                 </select>
-                <label class="field-label" for="loginPassword">Password</label>
-                <input class="field-input" type="password" id="loginPassword" placeholder="Masukkan password" />
+                <label class="field-label" for="loginPassword">Password Kelas</label>
+                <input class="field-input" type="password" id="loginPassword" placeholder="Masukkan password kelas" />
                 <button class="login-btn" id="loginBtn" type="button">Masuk</button>
                 <div class="login-error" id="loginError"></div>
+                <div class="login-cloud-box">
+                    <div class="login-cloud-status" id="loginCloudStatus">Database Online: Belum terhubung</div>
+                    <button class="google-auth-btn" id="googleAuthBtn" type="button">Hubungkan Google (Simpan Hasil Online)</button>
+                </div>
             </div>
         </section>
 
@@ -2829,6 +3060,7 @@
                         <button class="seg-btn active" id="tabQuizBtn" type="button" role="tab" aria-selected="true">Ujian Kuis</button>
                         <button class="seg-btn" id="tabFlashcardBtn" type="button" role="tab" aria-selected="false">Flashcard</button>
                         <button class="seg-btn" id="tabAdventureBtn" type="button" role="tab" aria-selected="false">Petualangan</button>
+                        <button class="seg-btn hidden" id="tabMonitorBtn" type="button" role="tab" aria-selected="false">Pantau Siswa</button>
                     </div>
                     <div class="mode-wrap" id="examModeWrap">
                         <label for="examMode">Mode</label>
@@ -2853,10 +3085,102 @@
                 </div>
             </div>
 
+            <div class="cloud-banner" id="dashCloudBanner">
+                <span id="dashCloudStatusText">Database Online belum terhubung — hubungkan akun Google agar nilai tersimpan online.</span>
+                <button class="fc-btn" id="dashGoogleBtn" type="button">Hubungkan Google</button>
+            </div>
+
+            <div class="monitor-panel hidden" id="monitorPanel">
+                <div class="monitor-admin-bar">
+                    <div>
+                        <span id="monitorAccessMsg">Memeriksa akses database guru...</span>
+                        <span style="margin-left:6px;">UID Anda: <code class="monitor-uid-code" id="monitorMyUid">—</code></span>
+                    </div>
+                    <form class="monitor-grant-form hidden" id="monitorGrantForm">
+                        <input class="monitor-grant-input" type="text" id="monitorGrantUidInput" placeholder="UID Google Guru" maxlength="128" />
+                        <input class="monitor-grant-input" type="text" id="monitorGrantNameInput" placeholder="Nama Guru" maxlength="60" />
+                        <button class="fc-btn" type="submit">Izinkan Guru</button>
+                    </form>
+                </div>
+
+                <div class="monitor-kpi-grid">
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatTotal">0</div>
+                        <div class="monitor-kpi-lbl">Total Setoran Nilai</div>
+                    </div>
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatStudents">0</div>
+                        <div class="monitor-kpi-lbl">Siswa Aktif</div>
+                    </div>
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatAvgAcc">0%</div>
+                        <div class="monitor-kpi-lbl">Rata-rata Akurasi</div>
+                    </div>
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatAvgVoice">—</div>
+                        <div class="monitor-kpi-lbl">Rata-rata Suara</div>
+                    </div>
+                </div>
+
+                <div class="vocab-section">
+                    <div class="table-toolbar">
+                        <div class="table-filter-group">
+                            <div class="search-input-wrap">
+                                <input type="search" id="monitorSearchInput" class="search-input" placeholder="Cari nama siswa atau materi..." aria-label="Cari hasil siswa" />
+                            </div>
+                            <select class="select-control" id="monitorClassFilter" aria-label="Filter kelas">
+                                <option value="all">Semua Kelas</option>
+                                <option value="kelas1">Kelas 1</option>
+                                <option value="kelas2">Kelas 2</option>
+                                <option value="sensei">Sensei</option>
+                            </select>
+                            <select class="select-control" id="monitorModeFilter" aria-label="Filter mode latihan">
+                                <option value="all">Semua Mode</option>
+                                <option value="quiz">Ujian Kuis</option>
+                                <option value="flashcard">Flashcard</option>
+                                <option value="adventure">Jelajah Hutan</option>
+                                <option value="convo">Percakapan</option>
+                                <option value="bunpou">Bunpou</option>
+                                <option value="choukai">Choukai</option>
+                                <option value="mensetsu">Wawancara</option>
+                                <option value="blitz">Dengar &amp; Tangkap</option>
+                                <option value="timeattack">Time Attack</option>
+                            </select>
+                        </div>
+                        <div class="table-meta-right">
+                            <span class="filter-count" id="monitorCountText">0 hasil</span>
+                            <button class="fc-btn" id="monitorRefreshBtn" type="button">Muat Ulang</button>
+                        </div>
+                    </div>
+                    <div class="vocab-table-wrap">
+                        <table class="monitor-table">
+                            <thead>
+                                <tr>
+                                    <th>Waktu</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Mode</th>
+                                    <th>Materi / Bab</th>
+                                    <th style="text-align:right;">Skor</th>
+                                    <th style="text-align:right;">Akurasi</th>
+                                    <th style="text-align:right;">Suara</th>
+                                    <th style="text-align:right;">Bintang</th>
+                                    <th>Ringkasan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monitorTableBody">
+                                <tr><td colspan="11" class="empty-row">Memuat data hasil belajar...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <div class="exam-grid" id="examGrid"></div>
 
             <!-- Data Table Kosakata -->
-            <div class="vocab-section">
+            <div class="vocab-section" id="vocabSectionBox">
                 <div class="table-toolbar">
                     <div class="table-filter-group">
                         <div class="search-input-wrap">
@@ -3053,6 +3377,7 @@
                     <button class="btn-retry" id="retryBtn" type="button">Ulangi</button>
                     <button class="btn-dashboard" id="goDashboardBtn" type="button">Kembali</button>
                 </div>
+                <div class="cloud-save-status" id="goCloudStatus"></div>
             </div>
         </section>
 
@@ -3580,7 +3905,7 @@
                 <div class="adv-panel hidden" id="advBunpouPanel">
                     <div class="adv-convo-progress-row">
                         <span id="advBunpouProgressText">1 / 10</span>
-                        <span>Benar: <strong id="advBunpouScoreText">0</strong> · Runtun: <strong id="advBunpouStreakText">0×</strong></span>
+                        <span>Benar: <strong id="advBunpouScoreText">0</strong> · Nilai: <strong id="advBunpouPctText">100%</strong> · Runtun: <strong id="advBunpouStreakText">0×</strong></span>
                     </div>
                     <div class="fc-progress-track" style="margin-bottom: 12px;">
                         <div class="fc-progress-fill" id="advBunpouProgressFill" style="width: 0%"></div>
@@ -3591,6 +3916,12 @@
                             <option value="mixed">Campur (Partikel + Susun)</option>
                             <option value="particle">Fokus Partikel (は/が/を/に/で/へ)</option>
                             <option value="arrange">Fokus Susun Kalimat</option>
+                        </select>
+                        <select class="select-control" id="advBunpouCountSelect" aria-label="Jumlah soal bunpou">
+                            <option value="random">Acak (10–30 Soal)</option>
+                            <option value="10">10 Soal</option>
+                            <option value="20">20 Soal</option>
+                            <option value="30">30 Soal</option>
                         </select>
                         <button type="button" class="adv-speak-btn" id="advBunpouSpeakBtn">Dengar Kalimat</button>
                     </div>
@@ -3762,11 +4093,14 @@
         let STORY_BY_BAB = new Map();
         let dataPromise = null;
         const CUSTOM_BAB_KEY = 'csi_custom_bab_v1';
+        const LAST_NAME_KEY = 'csi_last_student_name_v1';
+        const LOCAL_RESULTS_KEY = 'csi_local_results_v1';
+        const PENDING_CLOUD_KEY = 'csi_cloud_pending_v1';
 
         const state = {
             view: 'login',
             user: null,
-            activityTab: 'quiz', // 'quiz' | 'flashcard' | 'adventure'
+            activityTab: 'quiz', // 'quiz' | 'flashcard' | 'adventure' | 'monitor'
             advSubMode: 'forest', // 'forest' | 'convo' | 'bunpou' | 'choukai' | 'mensetsu' | 'blitz' | 'timeattack'
             convoMode: 'qa', // 'qa' | 'shadow'
             shadowPauseMs: 600,
@@ -3780,7 +4114,9 @@
             totalPages: 1,
             sortKey: 'bab',
             sortDir: 'asc',
-            cachedTableItems: null
+            cachedTableItems: null,
+            monitorResults: [],
+            monitorLoading: false
         };
         let advConvoSeqToken = 0;
         let advChoukaiSeqToken = 0;
@@ -3796,10 +4132,13 @@
         const themeToggleBtn = $('themeToggleBtn');
         const themeIcon = $('themeIcon');
         const themeLabel = $('themeLabel');
+        const loginStudentName = $('loginStudentName');
         const loginLevel = $('loginLevel');
         const loginPassword = $('loginPassword');
         const loginBtn = $('loginBtn');
         const loginError = $('loginError');
+        const loginCloudStatus = $('loginCloudStatus');
+        const googleAuthBtn = $('googleAuthBtn');
         const logoutBtn = $('logoutBtn');
         const userNameDisplay = $('userNameDisplay');
         const roleTagDisplay = $('roleTagDisplay');
@@ -3808,9 +4147,31 @@
         const tabQuizBtn = $('tabQuizBtn');
         const tabFlashcardBtn = $('tabFlashcardBtn');
         const tabAdventureBtn = $('tabAdventureBtn');
+        const tabMonitorBtn = $('tabMonitorBtn');
         const examModeWrap = $('examModeWrap');
         const examMode = $('examMode');
         const examGrid = $('examGrid');
+        const vocabSectionBox = $('vocabSectionBox');
+        const dashCloudBanner = $('dashCloudBanner');
+        const dashCloudStatusText = $('dashCloudStatusText');
+        const dashGoogleBtn = $('dashGoogleBtn');
+        const goCloudStatus = $('goCloudStatus');
+        const monitorPanel = $('monitorPanel');
+        const monitorAccessMsg = $('monitorAccessMsg');
+        const monitorMyUid = $('monitorMyUid');
+        const monitorGrantForm = $('monitorGrantForm');
+        const monitorGrantUidInput = $('monitorGrantUidInput');
+        const monitorGrantNameInput = $('monitorGrantNameInput');
+        const monStatTotal = $('monStatTotal');
+        const monStatStudents = $('monStatStudents');
+        const monStatAvgAcc = $('monStatAvgAcc');
+        const monStatAvgVoice = $('monStatAvgVoice');
+        const monitorSearchInput = $('monitorSearchInput');
+        const monitorClassFilter = $('monitorClassFilter');
+        const monitorModeFilter = $('monitorModeFilter');
+        const monitorRefreshBtn = $('monitorRefreshBtn');
+        const monitorCountText = $('monitorCountText');
+        const monitorTableBody = $('monitorTableBody');
 
         // Data table DOM
         const tableSearch = $('tableSearch');
@@ -4084,9 +4445,11 @@
         const advBunpouPanel = $('advBunpouPanel');
         const advBunpouProgressText = $('advBunpouProgressText');
         const advBunpouScoreText = $('advBunpouScoreText');
+        const advBunpouPctText = $('advBunpouPctText');
         const advBunpouStreakText = $('advBunpouStreakText');
         const advBunpouProgressFill = $('advBunpouProgressFill');
         const advBunpouFormatSelect = $('advBunpouFormatSelect');
+        const advBunpouCountSelect = $('advBunpouCountSelect');
         const advBunpouSpeakBtn = $('advBunpouSpeakBtn');
         const advBunpouStage = $('advBunpouStage');
         const advBunpouTopic = $('advBunpouTopic');
@@ -4489,15 +4852,25 @@
         // ===== RENDER: DASHBOARD =====
         function renderActivityTabs() {
             const tab = state.activityTab;
-            tabQuizBtn.classList.toggle('active', tab === 'quiz');
-            tabQuizBtn.setAttribute('aria-selected', String(tab === 'quiz'));
-            tabFlashcardBtn.classList.toggle('active', tab === 'flashcard');
-            tabFlashcardBtn.setAttribute('aria-selected', String(tab === 'flashcard'));
-            tabAdventureBtn.classList.toggle('active', tab === 'adventure');
-            tabAdventureBtn.setAttribute('aria-selected', String(tab === 'adventure'));
+            const canMonitor = !!(state.user && state.user.canMonitorStudents);
+            if (tab === 'monitor' && !canMonitor) state.activityTab = 'quiz';
+            const activeTab = state.activityTab;
 
-            if (tab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
-            else if (tab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
+            tabQuizBtn.classList.toggle('active', activeTab === 'quiz');
+            tabQuizBtn.setAttribute('aria-selected', String(activeTab === 'quiz'));
+            tabFlashcardBtn.classList.toggle('active', activeTab === 'flashcard');
+            tabFlashcardBtn.setAttribute('aria-selected', String(activeTab === 'flashcard'));
+            tabAdventureBtn.classList.toggle('active', activeTab === 'adventure');
+            tabAdventureBtn.setAttribute('aria-selected', String(activeTab === 'adventure'));
+            if (tabMonitorBtn) {
+                tabMonitorBtn.classList.toggle('hidden', !canMonitor);
+                tabMonitorBtn.classList.toggle('active', activeTab === 'monitor');
+                tabMonitorBtn.setAttribute('aria-selected', String(activeTab === 'monitor'));
+            }
+
+            if (activeTab === 'monitor') dashboardTitle.textContent = 'Pantau Hasil Belajar Siswa';
+            else if (activeTab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
+            else if (activeTab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
             else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan & Shadowing';
             else if (state.advSubMode === 'bunpou') dashboardTitle.textContent = 'Latihan Bunpou & Susun Kalimat';
             else if (state.advSubMode === 'choukai') dashboardTitle.textContent = 'Mode Choukai (Menyimak)';
@@ -4506,8 +4879,11 @@
             else if (state.advSubMode === 'timeattack') dashboardTitle.textContent = 'Duel Bos Waktu Nyata (60 Detik)';
             else dashboardTitle.textContent = 'Petualangan Hafalan';
 
-            examModeWrap.classList.toggle('hidden', tab !== 'quiz');
-            advSubModeWrap.classList.toggle('hidden', tab !== 'adventure');
+            examModeWrap.classList.toggle('hidden', activeTab !== 'quiz');
+            advSubModeWrap.classList.toggle('hidden', activeTab !== 'adventure');
+            if (monitorPanel) monitorPanel.classList.toggle('hidden', activeTab !== 'monitor');
+            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor');
+            if (vocabSectionBox) vocabSectionBox.classList.toggle('hidden', activeTab === 'monitor');
 
             advModeForestBtn.classList.toggle('active', state.advSubMode === 'forest');
             advModeForestBtn.setAttribute('aria-selected', String(state.advSubMode === 'forest'));
@@ -4578,8 +4954,9 @@
                     const info = advProg && advProg.bunpou && advProg.bunpou[p.id];
                     const srsStats = getSrsStatsForList(items.map((x) => getSrsKey('b', x.bab, x.id)));
                     let subText = items.length + ' pola · Partikel & Susun';
-                    if (info && typeof info.bestAcc === 'number') {
-                        subText = items.length + ' pola · Terbaik ' + info.bestAcc + '% · ★' + (info.stars || 1);
+                    if (info && (typeof info.lastAcc === 'number' || typeof info.bestAcc === 'number')) {
+                        const shownAcc = typeof info.lastAcc === 'number' ? info.lastAcc : info.bestAcc;
+                        subText = items.length + ' pola · Nilai ' + shownAcc + '% · ★' + (info.stars || 1);
                     }
                     if (srsStats.weak > 0) subText += ' · ' + srsStats.weak + ' perlu ulang';
                     const card = document.createElement('button');
@@ -4728,13 +5105,18 @@
         function renderDashboard() {
             if (!state.user) return;
             accessInfo.textContent = 'Akses: Bab 1–' + state.user.maxBab;
-            userNameDisplay.textContent = state.user.role;
+            userNameDisplay.textContent = state.user.studentName || state.user.role;
             roleTagDisplay.textContent = state.user.label;
 
             renderActivityTabs();
-            renderExamGrid();
+            if (state.activityTab === 'monitor') {
+                loadMonitorResults();
+            } else {
+                renderExamGrid();
+            }
             populateBabFilter();
             renderVocabTable();
+            updateCloudAuthUI();
         }
 
         // ===== DATA TABLE WITH SEARCH, SORT & NUMBERED PAGINATION =====
@@ -5198,6 +5580,30 @@
             pctSalah.textContent = salahPercent + '%';
             countBenar.textContent = exam.correctCount + ' dari ' + totalAnswered + ' soal';
             countSalah.textContent = exam.wrongCount + ' dari ' + totalAnswered + ' soal';
+
+            if (totalAnswered > 0) {
+                submitSessionResultToCloud({
+                    mode: 'quiz',
+                    modeLabel: 'Ujian Kuis',
+                    targetLabel: formatRangeLabel(exam.range),
+                    bab: exam.range.length === 1 ? exam.range[0] : 0,
+                    score: exam.correctCount,
+                    maxScore: totalAnswered,
+                    accuracyPct: benarPercent,
+                    voiceAccPct: -1,
+                    stars: benarPercent >= 85 ? 3 : (benarPercent >= 60 ? 2 : 1),
+                    detailsSummary: exam.correctCount + '/' + totalAnswered + ' benar'
+                }).then((savedOnline) => {
+                    if (goCloudStatus) {
+                        goCloudStatus.classList.toggle('ok', !!savedOnline);
+                        goCloudStatus.textContent = savedOnline
+                            ? 'Hasil ujian tersimpan ke database online.'
+                            : 'Tersimpan di perangkat (hubungkan Google agar masuk laporan Sensei).';
+                    }
+                });
+            } else if (goCloudStatus) {
+                goCloudStatus.textContent = '';
+            }
         }
 
         // ===== ADVENTURE GAME LOGIC (2D FOREST + VOICE-ONLY BATTLE) =====
@@ -7709,6 +8115,19 @@
 
             updateAdvMetaStrip();
             showAdvSubPanel('summary');
+
+            submitSessionResultToCloud({
+                mode: 'adventure',
+                modeLabel: 'Jelajah Hutan',
+                targetLabel: 'Bab ' + adv.bab,
+                bab: adv.bab,
+                score: adv.correctCount,
+                maxScore: Math.max(1, total),
+                accuracyPct: acc,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: (won ? 'Menang' : 'Gugur') + ' · Hafal ' + adv.memorizedSet.size + ' kata · Runtun ' + adv.bestStreak + '×'
+            });
         }
 
         // ===== CHILDREN JAPANESE CONVERSATION PRACTICE =====
@@ -8642,6 +9061,19 @@
 
             advConvoSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'convo',
+                modeLabel: 'Percakapan',
+                targetLabel: 'Bab ' + adv.bab,
+                bab: adv.bab,
+                score: cs.correct,
+                maxScore: cs.total,
+                accuracyPct: passAcc,
+                voiceAccPct: voiceAcc,
+                stars: stars,
+                detailsSummary: cs.correct + '/' + cs.total + ' dialog · Suara ' + voiceAcc + '% · Runtun ' + cs.bestStreak + '×'
+            });
         }
 
         // ===== SHARED TIMER & AUDIO SAFETY CLEANUP =====
@@ -9222,6 +9654,19 @@
 
             advMensetsuSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'mensetsu',
+                modeLabel: 'Wawancara (Mensetsu)',
+                targetLabel: ms.packTitle,
+                bab: 0,
+                score: ms.passCount,
+                maxScore: ms.total,
+                accuracyPct: avgAcc,
+                voiceAccPct: avgAcc,
+                stars: stars,
+                detailsSummary: ms.passCount + '/' + ms.total + ' lulus · Tepat waktu ' + ms.onTimeCount + '/' + ms.total
+            });
         }
 
         // ===== 2. MODE DENGAR & TANGKAP (LISTENING BLITZ - 5 DETIK/SOAL) =====
@@ -9294,26 +9739,36 @@
             stopAdventureMic();
             stopJapaneseSpeech();
 
-            const babWords = (VOCAB_BY_BAB.get(bab) || []).map((v) => ({
-                kanji: v.kanji || v.jp,
-                jp: v.jp,
-                arti: v.arti,
-                srsKey: getSrsKey('v', bab, v.jp)
-            }));
-            const babConvos = (CONVO_BY_BAB.get(bab) || []).slice(0, 4).map((c) => ({
-                kanji: c.jawab_kanji || c.jawab_jp,
-                jp: c.jawab_jp,
-                arti: c.jawab_arti,
-                srsKey: getSrsKey('c', bab, c.jawab_jp)
-            }));
-            const pool = sortItemsBySrs(babWords.concat(babConvos), (x) => x.srsKey);
+            // Strictly use vocabulary items from the selected Bab
+            const rawVocab = VOCAB_BY_BAB.get(bab) || [];
+            const seenKeys = new Set();
+            const babWords = [];
+            for (let i = 0; i < rawVocab.length; i++) {
+                const v = rawVocab[i];
+                const dedupKey = String(v.jp || '').trim() + '|' + String(v.arti || '').trim();
+                if (!v.arti || seenKeys.has(dedupKey)) continue;
+                seenKeys.add(dedupKey);
+                babWords.push({
+                    kanji: v.kanji || v.jp,
+                    jp: v.jp,
+                    arti: v.arti,
+                    srsKey: getSrsKey('v', bab, v.jp)
+                });
+            }
+            const pool = sortItemsBySrs(babWords, (x) => x.srsKey);
             if (pool.length === 0) return;
 
             const selected = [];
-            while (selected.length < BLITZ_SESSION_SIZE) {
-                const copy = shuffle(pool.slice());
-                for (let i = 0; i < copy.length && selected.length < BLITZ_SESSION_SIZE; i++) {
-                    selected.push(copy[i]);
+            if (pool.length >= BLITZ_SESSION_SIZE) {
+                for (let i = 0; i < BLITZ_SESSION_SIZE; i++) {
+                    selected.push(pool[i]);
+                }
+            } else {
+                while (selected.length < BLITZ_SESSION_SIZE) {
+                    const copy = shuffle(pool.slice());
+                    for (let i = 0; i < copy.length && selected.length < BLITZ_SESSION_SIZE; i++) {
+                        selected.push(copy[i]);
+                    }
                 }
             }
 
@@ -9337,7 +9792,7 @@
                 }
             };
 
-            advTitle.textContent = 'Dengar & Tangkap · Bab ' + bab;
+            advTitle.textContent = 'Dengar & Tangkap · Kosakata Bab ' + bab;
             showView('adventure');
             showAdvSubPanel('blitz');
             renderBlitzQuestion();
@@ -9384,9 +9839,7 @@
         }
 
         function buildBlitzOptions(targetItem, bab) {
-            const babPool = (VOCAB_BY_BAB.get(bab) || []).concat(
-                (CONVO_BY_BAB.get(bab) || []).map((c) => ({ arti: c.jawab_arti }))
-            );
+            const babPool = VOCAB_BY_BAB.get(bab) || [];
             const fallbackPool = UNIQUE_ARTI;
             const seen = new Set([String(targetItem.arti || '').trim().toLowerCase()]);
             const opts = [{ arti: targetItem.arti, isCorrect: true }];
@@ -9598,6 +10051,19 @@
 
             advBlitzSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'blitz',
+                modeLabel: 'Dengar & Tangkap',
+                targetLabel: 'Kosakata Bab ' + adv.bab,
+                bab: adv.bab,
+                score: bz.correct,
+                maxScore: bz.total,
+                accuracyPct: acc,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: bz.correct + '/' + bz.total + ' benar · Rata-rata ' + avgSpd + ' dtk/soal'
+            });
         }
 
         // ===== 3. DUEL BOS WAKTU NYATA (TIME ATTACK - 60 DETIK) =====
@@ -9888,6 +10354,19 @@
 
             advTaSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'timeattack',
+                modeLabel: 'Time Attack',
+                targetLabel: 'Bab ' + adv.bab,
+                bab: adv.bab,
+                score: ta.score,
+                maxScore: Math.max(ta.score, totalAns * 10),
+                accuracyPct: acc,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: ta.defeatedCount + ' monster kalah · Skor ' + ta.score + ' · Runtun ' + ta.bestCombo + '×'
+            });
         }
 
         // ===== 4. LATIHAN BUNPOU & SUSUN KALIMAT INTERAKTIF (BAB 1-50) =====
@@ -9958,36 +10437,173 @@
                 explain: 'Dalam pola keberadaan "[Tempat] に [Benda/Orang] が います/あります", subjek yang berada di lokasi selalu ditandai partikel が.'
             },
             {
-                id: 'b5_a1', bab: 5, topic: 'Bab 5 · Susun Kalimat Pergi', type: 'arrange',
-                chunks: ['わたしは', 'ともだちと', 'バスで', 'えきへ', 'いきます'],
-                fullJp: 'わたしはともだちとバスでえきへいきます',
-                fullHira: 'わたしは ともだちと バスで えきへ いきます',
-                meaning: 'Saya pergi ke stasiun naik bus bersama teman.',
-                explain: 'Urutan kalimat Jepang yang natural: Topik (わたしは) → Keterangan penyerta (ともだちと) → Alat (バスで) → Tujuan (えきへ) → Kata kerja di akhir (いきます).'
+                id: 'b4_a1', bab: 4, topic: 'Bab 4 · Rutinitas Pagi (4 kata)', type: 'arrange',
+                chunks: ['まいにち', 'ろくじに', 'おきて', 'はたらきます'],
+                fullJp: 'まいにちろくじにおきてはたらきます',
+                fullHira: 'まいにち ろくじに おきて はたらきます',
+                meaning: 'Setiap hari saya bangun jam 6 lalu bekerja.',
+                explain: 'Keterangan rutin (まいにち) diikuti waktu spesifik (ろくじに) dan urutan kata kerja.'
             },
             {
-                id: 'b6_a1', bab: 6, topic: 'Bab 6 · Susun Kalimat Aktivitas', type: 'arrange',
-                chunks: ['きのう', 'しょくどうで', 'ひるごはんを', 'たべました'],
-                fullJp: 'きのうしょくどうでひるごはんをたべました',
-                fullHira: 'きのう しょくどうで ひるごはんを たべました',
-                meaning: 'Kemarin saya makan siang di kantin.',
-                explain: 'Waktu (きのう) diletakkan di awal, diikuti tempat aktivitas (しょくどうで), objek (ひるごはんを), dan kata kerja lampau (たべました).'
+                id: 'b5_a1', bab: 5, topic: 'Bab 5 · Susun Kalimat Pergi (6 kata)', type: 'arrange',
+                chunks: ['あした', 'わたしは', 'ともだちと', 'バスで', 'えきへ', 'いきます'],
+                fullJp: 'あしたわたしはともだちとバスでえきへいきます',
+                fullHira: 'あした わたしは ともだちと バスで えきへ いきます',
+                meaning: 'Besok saya pergi ke stasiun naik bus bersama teman.',
+                explain: 'Urutan kalimat Jepang yang natural: Waktu (あした) → Topik (わたしは) → Penyerta (ともだちと) → Alat (バスで) → Tujuan (えきへ) → Kata kerja di akhir (いきます).'
             },
             {
-                id: 'b7_a1', bab: 7, topic: 'Bab 7 · Susun Alat & Pemberian', type: 'arrange',
-                chunks: ['わたしは', 'はしで', 'ごはんを', 'たべます'],
-                fullJp: 'わたしははしでごはんをたべます',
-                fullHira: 'わたしは はしで ごはんを たべます',
-                meaning: 'Saya makan nasi memakai sumpit.',
-                explain: 'Partikel で menandai alat (はしで = dengan sumpit) dan を menandai objek (ごはんを).'
+                id: 'b6_a1', bab: 6, topic: 'Bab 6 · Susun Kalimat Aktivitas (7 kata)', type: 'arrange',
+                chunks: ['きのうの', 'ひる', 'わたしは', 'かいしゃの', 'しょくどうで', 'カレーを', 'たべました'],
+                fullJp: 'きのうのひるわたしはかいしゃのしょくどうでカレーをたべました',
+                fullHira: 'きのうの ひる わたしは かいしゃの しょくどうで カレーを たべました',
+                meaning: 'Kemarin siang saya makan kare di kantin kantor.',
+                explain: 'Waktu (きのうの ひる) dan topik mendahului lokasi aktivitas (かいしゃの しょくどうで), objek (カレーを), dan kata kerja lampau (たべました).'
             },
             {
-                id: 'b10_a1', bab: 10, topic: 'Bab 10 · Susun Posisi Benda', type: 'arrange',
-                chunks: ['つくえの', 'うえに', 'じしょが', 'あります'],
-                fullJp: 'つくえのうえにじしょがあります',
-                fullHira: 'つくえの うえに じしょが あります',
-                meaning: 'Di atas meja ada kamus.',
-                explain: 'Lokasi posisi (つくえの うえに) mendahului subjek benda mati (じしょが) dan ditutup dengan あります.'
+                id: 'b7_a1', bab: 7, topic: 'Bab 7 · Alat & Pemberian (6 kata)', type: 'arrange',
+                chunks: ['わたしは', 'まいばん', 'はしで', 'あたたかい', 'ごはんを', 'たべます'],
+                fullJp: 'わたしはまいばんはしであたたかいごはんをたべます',
+                fullHira: 'わたしは まいばん はしで あたたかい ごはんを たべます',
+                meaning: 'Setiap malam saya makan nasi hangat memakai sumpit.',
+                explain: 'Partikel で menandai alat (はしで = dengan sumpit) dan kata sifat あたたかい menerangkan benda tepat di depannya (ごはんを).'
+            },
+            {
+                id: 'b8_a1', bab: 8, topic: 'Bab 8 · Deskripsi Kota (8 kata)', type: 'arrange',
+                chunks: ['とうきょうは', 'とても', 'にぎやかで', 'おもしろい', 'まち', 'ですが', 'すこし', 'たかいです'],
+                fullJp: 'とうきょうはとてもにぎやかでおもしろいまちですがすこしたかいです',
+                fullHira: 'とうきょうは とても にぎやかで おもしろい まち ですが すこし たかいです',
+                meaning: 'Tokyo adalah kota yang sangat ramai dan menarik, tetapi sedikit mahal.',
+                explain: 'Kata sifat な disambung dengan で (にぎやかで), diikuti kata sifat い (おもしろい) sebelum kata benda (まち), lalu pertentangan ですが.'
+            },
+            {
+                id: 'b10_a1', bab: 10, topic: 'Bab 10 · Posisi Benda (6 kata)', type: 'arrange',
+                chunks: ['わたしの', 'へやの', 'つくえの', 'うえに', 'じしょが', 'あります'],
+                fullJp: 'わたしのへやのつくえのうえにじしょがあります',
+                fullHira: 'わたしの へやの つくえの うえに じしょが あります',
+                meaning: 'Di atas meja kamar saya ada kamus.',
+                explain: 'Rangkaian kepemilikan dengan の (わたしの へやの つくえの うえに) mendahului subjek benda mati (じしょが) dan ditutup あります.'
+            },
+            {
+                id: 'b2_p1', bab: 2, topic: 'Bab 2 · Pemilik Benda (の)', type: 'particle',
+                before: 'その かばんは わたし', after: ' です。', answer: 'の', options: ['の', 'は', 'を', 'に'],
+                fullJp: 'その かばんは わたしの です。', fullHira: 'その かばんは わたしの です',
+                meaning: 'Tas itu adalah milik saya.',
+                explain: 'Partikel の dapat berdiri menggantikan kata benda pemilik ("わたしの" = milik saya).'
+            },
+            {
+                id: 'b2_p2', bab: 2, topic: 'Bab 2 · Topik Benda (は)', type: 'particle',
+                before: 'これ', after: ' にほんごの ざっし です。', answer: 'は', options: ['は', 'を', 'に', 'で'],
+                fullJp: 'これは にほんごの ざっし です。', fullHira: 'これは にほんごの ざっし です',
+                meaning: 'Ini adalah majalah bahasa Jepang.',
+                explain: 'Kata tunjuk benda これ menjadi topik kalimat dengan partikel は.'
+            },
+            {
+                id: 'b7_p1', bab: 7, topic: 'Bab 7 · Penerima (に)', type: 'particle',
+                before: 'わたしは ともだち', after: ' おみやげを あげました。', answer: 'に', options: ['に', 'を', 'で', 'へ'],
+                fullJp: 'わたしは ともだちに おみやげを あげました。', fullHira: 'わたしは ともだちに おみやげを あげました',
+                meaning: 'Saya memberi oleh-oleh kepada teman.',
+                explain: 'Penerima pemberian pada kata kerja あげます ditandai dengan partikel に.'
+            },
+            {
+                id: 'b7_p2', bab: 7, topic: 'Bab 7 · Bahasa / Media (で)', type: 'particle',
+                before: 'にほんご', after: ' レポートを かきました。', answer: 'で', options: ['で', 'に', 'を', 'が'],
+                fullJp: 'にほんごで レポートを かきました。', fullHira: 'にほんごで レポートを かきました',
+                meaning: 'Saya menulis laporan dalam bahasa Jepang.',
+                explain: 'Partikel で dipakai untuk menyatakan bahasa atau alat yang digunakan saat melakukan aksi.'
+            },
+            {
+                id: 'b8_p1', bab: 8, topic: 'Bab 8 · Kontras Kalimat (が)', type: 'particle',
+                before: 'にほんの たべものは おいしいです', after: '、たかいです。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'にほんの たべものは おいしいですが、たかいです。', fullHira: 'にほんの たべものは おいしいですが、たかいです',
+                meaning: 'Makanan Jepang enak, tetapi mahal.',
+                explain: 'Partikel penghubung が di akhir klausa pertama menyatakan pertentangan ("tetapi").'
+            },
+            {
+                id: 'b9_p1', bab: 9, topic: 'Bab 9 · Objek Kemampuan (が)', type: 'particle',
+                before: 'わたしは すぽーつ', after: ' すきです。', answer: 'が', options: ['が', 'を', 'で', 'へ'],
+                fullJp: 'わたしは スポーツが すきです。', fullHira: 'わたしは スポーツが すきです',
+                meaning: 'Saya suka olahraga.',
+                explain: 'Kata sifat perasaan/kemampuan seperti すき・きらい・じょうず memakai partikel が.'
+            },
+            {
+                id: 'b10_p2', bab: 10, topic: 'Bab 10 · Keberadaan Benda Mati (に)', type: 'particle',
+                before: 'えきの まえ', after: ' スーパーが あります。', answer: 'に', options: ['に', 'で', 'を', 'へ'],
+                fullJp: 'えきの まえに スーパーが あります。', fullHira: 'えきの まえに スーパーが あります',
+                meaning: 'Di depan stasiun ada supermarket.',
+                explain: 'Lokasi keberadaan benda (あります / います) ditandai partikel に.'
+            },
+            {
+                id: 'b1_a1', bab: 1, topic: 'Bab 1 · Perkenalan', type: 'arrange',
+                chunks: ['はじめまして', 'わたしは', 'インドネシアから', 'きました', 'ブディです'],
+                fullJp: 'はじめましてわたしはインドネシアからきましたブディです',
+                fullHira: 'はじめまして わたしは インドネシアから きました ブディです',
+                meaning: 'Perkenalkan, saya Budi, datang dari Indonesia.',
+                explain: 'Salam pembuka diikuti topik, asal negara (~から きました), dan nama.'
+            },
+            {
+                id: 'b2_a1', bab: 2, topic: 'Bab 2 · Penyangkalan', type: 'arrange',
+                chunks: ['それは', 'わたしの', 'あたらしい', 'にほんごの', 'じしょ', 'では', 'ありません'],
+                fullJp: 'それはわたしのあたらしいにほんごのじしょではありません',
+                fullHira: 'それは わたしの あたらしい にほんごの じしょ では ありません',
+                meaning: 'Itu bukan kamus bahasa Jepang baru milik saya.',
+                explain: 'Kata benda ditutup ではありません untuk bentuk negatif sopan.'
+            },
+            {
+                id: 'b3_a1', bab: 3, topic: 'Bab 3 · Tanya Lantai', type: 'arrange',
+                chunks: ['すみませんが', 'この', 'くつうりばは', 'デパートの', 'なんがいに', 'ありますか'],
+                fullJp: 'すみませんがこのくつうりばはデパートのなんがいにありますか',
+                fullHira: 'すみませんが この くつうりばは デパートの なんがいに ありますか',
+                meaning: 'Permisi, bagian penjualan sepatu ini ada di lantai berapa di departemen store?',
+                explain: 'Pertanyaan lokasi lantai memakai [Gedung の なんがいに ありますか].'
+            },
+            {
+                id: 'b4_a2', bab: 4, topic: 'Bab 4 · Rentang Waktu', type: 'arrange',
+                chunks: ['きのうの', 'ばん', 'くじから', 'じゅういちじまで', 'にほんごを', 'べんきょうしました'],
+                fullJp: 'きのうのばんくじからじゅういちじまでにほんごをべんきょうしました',
+                fullHira: 'きのうの ばん くじから じゅういちじまで にほんごを べんきょうしました',
+                meaning: 'Semalam saya belajar bahasa Jepang dari jam 9 sampai jam 11.',
+                explain: 'Rentang waktu [A から B まで] diletakkan sebelum objek dan kata kerja lampau.'
+            },
+            {
+                id: 'b5_a2', bab: 5, topic: 'Bab 5 · Pergi Bersama', type: 'arrange',
+                chunks: ['らいしゅうの', 'にちようびに', 'かぞくと', 'しんかんせんで', 'きょうとへ', 'いきます'],
+                fullJp: 'らいしゅうのにちようびにかぞくとしんかんせんできょうとへいきます',
+                fullHira: 'らいしゅうの にちようびに かぞくと しんかんせんで きょうとへ いきます',
+                meaning: 'Hari Minggu minggu depan saya pergi ke Kyoto naik Shinkansen bersama keluarga.',
+                explain: 'Urutan waktu, penyerta (~と), alat transportasi (~で), dan tujuan (~へ).'
+            },
+            {
+                id: 'b6_a2', bab: 6, topic: 'Bab 6 · Rutinitas Pagi', type: 'arrange',
+                chunks: ['まいあさ', 'えきの', 'まえの', 'きっさてんで', 'あつい', 'コーヒーを', 'のみます'],
+                fullJp: 'まいあさえきのまえのきっさてんであついコーヒーをのみます',
+                fullHira: 'まいあさ えきの まえの きっさてんで あつい コーヒーを のみます',
+                meaning: 'Setiap pagi saya minum kopi panas di kafe depan stasiun.',
+                explain: 'Lokasi aksi memakai で diikuti kata sifat + objek + kata kerja.'
+            },
+            {
+                id: 'b7_a2', bab: 7, topic: 'Bab 7 · Hadiah', type: 'arrange',
+                chunks: ['せんしゅう', 'ははの', 'たんじょうびに', 'きれいな', 'はなと', 'ケーキを', 'あげました'],
+                fullJp: 'せんしゅうははのたんじょうびにきれいなはなとケーキをあげました',
+                fullHira: 'せんしゅう ははの たんじょうびに きれいな はなと ケーキを あげました',
+                meaning: 'Minggu lalu pada ulang tahun ibu saya memberikan bunga yang indah dan kue.',
+                explain: 'Kesempatan/hari spesial memakai に, dua benda dihubungkan と.'
+            },
+            {
+                id: 'b9_a1', bab: 9, topic: 'Bab 9 · Kegemaran', type: 'arrange',
+                chunks: ['わたしは', 'にほんの', 'うたと', 'アニメが', 'だいすき', 'ですから', 'よく', 'みます'],
+                fullJp: 'わたしはにほんのうたとアニメがだいすきですからよくみます',
+                fullHira: 'わたしは にほんの うたと アニメが だいすき ですから よく みます',
+                meaning: 'Karena sangat suka lagu Jepang dan anime, saya sering menontonnya.',
+                explain: 'Alasan dengan ~ですから diletakkan di depan sebelum akibat.'
+            },
+            {
+                id: 'b10_a2', bab: 10, topic: 'Bab 10 · Posisi Kendaraan', type: 'arrange',
+                chunks: ['こうえんの', 'ちかくの', 'きっさてんの', 'まえに', 'しろい', 'くるまが', 'とまって', 'います'],
+                fullJp: 'こうえんのちかくのきっさてんのまえにしろいくるまがとまっています',
+                fullHira: 'こうえんの ちかくの きっさてんの まえに しろい くるまが とまって います',
+                meaning: 'Di depan kafe dekat taman ada mobil putih yang sedang berhenti.',
+                explain: 'Rangkaian posisi memakai の dan ditutup subjek benda + が とまっています.'
             },
 
             // --- BAB 11-25 ---
@@ -10027,44 +10643,194 @@
                 explain: 'Wait—kalimat "きのう かった ほん" memodifikasi kata benda ほん langsung; jika subjek utama adalah これ ("これは"), maka sebelum です tidak memakai partikel extra—tetapi coba contoh modifikasi subjek dengan が: "わたし が きのう かった ほんです". Mari fokus ke partikel di dalam klausa modifikasi!'
             },
             {
-                id: 'b15_a1', bab: 15, topic: 'Bab 15 · Meminta Izin (~てもいいですか)', type: 'arrange',
-                chunks: ['ここで', 'しゃしんを', 'とっても', 'いいですか'],
-                fullJp: 'ここでしゃしんをとってもいいですか',
-                fullHira: 'ここで しゃしんを とっても いいですか',
-                meaning: 'Bolehkah saya memotret di sini?',
-                explain: 'Pola izin memakai [Tempat で] + [Objek を] + [Kata kerja bentuk て + もいいですか].'
+                id: 'b15_a1', bab: 15, topic: 'Bab 15 · Meminta Izin (6 kata)', type: 'arrange',
+                chunks: ['すみませんが', 'ここで', 'かぞくの', 'しゃしんを', 'とっても', 'いいですか'],
+                fullJp: 'すみませんがここでかぞくのしゃしんをとってもいいですか',
+                fullHira: 'すみませんが ここで かぞくの しゃしんを とっても いいですか',
+                meaning: 'Permisi, bolehkah saya memotret foto keluarga di sini?',
+                explain: 'Ungkapan sopan pembuka (すみませんが) diikuti [Tempat で] + [Objek を] + [Kata kerja bentuk て + もいいですか].'
             },
             {
-                id: 'b17_a1', bab: 17, topic: 'Bab 17 · Kewajiban (~なければなりません)', type: 'arrange',
-                chunks: ['まいにち', 'くすりを', 'のまなければ', 'なりません'],
-                fullJp: 'まいにちくすりをのまなければなりません',
-                fullHira: 'まいにち くすりを のまなければ なりません',
-                meaning: 'Setiap hari saya harus minum obat.',
-                explain: 'Bentuk ない (のまない) diubah menjadi のまなければなりません untuk menyatakan keharusan ("harus minum").'
+                id: 'b17_a1', bab: 17, topic: 'Bab 17 · Kewajiban (7 kata)', type: 'arrange',
+                chunks: ['かぜを', 'ひきましたから', 'まいにち', 'さんかい', 'くすりを', 'のまなければ', 'なりません'],
+                fullJp: 'かぜをひきましたからまいにちさんかいくすりをのまなければなりません',
+                fullHira: 'かぜを ひきましたから まいにち さんかい くすりを のまなければ なりません',
+                meaning: 'Karena masuk angin, setiap hari saya harus minum obat tiga kali.',
+                explain: 'Klausa sebab (~から) diletakkan di awal, lalu frekuensi waktu, objek (くすりを), dan pola keharusan (のまなければなりません).'
             },
             {
-                id: 'b18_a1', bab: 18, topic: 'Bab 18 · Kemampuan (~ことができます)', type: 'arrange',
-                chunks: ['わたしは', 'かんじを', 'よむことが', 'できます'],
-                fullJp: 'わたしはかんじをよむことができます',
-                fullHira: 'わたしは かんじを よむことが できます',
-                meaning: 'Saya bisa membaca kanji.',
-                explain: 'Kata kerja bentuk kamus (よむ) digabung dengan ことができます di akhir kalimat untuk menyatakan kemampuan.'
+                id: 'b18_a1', bab: 18, topic: 'Bab 18 · Kemampuan & Kontras (8 kata)', type: 'arrange',
+                chunks: ['わたしは', 'にほんごを', 'すこし', 'はなすことが', 'できますが', 'かんじは', 'まだ', 'よめません'],
+                fullJp: 'わたしはにほんごをすこしはなすことができますがかんじはまだよめません',
+                fullHira: 'わたしは にほんごを すこし はなすことが できますが かんじは まだ よめません',
+                meaning: 'Saya bisa berbicara bahasa Jepang sedikit, tetapi belum bisa membaca kanji.',
+                explain: 'Klausa pertama memakai kamus + ことができますが (bisa ... tetapi), lalu dikontraskan dengan topik baru かんじは まだ よめません.'
             },
             {
-                id: 'b21_a1', bab: 21, topic: 'Bab 21 · Pendapat (~と思います)', type: 'arrange',
-                chunks: ['あしたは', 'あめが', 'ふると', 'おもいます'],
-                fullJp: 'あしたはあめがふるとおもいます',
-                fullHira: 'あしたは あめが ふると おもいます',
-                meaning: 'Menurut saya besok akan turun hujan.',
-                explain: 'Pernyataan bentuk biasa (ふります → ふる) disambung partikel kutipan と lalu diikuti おもいます.'
+                id: 'b21_a1', bab: 21, topic: 'Bab 21 · Pendapat & Sumber Info (8 kata)', type: 'arrange',
+                chunks: ['てんきよほうに', 'よると', 'あしたの', 'ごごは', 'つよい', 'あめが', 'ふると', 'おもいます'],
+                fullJp: 'てんきよほうによるとあしたのごごはつよいあめがふるとおもいます',
+                fullHira: 'てんきよほうに よると あしたの ごごは つよい あめが ふると おもいます',
+                meaning: 'Menurut ramalan cuaca, saya rasa besok siang akan turun hujan deras.',
+                explain: 'Sumber informasi (~によると) membuka kalimat, diikuti bentuk biasa + と おもいます.'
             },
             {
-                id: 'b25_a1', bab: 25, topic: 'Bab 25 · Pengandaian (~たら)', type: 'arrange',
-                chunks: ['にほんへ', 'いったら', 'さくらを', 'みたいです'],
-                fullJp: 'にほんへいったらさくらをみたいです',
-                fullHira: 'にほんへ いったら さくらを みたいです',
-                meaning: 'Kalau pergi ke Jepang, saya ingin melihat bunga sakura.',
-                explain: 'Klausa syarat (いったら = jika/setelah pergi) berada di bagian depan sebelum klausa utama (さくらを みたいです).'
+                id: 'b23_a1', bab: 23, topic: 'Bab 23 · Sebelum Melakukan (9 kata)', type: 'arrange',
+                chunks: ['あした', 'とうきょうへ', 'いく', 'まえに', 'えきの', 'まえの', 'ぎんこうで', 'おかねを', 'おろします'],
+                fullJp: 'あしたとうきょうへいくまえにえきのまえのぎんこうでおかねをおろします',
+                fullHira: 'あした とうきょうへ いく まえに えきの まえの ぎんこうで おかねを おろします',
+                meaning: 'Besok sebelum pergi ke Tokyo, saya mengambil uang di bank depan stasiun.',
+                explain: 'Pola waktu [Kata kerja kamus + まえに] berada di bagian depan sebelum klausa tindakan utama.'
+            },
+            {
+                id: 'b25_a1', bab: 25, topic: 'Bab 25 · Pengandaian (7 kata)', type: 'arrange',
+                chunks: ['いつか', 'にほんへ', 'いったら', 'ぜひ', 'きれいな', 'さくらを', 'みたいです'],
+                fullJp: 'いつかにほんへいったらぜひきれいなさくらをみたいです',
+                fullHira: 'いつか にほんへ いったら ぜひ きれいな さくらを みたいです',
+                meaning: 'Jika suatu hari nanti pergi ke Jepang, saya pasti ingin melihat sakura yang indah.',
+                explain: 'Klausa syarat (いったら = jika/setelah pergi) berada sebelum keterangan penegas (ぜひ) dan klausa keinginan.'
+            },
+            {
+                id: 'b11_p1', bab: 11, topic: 'Bab 11 · Pembatas Jumlah (だけ)', type: 'particle',
+                before: 'きょうは しゅくだいが ひとつ', after: ' あります。', answer: 'だけ', options: ['だけ', 'から', 'より', 'まで'],
+                fullJp: 'きょうは しゅくだいが ひとつだけ あります。', fullHira: 'きょうは しゅくだいが ひとつだけ あります',
+                meaning: 'Hari ini ada satu PR saja.',
+                explain: 'Partikel だけ berarti "hanya/saja" setelah kata bilangan.'
+            },
+            {
+                id: 'b12_p1', bab: 12, topic: 'Bab 12 · Perbandingan (より)', type: 'particle',
+                before: 'くるまは じてんしゃ', after: ' はやいです。', answer: 'より', options: ['より', 'から', 'まで', 'ほど'],
+                fullJp: 'くるまは じてんしゃより はやいです。', fullHira: 'くるまは じてんしゃより はやいです',
+                meaning: 'Mobil lebih cepat daripada sepeda.',
+                explain: 'Dalam pola perbandingan "A は B より [Sifat]", pembanding B ditandai partikel より.'
+            },
+            {
+                id: 'b13_p2', bab: 13, topic: 'Bab 13 · Tujuan Pergi (に)', type: 'particle',
+                before: 'デパートへ くつを かい', after: ' いきます。', answer: 'に', options: ['に', 'で', 'を', 'へ'],
+                fullJp: 'デパートへ くつを かいに いきます。', fullHira: 'デパートへ くつを かいに いきます',
+                meaning: 'Saya pergi ke departemen store untuk membeli sepatu.',
+                explain: 'Bentuk ます (tanpa ます) + に いきます menyatakan tujuan kepergian.'
+            },
+            {
+                id: 'b15_p1', bab: 15, topic: 'Bab 15 · Tempat Tinggal (に)', type: 'particle',
+                before: 'わたしは ジャカルタ', after: ' すんでいます。', answer: 'に', options: ['に', 'で', 'を', 'へ'],
+                fullJp: 'わたしは ジャカルタに すんでいます。', fullHira: 'わたしは ジャカルタに すんでいます',
+                meaning: 'Saya tinggal di Jakarta.',
+                explain: 'Kata kerja すんでいます (tinggal menetap) memakai partikel に, bukan で.'
+            },
+            {
+                id: 'b17_p1', bab: 17, topic: 'Bab 17 · Batas Waktu (までに)', type: 'particle',
+                before: 'レポートは きんようび', after: ' だしてください。', answer: 'までに', options: ['までに', 'まで', 'から', 'に'],
+                fullJp: 'レポートは きんようびまでに だしてください。', fullHira: 'レポートは きんようびまでに だしてください',
+                meaning: 'Tolong kumpulkan laporan paling lambat hari Jumat.',
+                explain: 'Batas akhir penyerahan atau tenggat waktu memakai partikel までに.'
+            },
+            {
+                id: 'b18_p1', bab: 18, topic: 'Bab 18 · Sebelum Benda (のまえに)', type: 'particle',
+                before: 'しょくじ', after: ' まえに てを あらいます。', answer: 'の', options: ['の', 'に', 'を', 'で'],
+                fullJp: 'しょくじの まえに てを あらいます。', fullHira: 'しょくじの まえに てを あらいます',
+                meaning: 'Sebelum makan saya mencuci tangan.',
+                explain: 'Jika sebelum まえに berupa kata benda (しょくじ), penghubungnya wajib memakai partikel の.'
+            },
+            {
+                id: 'b20_p1', bab: 20, topic: 'Bab 20 · Teman Bicara (と)', type: 'particle',
+                before: 'きのう せんせい', after: ' はなした。', answer: 'と', options: ['と', 'を', 'に', 'で'],
+                fullJp: 'きのう せんせいと はなした。', fullHira: 'きのう せんせいと はなした',
+                meaning: 'Kemarin saya berbicara dengan guru.',
+                explain: 'Lawan bicara pada aksi saling berinteraksi memakai partikel と.'
+            },
+            {
+                id: 'b21_p1', bab: 21, topic: 'Bab 21 · Kutipan Pendapat (と)', type: 'particle',
+                before: 'あしたは いい てんきだ', after: ' おもいます。', answer: 'と', options: ['と', 'が', 'を', 'に'],
+                fullJp: 'あしたは いい てんきだと おもいます。', fullHira: 'あしたは いい てんきだと おもいます',
+                meaning: 'Saya rasa besok cuacanya bagus.',
+                explain: 'Isi pikiran atau kutipan sebelum おもいます / いいます selalu ditutup partikel と.'
+            },
+            {
+                id: 'b23_p1', bab: 23, topic: 'Bab 23 · Subjek Klausa Waktu (が)', type: 'particle',
+                before: 'じかん', after: ' ないとき、タクシーで いきます。', answer: 'が', options: ['が', 'は', 'を', 'に'],
+                fullJp: 'じかんが ないとき、タクシーで いきます。', fullHira: 'じかんが ないとき、タクシーで いきます',
+                meaning: 'Saat tidak ada waktu, saya naik taksi.',
+                explain: 'Di dalam anak kalimat (~とき), subjek seperti じかん memakai が.'
+            },
+            {
+                id: 'b24_p1', bab: 24, topic: 'Bab 24 · Pemberi Kebaikan (が)', type: 'particle',
+                before: 'ともだち', after: ' にもつを もって くれました。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'ともだちが にもつを もって くれました。', fullHira: 'ともだちが にもつを もって くれました',
+                meaning: 'Teman membawakan barang untuk saya.',
+                explain: 'Pada pola ～てくれました, pelaku kebaikan untuk pembicara ditandai partikel が.'
+            },
+            {
+                id: 'b11_a1', bab: 11, topic: 'Bab 11 · Durasi Perjalanan', type: 'arrange',
+                chunks: ['わたしの', 'くにから', 'にほんまで', 'ひこうきで', 'ななじかん', 'ぐらい', 'かかります'],
+                fullJp: 'わたしのくにからにほんまでひこうきでななじかんぐらいかかります',
+                fullHira: 'わたしの くにから にほんまで ひこうきで ななじかん ぐらい かかります',
+                meaning: 'Dari negara saya ke Jepang naik pesawat memakan waktu sekitar tujuh jam.',
+                explain: 'Titik awal (~から) hingga tujuan (~まで) diikuti durasi perkiraan (ぐらい) dan かかります.'
+            },
+            {
+                id: 'b12_a1', bab: 12, topic: 'Bab 12 · Perbandingan Musim', type: 'arrange',
+                chunks: ['ふゆの', 'ほっかいどうは', 'とうきょうより', 'ずっと', 'さむくて', 'ゆきが', 'おおいです'],
+                fullJp: 'ふゆのほっかいどうはとうきょうよりずっとさむくてゆきがおおいです',
+                fullHira: 'ふゆの ほっかいどうは とうきょうより ずっと さむくて ゆきが おおいです',
+                meaning: 'Hokkaido di musim dingin jauh lebih dingin daripada Tokyo dan banyak salju.',
+                explain: 'Pembanding memakai より, penekanan perbedaan jauh memakai ずっと.'
+            },
+            {
+                id: 'b13_a1', bab: 13, topic: 'Bab 13 · Keinginan Makan', type: 'arrange',
+                chunks: ['おなかが', 'すきましたから', 'これから', 'ちかくの', 'レストランで', 'ごはんを', 'たべたいです'],
+                fullJp: 'おなかがすきましたからこれからちかくのレストランでごはんをたべたいです',
+                fullHira: 'おなかが すきましたから これから ちかくの レストランで ごはんを たべたいです',
+                meaning: 'Karena lapar, mulai sekarang saya ingin makan di restoran dekat sini.',
+                explain: 'Alasan (~から) mendahului lokasi aktivitas (~で) dan bentuk ingin (~たいです).'
+            },
+            {
+                id: 'b14_a1', bab: 14, topic: 'Bab 14 · Permintaan Sopan', type: 'arrange',
+                chunks: ['すみませんが', 'へやが', 'あついですから', 'まどを', 'あけて', 'エアコンを', 'つけて', 'ください'],
+                fullJp: 'すみませんがへやがあついですからまどをあけてエアコンをつけてください',
+                fullHira: 'すみませんが へやが あついですから まどを あけて エアコンを つけて ください',
+                meaning: 'Permisi, karena kamarnya panas, tolong buka jendela dan nyalakan AC.',
+                explain: 'Dua aksi berurutan dihubungkan bentuk て sebelum ください.'
+            },
+            {
+                id: 'b16_a1', bab: 16, topic: 'Bab 16 · Urutan Kegiatan', type: 'arrange',
+                chunks: ['けさ', 'うちを', 'でて', 'ちかてつに', 'のって', 'がっこうへ', 'きました'],
+                fullJp: 'けさうちをでてちかてつにのってがっこうへきました',
+                fullHira: 'けさ うちを でて ちかてつに のって がっこうへ きました',
+                meaning: 'Tadi pagi saya keluar rumah, naik kereta bawah tanah, lalu datang ke sekolah.',
+                explain: 'Rangkaian kata kerja berurutan dirangkai dengan bentuk て.'
+            },
+            {
+                id: 'b19_a1', bab: 19, topic: 'Bab 19 · Pengalaman', type: 'arrange',
+                chunks: ['ふじさんに', 'のぼった', 'ことが', 'ありませんから', 'らいねんの', 'なつ', 'いきたいです'],
+                fullJp: 'ふじさんにのぼったことがありませんかららいねんのなついきたいです',
+                fullHira: 'ふじさんに のぼった ことが ありませんから らいねんの なつ いきたいです',
+                meaning: 'Karena belum pernah mendaki Gunung Fuji, musim panas tahun depan saya ingin pergi.',
+                explain: 'Pengalaman negatif [bentuk た + ことがありません] diikuti alasan ~から.'
+            },
+            {
+                id: 'b20_a1', bab: 20, topic: 'Bab 20 · Rencana Bentuk Biasa', type: 'arrange',
+                chunks: ['なつやすみに', 'ともだちと', 'うみへ', 'およぎに', 'いくつもり', 'なんだ'],
+                fullJp: 'なつやすみにともだちとうみへおよぎにいくつもりなんだ',
+                fullHira: 'なつやすみに ともだちと うみへ およぎに いくつもり なんだ',
+                meaning: 'Pada liburan musim panas saya berencana pergi berenang ke laut bersama teman.',
+                explain: 'Bentuk kasual rencana memakai bentuk kamus + つもりなんだ.'
+            },
+            {
+                id: 'b22_a1', bab: 22, topic: 'Bab 22 · Modifikasi Orang', type: 'arrange',
+                chunks: ['あそこで', 'あかい', 'シャツを', 'きている', 'ひとは', 'わたしの', 'あにです'],
+                fullJp: 'あそこであかいシャツをきているひとはわたしのあにです',
+                fullHira: 'あそこで あかい シャツを きている ひとは わたしの あにです',
+                meaning: 'Orang yang memakai kemeja merah di sana adalah kakak laki-laki saya.',
+                explain: 'Klausa keterangan orang ditaruh langsung di depan kata benda ひと.'
+            },
+            {
+                id: 'b24_a1', bab: 24, topic: 'Bab 24 · Ditolong Teman', type: 'arrange',
+                chunks: ['かんじの', 'よみかたが', 'わからないとき', 'いつも', 'にほんじんの', 'ともだちが', 'おしえて', 'くれます'],
+                fullJp: 'かんじのよみかたがわからないときいつもにほんじんのともだちがおしえてくれます',
+                fullHira: 'かんじの よみかたが わからないとき いつも にほんじんの ともだちが おしえて くれます',
+                meaning: 'Saat tidak mengerti cara baca kanji, teman orang Jepang selalu mengajari saya.',
+                explain: 'Klausa waktu (~とき) diikuti pemberi bantuan (~が) dan ～てくれます.'
             },
 
             // --- BAB 26-38 ---
@@ -10104,44 +10870,194 @@
                 explain: 'Partikel に setelah bentuk ます (tanpa ます) berarti "untuk melakukan [kata kerja]".'
             },
             {
-                id: 'b28_a1', bab: 28, topic: 'Bab 28 · Sambil Melakukan (~ながら)', type: 'arrange',
-                chunks: ['おんがくを', 'ききながら', 'べんきょう', 'します'],
-                fullJp: 'おんがくをききながらべんきょうします',
-                fullHira: 'おんがくを ききながら べんきょうします',
-                meaning: 'Saya belajar sambil mendengarkan musik.',
-                explain: 'Aksi sampingan ditaruh di depan dengan akhiran ながら (ききながら), sedangkan aksi utama berada di akhir kalimat (べんきょうします).'
+                id: 'b28_a1', bab: 28, topic: 'Bab 28 · Sambil Melakukan (8 kata)', type: 'arrange',
+                chunks: ['わたしは', 'いつも', 'しずかな', 'おんがくを', 'ききながら', 'にほんごを', 'べんきょう', 'しています'],
+                fullJp: 'わたしはいつもしずかなおんがくをききながらにほんごをべんきょうしています',
+                fullHira: 'わたしは いつも しずかな おんがくを ききながら にほんごを べんきょう しています',
+                meaning: 'Saya selalu belajar bahasa Jepang sambil mendengarkan musik yang tenang.',
+                explain: 'Aksi sampingan ditaruh di tengah dengan akhiran ながら (ききながら), sedangkan aksi utama berada di akhir kalimat (べんきょう しています).'
             },
             {
-                id: 'b31_a1', bab: 31, topic: 'Bab 31 · Rencana (~つもりです)', type: 'arrange',
-                chunks: ['らいねん', 'にほんへ', 'いく', 'つもりです'],
-                fullJp: 'らいねんにほんへいくつもりです',
-                fullHira: 'らいねん にほんへ いく つもりです',
-                meaning: 'Tahun depan saya berencana pergi ke Jepang.',
-                explain: 'Kata kerja bentuk kamus (いく) langsung disambung dengan つもりです untuk menyatakan rencana atau niat.'
+                id: 'b31_a1', bab: 31, topic: 'Bab 31 · Rencana Masa Depan (8 kata)', type: 'arrange',
+                chunks: ['だいがくを', 'そつぎょう', 'したら', 'らいねん', 'にほんの', 'かいしゃで', 'はたらく', 'つもりです'],
+                fullJp: 'だいがくをそつぎょうしたららいねんにほんのかいしゃではたらくつもりです',
+                fullHira: 'だいがくを そつぎょう したら らいねん にほんの かいしゃで はたらく つもりです',
+                meaning: 'Setelah lulus kuliah, tahun depan saya berencana bekerja di perusahaan Jepang.',
+                explain: 'Syarat waktu (そつぎょう したら) membuka kalimat sebelum waktu, lokasi kerja, dan pola niat [kamus + つもりです].'
             },
             {
-                id: 'b32_a1', bab: 32, topic: 'Bab 32 · Saran (~たほうがいいです)', type: 'arrange',
-                chunks: ['はやく', 'びょういんへ', 'いったほうが', 'いいです'],
-                fullJp: 'はやくびょういんへいったほうがいいです',
-                fullHira: 'はやく びょういんへ いったほうが いいです',
-                meaning: 'Sebaiknya Anda segera pergi ke rumah sakit.',
-                explain: 'Memberi saran memakai kata kerja bentuk た (いった) + ほうがいいです.'
+                id: 'b32_a1', bab: 32, topic: 'Bab 32 · Saran Kesehatan (8 kata)', type: 'arrange',
+                chunks: ['ねつが', 'たかい', 'ときは', 'むりを', 'しないで', 'はやく', 'びょういんへ', 'いったほうがいいです'],
+                fullJp: 'ねつがたかいときはむりをしないではやくびょういんへいったほうがいいです',
+                fullHira: 'ねつが たかい ときは むりを しないで はやく びょういんへ いったほうがいいです',
+                meaning: 'Saat demam tinggi, sebaiknya jangan memaksakan diri dan segera pergi ke rumah sakit.',
+                explain: 'Klausa waktu (~ときは) diikuti anjuran negatif (~ないで) lalu saran memakai bentuk た (いったほうがいいです).'
             },
             {
-                id: 'b34_a1', bab: 34, topic: 'Bab 34 · Sesuai Instruksi (~とおりに)', type: 'arrange',
-                chunks: ['せんせいの', 'とおりに', 'かいて', 'ください'],
-                fullJp: 'せんせいのとおりにかいてください',
-                fullHira: 'せんせいの とおりに かいて ください',
-                meaning: 'Tolong tulis sesuai contoh guru.',
-                explain: 'Kata benda + の + とおりに berarti "sesuai dengan ...", diikuti kata kerja instruksi (かいてください).'
+                id: 'b34_a1', bab: 34, topic: 'Bab 34 · Sesuai Instruksi (7 kata)', type: 'arrange',
+                chunks: ['せんせいが', 'こくばんに', 'かいた', 'とおりに', 'ノートに', 'うつして', 'ください'],
+                fullJp: 'せんせいがこくばんにかいたとおりにノートにうつしてください',
+                fullHira: 'せんせいが こくばんに かいた とおりに ノートに うつして ください',
+                meaning: 'Tolong salin ke buku catatan sesuai dengan yang ditulis guru di papan tulis.',
+                explain: 'Klausa lampau (せんせいが こくばんに かいた) + とおりに berarti "persis seperti yang ditulis guru ...".'
             },
             {
-                id: 'b36_a1', bab: 36, topic: 'Bab 36 · Membiasakan (~ようにしています)', type: 'arrange',
-                chunks: ['まいにち', 'はやく', 'ねるように', 'しています'],
-                fullJp: 'まいにちはやくねるようにしています',
-                fullHira: 'まいにち はやく ねるように しています',
-                meaning: 'Setiap hari saya membiasakan diri tidur cepat.',
-                explain: 'Kata kerja bentuk kamus (ねる) + ようにしています menyatakan usaha atau kebiasaan rutin.'
+                id: 'b36_a1', bab: 36, topic: 'Bab 36 · Kebiasaan Sehat (9 kata)', type: 'arrange',
+                chunks: ['けんこうの', 'ために', 'まいにち', 'やさいを', 'たくさん', 'たべて', 'はやく', 'ねるように', 'しています'],
+                fullJp: 'けんこうのためにまいにちやさいをたくさんたべてはやくねるようにしています',
+                fullHira: 'けんこうの ために まいにち やさいを たくさん たべて はやく ねるように しています',
+                meaning: 'Demi kesehatan, setiap hari saya membiasakan makan banyak sayur dan tidur lebih awal.',
+                explain: 'Tujuan (けんこうの ために) diikuti pola bentuk て penghubung dan kebiasaan rutin (ねるようにしています).'
+            },
+            {
+                id: 'b26_p1', bab: 26, topic: 'Bab 26 · Keadaan Terjadi (が)', type: 'particle',
+                before: 'あした パーティー', after: ' あるんですが、きませんか。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'あした パーティーがあるんですが、きませんか。', fullHira: 'あした パーティーが あるんですが、きませんか',
+                meaning: 'Besok ada pesta, apakah Anda mau datang?',
+                explain: 'Pada pola ～んです untuk menjelaskan situasi, acara/keberadaan tetap memakai が.'
+            },
+            {
+                id: 'b27_p2', bab: 27, topic: 'Bab 27 · Hanya / Pembatas (しか)', type: 'particle',
+                before: 'ひらがな', after: ' かけません。', answer: 'しか', options: ['しか', 'だけ', 'が', 'を'],
+                fullJp: 'ひらがなしか かけません。', fullHira: 'ひらがなしか かけません',
+                meaning: 'Saya hanya bisa menulis hiragana saja.',
+                explain: 'Partikel しか selalu dipasangkan dengan kata kerja bentuk negatif (～ません).'
+            },
+            {
+                id: 'b28_p1', bab: 28, topic: 'Bab 28 · Alasan Tambahan (し)', type: 'particle',
+                before: 'この みせは やすい', after: '、おいしいです。', answer: 'し', options: ['し', 'が', 'に', 'で'],
+                fullJp: 'この みせは やすいし、おいしいです。', fullHira: 'この みせは やすいし、おいしいです',
+                meaning: 'Toko ini sudah murah, enak pula.',
+                explain: 'Partikel し dipakai untuk menyebutkan beberapa alasan atau sifat sekaligus.'
+            },
+            {
+                id: 'b31_p1', bab: 31, topic: 'Bab 31 · Kehendak / Ajakan (と)', type: 'particle',
+                before: 'これから うちへ かえろう', after: ' おもいます。', answer: 'と', options: ['と', 'が', 'に', 'を'],
+                fullJp: 'これから うちへ かえろうと おもいます。', fullHira: 'これから うちへ かえろうと おもいます',
+                meaning: 'Saya berpikir untuk pulang ke rumah sekarang.',
+                explain: 'Bentuk kehendak (意向形) diikuti partikel と おもいます untuk menyatakan niat.'
+            },
+            {
+                id: 'b32_p1', bab: 32, topic: 'Bab 32 · Perkiraan (かも)', type: 'particle',
+                before: 'ごごから あめ', after: ' ふりそうです。いや、ふるかもしれません。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'ごごから あめが ふるかもしれません。', fullHira: 'ごごから あめが ふるかもしれません',
+                meaning: 'Mungkin mulai siang akan turun hujan.',
+                explain: 'Subjek kejadian alam (あめ / ゆき) memakai partikel が.'
+            },
+            {
+                id: 'b33_p1', bab: 33, topic: 'Bab 33 · Kutipan Larangan (と)', type: 'particle',
+                before: 'あそこに「とまれ」', after: ' かいてあります。', answer: 'と', options: ['と', 'が', 'を', 'に'],
+                fullJp: 'あそこに「とまれ」と かいてあります。', fullHira: 'あそこに「とまれ」と かいてあります',
+                meaning: 'Di sana tertulis "Berhenti".',
+                explain: 'Isi tulisan atau tanda kutip sebelum かいてあります ditandai dengan partikel と.'
+            },
+            {
+                id: 'b34_p1', bab: 34, topic: 'Bab 34 · Sesuai Contoh (の)', type: 'particle',
+                before: 'わたし', after: ' とおりに やってください。', answer: 'の', options: ['の', 'が', 'を', 'に'],
+                fullJp: 'わたしの とおりに やってください。', fullHira: 'わたしの とおりに やってください',
+                meaning: 'Tolong lakukan persis seperti saya.',
+                explain: 'Kata benda sebelum とおりに wajib dihubungkan dengan partikel の.'
+            },
+            {
+                id: 'b36_p2', bab: 36, topic: 'Bab 36 · Perubahan Kemampuan (に)', type: 'particle',
+                before: 'やっと じてんしゃに のれるよう', after: ' なりました。', answer: 'に', options: ['に', 'を', 'が', 'で'],
+                fullJp: 'やっと じてんしゃに のれるように なりました。', fullHira: 'やっと じてんしゃに のれるように なりました',
+                meaning: 'Akhirnya saya menjadi bisa naik sepeda.',
+                explain: 'Pola perubahan kemampuan memakai ～ように なります dengan partikel に sebelum なります.'
+            },
+            {
+                id: 'b37_p1', bab: 37, topic: 'Bab 37 · Pelaku Kalimat Pasif (に)', type: 'particle',
+                before: 'わたしは しゃちょう', after: ' ほめられました。', answer: 'に', options: ['に', 'を', 'で', 'へ'],
+                fullJp: 'わたしは しゃちょうに ほめられました。', fullHira: 'わたしは しゃちょうに ほめられました',
+                meaning: 'Saya dipuji oleh direktur.',
+                explain: 'Dalam kalimat pasif (～られます), pelaku yang melakukan aksi terhadap subjek ditandai partikel に.'
+            },
+            {
+                id: 'b38_p1', bab: 38, topic: 'Bab 38 · Nominalisasi Kata Kerja (の)', type: 'particle',
+                before: 'わたしは ほんを よむ', after: ' が すきです。', answer: 'の', options: ['の', 'を', 'に', 'で'],
+                fullJp: 'わたしは ほんを よむのが すきです。', fullHira: 'わたしは ほんを よむのが すきです',
+                meaning: 'Saya suka membaca buku.',
+                explain: 'Untuk menjadikan kata kerja sebagai subjek sebelum すき/へた/じょうず, tambahkan の sebelum が.'
+            },
+            {
+                id: 'b26_a1', bab: 26, topic: 'Bab 26 · Minta Izin Situasi', type: 'arrange',
+                chunks: ['きょうは', 'あたまが', 'いたいですから', 'はやく', 'かえっても', 'いいんですか'],
+                fullJp: 'きょうはあたまがいたいですからはやくかえってもいいんですか',
+                fullHira: 'きょうは あたまが いたいですから はやく かえっても いいんですか',
+                meaning: 'Hari ini karena kepala saya sakit, bolehkah saya pulang lebih cepat?',
+                explain: 'Alasan (~から) diikuti izin sopan bernuansa bertanya keadaan (~ても いいんですか).'
+            },
+            {
+                id: 'b27_a1', bab: 27, topic: 'Bab 27 · Terlihat Alami', type: 'arrange',
+                chunks: ['この', 'へやの', 'まどから', 'てんきが', 'いいひに', 'ふじさんが', 'よく', 'みえます'],
+                fullJp: 'このへやのまどからてんきがいいひにふじさんがよくみえます',
+                fullHira: 'この へやの まどから てんきが いいひに ふじさんが よく みえます',
+                meaning: 'Dari jendela kamar ini pada hari yang cerah Gunung Fuji terlihat dengan jelas.',
+                explain: 'Arah pengamatan (~から) mendahului waktu, subjek (ふじさんが), dan みえます.'
+            },
+            {
+                id: 'b29_a1', bab: 29, topic: 'Bab 29 · Keadaan Terkunci', type: 'arrange',
+                chunks: ['きょうしつの', 'かぎが', 'かかって', 'いますから', 'じむしょで', 'かりて', 'きて', 'ください'],
+                fullJp: 'きょうしつのかぎがかかっていますからじむしょでかりてきてください',
+                fullHira: 'きょうしつの かぎが かかって いますから じむしょで かりて きて ください',
+                meaning: 'Karena pintu kelas terkunci, tolong pinjam dan bawa kuncinya dari kantor.',
+                explain: 'Keadaan hasil (~ていますから) diikuti lokasi meminjam dan gabungan kata kerja.'
+            },
+            {
+                id: 'b30_a1', bab: 30, topic: 'Bab 30 · Persiapan Sebelumnya', type: 'arrange',
+                chunks: ['らいしゅうの', 'りょこうの', 'ために', 'あたらしい', 'カメラを', 'かって', 'おきます'],
+                fullJp: 'らいしゅうのりょこうのためにあたらしいカメラをかっておきます',
+                fullHira: 'らいしゅうの りょこうの ために あたらしい カメラを かって おきます',
+                meaning: 'Untuk perjalanan minggu depan, saya membeli kamera baru terlebih dahulu.',
+                explain: 'Pola persiapan sebelumnya memakai bentuk て + おきます.'
+            },
+            {
+                id: 'b33_a1', bab: 33, topic: 'Bab 33 · Larangan Tertulis', type: 'arrange',
+                chunks: ['あそこに', 'たちいりきんしと', 'かいて', 'ありますから', 'なかへ', 'はいっては', 'いけません'],
+                fullJp: 'あそこにたちいりきんしとかいてありますからなかへはいってはいけません',
+                fullHira: 'あそこに たちいりきんしと かいて ありますから なかへ はいっては いけません',
+                meaning: 'Karena di sana tertulis dilarang masuk, tidak boleh masuk ke dalam.',
+                explain: 'Kutipan papan pengumuman (+ と かいてありますから) diikuti larangan (~てはいけません).'
+            },
+            {
+                id: 'b35_a1', bab: 35, topic: 'Bab 35 · Bentuk Syarat ば', type: 'arrange',
+                chunks: ['まいにち', 'すこしずつ', 'れんしゅう', 'すれば', 'かならず', 'じょうずに', 'なりますよ'],
+                fullJp: 'まいにちすこしずつれんしゅうすればかならずじょうずになりますよ',
+                fullHira: 'まいにち すこしずつ れんしゅう すれば かならず じょうずに なりますよ',
+                meaning: 'Kalau berlatih sedikit demi sedikit setiap hari, pasti akan menjadi pandai.',
+                explain: 'Syarat bentuk ば (すれば) diletakkan di akhir klausa pertama sebelum hasil.'
+            },
+            {
+                id: 'b36_a2', bab: 36, topic: 'Bab 36 · Kemajuan Bahasa', type: 'arrange',
+                chunks: ['きょねんは', 'ぜんぜん', 'はなせません', 'でしたが', 'いまは', 'にほんごが', 'はなせるように', 'なりました'],
+                fullJp: 'きょねんはぜんぜんはなせませんでしたがいまはにほんごがはなせるようになりました',
+                fullHira: 'きょねんは ぜんぜん はなせません でしたが いまは にほんごが はなせるように なりました',
+                meaning: 'Tahun lalu sama sekali tidak bisa berbicara, tetapi sekarang sudah menjadi bisa berbahasa Jepang.',
+                explain: 'Kontras masa lalu (~でしたが) diikuti pencapaian kemampuan baru (~ように なりました).'
+            },
+            {
+                id: 'b37_a1', bab: 37, topic: 'Bab 37 · Pasif Tidak Menyenangkan', type: 'arrange',
+                chunks: ['きのう', 'まんいんの', 'でんしゃの', 'なかで', 'となりの', 'ひとに', 'あしを', 'ふまれました'],
+                fullJp: 'きのうまんいんのでんしゃのなかでとなりのひとにあしをふまれました',
+                fullHira: 'きのう まんいんの でんしゃの なかで となりの ひとに あしを ふまれました',
+                meaning: 'Kemarin di dalam kereta yang penuh sesak kaki saya terinjak oleh orang di sebelah.',
+                explain: 'Pelaku pasif memakai に, sedangkan bagian tubuh objek memakai を + bentuk pasif.'
+            },
+            {
+                id: 'b37_a2', bab: 37, topic: 'Bab 37 · Bangunan Bersejarah', type: 'arrange',
+                chunks: ['この', 'おてらは', 'せんねん', 'まえに', 'ゆうめいな', 'おしょうさんに', 'よって', 'たてられました'],
+                fullJp: 'このおてらはせんねんまえにゆうめいなおしょうさんによってたてられました',
+                fullHira: 'この おてらは せんねん まえに ゆうめいな おしょうさんに よって たてられました',
+                meaning: 'Kuil ini dibangun seribu tahun yang lalu oleh pendeta terkenal.',
+                explain: 'Pencipta/pembuat pada kalimat pasif formal memakai ～によって + pasif.'
+            },
+            {
+                id: 'b38_a1', bab: 38, topic: 'Bab 38 · Hobi', type: 'arrange',
+                chunks: ['わたしの', 'しゅみは', 'ひまな', 'ときに', 'あたらしい', 'りょうりを', 'つくる', 'ことです'],
+                fullJp: 'わたしのしゅみはひまなときにあたらしいりょうりをつくることです',
+                fullHira: 'わたしの しゅみは ひまな ときに あたらしい りょうりを つくる ことです',
+                meaning: 'Hobi saya adalah memasak masakan baru saat waktu senggang.',
+                explain: 'Pola hobi [しゅみは ~ ことです] menempatkan bentuk kamus sebelum ことです.'
             },
 
             // --- BAB 39-50 ---
@@ -10181,44 +11097,194 @@
                 explain: 'Pada pola sonkeigo "お + [bentuk ます] + に なります", partikel に di antara kata kerja dan なります wajib ada (dan tempat tujuan pulang memakai に/へ).'
             },
             {
-                id: 'b41_a1', bab: 41, topic: 'Bab 41 · Diberi / Ditolong (~ていただきました)', type: 'arrange',
-                chunks: ['せんせいに', 'にほんごを', 'おしえて', 'いただきました'],
-                fullJp: 'せんせいににほんごをおしえていただきました',
-                fullHira: 'せんせいに にほんごを おしえて いただきました',
-                meaning: 'Saya diajari bahasa Jepang oleh guru (sopan).',
-                explain: 'Pemberi pertolongan bertingkat tinggi ditandai に (せんせいに), objek memakai を, lalu ditutup pola sopan ～ていただきました.'
+                id: 'b41_a1', bab: 41, topic: 'Bab 41 · Ditolong Guru (8 kata)', type: 'arrange',
+                chunks: ['わからない', 'かんじが', 'あった', 'とき', 'せんせいに', 'やさしく', 'おしえて', 'いただきました'],
+                fullJp: 'わからないかんじがあったときせんせいにやさしくおしえていただきました',
+                fullHira: 'わからない かんじが あった とき せんせいに やさしく おしえて いただきました',
+                meaning: 'Saat ada kanji yang tidak dimengerti, saya diajari dengan ramah oleh guru.',
+                explain: 'Klausa keterangan (あった とき) mendahului pemberi pertolongan (せんせいに) dan pola sopan ～ていただきました.'
             },
             {
-                id: 'b44_a1', bab: 44, topic: 'Bab 44 · Terlalu (~すぎます)', type: 'arrange',
-                chunks: ['きのう', 'おさけを', 'のみ', 'すぎました'],
-                fullJp: 'きのうおさけをのみすぎました',
-                fullHira: 'きのう おさけを のみ すぎました',
-                meaning: 'Kemarin saya minum alkohol terlalu banyak.',
-                explain: 'Bentuk ます tanpa ます (のみ) disambung dengan すぎました berarti "terlalu banyak minum".'
+                id: 'b44_a1', bab: 44, topic: 'Bab 44 · Terlalu Banyak (9 kata)', type: 'arrange',
+                chunks: ['きのうの', 'パーティーで', 'おさけを', 'のみ', 'すぎて', 'けさは', 'あたまが', 'とても', 'いたいです'],
+                fullJp: 'きのうのパーティーでおさけをのみすぎてけさはあたまがとてもいたいです',
+                fullHira: 'きのうの パーティーで おさけを のみ すぎて けさは あたまが とても いたいです',
+                meaning: 'Karena semalam di pesta minum alkohol terlalu banyak, pagi ini kepala saya sangat sakit.',
+                explain: 'Bentuk ます tanpa ます (のみ) disambung すぎて (bentuk て) menunjukkan alasan/sebab kondisi akibat pada klausa kedua.'
             },
             {
-                id: 'b45_a1', bab: 45, topic: 'Bab 45 · Jika Terjadi (~ばあいは)', type: 'arrange',
-                chunks: ['じかんに', 'おくれた', 'ばあいは', 'れんらくしてください'],
-                fullJp: 'じかんにおくれたばあいはれんらくしてください',
-                fullHira: 'じかんに おくれた ばあいは れんらくしてください',
-                meaning: 'Apabila terlambat dari waktunya, tolong hubungi saya.',
-                explain: 'Bentuk た (おくれた) + ばあいは menyatakan kondisi antisipasi ("jika terjadi ...") sebelum instruksi di akhir.'
+                id: 'b45_a1', bab: 45, topic: 'Bab 45 · Antisipasi Keterlambatan (9 kata)', type: 'arrange',
+                chunks: ['でんしゃが', 'おくれて', 'じかんに', 'まにあわない', 'ばあいは', 'すぐ', 'かいしゃへ', 'れんらくして', 'ください'],
+                fullJp: 'でんしゃがおくれてじかんにまにあわないばあいはすぐかいしゃへれんらくしてください',
+                fullHira: 'でんしゃが おくれて じかんに まにあわない ばあいは すぐ かいしゃへ れんらくして ください',
+                meaning: 'Apabila kereta terlambat dan tidak sempat tepat waktu, harap segera hubungi kantor.',
+                explain: 'Klausa kondisi antisipasi (おくれて まにあわない ばあいは) selalu mendahului instruksi tindakan di akhir kalimat.'
             },
             {
-                id: 'b48_a1', bab: 48, topic: 'Bab 48 · Kausatif Izin (~させてください)', type: 'arrange',
-                chunks: ['きょうは', 'はやく', 'かえらせて', 'ください'],
-                fullJp: 'きょうははやくかえらせてください',
-                fullHira: 'きょうは はやく かえらせて ください',
-                meaning: 'Hari ini izinkan saya pulang lebih cepat.',
-                explain: 'Bentuk kausatif て (かえらせて) + ください digunakan secara sopan untuk meminta izin melakukan sesuatu.'
+                id: 'b48_a1', bab: 48, topic: 'Bab 48 · Kausatif Meminta Izin (10 kata)', type: 'arrange',
+                chunks: ['ねつが', 'あって', 'ぐあいが', 'わるいので', 'きょうは', 'しごとを', 'やすんで', 'はやく', 'かえらせて', 'ください'],
+                fullJp: 'ねつがあってぐあいがわるいのできょうはしごとをやすんではやくかえらせてください',
+                fullHira: 'ねつが あって ぐあいが わるいので きょうは しごとを やすんで はやく かえらせて ください',
+                meaning: 'Karena demam dan kondisi badan kurang sehat, hari ini izinkan saya libur bekerja dan pulang cepat.',
+                explain: 'Alasan sopan (~ので) diikuti topik (きょうは), aksi pendahulu (しごとを やすんで), dan kausatif izin (かえらせてください).'
             },
             {
-                id: 'b50_a1', bab: 50, topic: 'Bab 50 · Keigo Merendah (けんじょうご)', type: 'arrange',
-                chunks: ['わたしが', 'しゃちょうに', 'おつたえ', 'します'],
-                fullJp: 'わたしがしゃちょうにおつたえします',
-                fullHira: 'わたしが しゃちょうに おつたえ します',
-                meaning: 'Saya yang akan menyampaikannya kepada direktur.',
-                explain: 'Kenjougo (merendahkan diri) memakai pola "お + [bentuk ます] + します" untuk tindakan kita kepada atasan.'
+                id: 'b50_a1', bab: 50, topic: 'Bab 50 · Keigo Merendah (10 kata)', type: 'arrange',
+                chunks: ['あしたの', 'かいぎの', 'じかんと', 'ばしょが', 'かわりましたから', 'あとで', 'わたしが', 'しゃちょうに', 'おつたえ', 'します'],
+                fullJp: 'あしたのかいぎのじかんとばしょがかわりましたからあとでわたしがしゃちょうにおつたえします',
+                fullHira: 'あしたの かいぎの じかんと ばしょが かわりましたから あとで わたしが しゃちょうに おつたえ します',
+                meaning: 'Karena waktu dan tempat rapat besok berubah, nanti saya yang akan menyampaikannya kepada direktur.',
+                explain: 'Alasan perubahan jadwal (~から) membuka kalimat sebelum kenjougo merendah "お + [bentuk ます] + します" kepada atasan.'
+            },
+            {
+                id: 'b39_p2', bab: 39, topic: 'Bab 39 · Penyesalan (て)', type: 'particle',
+                before: 'だいじな かぎを なくし', after: ' しまいました。', answer: 'て', options: ['て', 'で', 'に', 'を'],
+                fullJp: 'だいじな かぎを なくして しまいました。', fullHira: 'だいじな かぎを なくして しまいました',
+                meaning: 'Saya tidak sengaja menghilangkan kunci penting.',
+                explain: 'Pola penyesalan atau ketidaksengajaan memakai bentuk て + しまいました.'
+            },
+            {
+                id: 'b40_p2', bab: 40, topic: 'Bab 40 · Tanya Isi (か)', type: 'particle',
+                before: 'あした テストが いつ 始まる', after: ' わかりません。', answer: 'か', options: ['か', 'が', 'を', 'に'],
+                fullJp: 'あした テストが いつ はじまるか わかりません。', fullHira: 'あした テストが いつ はじまるか わかりません',
+                meaning: 'Saya tidak tahu besok ujiannya mulai jam berapa.',
+                explain: 'Anak kalimat tanya dengan kata tanya (いつ・どこ・なに) ditutup partikel か.'
+            },
+            {
+                id: 'b41_p1', bab: 41, topic: 'Bab 41 · Memberi ke Bawahan (に)', type: 'particle',
+                before: 'わたしは いぬ', after: ' えさを やりました。', answer: 'に', options: ['に', 'を', 'が', 'で'],
+                fullJp: 'わたしは いぬに えさを やりました。', fullHira: 'わたしは いぬに えさを やりました',
+                meaning: 'Saya memberi makan kepada anjing.',
+                explain: 'Penerima pemberian kepada hewan, tanaman, atau adik memakai partikel に dengan kata kerja やります.'
+            },
+            {
+                id: 'b42_p2', bab: 42, topic: 'Bab 42 · Tujuan Demi (の)', type: 'particle',
+                before: 'かぞく', after: ' ために いっしょうけんめい はたらきます。', answer: 'の', options: ['の', 'に', 'を', 'で'],
+                fullJp: 'かぞくの ために いっしょうけんめい はたらきます。', fullHira: 'かぞくの ために いっしょうけんめい はたらきます',
+                meaning: 'Saya bekerja keras demi keluarga.',
+                explain: 'Jika sebelum ために berupa kata benda (かぞく), wajib dihubungkan partikel の.'
+            },
+            {
+                id: 'b43_p1', bab: 43, topic: 'Bab 43 · Kelihatannya (が)', type: 'particle',
+                before: 'あのかばんから なにか', after: ' おちそうです。', answer: 'が', options: ['が', 'を', 'に', 'で'],
+                fullJp: 'あのかばんから なにかが おちそうです。', fullHira: 'あのかばんから なにかが おちそうです',
+                meaning: 'Sepertinya ada sesuatu yang hampir jatuh dari tas itu.',
+                explain: 'Kata kerja intransitif おちます (jatuh) memakai subjek berpartikel が.'
+            },
+            {
+                id: 'b44_p1', bab: 44, topic: 'Bab 44 · Mudah Dilakukan (やすい)', type: 'particle',
+                before: 'この ペンは とても かき', after: ' です。', answer: 'やすい', options: ['やすい', 'にくい', 'すぎる', 'たい'],
+                fullJp: 'この ペンは とても かきやすいです。', fullHira: 'この ペンは とても かきやすいです',
+                meaning: 'Pulpen ini sangat mudah dipakai menulis.',
+                explain: 'Bentuk ます (tanpa ます) + やすい menyatakan suatu hal mudah dilakukan.'
+            },
+            {
+                id: 'b45_p1', bab: 45, topic: 'Bab 45 · Jika Terjadi (ばあいは)', type: 'particle',
+                before: 'じしんが おきた ばあい', after: '、エレベーターを つかわないでください。', answer: 'は', options: ['は', 'が', 'を', 'で'],
+                fullJp: 'じしんが おきた ばあいは、エレベーターを つかわないでください。', fullHira: 'じしんが おきた ばあいは、エレベーターを つかわないでください',
+                meaning: 'Apabila terjadi gempa bumi, jangan menggunakan lift.',
+                explain: 'Setelah ばあい sebagai topik antisipasi kondisi umumnya diikuti partikel は.'
+            },
+            {
+                id: 'b46_p1', bab: 46, topic: 'Bab 46 · Baru Saja (た)', type: 'particle',
+                before: 'さっき うちに かえっ', after: ' ところです。', answer: 'た', options: ['た', 'て', 'る', 'ない'],
+                fullJp: 'さっき うちに かえった ところです。', fullHira: 'さっき うちに かえった ところです',
+                meaning: 'Saya baru saja pulang ke rumah tadi.',
+                explain: 'Untuk menyatakan aksi baru saja selesai, kata kerja bentuk た diikuti ところです.'
+            },
+            {
+                id: 'b48_p1', bab: 48, topic: 'Bab 48 · Membuat Seseorang (を)', type: 'particle',
+                before: 'ぶちょうは わたし', after: ' おおさかへ しゅっちょうさせました。', answer: 'を', options: ['を', 'が', 'に', 'で'],
+                fullJp: 'ぶちょうは わたしを おおさかへ しゅっちょうさせました。', fullHira: 'ぶちょうは わたしを おおさかへ しゅっちょうさせました',
+                meaning: 'Kepala bagian menugaskan saya dinas ke Osaka.',
+                explain: 'Pada kalimat kausatif kata kerja intransitif (しゅっちょうします), orang yang disuruh memakai partikel を.'
+            },
+            {
+                id: 'b50_p1', bab: 50, topic: 'Bab 50 · Kenjougo Merendah (て)', type: 'particle',
+                before: 'わたしが おにもつを おもち', after: ' します。', answer: 'いた', options: ['いた', 'なり', 'なさ', 'くだ'],
+                fullJp: 'わたしが おにもつを おもち いたします。', fullHira: 'わたしが おにもつを おもち いたします',
+                meaning: 'Saya yang akan membawakan barang Anda.',
+                explain: 'Bentuk paling sopan untuk merendah (kenjougo) adalah お + [bentuk ます] + いたします.'
+            },
+            {
+                id: 'b39_a1', bab: 39, topic: 'Bab 39 · Terlambat Karena Hujan', type: 'arrange',
+                chunks: ['きのうは', 'おおあめで', 'でんしゃが', 'とまって', 'かいぎに', 'おくれて', 'しまいました'],
+                fullJp: 'きのうはおおあめででんしゃがとまってかいぎにおくれてしまいました',
+                fullHira: 'きのうは おおあめで でんしゃが とまって かいぎに おくれて しまいました',
+                meaning: 'Kemarin karena hujan deras kereta berhenti sehingga saya terlambat rapat.',
+                explain: 'Sebab benda (おおあめで) dan kata kerja て berurutan menutup dengan penyesalan (~てしまいました).'
+            },
+            {
+                id: 'b40_a1', bab: 40, topic: 'Bab 40 · Menghitung Tamu', type: 'arrange',
+                chunks: ['あしたの', 'パーティーに', 'なんにん', 'ぐらい', 'くるか', 'いま', 'かぞえて', 'みます'],
+                fullJp: 'あしたのパーティーになんにんぐらいくるかいまかぞえてみます',
+                fullHira: 'あしたの パーティーに なんにん ぐらい くるか いま かぞえて みます',
+                meaning: 'Sekarang saya mencoba menghitung kira-kira berapa orang yang datang ke pesta besok.',
+                explain: 'Anak kalimat tanya (~か) diletakkan sebelum kata kerja percobaan (~てみます).'
+            },
+            {
+                id: 'b42_a1', bab: 42, topic: 'Bab 42 · Menabung Demi Tujuan', type: 'arrange',
+                chunks: ['しょうらい', 'じぶんの', 'みせを', 'ひらく', 'ために', 'まいにち', 'いっしょうけんめい', 'ちょきん', 'しています'],
+                fullJp: 'しょうらいじぶんのみせをひらくためにまいにちいっしょうけんめいちょきんしています',
+                fullHira: 'しょうらい じぶんの みせを ひらく ために まいにち いっしょうけんめい ちょきん しています',
+                meaning: 'Demi membuka toko sendiri di masa depan, setiap hari saya menabung dengan sungguh-sungguh.',
+                explain: 'Tujuan [bentuk kamus + ために] membuka kalimat sebelum aktivitas rutin.'
+            },
+            {
+                id: 'b43_a1', bab: 43, topic: 'Bab 43 · Tanda Hujan', type: 'arrange',
+                chunks: ['そらの', 'くもが', 'くろく', 'なって', 'きましたから', 'もうすぐ', 'あめが', 'ふりそうです'],
+                fullJp: 'そらのくもがくろくなってきましたからもうすぐあめがふりそうです',
+                fullHira: 'そらの くもが くろく なって きましたから もうすぐ あめが ふりそうです',
+                meaning: 'Karena awan di langit mulai menjadi gelap, sepertinya sebentar lagi akan turun hujan.',
+                explain: 'Perubahan kondisi (~てきましたから) diikuti dugaan visual (ふりそうです).'
+            },
+            {
+                id: 'b46_a1', bab: 46, topic: 'Bab 46 · Baru Saja Makan', type: 'arrange',
+                chunks: ['さっき', 'ごはんを', 'たべた', 'ばかり', 'ですから', 'まだ', 'おなかが', 'すいて', 'いません'],
+                fullJp: 'さっきごはんをたべたばかりですからまだおなかがすいていません',
+                fullHira: 'さっき ごはんを たべた ばかり ですから まだ おなかが すいて いません',
+                meaning: 'Karena baru saja makan nasi tadi, saya masih belum merasa lapar.',
+                explain: 'Klausa [bentuk た + ばかりですから] menyatakan kejadian yang dirasakan baru saja berlangsung.'
+            },
+            {
+                id: 'b47_a1', bab: 47, topic: 'Bab 47 · Kabar Berita', type: 'arrange',
+                chunks: ['しんぶんに', 'よると', 'らいげつから', 'でんしゃの', 'きっぷが', 'たかく', 'なる', 'そうです'],
+                fullJp: 'しんぶんによるとらいげつからでんしゃのきっぷがたかくなるそうです',
+                fullHira: 'しんぶんに よると らいげつから でんしゃの きっぷが たかく なる そうです',
+                meaning: 'Menurut koran, katanya mulai bulan depan tiket kereta akan menjadi mahal.',
+                explain: 'Sumber kabar (~によると) dipasangkan dengan bentuk biasa + そうです.'
+            },
+            {
+                id: 'b48_a2', bab: 48, topic: 'Bab 48 · Mengizinkan Anak', type: 'arrange',
+                chunks: ['こどもが', 'すきな', 'スポーツを', 'じゆうに', 'やらせて', 'あげたいと', 'おもって', 'います'],
+                fullJp: 'こどもがすきなスポーツをじゆうにやらせてあげたいとおもっています',
+                fullHira: 'こどもが すきな スポーツを じゆうに やらせて あげたいと おもって います',
+                meaning: 'Saya ingin membiarkan anak melakukan olahraga yang disukainya dengan bebas.',
+                explain: 'Kausatif [やらせて] + あげたい dipakai untuk memberi izin/kebebasan melakukan hal baik.'
+            },
+            {
+                id: 'b49_a1', bab: 49, topic: 'Bab 49 · Keigo Dinas', type: 'arrange',
+                chunks: ['しゃちょうは', 'きのうの', 'ごご', 'ひこうきで', 'おおさかへ', 'しゅっちょう', 'なさいました'],
+                fullJp: 'しゃちょうはきのうのごごひこうきでおおさかへしゅっちょうなさいました',
+                fullHira: 'しゃちょうは きのうの ごご ひこうきで おおさかへ しゅっちょう なさいました',
+                meaning: 'Direktur kemarin siang berangkat dinas ke Osaka naik pesawat (hormat).',
+                explain: 'Bentuk hormat khusus untuk します adalah なさいます / なさいました.'
+            },
+            {
+                id: 'b49_a2', bab: 49, topic: 'Bab 49 · Tamu Tiba', type: 'arrange',
+                chunks: ['おきゃくさまは', 'もうすぐ', 'こちらの', 'かいぎしつへ', 'おみえに', 'なると', 'おもいます'],
+                fullJp: 'おきゃくさまはもうすぐこちらのかいぎしつへおみえになるとおもいます',
+                fullHira: 'おきゃくさまは もうすぐ こちらの かいぎしつへ おみえに なると おもいます',
+                meaning: 'Saya rasa tamu sebentar lagi akan tiba di ruang rapat sebelah sini.',
+                explain: 'Ungkapan hormat khusus untuk "datang/tiba" adalah おみえに なります.'
+            },
+            {
+                id: 'b50_a2', bab: 50, topic: 'Bab 50 · Kenjougo Berkunjung', type: 'arrange',
+                chunks: ['しつれいですが', 'あしたの', 'ごご', 'せんせいの', 'けんきゅうしつへ', 'うかがっても', 'よろしい', 'でしょうか'],
+                fullJp: 'しつれいですがあしたのごごせんせいのけんきゅうしつへうかがってもよろしいでしょうか',
+                fullHira: 'しつれいですが あしたの ごご せんせいの けんきゅうしつへ うかがっても よろしい でしょうか',
+                meaning: 'Permisi, apakah boleh saya berkunjung ke ruang penelitian guru besok siang?',
+                explain: 'Kenjougo untuk pergi/berkunjung ke tempat atasan/guru adalah うかがいます.'
             }
         ];
 
@@ -10257,9 +11323,10 @@
             const roleKey = state.user.role;
             if (!store[roleKey]) store[roleKey] = { babs: {}, mastered: {} };
             if (!store[roleKey].bunpou) store[roleKey].bunpou = {};
-            const prev = store[roleKey].bunpou[packId] || { stars: 0, bestAcc: 0 };
+            const prev = store[roleKey].bunpou[packId] || { stars: 0, bestAcc: 0, lastAcc: acc };
             store[roleKey].bunpou[packId] = {
-                stars: Math.max(prev.stars || 0, stars),
+                stars: stars,
+                lastAcc: acc,
                 bestAcc: Math.max(prev.bestAcc || 0, acc)
             };
             saveAdventureStore(store);
@@ -10274,6 +11341,7 @@
 
             const pack = BUNPOU_PACKS.find((p) => p.id === packId) || BUNPOU_PACKS[0];
             const format = advBunpouFormatSelect ? advBunpouFormatSelect.value : 'mixed';
+            const countChoice = advBunpouCountSelect ? advBunpouCountSelect.value : 'random';
             let pool = getBunpouQuestionsForPack(pack, state.user.maxBab);
             if (format === 'particle' || format === 'arrange') {
                 const filtered = pool.filter((q) => q.type === format);
@@ -10281,7 +11349,18 @@
             }
             if (pool.length === 0) return;
 
-            const ordered = sortItemsBySrs(pool, (q) => getSrsKey('b', q.bab, q.id)).slice(0, 10);
+            let desiredCount;
+            if (countChoice === 'random') {
+                const minQ = Math.min(10, pool.length);
+                const maxQ = Math.min(30, pool.length);
+                desiredCount = minQ + Math.floor(Math.random() * (maxQ - minQ + 1));
+            } else {
+                const parsed = parseInt(countChoice, 10) || 10;
+                desiredCount = Math.min(pool.length, Math.max(10, Math.min(30, parsed)));
+            }
+
+            const prioritized = sortItemsBySrs(pool, (q) => getSrsKey('b', q.bab, q.id));
+            const ordered = shuffle(prioritized.slice(0, desiredCount));
             state.adventure = {
                 bab: ordered[0].bab || 1,
                 isDrill: false,
@@ -10296,6 +11375,8 @@
                     index: 0,
                     total: ordered.length,
                     correct: 0,
+                    wrong: 0,
+                    scorePct: 100,
                     streak: 0,
                     bestStreak: 0,
                     records: [],
@@ -10306,7 +11387,7 @@
                 }
             };
 
-            advTitle.textContent = pack.title;
+            advTitle.textContent = pack.title + ' · ' + ordered.length + ' Soal';
             showView('adventure');
             showAdvSubPanel('bunpou');
             renderBunpouQuestion();
@@ -10389,22 +11470,35 @@
             adv.isWaitingContinue = false;
 
             const pct = Math.round((bp.index / Math.max(1, bp.total)) * 100);
+            const curScorePct = typeof bp.scorePct === 'number' ? bp.scorePct : 100;
             advBunpouProgressText.textContent = (bp.index + 1) + ' / ' + bp.total;
             advBunpouScoreText.textContent = String(bp.correct);
+            if (advBunpouPctText) {
+                advBunpouPctText.textContent = curScorePct + '%';
+                advBunpouPctText.style.color = curScorePct < 100 ? 'var(--red)' : '';
+            }
             advBunpouStreakText.textContent = bp.streak + '×';
             advBunpouProgressFill.style.width = pct + '%';
 
             advBunpouStage.classList.remove('hidden');
             advBunpouExplainBox.classList.add('hidden');
             advBunpouExplainBox.classList.remove('ok', 'err');
+            if (advBunpouExplainBody) {
+                advBunpouExplainBody.textContent = '';
+                advBunpouExplainBody.classList.remove('hidden');
+            }
             advBunpouSummaryBox.classList.add('hidden');
             advBunpouStatusLine.textContent = '';
             advBunpouStatusLine.classList.remove('error');
 
-            advBunpouTopic.textContent = q.topic;
-            advBunpouMeaning.textContent = '"' + q.meaning + '"';
+            if (advBunpouSpeakBtn) {
+                advBunpouSpeakBtn.classList.toggle('hidden', q.type === 'arrange');
+            }
 
             if (q.type === 'particle') {
+                advBunpouTopic.textContent = q.topic;
+                advBunpouMeaning.textContent = '"' + q.meaning + '"';
+                advBunpouMeaning.classList.remove('hidden');
                 advBunpouTypeLabel.textContent = 'Isi Partikel';
                 advBunpouSentence.innerHTML =
                     escapeHtml(q.before) +
@@ -10428,8 +11522,11 @@
                 advBunpouOptionsGrid.innerHTML = '';
                 advBunpouOptionsGrid.appendChild(frag);
             } else {
-                advBunpouTypeLabel.textContent = 'Susun Kalimat';
-                advBunpouSentence.textContent = 'Susun potongan kata menjadi kalimat Jepang';
+                advBunpouTopic.textContent = 'Bab ' + q.bab;
+                advBunpouTypeLabel.textContent = 'Susun Kalimat (' + q.chunks.length + ' kata)';
+                advBunpouSentence.textContent = q.meaning;
+                advBunpouMeaning.textContent = '';
+                advBunpouMeaning.classList.add('hidden');
                 advBunpouOptionsGrid.classList.add('hidden');
                 advBunpouOptionsGrid.innerHTML = '';
                 advBunpouArrangeWrap.classList.remove('hidden');
@@ -10451,6 +11548,7 @@
 
             recordSrsResult(getSrsKey('b', q.bab, q.id), isCorrect, null);
             bp.records.push({
+                type: q.type,
                 jp: q.fullJp,
                 arti: q.meaning,
                 isCorrect: !!isCorrect
@@ -10463,22 +11561,36 @@
                 playTone([523, 659], 0.08);
                 advBunpouExplainBox.classList.remove('err');
                 advBunpouExplainBox.classList.add('ok');
-                advBunpouExplainTitle.textContent = 'Tepat! · ' + q.fullJp;
+                advBunpouExplainTitle.textContent = q.type === 'arrange' ? 'Benar!' : ('Tepat! · ' + q.fullJp);
             } else {
+                bp.wrong = (bp.wrong || 0) + 1;
+                bp.scorePct = Math.max(0, Math.round(100 - (bp.wrong * 100) / Math.max(1, bp.total)));
                 bp.streak = 0;
                 playTone([220, 175], 0.1);
                 advBunpouExplainBox.classList.remove('ok');
                 advBunpouExplainBox.classList.add('err');
-                advBunpouExplainTitle.textContent = 'Kurang Tepat · Jawaban: ' + q.fullJp;
+                advBunpouExplainTitle.textContent = q.type === 'arrange'
+                    ? ('Salah! Nilai turun menjadi ' + bp.scorePct + '%')
+                    : ('Kurang Tepat · Jawaban: ' + q.fullJp);
             }
 
             advBunpouScoreText.textContent = String(bp.correct);
+            if (advBunpouPctText) {
+                advBunpouPctText.textContent = bp.scorePct + '%';
+                advBunpouPctText.style.color = bp.scorePct < 100 ? 'var(--red)' : '';
+            }
             advBunpouStreakText.textContent = bp.streak + '×';
-            advBunpouExplainBody.textContent = q.explain;
+            if (q.type === 'arrange') {
+                advBunpouExplainBody.textContent = '';
+                advBunpouExplainBody.classList.add('hidden');
+            } else {
+                advBunpouExplainBody.classList.remove('hidden');
+                advBunpouExplainBody.textContent = q.explain;
+            }
             advBunpouExplainBox.classList.remove('hidden');
             adv.isWaitingContinue = true;
 
-            if (advSoundEnabled) speakJapaneseText(q.fullJp);
+            if (advSoundEnabled && q.type !== 'arrange') speakJapaneseText(q.fullJp);
         }
 
         function handleBunpouParticleChoice(clickedBtn, chosenParticle) {
@@ -10534,7 +11646,9 @@
             const bp = adv.bunpou;
             bp.isFinished = true;
 
-            const acc = bp.total > 0 ? Math.round((bp.correct / bp.total) * 100) : 0;
+            const acc = typeof bp.scorePct === 'number'
+                ? bp.scorePct
+                : (bp.total > 0 ? Math.round((bp.correct / bp.total) * 100) : 0);
             const stars = acc >= 85 ? 3 : (acc >= 60 ? 2 : 1);
             saveBunpouScoreInStore(bp.packId, stars, acc);
 
@@ -10559,11 +11673,18 @@
                 let html = '';
                 for (let i = 0; i < bp.records.length; i++) {
                     const r = bp.records[i];
-                    html += '<div class="adv-convo-result-row">' +
-                        '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.jp) + '</div>' +
-                        '<div class="adv-convo-result-arti">' + escapeHtml(r.arti) + '</div></div>' +
-                        '<span class="adv-convo-result-pct' + (r.isCorrect ? '' : ' low') + '">' + (r.isCorrect ? 'Tepat' : 'Salah') + '</span>' +
-                        '</div>';
+                    if (r.type === 'arrange') {
+                        html += '<div class="adv-convo-result-row">' +
+                            '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.arti) + '</div></div>' +
+                            '<span class="adv-convo-result-pct' + (r.isCorrect ? '' : ' low') + '">' + (r.isCorrect ? 'Tepat' : 'Salah') + '</span>' +
+                            '</div>';
+                    } else {
+                        html += '<div class="adv-convo-result-row">' +
+                            '<div><div class="adv-convo-result-jp">' + (i + 1) + '. ' + escapeHtml(r.jp) + '</div>' +
+                            '<div class="adv-convo-result-arti">' + escapeHtml(r.arti) + '</div></div>' +
+                            '<span class="adv-convo-result-pct' + (r.isCorrect ? '' : ' low') + '">' + (r.isCorrect ? 'Tepat' : 'Salah') + '</span>' +
+                            '</div>';
+                    }
                 }
                 advBunpouResultList.innerHTML = html;
                 advBunpouResultList.classList.remove('hidden');
@@ -10573,6 +11694,19 @@
 
             advBunpouSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'bunpou',
+                modeLabel: 'Bunpou',
+                targetLabel: bp.packTitle,
+                bab: 0,
+                score: bp.correct,
+                maxScore: bp.total,
+                accuracyPct: acc,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: bp.correct + '/' + bp.total + ' kalimat tepat · Runtun ' + bp.bestStreak + '×'
+            });
         }
 
         // ===== 5. MODE CHOUKAI (MENYIMAK SITUASI & PERTANYAAN) =====
@@ -11099,6 +12233,19 @@
 
             advChoukaiSummaryBox.classList.remove('hidden');
             playTone([523, 659, 784], 0.085);
+
+            submitSessionResultToCloud({
+                mode: 'choukai',
+                modeLabel: 'Choukai',
+                targetLabel: cs.packTitle,
+                bab: 0,
+                score: cs.correct,
+                maxScore: cs.total,
+                accuracyPct: acc,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: cs.correct + '/' + cs.total + ' situasi tepat · Runtun ' + cs.bestStreak + '×'
+            });
         }
 
         // ===== 1 BAB JSON TEMPLATE & IMPORTER =====
@@ -11296,16 +12443,333 @@
             );
         }
 
+        // ===== CLOUD PERSISTENCE & TEACHER MONITORING BRIDGE =====
+        function loadLocalResults() {
+            try {
+                const raw = localStorage.getItem(LOCAL_RESULTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_e) {
+                return [];
+            }
+        }
+
+        function saveLocalResult(record) {
+            try {
+                const list = loadLocalResults();
+                list.unshift(record);
+                localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(list.slice(0, 120)));
+            } catch (_e) {}
+        }
+
+        function loadPendingCloudQueue() {
+            try {
+                const raw = localStorage.getItem(PENDING_CLOUD_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_e) {
+                return [];
+            }
+        }
+
+        function savePendingCloudQueue(arr) {
+            try {
+                localStorage.setItem(PENDING_CLOUD_KEY, JSON.stringify(arr.slice(0, 50)));
+            } catch (_e) {}
+        }
+
+        function sanitizeCloudResultPayload(entry, uid) {
+            const studentName = String((state.user && state.user.studentName) || entry.studentName || 'Siswa').trim().slice(0, 60) || 'Siswa';
+            const classCodeRaw = String((state.user && state.user.role) || entry.classCode || 'kelas1');
+            const classCode = ['kelas1', 'kelas2', 'sensei', 'admin'].includes(classCodeRaw) ? classCodeRaw : 'kelas1';
+            const classLabel = String((state.user && state.user.label) || entry.classLabel || classCode).trim().slice(0, 32) || 'Kelas 1';
+            const validModes = ['quiz', 'flashcard', 'adventure', 'convo', 'bunpou', 'choukai', 'mensetsu', 'blitz', 'timeattack'];
+            const mode = validModes.includes(entry.mode) ? entry.mode : 'quiz';
+            const clampInt = (n, min, max) => Math.max(min, Math.min(max, Math.round(Number(n) || 0)));
+
+            return {
+                ownerUid: uid,
+                studentName: studentName,
+                classCode: classCode,
+                classLabel: classLabel,
+                mode: mode,
+                modeLabel: String(entry.modeLabel || mode).trim().slice(0, 48) || mode,
+                targetLabel: String(entry.targetLabel || 'Bab 1').trim().slice(0, 80) || 'Bab 1',
+                bab: clampInt(entry.bab, 0, 50),
+                score: clampInt(entry.score, 0, 100000),
+                maxScore: clampInt(entry.maxScore, 0, 100000),
+                accuracyPct: clampInt(entry.accuracyPct, 0, 100),
+                voiceAccPct: typeof entry.voiceAccPct === 'number' && entry.voiceAccPct >= 0 ? clampInt(entry.voiceAccPct, 0, 100) : -1,
+                stars: clampInt(entry.stars, 0, 3),
+                detailsSummary: String(entry.detailsSummary || '').trim().slice(0, 240)
+            };
+        }
+
+        async function flushPendingCloudResults() {
+            const api = window.__csiCloud;
+            if (!api || !api.authReady || !api.user || !api.user.emailVerified) return;
+            const queue = loadPendingCloudQueue();
+            if (queue.length === 0) return;
+
+            const remaining = [];
+            for (let i = 0; i < queue.length; i++) {
+                try {
+                    const clean = sanitizeCloudResultPayload(queue[i], api.user.uid);
+                    await api.addResult(clean);
+                } catch (_err) {
+                    remaining.push(queue[i]);
+                }
+            }
+            savePendingCloudQueue(remaining);
+            updateCloudAuthUI();
+        }
+
+        async function submitSessionResultToCloud(entry) {
+            if (!state.user) return false;
+            const localRec = {
+                id: 'local_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                studentName: state.user.studentName || 'Siswa',
+                classCode: state.user.role || 'kelas1',
+                classLabel: state.user.label || 'Kelas 1',
+                mode: entry.mode,
+                modeLabel: entry.modeLabel,
+                targetLabel: entry.targetLabel,
+                bab: entry.bab || 0,
+                score: Math.round(entry.score || 0),
+                maxScore: Math.round(entry.maxScore || 0),
+                accuracyPct: Math.round(entry.accuracyPct || 0),
+                voiceAccPct: typeof entry.voiceAccPct === 'number' ? Math.round(entry.voiceAccPct) : -1,
+                stars: Math.round(entry.stars || 0),
+                detailsSummary: String(entry.detailsSummary || '').slice(0, 240),
+                createdAtMs: Date.now(),
+                source: 'local'
+            };
+            saveLocalResult(localRec);
+
+            const api = window.__csiCloud;
+            if (api && api.authReady && api.user && api.user.emailVerified) {
+                try {
+                    const payload = sanitizeCloudResultPayload(localRec, api.user.uid);
+                    await api.addResult(payload);
+                    return true;
+                } catch (_e) {
+                    // Fallback queue on transient failure
+                }
+            }
+
+            const q = loadPendingCloudQueue();
+            q.push(localRec);
+            savePendingCloudQueue(q);
+            updateCloudAuthUI();
+            return false;
+        }
+
+        function updateCloudAuthUI() {
+            const api = window.__csiCloud;
+            const user = api && api.user;
+            const pendingCount = loadPendingCloudQueue().length;
+
+            if (loginCloudStatus && googleAuthBtn) {
+                if (user) {
+                    loginCloudStatus.classList.add('ok');
+                    loginCloudStatus.textContent = 'Google Terhubung: ' + (user.email || user.displayName || user.uid);
+                    googleAuthBtn.textContent = 'Ganti / Putuskan Akun Google';
+                } else {
+                    loginCloudStatus.classList.remove('ok');
+                    loginCloudStatus.textContent = 'Database Online: Belum terhubung (opsional saat masuk)';
+                    googleAuthBtn.textContent = 'Hubungkan Google (Simpan Hasil Online)';
+                }
+            }
+
+            if (dashCloudBanner && dashCloudStatusText && dashGoogleBtn) {
+                if (user) {
+                    dashCloudBanner.classList.add('connected');
+                    dashCloudStatusText.textContent = pendingCount > 0
+                        ? ('Google terhubung (' + (user.email || 'Aktif') + ') · Menyinkronkan ' + pendingCount + ' data tertunda...')
+                        : ('Simpan Database Online Aktif (' + (user.email || 'Google') + ')');
+                    dashGoogleBtn.textContent = 'Ganti Akun Google';
+                } else {
+                    dashCloudBanner.classList.remove('connected');
+                    dashCloudStatusText.textContent = pendingCount > 0
+                        ? (pendingCount + ' hasil tersimpan lokal — hubungkan Google agar masuk ke database Sensei.')
+                        : 'Simpan online belum aktif — hubungkan akun Google agar nilai siswa tersimpan di database Sensei.';
+                    dashGoogleBtn.textContent = 'Hubungkan Google';
+                }
+            }
+        }
+
+        function formatMonitorTime(ms) {
+            if (!ms) return '—';
+            try {
+                const d = new Date(ms);
+                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+                    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            } catch (_e) {
+                return '—';
+            }
+        }
+
+        function renderMonitorTable() {
+            if (!monitorTableBody) return;
+            const clsFilter = monitorClassFilter ? monitorClassFilter.value : 'all';
+            const modeFilter = monitorModeFilter ? monitorModeFilter.value : 'all';
+            const qText = monitorSearchInput ? monitorSearchInput.value.trim().toLowerCase() : '';
+
+            const filtered = (state.monitorResults || []).filter((r) => {
+                if (clsFilter !== 'all' && r.classCode !== clsFilter) return false;
+                if (modeFilter !== 'all' && r.mode !== modeFilter) return false;
+                if (qText) {
+                    const hay = (r.studentName + ' ' + r.targetLabel + ' ' + r.modeLabel + ' ' + r.detailsSummary).toLowerCase();
+                    if (!hay.includes(qText)) return false;
+                }
+                return true;
+            });
+
+            const uniqueStudents = new Set();
+            let accSum = 0;
+            let voiceSum = 0;
+            let voiceCount = 0;
+            for (let i = 0; i < filtered.length; i++) {
+                const r = filtered[i];
+                uniqueStudents.add((r.studentName || '').toLowerCase() + '|' + (r.classCode || ''));
+                accSum += Number(r.accuracyPct || 0);
+                if (typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0) {
+                    voiceSum += r.voiceAccPct;
+                    voiceCount++;
+                }
+            }
+
+            if (monStatTotal) monStatTotal.textContent = String(filtered.length);
+            if (monStatStudents) monStatStudents.textContent = String(uniqueStudents.size);
+            if (monStatAvgAcc) monStatAvgAcc.textContent = filtered.length > 0 ? Math.round(accSum / filtered.length) + '%' : '0%';
+            if (monStatAvgVoice) monStatAvgVoice.textContent = voiceCount > 0 ? Math.round(voiceSum / voiceCount) + '%' : '—';
+            if (monitorCountText) monitorCountText.textContent = filtered.length + ' hasil';
+
+            if (state.monitorLoading) {
+                monitorTableBody.innerHTML = '<tr><td colspan="11" class="empty-row">Memuat data hasil belajar dari database...</td></tr>';
+                return;
+            }
+            if (filtered.length === 0) {
+                monitorTableBody.innerHTML = '<tr><td colspan="11" class="empty-row">Belum ada hasil siswa yang sesuai filter.</td></tr>';
+                return;
+            }
+
+            const api = window.__csiCloud;
+            const canDeleteCloud = !!(api && api.isAdmin);
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < filtered.length; i++) {
+                const r = filtered[i];
+                const tr = document.createElement('tr');
+                const voiceLabel = typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0 ? (r.voiceAccPct + '%') : '—';
+                const starLabel = r.stars > 0 ? ('★'.repeat(Math.min(3, r.stars))) : '—';
+                const canDel = r.source === 'cloud' ? (canDeleteCloud || (api && api.user && api.user.uid === r.ownerUid)) : true;
+
+                tr.innerHTML =
+                    '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + escapeHtml(formatMonitorTime(r.createdAtMs)) + '</td>' +
+                    '<td style="font-weight:600;color:var(--heading);">' + escapeHtml(r.studentName) + '</td>' +
+                    '<td><span class="monitor-tag">' + escapeHtml(r.classLabel) + '</span></td>' +
+                    '<td>' + escapeHtml(r.modeLabel) + '</td>' +
+                    '<td>' + escapeHtml(r.targetLabel) + '</td>' +
+                    '<td class="monitor-num">' + r.score + '/' + r.maxScore + '</td>' +
+                    '<td class="monitor-num">' + r.accuracyPct + '%</td>' +
+                    '<td class="monitor-num">' + escapeHtml(voiceLabel) + '</td>' +
+                    '<td class="monitor-num" style="color:var(--orange);">' + escapeHtml(starLabel) + '</td>' +
+                    '<td style="color:var(--text-muted);font-size:12px;">' + escapeHtml(r.detailsSummary || '—') + '</td>' +
+                    '<td>' + (canDel ? '<button type="button" class="monitor-del-btn">Hapus</button>' : '—') + '</td>';
+
+                if (canDel) {
+                    const delBtn = tr.querySelector('.monitor-del-btn');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', () => handleDeleteMonitorRecord(r));
+                    }
+                }
+                frag.appendChild(tr);
+            }
+            monitorTableBody.innerHTML = '';
+            monitorTableBody.appendChild(frag);
+        }
+
+        async function handleDeleteMonitorRecord(rec) {
+            if (!rec) return;
+            if (rec.source === 'cloud' && window.__csiCloud && window.__csiCloud.deleteResult) {
+                try {
+                    await window.__csiCloud.deleteResult(rec.id);
+                } catch (_err) {
+                    return;
+                }
+            } else {
+                const updated = loadLocalResults().filter((item) => item.id !== rec.id);
+                try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(updated)); } catch (_e) {}
+            }
+            state.monitorResults = state.monitorResults.filter((item) => item.id !== rec.id);
+            renderMonitorTable();
+        }
+
+        async function loadMonitorResults() {
+            if (!state.user || !state.user.canMonitorStudents) return;
+            const api = window.__csiCloud;
+            const localRows = loadLocalResults();
+
+            if (monitorMyUid) {
+                monitorMyUid.textContent = (api && api.user) ? api.user.uid : 'Belum masuk Google';
+            }
+            if (monitorGrantForm) {
+                monitorGrantForm.classList.toggle('hidden', !(api && api.isAdmin));
+            }
+
+            if (!api || !api.authReady || !api.user) {
+                if (monitorAccessMsg) {
+                    monitorAccessMsg.textContent = 'Hubungkan Google untuk menarik data online seluruh siswa (saat ini menampilkan data lokal perangkat ini).';
+                }
+                state.monitorResults = localRows;
+                state.monitorLoading = false;
+                renderMonitorTable();
+                return;
+            }
+
+            state.monitorLoading = true;
+            renderMonitorTable();
+
+            try {
+                const access = await api.checkTeacherAccess();
+                if (monitorGrantForm) {
+                    monitorGrantForm.classList.toggle('hidden', !access.isAdmin);
+                }
+                const cloudRows = await api.listResults(access.isTeacherOrAdmin);
+                if (monitorAccessMsg) {
+                    monitorAccessMsg.textContent = access.isTeacherOrAdmin
+                        ? ('Terhubung sebagai Guru/Admin (' + (api.user.email || '') + ') · Menampilkan seluruh hasil online')
+                        : ('Akun ' + (api.user.email || '') + ' belum terdaftar sebagai Guru di cloud. Menampilkan hasil milik akun ini + lokal. Minta Admin menambahkan UID Anda.');
+                }
+
+                // Merge cloud results + any unsynced local results
+                const seenSig = new Set(cloudRows.map((r) => r.studentName + '|' + r.mode + '|' + r.targetLabel + '|' + r.score));
+                const extraLocal = localRows.filter((r) => !seenSig.has(r.studentName + '|' + r.mode + '|' + r.targetLabel + '|' + r.score));
+                state.monitorResults = cloudRows.concat(extraLocal).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            } catch (_err) {
+                if (monitorAccessMsg) {
+                    monitorAccessMsg.textContent = 'Gagal memuat data cloud — menampilkan data lokal perangkat ini.';
+                }
+                state.monitorResults = localRows;
+            } finally {
+                state.monitorLoading = false;
+                renderMonitorTable();
+            }
+        }
+
         // ===== AUTH & NAVIGATION =====
         function handleLogin() {
+            const studentName = loginStudentName ? loginStudentName.value.trim() : '';
             const password = loginPassword.value.trim();
             let role = loginLevel.value;
             let account = ACCOUNTS[role];
+            let finalName = studentName;
 
             // Hidden admin user login via password
             if (password === ACCOUNTS.admin.password || password === 'admin:' + ACCOUNTS.admin.password) {
                 role = 'admin';
                 account = ACCOUNTS.admin;
+                finalName = studentName || 'Admin';
             } else {
                 if (!account || account.hidden) {
                     loginError.textContent = 'Level tidak valid.';
@@ -11313,6 +12777,13 @@
                 }
                 if (password !== account.password) {
                     loginError.textContent = 'Password salah.';
+                    return;
+                }
+                if (role === 'sensei') {
+                    finalName = studentName || 'Sensei';
+                } else if (studentName.length < 2) {
+                    loginError.textContent = 'Masukkan nama lengkap siswa (minimal 2 huruf).';
+                    if (loginStudentName) loginStudentName.focus();
                     return;
                 }
             }
@@ -11323,11 +12794,15 @@
                 loginError.textContent = 'Data kosakata tidak tersedia.';
                 return;
             }
+            try { localStorage.setItem(LAST_NAME_KEY, finalName); } catch (_e) {}
+
             state.user = {
                 role: role,
                 maxBab: account.maxBab,
                 label: account.label,
-                canManageJson: !!account.canManageJson
+                studentName: finalName.slice(0, 60),
+                canManageJson: !!account.canManageJson,
+                canMonitorStudents: role === 'sensei' || role === 'admin'
             };
             state.filteredBab = 'all';
             state.searchQuery = '';
@@ -11338,6 +12813,7 @@
 
             showView('dashboard');
             renderDashboard();
+            flushPendingCloudResults();
         }
 
         function handleLogout() {
@@ -11375,7 +12851,11 @@
             state.adventure = null;
             showView('dashboard');
             renderActivityTabs();
-            renderExamGrid();
+            if (state.activityTab === 'monitor') {
+                loadMonitorResults();
+            } else {
+                renderExamGrid();
+            }
         }
 
         function retryQuiz() {
@@ -11389,12 +12869,54 @@
         // ===== EVENTS =====
         themeToggleBtn.addEventListener('click', toggleTheme);
         loginBtn.addEventListener('click', handleLogin);
+        if (loginStudentName) {
+            try {
+                const savedName = localStorage.getItem(LAST_NAME_KEY);
+                if (savedName) loginStudentName.value = savedName;
+            } catch (_e) {}
+            loginStudentName.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleLogin();
+            });
+        }
         loginPassword.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') handleLogin();
         });
+        if (googleAuthBtn) {
+            googleAuthBtn.addEventListener('click', () => {
+                if (window.__csiCloud && window.__csiCloud.toggleGoogleSignIn) {
+                    window.__csiCloud.toggleGoogleSignIn();
+                }
+            });
+        }
+        if (dashGoogleBtn) {
+            dashGoogleBtn.addEventListener('click', () => {
+                if (window.__csiCloud && window.__csiCloud.toggleGoogleSignIn) {
+                    window.__csiCloud.toggleGoogleSignIn();
+                }
+            });
+        }
         logoutBtn.addEventListener('click', handleLogout);
         quitQuizBtn.addEventListener('click', goToDashboard);
-        quitFlashcardBtn.addEventListener('click', goToDashboard);
+        quitFlashcardBtn.addEventListener('click', () => {
+            if (state.flashcard && state.flashcard.masteredIds.size > 0) {
+                const fc = state.flashcard;
+                const total = Math.max(1, fc.deck.length);
+                const acc = Math.round((fc.masteredIds.size / total) * 100);
+                submitSessionResultToCloud({
+                    mode: 'flashcard',
+                    modeLabel: 'Flashcard',
+                    targetLabel: 'Bab ' + fc.bab,
+                    bab: fc.bab,
+                    score: fc.masteredIds.size,
+                    maxScore: total,
+                    accuracyPct: acc,
+                    voiceAccPct: -1,
+                    stars: acc >= 85 ? 3 : (acc >= 50 ? 2 : 1),
+                    detailsSummary: fc.masteredIds.size + '/' + total + ' kartu dikuasai'
+                });
+            }
+            goToDashboard();
+        });
         quitAdventureBtn.addEventListener('click', goToDashboard);
         retryBtn.addEventListener('click', retryQuiz);
         goDashboardBtn.addEventListener('click', goToDashboard);
@@ -11416,6 +12938,36 @@
             renderActivityTabs();
             renderExamGrid();
         });
+
+        if (tabMonitorBtn) {
+            tabMonitorBtn.addEventListener('click', () => {
+                if (!state.user || !state.user.canMonitorStudents) return;
+                state.activityTab = 'monitor';
+                renderActivityTabs();
+                loadMonitorResults();
+            });
+        }
+
+        if (monitorSearchInput) monitorSearchInput.addEventListener('input', renderMonitorTable);
+        if (monitorClassFilter) monitorClassFilter.addEventListener('change', renderMonitorTable);
+        if (monitorModeFilter) monitorModeFilter.addEventListener('change', renderMonitorTable);
+        if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', loadMonitorResults);
+        if (monitorGrantForm) {
+            monitorGrantForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const uid = monitorGrantUidInput ? monitorGrantUidInput.value.trim() : '';
+                const name = monitorGrantNameInput ? monitorGrantNameInput.value.trim() : '';
+                if (!uid || !name) return;
+                if (window.__csiCloud && window.__csiCloud.grantTeacherAccess) {
+                    const ok = await window.__csiCloud.grantTeacherAccess(uid, name);
+                    if (ok) {
+                        if (monitorGrantUidInput) monitorGrantUidInput.value = '';
+                        if (monitorGrantNameInput) monitorGrantNameInput.value = '';
+                        if (monitorAccessMsg) monitorAccessMsg.textContent = 'Akses guru ditambahkan untuk ' + name + ' (' + uid + ').';
+                    }
+                }
+            });
+        }
 
         examMode.addEventListener('change', renderExamGrid);
         advModeForestBtn.addEventListener('click', () => {
@@ -11636,10 +13188,18 @@
                 }
             });
         }
+        if (advBunpouCountSelect) {
+            advBunpouCountSelect.addEventListener('change', () => {
+                const adv = state.adventure;
+                if (adv && adv.phase === 'bunpou' && adv.bunpou && !adv.bunpou.isFinished) {
+                    startBunpouPractice(adv.bunpou.packId);
+                }
+            });
+        }
         if (advBunpouSpeakBtn) {
             advBunpouSpeakBtn.addEventListener('click', () => {
                 const q = state.adventure && state.adventure.bunpou && state.adventure.bunpou.currentQ;
-                if (q) speakJapaneseText(q.fullJp);
+                if (q && q.type !== 'arrange') speakJapaneseText(q.fullJp);
             });
         }
         if (advBunpouResetBtn) {
@@ -12233,7 +13793,8 @@
                         }
                         if (e.key === 's' || e.key === 'S') {
                             e.preventDefault();
-                            if (advBunpouSpeakBtn) advBunpouSpeakBtn.click();
+                            const curQ = adv.bunpou.currentQ;
+                            if (curQ && curQ.type !== 'arrange' && advBunpouSpeakBtn) advBunpouSpeakBtn.click();
                         }
                     }
                 } else if (adv.phase === 'choukai' && adv.choukai && !adv.choukai.isFinished) {
@@ -12268,7 +13829,233 @@
             }
         });
 
+        window.__csiApp = {
+            getState: () => state,
+            updateCloudAuthUI: updateCloudAuthUI,
+            flushPendingCloudResults: flushPendingCloudResults,
+            loadMonitorResults: loadMonitorResults
+        };
+
         showView('login');
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signInWithPopup,
+            signOut
+        } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            getDocFromServer,
+            setDoc,
+            addDoc,
+            getDocs,
+            deleteDoc,
+            collection,
+            query,
+            where,
+            orderBy,
+            limit,
+            serverTimestamp
+        } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+        const OperationType = {
+            CREATE: 'create',
+            UPDATE: 'update',
+            DELETE: 'delete',
+            LIST: 'list',
+            GET: 'get',
+            WRITE: 'write'
+        };
+
+        let firebaseApp = null;
+        let auth = null;
+        let db = null;
+        const googleProvider = new GoogleAuthProvider();
+
+        function handleFirestoreError(error, operationType, path) {
+            const errInfo = {
+                error: error instanceof Error ? error.message : String(error),
+                authInfo: {
+                    userId: auth && auth.currentUser ? auth.currentUser.uid : null,
+                    email: auth && auth.currentUser ? auth.currentUser.email : null,
+                    emailVerified: auth && auth.currentUser ? auth.currentUser.emailVerified : null,
+                    isAnonymous: auth && auth.currentUser ? auth.currentUser.isAnonymous : null,
+                    tenantId: auth && auth.currentUser ? auth.currentUser.tenantId : null,
+                    providerInfo: (auth && auth.currentUser && auth.currentUser.providerData)
+                        ? auth.currentUser.providerData.map((p) => ({
+                            providerId: p.providerId,
+                            email: p.email
+                        }))
+                        : []
+                },
+                operationType,
+                path
+            };
+            console.error('Firestore Error: ', JSON.stringify(errInfo));
+            throw new Error(JSON.stringify(errInfo));
+        }
+
+        const cloudBridge = {
+            authReady: false,
+            user: null,
+            isAdmin: false,
+            isTeacherOrAdmin: false,
+            async toggleGoogleSignIn() {
+                if (!auth) return;
+                try {
+                    if (auth.currentUser) {
+                        await signOut(auth);
+                    } else {
+                        await signInWithPopup(auth, googleProvider);
+                    }
+                } catch (err) {
+                    console.error('Google Sign-In error:', err);
+                }
+            },
+            async checkTeacherAccess() {
+                const u = auth ? auth.currentUser : null;
+                if (!u || !u.emailVerified || !db) {
+                    this.isAdmin = false;
+                    this.isTeacherOrAdmin = false;
+                    return { isAdmin: false, isTeacherOrAdmin: false };
+                }
+                if (u.email === 'gifiri13@gmail.com') {
+                    this.isAdmin = true;
+                    this.isTeacherOrAdmin = true;
+                    return { isAdmin: true, isTeacherOrAdmin: true };
+                }
+                let isAdm = false;
+                let isTch = false;
+                try {
+                    const admSnap = await getDoc(doc(db, 'admins', u.uid));
+                    isAdm = admSnap.exists();
+                } catch (_e) {}
+                try {
+                    const tchSnap = await getDoc(doc(db, 'teachers', u.uid));
+                    isTch = tchSnap.exists();
+                } catch (_e) {}
+                this.isAdmin = isAdm;
+                this.isTeacherOrAdmin = isAdm || isTch;
+                return { isAdmin: this.isAdmin, isTeacherOrAdmin: this.isTeacherOrAdmin };
+            },
+            async addResult(cleanPayload) {
+                if (!db || !auth || !auth.currentUser) return null;
+                const path = 'student_results';
+                try {
+                    const ref = await addDoc(collection(db, path), {
+                        ...cleanPayload,
+                        ownerUid: auth.currentUser.uid,
+                        createdAt: serverTimestamp()
+                    });
+                    return ref.id;
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.CREATE, path);
+                }
+            },
+            async listResults(allStudents) {
+                if (!db || !auth || !auth.currentUser) return [];
+                const path = 'student_results';
+                try {
+                    const q = allStudents
+                        ? query(collection(db, path), orderBy('createdAt', 'desc'), limit(120))
+                        : query(collection(db, path), where('ownerUid', '==', auth.currentUser.uid), limit(60));
+                    const snap = await getDocs(q);
+                    return snap.docs.map((d) => {
+                        const data = d.data();
+                        const ts = data.createdAt && typeof data.createdAt.toMillis === 'function'
+                            ? data.createdAt.toMillis()
+                            : Date.now();
+                        return {
+                            id: d.id,
+                            ...data,
+                            createdAtMs: ts,
+                            source: 'cloud'
+                        };
+                    }).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.LIST, path);
+                }
+            },
+            async deleteResult(resultId) {
+                if (!db || !auth || !auth.currentUser) return;
+                const path = 'student_results/' + resultId;
+                try {
+                    await deleteDoc(doc(db, 'student_results', resultId));
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.DELETE, path);
+                }
+            },
+            async grantTeacherAccess(teacherUid, displayName) {
+                if (!db || !auth || !auth.currentUser) return false;
+                const cleanUid = String(teacherUid || '').trim().slice(0, 128);
+                const cleanName = String(displayName || '').trim().slice(0, 60);
+                if (!/^[a-zA-Z0-9_\-]+$/.test(cleanUid) || !cleanName) return false;
+                const path = 'teachers/' + cleanUid;
+                try {
+                    await setDoc(doc(db, 'teachers', cleanUid), {
+                        teacherUid: cleanUid,
+                        displayName: cleanName,
+                        grantedBy: auth.currentUser.uid,
+                        createdAt: serverTimestamp()
+                    });
+                    return true;
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.WRITE, path);
+                }
+            }
+        };
+
+        window.__csiCloud = cloudBridge;
+
+        async function testConnection() {
+            if (!db) return;
+            try {
+                await getDocFromServer(doc(db, 'test', 'connection'));
+            } catch (error) {
+                if (error instanceof Error && error.message.includes('the client is offline')) {
+                    console.error('Please check your Firebase configuration.');
+                }
+            }
+        }
+
+        (async function initFirebase() {
+            try {
+                const resp = await fetch('/firebase-applet-config.json');
+                if (!resp.ok) return;
+                const cfg = await resp.json();
+                firebaseApp = initializeApp(cfg);
+                db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
+                auth = getAuth(firebaseApp);
+
+                testConnection();
+
+                onAuthStateChanged(auth, async (user) => {
+                    cloudBridge.authReady = true;
+                    cloudBridge.user = user || null;
+                    await cloudBridge.checkTeacherAccess();
+                    const bridgeApp = window.__csiApp;
+                    if (bridgeApp) {
+                        bridgeApp.updateCloudAuthUI();
+                        if (user) {
+                            await bridgeApp.flushPendingCloudResults();
+                        }
+                        const st = bridgeApp.getState();
+                        if (st && st.user && st.activityTab === 'monitor') {
+                            bridgeApp.loadMonitorResults();
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('Firebase init warning:', err);
+            }
+        })();
     </script>
 </body>
 </html>
