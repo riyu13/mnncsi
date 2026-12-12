@@ -3489,7 +3489,7 @@
                     <div class="motiv-subbox">
                         <div class="motiv-subhead">
                             <h3>Misi Harian Hari Ini</h3>
-                            <span class="motiv-submeta" id="motivQuestCounter">0/3 selesai</span>
+                            <span class="motiv-submeta" id="motivQuestCounter">0/6 selesai</span>
                         </div>
                         <div class="motiv-quest-list" id="motivQuestList"></div>
                     </div>
@@ -6001,6 +6001,7 @@
                     bab: exam.range.length === 1 ? exam.range[0] : 0,
                     score: exam.correctCount,
                     maxScore: totalAnswered,
+                    babVocabTotal: exam.totalWords,
                     accuracyPct: benarPercent,
                     voiceAccPct: -1,
                     stars: benarPercent >= 85 ? 3 : (benarPercent >= 60 ? 2 : 1),
@@ -8513,6 +8514,8 @@
                 bab: adv.bab,
                 score: adv.correctCount,
                 maxScore: Math.max(1, total),
+                isDrill: !!adv.isDrill,
+                won: !!won,
                 accuracyPct: acc,
                 voiceAccPct: -1,
                 stars: stars,
@@ -12891,6 +12894,18 @@
             } catch (_e) {}
         }
 
+        function getDefaultDailyQuests() {
+            return {
+                q_quiz: false,
+                q_adventure: false,
+                q_blitz: false,
+                q_choukai: false,
+                q_bunpou: false,
+                q_convo: false,
+                bonusClaimed: false
+            };
+        }
+
         function getDefaultStudentMotivation() {
             return {
                 xp: 0,
@@ -12900,7 +12915,7 @@
                 tickets: 1,
                 stamps: [],
                 dailyDate: getTodayDateKey(),
-                dailyQuests: { q_basic: false, q_adv: false, q_acc: false, bonusClaimed: false }
+                dailyQuests: getDefaultDailyQuests()
             };
         }
 
@@ -12916,10 +12931,17 @@
             if (typeof rec.tickets !== 'number') rec.tickets = 0;
             if (rec.dailyDate !== today) {
                 rec.dailyDate = today;
-                rec.dailyQuests = { q_basic: false, q_adv: false, q_acc: false, bonusClaimed: false };
+                rec.dailyQuests = getDefaultDailyQuests();
             }
             if (!rec.dailyQuests || typeof rec.dailyQuests !== 'object') {
-                rec.dailyQuests = { q_basic: false, q_adv: false, q_acc: false, bonusClaimed: false };
+                rec.dailyQuests = getDefaultDailyQuests();
+            } else {
+                const base = getDefaultDailyQuests();
+                Object.keys(base).forEach((k) => {
+                    if (typeof rec.dailyQuests[k] !== 'boolean') {
+                        rec.dailyQuests[k] = false;
+                    }
+                });
             }
             store[key] = rec;
             saveMotivationStore(store);
@@ -12968,28 +12990,53 @@
                 rec.lastActiveDate = today;
             }
 
-            if (entry.mode === 'quiz' || entry.mode === 'flashcard') {
-                if (!rec.dailyQuests.q_basic) {
-                    rec.dailyQuests.q_basic = true;
-                    xpGained += 40;
+            if (entry.mode === 'quiz' && acc >= 90) {
+                const minRequired = Math.max(1, Number(entry.babVocabTotal) || 1);
+                if ((entry.maxScore || 0) >= minRequired && !rec.dailyQuests.q_quiz) {
+                    rec.dailyQuests.q_quiz = true;
+                    xpGained += 100;
                 }
-            } else {
-                if (!rec.dailyQuests.q_adv) {
-                    rec.dailyQuests.q_adv = true;
-                    xpGained += 60;
+            } else if (entry.mode === 'adventure' && !entry.isDrill && entry.won !== false && acc >= 90) {
+                if (!rec.dailyQuests.q_adventure) {
+                    rec.dailyQuests.q_adventure = true;
+                    xpGained += 100;
                 }
-            }
-            if (acc >= 80 && !rec.dailyQuests.q_acc) {
-                rec.dailyQuests.q_acc = true;
-                xpGained += 80;
+            } else if (entry.mode === 'blitz' && acc >= 90) {
+                if (!rec.dailyQuests.q_blitz) {
+                    rec.dailyQuests.q_blitz = true;
+                    xpGained += 90;
+                }
+            } else if (entry.mode === 'choukai' && acc >= 90) {
+                if (!rec.dailyQuests.q_choukai) {
+                    rec.dailyQuests.q_choukai = true;
+                    xpGained += 90;
+                }
+            } else if (entry.mode === 'bunpou' && acc >= 90) {
+                if (!rec.dailyQuests.q_bunpou) {
+                    rec.dailyQuests.q_bunpou = true;
+                    xpGained += 90;
+                }
+            } else if (entry.mode === 'convo' && acc >= 90) {
+                if (!rec.dailyQuests.q_convo) {
+                    rec.dailyQuests.q_convo = true;
+                    xpGained += 90;
+                }
             }
 
             let bonusTicket = 0;
             if (rec.sessions % 2 === 0) bonusTicket += 1;
-            if (rec.dailyQuests.q_basic && rec.dailyQuests.q_adv && rec.dailyQuests.q_acc && !rec.dailyQuests.bonusClaimed) {
+            const allQuestsDone = !!(
+                rec.dailyQuests.q_quiz &&
+                rec.dailyQuests.q_adventure &&
+                rec.dailyQuests.q_blitz &&
+                rec.dailyQuests.q_choukai &&
+                rec.dailyQuests.q_bunpou &&
+                rec.dailyQuests.q_convo
+            );
+            if (allQuestsDone && !rec.dailyQuests.bonusClaimed) {
                 rec.dailyQuests.bonusClaimed = true;
                 bonusTicket += 1;
-                xpGained += 50;
+                xpGained += 150;
             }
 
             rec.xp = (rec.xp || 0) + xpGained;
@@ -13042,12 +13089,15 @@
             }
 
             const quests = [
-                { id: 'q_basic', label: 'Selesaikan 1x Ujian Kuis / Flashcard', xp: '+40 XP', done: !!rec.dailyQuests.q_basic },
-                { id: 'q_adv', label: 'Mainkan 1x Mode Petualangan', xp: '+60 XP', done: !!rec.dailyQuests.q_adv },
-                { id: 'q_acc', label: 'Raih Akurasi Minimal 80%', xp: '+80 XP', done: !!rec.dailyQuests.q_acc }
+                { id: 'q_quiz', label: 'Ujian Kuis (≥ Kosakata Bab · 90%)', xp: '+100 XP', done: !!rec.dailyQuests.q_quiz },
+                { id: 'q_adventure', label: 'Petualangan Bab (90%)', xp: '+100 XP', done: !!rec.dailyQuests.q_adventure },
+                { id: 'q_blitz', label: 'Dengar & Tangkap (90%)', xp: '+90 XP', done: !!rec.dailyQuests.q_blitz },
+                { id: 'q_choukai', label: 'Choukai (90%)', xp: '+90 XP', done: !!rec.dailyQuests.q_choukai },
+                { id: 'q_bunpou', label: 'Bunpou (90%)', xp: '+90 XP', done: !!rec.dailyQuests.q_bunpou },
+                { id: 'q_convo', label: 'Percakapan (90%)', xp: '+90 XP', done: !!rec.dailyQuests.q_convo }
             ];
             const doneCount = quests.filter((q) => q.done).length;
-            if (motivQuestCounter) motivQuestCounter.textContent = doneCount + '/3 selesai';
+            if (motivQuestCounter) motivQuestCounter.textContent = doneCount + '/' + quests.length + ' selesai';
             if (motivQuestList) {
                 motivQuestList.innerHTML = quests.map((q) =>
                     '<div class="motiv-quest-row' + (q.done ? ' done' : '') + '">' +
