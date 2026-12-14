@@ -4317,10 +4317,22 @@
                     class="login-logo"
                     onerror="this.style.display='none'"
                 />
-                <h2>Masuk</h2>
-                <label class="field-label" for="loginStudentName">Nama Lengkap</label>
-                <input class="field-input upper-name" type="text" id="loginStudentName" maxlength="60" placeholder="NAMA SISWA" autocomplete="name" />
-                <button class="login-btn" id="loginBtn" type="button">Masuk</button>
+                <h2 id="loginHeading">Masuk Akun Siswa</h2>
+                <div class="fc-toolbar" style="margin-bottom:12px;justify-content:center;">
+                    <div class="segmented" role="tablist">
+                        <button class="seg-btn active" id="authTabLoginBtn" type="button">Masuk</button>
+                        <button class="seg-btn" id="authTabRegisterBtn" type="button">Daftar Baru</button>
+                        <button class="seg-btn" id="authTabAdminBtn" type="button">Admin</button>
+                    </div>
+                </div>
+                <label class="field-label" id="loginNameLabel" for="loginStudentName">Nama Lengkap Anak</label>
+                <input class="field-input upper-name" type="text" id="loginStudentName" maxlength="60" placeholder="CONTOH: BUDI SANTOSO" autocomplete="name" />
+                
+                <label class="field-label" id="loginPasswordLabel" for="loginStudentPassword" style="margin-top:10px;">PIN / Kata Sandi</label>
+                <input class="field-input" type="password" id="loginStudentPassword" maxlength="32" placeholder="••••" autocomplete="current-password" />
+                <div class="sub hidden" id="loginAdminHint" style="margin-top:-8px;margin-bottom:12px;font-size:12px;text-align:left;">Masuk sebagai Admin untuk mengelola dan mengimpor JSON Bab.</div>
+
+                <button class="login-btn" id="loginBtn" type="button" style="margin-top:16px;">Masuk Belajar</button>
                 <div class="login-error" id="loginError"></div>
             </div>
         </section>
@@ -5723,6 +5735,14 @@
         const themeIcon = $('themeIcon');
         const themeLabel = $('themeLabel');
         const loginStudentName = $('loginStudentName');
+        const loginStudentPassword = $('loginStudentPassword');
+        const loginNameLabel = $('loginNameLabel');
+        const loginPasswordLabel = $('loginPasswordLabel');
+        const loginAdminHint = $('loginAdminHint');
+        const authTabLoginBtn = $('authTabLoginBtn');
+        const authTabRegisterBtn = $('authTabRegisterBtn');
+        const authTabAdminBtn = $('authTabAdminBtn');
+        const loginHeading = $('loginHeading');
         const loginBtn = $('loginBtn');
         const loginError = $('loginError');
         const logoutBtn = $('logoutBtn');
@@ -17596,7 +17616,7 @@
             if (!state.user || !state.user.canManageJson) return;
             if (!loadVocabData()) return;
             jsonToolText.value = buildSampleBab1Json();
-            setJsonStatus('', false);
+            setJsonStatus('Siap mengedit atau menerapkan JSON Bab. Klik "Terapkan JSON" untuk menyimpan.', false);
             jsonToolModal.classList.remove('hidden');
         }
 
@@ -18853,10 +18873,21 @@
 
         // ===== AUTH & NAVIGATION =====
         let pendingSecretJsonUnlock = false;
+        const ADMIN_ACCESS_CODES = new Set(['123456789', 'ADMIN123456789', 'JSONRAHASIA', 'CSIADMIN']);
+
+        function isAdminAccessCode(rawCode) {
+            const cleaned = String(rawCode || '').trim().toUpperCase();
+            return ADMIN_ACCESS_CODES.has(cleaned);
+        }
+
+        function isReservedAdminName(rawName) {
+            const cleaned = String(rawName || '').trim().toUpperCase();
+            return cleaned === 'ADMIN' || ADMIN_ACCESS_CODES.has(cleaned);
+        }
 
         function parseSecretLoginInput(rawInput) {
             const cleaned = String(rawInput || '').trim().toUpperCase();
-            if (cleaned === '123456789' || cleaned === 'ADMIN123456789' || cleaned === 'JSONRAHASIA') {
+            if (ADMIN_ACCESS_CODES.has(cleaned)) {
                 return { displayName: 'ADMIN', isSecretAdmin: true };
             }
             const prefixMatch = cleaned.match(/^(?:ADMIN|JSON|RAHASIA)[:#]\s*(.*)$/);
@@ -18876,11 +18907,213 @@
             }
         }
 
-        function handleLogin() {
+        let authMode = 'login';
+        let isRegisterMode = false;
+        let cachedStudentInputName = '';
+
+        function setAuthMode(mode) {
+            const nextMode = (mode === 'register' || mode === 'admin') ? mode : 'login';
+            const prevMode = authMode;
+            authMode = nextMode;
+            isRegisterMode = nextMode === 'register';
+
+            if (authTabLoginBtn) authTabLoginBtn.classList.toggle('active', nextMode === 'login');
+            if (authTabRegisterBtn) authTabRegisterBtn.classList.toggle('active', nextMode === 'register');
+            if (authTabAdminBtn) authTabAdminBtn.classList.toggle('active', nextMode === 'admin');
+            if (loginError) loginError.textContent = '';
+
+            if (loginStudentName) {
+                const currentUpper = loginStudentName.value.trim().toUpperCase();
+                if (nextMode === 'admin' && prevMode !== 'admin') {
+                    if (currentUpper && currentUpper !== 'ADMIN') {
+                        cachedStudentInputName = currentUpper;
+                    }
+                    if (!currentUpper || currentUpper !== 'ADMIN') {
+                        loginStudentName.value = 'ADMIN';
+                    }
+                } else if (nextMode !== 'admin' && prevMode === 'admin') {
+                    if (currentUpper === 'ADMIN') {
+                        let fallbackSaved = '';
+                        try { fallbackSaved = localStorage.getItem(LAST_NAME_KEY) || ''; } catch (_e) {}
+                        loginStudentName.value = (cachedStudentInputName || fallbackSaved || '').toUpperCase();
+                    }
+                }
+            }
+
+            if (loginStudentPassword) loginStudentPassword.value = '';
+
+            if (nextMode === 'admin') {
+                if (loginHeading) loginHeading.textContent = 'Masuk Mode Admin';
+                if (loginNameLabel) loginNameLabel.textContent = 'Nama Admin';
+                if (loginStudentName) loginStudentName.placeholder = 'ADMIN';
+                if (loginPasswordLabel) loginPasswordLabel.textContent = 'Kode Akses Admin';
+                if (loginStudentPassword) loginStudentPassword.placeholder = 'Masukkan kode akses admin';
+                if (loginAdminHint) loginAdminHint.classList.remove('hidden');
+                if (loginBtn) loginBtn.textContent = 'Masuk Admin & Buka JSON';
+                if (loginStudentPassword) loginStudentPassword.focus();
+            } else if (nextMode === 'register') {
+                if (loginHeading) loginHeading.textContent = 'Daftar Akun Baru';
+                if (loginNameLabel) loginNameLabel.textContent = 'Nama Lengkap Anak';
+                if (loginStudentName) loginStudentName.placeholder = 'CONTOH: BUDI SANTOSO';
+                if (loginPasswordLabel) loginPasswordLabel.textContent = 'Buat PIN / Kata Sandi';
+                if (loginStudentPassword) loginStudentPassword.placeholder = 'Contoh: 1234';
+                if (loginAdminHint) loginAdminHint.classList.add('hidden');
+                if (loginBtn) loginBtn.textContent = 'Daftar & Masuk';
+            } else {
+                if (loginHeading) loginHeading.textContent = 'Masuk Akun Siswa';
+                if (loginNameLabel) loginNameLabel.textContent = 'Nama Lengkap Anak';
+                if (loginStudentName) loginStudentName.placeholder = 'CONTOH: BUDI SANTOSO';
+                if (loginPasswordLabel) loginPasswordLabel.textContent = 'PIN / Kata Sandi';
+                if (loginStudentPassword) loginStudentPassword.placeholder = '••••';
+                if (loginAdminHint) loginAdminHint.classList.add('hidden');
+                if (loginBtn) loginBtn.textContent = 'Masuk Belajar';
+            }
+        }
+
+        if (authTabLoginBtn) authTabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+        if (authTabRegisterBtn) authTabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
+        if (authTabAdminBtn) authTabAdminBtn.addEventListener('click', () => setAuthMode('admin'));
+
+        let firestoreDb = null;
+        let firestoreUnsubPresence = null;
+
+        async function initFirebaseClient() {
+            try {
+                let res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
+                if (!res.ok) {
+                    res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+                }
+                if (!res.ok) return;
+                const config = await res.json();
+                if (!config || !config.apiKey) return;
+
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+                const { getFirestore, collection, onSnapshot } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                
+                const app = initializeApp(config);
+                firestoreDb = getFirestore(app, config.firestoreDatabaseId || 'mnncsi-db');
+                startFirestorePresenceListener(collection, onSnapshot);
+            } catch (_e) {}
+        }
+        initFirebaseClient();
+
+        async function verifyOrRegisterStudent(name, pin, isRegister) {
+            if (!firestoreDb) return { ok: true, studentName: name };
+            try {
+                const { doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                const ref = doc(firestoreDb, 'students', name);
+                const snap = await getDoc(ref);
+
+                if (isRegister) {
+                    if (snap.exists()) {
+                        return { ok: false, error: 'Nama "' + name + '" sudah terdaftar! Silakan pilih "Masuk".' };
+                    }
+                    const newStudent = {
+                        studentName: name,
+                        passwordPin: pin || '1234',
+                        role: 'siswa',
+                        xp: 0,
+                        sessions: 0,
+                        streakDays: 1,
+                        tickets: 1,
+                        updatedAtMs: Date.now()
+                    };
+                    await setDoc(ref, newStudent);
+                    return { ok: true, studentName: name };
+                } else {
+                    if (!snap.exists()) {
+                        // Auto register for children convenience if not found
+                        const newStudent = {
+                            studentName: name,
+                            passwordPin: pin || '1234',
+                            role: 'siswa',
+                            xp: 0,
+                            sessions: 0,
+                            streakDays: 1,
+                            tickets: 1,
+                            updatedAtMs: Date.now()
+                        };
+                        await setDoc(ref, newStudent);
+                        return { ok: true, studentName: name };
+                    }
+                    const data = snap.data();
+                    if (data && data.passwordPin && pin && data.passwordPin !== pin && !isAdminAccessCode(pin)) {
+                        return { ok: false, error: 'PIN / kata sandi salah untuk akun ini.' };
+                    }
+                    return { ok: true, studentName: name };
+                }
+            } catch (_e) {
+                return { ok: true, studentName: name };
+            }
+        }
+
+        function startFirestorePresenceListener(collection, onSnapshot) {
+            if (!firestoreDb) return;
+            try {
+                const colRef = collection(firestoreDb, 'presence');
+                if (firestoreUnsubPresence) firestoreUnsubPresence();
+                firestoreUnsubPresence = onSnapshot(colRef, (snapshot) => {
+                    const list = [];
+                    const now = Date.now();
+                    snapshot.forEach((d) => {
+                        const p = d.data();
+                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 90000)) {
+                            list.push(p);
+                        }
+                    });
+                    state.liveUsers = list.sort((a, b) => {
+                        const aWork = a.activity && a.activity !== 'idle' ? 1 : 0;
+                        const bWork = b.activity && b.activity !== 'idle' ? 1 : 0;
+                        if (aWork !== bWork) return bWork - aWork;
+                        return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
+                    });
+                    renderLivePresenceUI();
+                }, () => {});
+            } catch (_e) {}
+        }
+
+        async function updateFirestorePresence() {
+            if (!firestoreDb || !state.user) return;
+            const payload = buildCurrentPresencePayload();
+            if (!payload) return;
+            try {
+                const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                const ref = doc(firestoreDb, 'presence', payload.studentName);
+                await setDoc(ref, {
+                    ...payload,
+                    updatedAtMs: Date.now()
+                });
+            } catch (_e) {}
+        }
+
+        async function handleLogin() {
             const rawName = loginStudentName ? loginStudentName.value.trim() : '';
+            const rawPin = loginStudentPassword ? loginStudentPassword.value.trim() : '';
             const parsed = parseSecretLoginInput(rawName);
-            const finalName = parsed.displayName;
-            const allowJson = parsed.isSecretAdmin || pendingSecretJsonUnlock;
+            const pinIsAdminCode = isAdminAccessCode(rawPin);
+            const isAdminTab = authMode === 'admin';
+
+            let finalName = parsed.displayName;
+            if (isAdminTab && !finalName) {
+                finalName = 'ADMIN';
+            }
+
+            if (isAdminTab) {
+                const validAdmin = parsed.isSecretAdmin || pinIsAdminCode || pendingSecretJsonUnlock;
+                if (!validAdmin) {
+                    loginError.textContent = rawPin
+                        ? 'Kode akses admin salah. Periksa kembali kode akses admin.'
+                        : 'Masukkan kode akses admin terlebih dahulu.';
+                    if (loginStudentPassword) loginStudentPassword.focus();
+                    return;
+                }
+            }
+
+            const isSecretAdminLogin =
+                isAdminTab ||
+                parsed.isSecretAdmin ||
+                (finalName === 'ADMIN' && pinIsAdminCode);
+            const allowJson = isSecretAdminLogin || pendingSecretJsonUnlock;
 
             if (finalName.length < 2) {
                 loginError.textContent = 'Masukkan nama lengkap (minimal 2 huruf).';
@@ -18888,15 +19121,31 @@
                 return;
             }
 
+            if (authMode === 'register' && !isSecretAdminLogin && isReservedAdminName(finalName)) {
+                loginError.textContent = 'Nama tersebut khusus untuk Admin. Gunakan tab Admin atau nama siswa lain.';
+                if (loginStudentName) loginStudentName.focus();
+                return;
+            }
+
+            if (!isSecretAdminLogin) {
+                const authRes = await verifyOrRegisterStudent(finalName, rawPin, isRegisterMode);
+                if (!authRes.ok) {
+                    loginError.textContent = authRes.error || 'Gagal masuk akun.';
+                    if (loginStudentPassword) loginStudentPassword.focus();
+                    return;
+                }
+            }
+
             loginError.textContent = '';
             pendingSecretJsonUnlock = false;
-            if (loginStudentName) loginStudentName.value = parsed.isSecretAdmin ? '' : finalName;
+            if (loginStudentName) loginStudentName.value = isSecretAdminLogin ? '' : finalName;
+            if (loginStudentPassword) loginStudentPassword.value = '';
 
             if (!loadVocabData()) {
                 loginError.textContent = 'Data kosakata tidak tersedia.';
                 return;
             }
-            if (!parsed.isSecretAdmin) {
+            if (!isSecretAdminLogin) {
                 try { localStorage.setItem(LAST_NAME_KEY, finalName); } catch (_e) {}
             }
 
@@ -18918,9 +19167,13 @@
 
             showView('dashboard');
             renderDashboard();
+            if (isAdminTab && allowJson) {
+                openJsonToolModal();
+            }
             syncStudentLoginToServer();
             connectPresenceSocket();
             syncRealtimePresence(true);
+            updateFirestorePresence();
             fetchPresenceSnapshot();
         }
 
@@ -18949,6 +19202,7 @@
             state.jft = null;
             state.cachedTableItems = null;
             state.vocabTableDirty = true;
+            setAuthMode('login');
             loginError.textContent = '';
             showView('login');
         }
@@ -19000,6 +19254,11 @@
                 }
             });
             loginStudentName.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleLogin();
+            });
+        }
+        if (loginStudentPassword) {
+            loginStudentPassword.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') handleLogin();
             });
         }
@@ -20256,17 +20515,19 @@
             if (!payload) return;
             const serialized = JSON.stringify(payload);
             if (!forceSend && serialized === lastSentPresenceJson) return;
-            if (!presenceWs || presenceWs.readyState !== 1) return;
-            try {
-                presenceWs.send(JSON.stringify({
-                    type: forceSend ? 'presence:join' : 'presence:update',
-                    studentName: payload.studentName,
-                    activity: payload.activity,
-                    activityLabel: payload.activityLabel,
-                    progressText: payload.progressText
-                }));
-                lastSentPresenceJson = serialized;
-            } catch (_e) {}
+            updateFirestorePresence();
+            if (presenceWs && presenceWs.readyState === 1) {
+                try {
+                    presenceWs.send(JSON.stringify({
+                        type: forceSend ? 'presence:join' : 'presence:update',
+                        studentName: payload.studentName,
+                        activity: payload.activity,
+                        activityLabel: payload.activityLabel,
+                        progressText: payload.progressText
+                    }));
+                    lastSentPresenceJson = serialized;
+                } catch (_e) {}
+            }
         }
 
         function sendPresenceLeave() {

@@ -39,11 +39,8 @@ function createSafeRecord() {
 }
 
 function getTodayDateKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    // Rollover harian jam 07:00 WIB (UTC+7 -> 00:00 UTC)
+    return new Date().toISOString().slice(0, 10);
 }
 
 function sanitizeText(val, maxLen = 120) {

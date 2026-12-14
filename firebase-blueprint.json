@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student user account profile and learning stats",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 60, "pattern": "^[A-Z0-9_ \\-]+$" },
+        "passwordPin": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["siswa", "admin"] },
+        "xp": { "type": "number" },
+        "sessions": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "tickets": { "type": "number" },
+        "updatedAtMs": { "type": "number" }
+      },
+      "required": ["studentName", "role"]
+    },
+    "ResultRecord": {
+      "title": "ResultRecord",
+      "description": "Study session and quiz result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "studentName": { "type": "string", "maxLength": 60 },
+        "mode": { "type": "string", "maxLength": 32 },
+        "modeLabel": { "type": "string", "maxLength": 60 },
+        "targetLabel": { "type": "string", "maxLength": 100 },
+        "bab": { "type": "number" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPct": { "type": "number" },
+        "stars": { "type": "number" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "studentName", "mode"]
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "Live online presence status",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 60 },
+        "activity": { "type": "string", "maxLength": 32 },
+        "activityLabel": { "type": "string", "maxLength": 100 },
+        "progressText": { "type": "string", "maxLength": 100 },
+        "updatedAtMs": { "type": "number" }
+      },
+      "required": ["studentName", "updatedAtMs"]
+    }
+  },
+  "firestore": {
+    "/students/{studentName}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student user profiles"
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ResultRecord" },
+      "description": "Study session records"
+    },
+    "/presence/{studentName}": {
+      "schema": { "$ref": "#/entities/Presence" },
+      "description": "Live online presence records"
+    }
+  }
+}

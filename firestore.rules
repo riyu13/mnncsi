@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidStudent(data) {
+      return data.keys().hasAll(['studentName', 'role']) &&
+             data.keys().hasOnly(['studentName', 'passwordPin', 'role', 'xp', 'sessions', 'streakDays', 'tickets', 'updatedAtMs']) &&
+             data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
+             data.role is string && (data.role == 'siswa' || data.role == 'admin');
+    }
+    function isValidResult(data) {
+      return data.keys().hasAll(['id', 'studentName', 'mode']) &&
+             data.keys().hasOnly(['id', 'studentName', 'mode', 'modeLabel', 'targetLabel', 'bab', 'score', 'maxScore', 'accuracyPct', 'stars', 'createdAtMs']) &&
+             data.id is string && data.id.size() <= 80 &&
+             data.studentName is string && data.studentName.size() <= 60 &&
+             data.mode is string && data.mode.size() <= 32;
+    }
+    function isValidPresence(data) {
+      return data.keys().hasAll(['studentName', 'updatedAtMs']) &&
+             data.keys().hasOnly(['studentName', 'activity', 'activityLabel', 'progressText', 'updatedAtMs']) &&
+             data.studentName is string && data.studentName.size() <= 60 &&
+             data.updatedAtMs is number;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /students/{studentName} {
+      allow read, write: if true;
+    }
+
+    match /results/{resultId} {
+      allow read, write: if true;
+    }
+
+    match /presence/{studentName} {
+      allow read, write: if true;
+    }
+  }
+}
