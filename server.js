@@ -1,7 +1,9 @@
 import express from 'express';
+import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +15,10 @@ const MAX_RESULTS = 500;
 const MAX_STUDENTS = 1000;
 const CACHE_TTL_MS = 8000;
 const MAX_GITHUB_RETRIES = 4;
+const ALLOWED_ACTIVITIES = new Set([
+    'idle', 'quiz', 'flashcard', 'adventure', 'convo',
+    'bunpou', 'choukai', 'mensetsu', 'blitz', 'timeattack', 'jft'
+]);
 
 const DEFAULT_DAILY_QUESTS = {
     q_quiz: false,
@@ -735,11 +741,164 @@ function createSharedStorage(options = {}) {
     };
 }
 
+function sanitizePresencePayload(raw, fallbackName = null) {
+    if (!raw || typeof raw !== 'object') return null;
+    const studentName = normalizeStudentName(raw.studentName || fallbackName);
+    if (!studentName) return null;
+    const rawAct = sanitizeText(raw.activity, 24).toLowerCase();
+    const activity = ALLOWED_ACTIVITIES.has(rawAct) ? rawAct : 'idle';
+    const activityLabel = sanitizeText(raw.activityLabel || (activity === 'idle' ? 'Di Beranda' : activity), 80);
+    const progressText = sanitizeText(raw.progressText, 48);
+    const now = Date.now();
+    return {
+        studentName,
+        activity,
+        activityLabel,
+        progressText,
+        updatedAtMs: now
+    };
+}
+
 function createApp(storageOptions = {}) {
     const app = express();
     app.disable('x-powered-by');
 
+    const httpServer = http.createServer(app);
+    const wss = new WebSocketServer({
+        server: httpServer,
+        path: '/ws',
+        maxPayload: 8192
+    });
+
     const storage = createSharedStorage(storageOptions);
+
+    function getActiveUsersList() {
+        const byStudent = new Map();
+        for (const client of wss.clients) {
+            if (client.readyState !== 1 || !client.presence) continue;
+            const p = client.presence;
+            const prev = byStudent.get(p.studentName);
+            if (!prev) {
+                byStudent.set(p.studentName, p);
+            } else {
+                const prevActive = prev.activity !== 'idle';
+                const nextActive = p.activity !== 'idle';
+                if ((nextActive && !prevActive) || (nextActive === prevActive && p.updatedAtMs >= prev.updatedAtMs)) {
+                    byStudent.set(p.studentName, p);
+                }
+            }
+        }
+        return Array.from(byStudent.values()).sort((a, b) => {
+            const aWorking = a.activity !== 'idle' ? 1 : 0;
+            const bWorking = b.activity !== 'idle' ? 1 : 0;
+            if (aWorking !== bWorking) return bWorking - aWorking;
+            return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
+        });
+    }
+
+    function broadcastWsJson(payload) {
+        const msg = JSON.stringify(payload);
+        for (const client of wss.clients) {
+            if (client.readyState === 1) {
+                try {
+                    client.send(msg);
+                } catch (_e) {}
+            }
+        }
+    }
+
+    function broadcastPresence() {
+        broadcastWsJson({
+            type: 'presence:list',
+            users: getActiveUsersList(),
+            serverTimeMs: Date.now()
+        });
+    }
+
+    wss.on('connection', (ws) => {
+        ws.isAlive = true;
+        ws.presence = null;
+
+        try {
+            ws.send(JSON.stringify({
+                type: 'presence:init',
+                users: getActiveUsersList(),
+                serverTimeMs: Date.now()
+            }));
+        } catch (_e) {}
+
+        ws.on('pong', () => {
+            ws.isAlive = true;
+        });
+
+        ws.on('message', (rawBuf) => {
+            let msg = null;
+            try {
+                msg = JSON.parse(String(rawBuf || ''));
+            } catch (_e) {
+                return;
+            }
+            if (!msg || typeof msg !== 'object') return;
+            const kind = String(msg.type || '');
+
+            if (kind === 'presence:leave') {
+                if (ws.presence) {
+                    ws.presence = null;
+                    broadcastPresence();
+                }
+                return;
+            }
+
+            if (kind === 'presence:join' || kind === 'presence:update') {
+                const prevName = ws.presence ? ws.presence.studentName : null;
+                const clean = sanitizePresencePayload(msg, prevName);
+                if (!clean) return;
+                const prevStarted = ws.presence && ws.presence.activity === clean.activity && ws.presence.activityLabel === clean.activityLabel
+                    ? ws.presence.startedAtMs
+                    : clean.updatedAtMs;
+                ws.presence = {
+                    ...clean,
+                    startedAtMs: prevStarted
+                };
+                broadcastPresence();
+            }
+        });
+
+        ws.on('close', () => {
+            if (ws.presence) {
+                ws.presence = null;
+                broadcastPresence();
+            }
+        });
+
+        ws.on('error', () => {
+            if (ws.presence) {
+                ws.presence = null;
+                broadcastPresence();
+            }
+        });
+    });
+
+    const heartbeatTimer = setInterval(() => {
+        let removed = false;
+        for (const ws of wss.clients) {
+            if (ws.isAlive === false) {
+                if (ws.presence) removed = true;
+                ws.terminate();
+                continue;
+            }
+            ws.isAlive = false;
+            try {
+                ws.ping();
+            } catch (_e) {}
+        }
+        if (removed) broadcastPresence();
+    }, 25000);
+    if (typeof heartbeatTimer.unref === 'function') heartbeatTimer.unref();
+
+    httpServer.on('close', () => {
+        clearInterval(heartbeatTimer);
+    });
 
     app.use((req, res, next) => {
         const reqPath = String(req.path || '').toLowerCase();
@@ -768,6 +927,14 @@ function createApp(storageOptions = {}) {
             return res.status(413).json({ ok: false, error: 'Ukuran data melebihi batas.' });
         }
         next(err);
+    });
+
+    app.get('/api/presence', (_req, res) => {
+        return res.json({
+            ok: true,
+            users: getActiveUsersList(),
+            serverTimeMs: Date.now()
+        });
     });
 
     app.get('/api/shared-db', async (req, res) => {
@@ -869,6 +1036,7 @@ function createApp(storageOptions = {}) {
                     : incomingStudent;
             });
 
+            broadcastWsJson({ type: 'db:updated', updatedAtMs: db.updatedAtMs });
             return res.json({
                 ok: true,
                 updatedAtMs: db.updatedAtMs,
@@ -904,6 +1072,7 @@ function createApp(storageOptions = {}) {
                     : incomingStudent;
             });
 
+            broadcastWsJson({ type: 'db:updated', updatedAtMs: db.updatedAtMs });
             return res.json({
                 ok: true,
                 updatedAtMs: db.updatedAtMs,
@@ -938,6 +1107,7 @@ function createApp(storageOptions = {}) {
                 }
             });
 
+            broadcastWsJson({ type: 'db:updated', updatedAtMs: db.updatedAtMs });
             return res.json({
                 ok: true,
                 updatedAtMs: db.updatedAtMs,
@@ -977,6 +1147,7 @@ function createApp(storageOptions = {}) {
             if (result.extra && result.extra.status === 403) {
                 return res.status(403).json({ ok: false, error: 'Hanya pemilik atau admin yang dapat menghapus.' });
             }
+            broadcastWsJson({ type: 'db:updated', updatedAtMs: result.db.updatedAtMs });
             return res.json({
                 ok: true,
                 updatedAtMs: result.db.updatedAtMs,
@@ -993,15 +1164,15 @@ function createApp(storageOptions = {}) {
         res.sendFile(path.join(__dirname, 'index.html'));
     });
 
-    return { app, storage };
+    return { app, httpServer, wss, storage };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
     const PORT = Number(process.env.PORT) || 3000;
     const HOST = '0.0.0.0';
-    const { app } = createApp();
-    app.listen(PORT, HOST, () => {
+    const { httpServer } = createApp();
+    httpServer.listen(PORT, HOST, () => {
         console.log(`Server running on http://${HOST}:${PORT}`);
     });
 }
@@ -1011,5 +1182,6 @@ export {
     createSharedStorage,
     normalizeDatabase,
     mergeStudentRecords,
-    sanitizeCustomBabs
+    sanitizeCustomBabs,
+    sanitizePresencePayload
 };

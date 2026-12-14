@@ -3375,6 +3375,130 @@
             }
         }
 
+        .motiv-shared-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .motiv-shared-grid .top-rank-box {
+            margin-top: 0;
+        }
+
+        .live-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--heading);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 140ms ease, background 140ms ease;
+        }
+
+        .live-pill-btn:hover {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #16a34a;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+            animation: livePulse 1.8s ease-in-out infinite;
+        }
+
+        .live-dot.idle {
+            background: var(--text-subtle);
+            box-shadow: none;
+            animation: none;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.22); opacity: 0.72; }
+        }
+
+        .live-activity-list {
+            display: grid;
+            gap: 6px;
+        }
+
+        .live-activity-row {
+            display: grid;
+            grid-template-columns: 12px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-alt);
+            font-size: 13px;
+        }
+
+        .live-activity-row.working {
+            border-color: var(--ok-border);
+            background: var(--ok-soft);
+        }
+
+        .live-activity-row.me {
+            border-color: var(--orange);
+        }
+
+        .live-activity-info {
+            min-width: 0;
+        }
+
+        .live-activity-name {
+            font-weight: 700;
+            color: var(--heading);
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-activity-task {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-activity-row.working .live-activity-task {
+            color: var(--ok);
+            font-weight: 600;
+        }
+
+        .live-activity-prog {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--heading);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 820px) {
+            .motiv-shared-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .omikuji-reveal-box {
             border: 1px solid var(--border);
             background: var(--surface-alt);
@@ -4161,6 +4285,10 @@
                 </div>
             </div>
             <div class="header-actions">
+                <button class="live-pill-btn hidden" id="liveUsersHeaderBtn" type="button">
+                    <span class="live-dot" id="liveUsersHeaderDot"></span>
+                    <span id="liveUsersHeaderCount">0 Aktif</span>
+                </button>
                 <button class="theme-btn" id="themeToggleBtn" type="button" aria-label="Ganti tema gelap atau terang">
                     <span id="themeIcon" aria-hidden="true"></span>
                     <span id="themeLabel">Mode Gelap</span>
@@ -4349,15 +4477,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="motiv-subbox top-rank-box">
-                    <div class="motiv-subhead">
-                        <h3>Top Ranking Bersama</h3>
-                        <div style="display:flex;gap:6px;align-items:center;">
-                            <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
-                            <button class="fc-btn" id="homeRankAllBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Semua</button>
+                <div class="motiv-shared-grid">
+                    <div class="motiv-subbox">
+                        <div class="motiv-subhead">
+                            <h3>Sedang Mengerjakan (Realtime)</h3>
+                            <div style="display:flex;gap:6px;align-items:center;">
+                                <span class="motiv-submeta" id="homeLiveCountMeta">0 aktif</span>
+                                <button class="fc-btn" id="homeLiveAllBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Semua</button>
+                            </div>
                         </div>
+                        <div class="live-activity-list" id="homeLiveUsersList"></div>
                     </div>
-                    <div class="top-rank-list" id="homeTopRankList"></div>
+                    <div class="motiv-subbox top-rank-box">
+                        <div class="motiv-subhead">
+                            <h3>Top Ranking Bersama</h3>
+                            <div style="display:flex;gap:6px;align-items:center;">
+                                <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
+                                <button class="fc-btn" id="homeRankAllBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Semua</button>
+                            </div>
+                        </div>
+                        <div class="top-rank-list" id="homeTopRankList"></div>
+                    </div>
                 </div>
                 <div class="motiv-start-bar">
                     <div class="motiv-start-btns">
@@ -5485,6 +5625,35 @@
             </div>
         </div>
 
+        <!-- ===== AKTIVITAS REALTIME MODAL ===== -->
+        <div class="adv-modal-backdrop hidden" id="liveActivityModal" role="dialog" aria-modal="true" aria-labelledby="liveActivityTitle">
+            <div class="adv-modal-card">
+                <div class="adv-modal-head">
+                    <div>
+                        <h3 id="liveActivityTitle">Aktivitas Siswa Realtime</h3>
+                        <div class="motiv-meta-line" id="liveActivityMeta">0 online</div>
+                    </div>
+                    <button class="quit-btn" id="closeLiveActivityBtn" type="button">Tutup</button>
+                </div>
+                <div class="vocab-table-wrap">
+                    <table class="monitor-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nama Siswa</th>
+                                <th>Status</th>
+                                <th>Aktivitas Saat Ini</th>
+                                <th style="text-align:right;">Progres</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liveActivityTableBody">
+                            <tr><td colspan="5" class="empty-row">Belum ada siswa online.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <footer class="app-footer">
             <a href="https://riv13.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">https://riv13.vercel.app</a>
         </footer>
@@ -6004,6 +6173,13 @@
         const stampDetailText = $('stampDetailText');
         const stampDetailSpeakBtn = $('stampDetailSpeakBtn');
 
+        const liveUsersHeaderBtn = $('liveUsersHeaderBtn');
+        const liveUsersHeaderDot = $('liveUsersHeaderDot');
+        const liveUsersHeaderCount = $('liveUsersHeaderCount');
+        const homeLiveCountMeta = $('homeLiveCountMeta');
+        const homeLiveAllBtn = $('homeLiveAllBtn');
+        const homeLiveUsersList = $('homeLiveUsersList');
+
         const homeTopRankList = $('homeTopRankList');
         const homeRankRefreshBtn = $('homeRankRefreshBtn');
         const homeRankAllBtn = $('homeRankAllBtn');
@@ -6012,6 +6188,11 @@
         const closeLeaderboardBtn = $('closeLeaderboardBtn');
         const leaderboardRefreshBtn = $('leaderboardRefreshBtn');
         const leaderboardTableBody = $('leaderboardTableBody');
+
+        const liveActivityModal = $('liveActivityModal');
+        const liveActivityMeta = $('liveActivityMeta');
+        const closeLiveActivityBtn = $('closeLiveActivityBtn');
+        const liveActivityTableBody = $('liveActivityTableBody');
 
         let deltaTimeoutId = null;
 
@@ -6357,7 +6538,9 @@
             adventureSection.classList.toggle('hidden', view !== 'adventure');
             if (jftSection) jftSection.classList.toggle('hidden', view !== 'jft');
             userBadge.classList.toggle('hidden', view === 'login');
+            if (liveUsersHeaderBtn) liveUsersHeaderBtn.classList.toggle('hidden', view === 'login');
             syncStudentScoreBadges();
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
         }
 
         // ===== RENDER: DASHBOARD =====
@@ -6902,6 +7085,7 @@
             const isMastered = fc.masteredIds.has(item._id);
             fcMasteredBtn.classList.toggle('mastered', isMastered);
             fcMasteredBtn.textContent = isMastered ? 'Sudah Paham' : 'Tandai Paham';
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
         }
 
         function flipFlashcard() {
@@ -6998,6 +7182,7 @@
             optionsGrid.innerHTML = '';
             optionsGrid.appendChild(frag);
             updateQuizProgress();
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
         }
 
         function showTimerDelta(deltaSeconds) {
@@ -8675,6 +8860,7 @@
             const totalBabWords = (VOCAB_BY_BAB.get(adv.bab) || []).length;
             advMasteredStat.textContent = masteredList.length + '/' + totalBabWords;
             advStreakStat.textContent = adv.streak + '×';
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
         }
 
         function isTerrainWalkable(grid, x, y) {
@@ -10167,6 +10353,7 @@
             adv.isLocked = false;
             advMicQuietCount = 0;
             advMicFailCount = 0;
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             const pct = Math.round((idx / Math.max(1, convoState.total)) * 100);
             advConvoProgressText.textContent = (idx + 1) + ' / ' + convoState.total;
@@ -10973,6 +11160,7 @@
             adv.isLocked = false;
             advMicQuietCount = 0;
             advMicFailCount = 0;
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             advMensetsuProgressText.textContent = (ms.index + 1) + ' / ' + ms.total;
             const liveAvg = ms.voiceScores.length > 0
@@ -11373,6 +11561,7 @@
             advBlitzStreakText.textContent = bz.streak + '×';
             advBlitzRevealText.textContent = '';
             advBlitzRevealText.classList.add('hidden');
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
             advBlitzStatusLine.textContent = '';
             advBlitzStatusLine.classList.remove('error');
 
@@ -11704,6 +11893,7 @@
                 advTaWordMain.textContent = item.arti;
                 advTaWordSub.textContent = '';
             }
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             const frag = document.createDocumentFragment();
             for (let i = 0; i < options.length; i++) {
@@ -12943,6 +13133,7 @@
                 advBunpouPctText.textContent = curScorePct + '%';
                 advBunpouPctText.style.color = curScorePct < 100 ? 'var(--red)' : '';
             }
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
             advBunpouStreakText.textContent = bp.streak + '×';
             advBunpouProgressFill.style.width = pct + '%';
 
@@ -13488,6 +13679,7 @@
             advChoukaiProgressText.textContent = (cs.index + 1) + ' / ' + cs.total;
             advChoukaiScoreText.textContent = String(cs.correct);
             advChoukaiStreakText.textContent = cs.streak + '×';
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
             advChoukaiProgressFill.style.width = pct + '%';
 
             advChoukaiStage.classList.remove('hidden');
@@ -16644,6 +16836,7 @@
 
             if (jftQuestionCategory) jftQuestionCategory.textContent = q.category;
             if (jftQuestionProgress) jftQuestionProgress.textContent = 'Soal ' + (jft.qIdx + 1) + ' / ' + sec.questions.length;
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             if (jftFlagBtn) {
                 const flagged = !!sec.flags[jft.qIdx];
@@ -16761,6 +16954,7 @@
             jft.isFinished = true;
             jft.isPlayingAudio = false;
             renderJftSessionStepper();
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             const cfg = jft.tier || JFT_EXAM_CONFIG;
             const statsByType = {
@@ -17848,6 +18042,7 @@
                 ).join('');
             }
             renderDailyPhrase();
+            renderLivePresenceUI();
             renderHomeTopRanking();
         }
 
@@ -18167,6 +18362,9 @@
             showView('dashboard');
             renderDashboard();
             syncStudentLoginToServer();
+            connectPresenceSocket();
+            syncRealtimePresence(true);
+            fetchPresenceSnapshot();
         }
 
         function handleLogout() {
@@ -18181,6 +18379,8 @@
             closeJsonToolModal();
             closeStampBookModal();
             closeLeaderboardModal();
+            closeLiveActivityModal();
+            sendPresenceLeave();
             state.user = null;
             state.currentExam = null;
             state.flashcard = null;
@@ -18942,6 +19142,14 @@
                 if (e.target === leaderboardModal) closeLeaderboardModal();
             });
         }
+        if (liveUsersHeaderBtn) liveUsersHeaderBtn.addEventListener('click', openLiveActivityModal);
+        if (homeLiveAllBtn) homeLiveAllBtn.addEventListener('click', openLiveActivityModal);
+        if (closeLiveActivityBtn) closeLiveActivityBtn.addEventListener('click', closeLiveActivityModal);
+        if (liveActivityModal) {
+            liveActivityModal.addEventListener('click', (e) => {
+                if (e.target === liveActivityModal) closeLiveActivityModal();
+            });
+        }
 
         // JSON template & importer modal events
         closeJsonToolBtn.addEventListener('click', closeJsonToolModal);
@@ -19150,6 +19358,10 @@
                 closeStampBookModal();
                 return;
             }
+            if (e.key === 'Escape' && liveActivityModal && !liveActivityModal.classList.contains('hidden')) {
+                closeLiveActivityModal();
+                return;
+            }
             if (e.key === 'Escape' && leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
                 closeLeaderboardModal();
                 return;
@@ -19160,6 +19372,7 @@
             }
             if ((jsonToolModal && !jsonToolModal.classList.contains('hidden')) ||
                 (stampBookModal && !stampBookModal.classList.contains('hidden')) ||
+                (liveActivityModal && !liveActivityModal.classList.contains('hidden')) ||
                 (leaderboardModal && !leaderboardModal.classList.contains('hidden'))) {
                 return;
             }
@@ -19364,6 +19577,264 @@
             }
         });
 
+        // ===== REALTIME PRESENCE (WEBSOCKET) =====
+        let presenceWs = null;
+        let presenceReconnectTimer = null;
+        let presenceReconnectAttempts = 0;
+        let lastSentPresenceJson = '';
+        state.liveUsers = [];
+
+        function buildCurrentPresencePayload() {
+            const upperName = getUpperStudentName();
+            if (!state.user || !upperName || state.view === 'login') return null;
+
+            let activity = 'idle';
+            let activityLabel = 'Di Beranda';
+            let progressText = '';
+
+            if (state.view === 'quiz' && state.currentExam && state.currentExam.isActive) {
+                activity = 'quiz';
+                activityLabel = 'Ujian Kuis · ' + formatRangeLabel(state.currentExam.range);
+                progressText = 'Soal ' + (state.currentExam.currentIndex + 1) + '/' + state.currentExam.totalWords;
+            } else if (state.view === 'flashcard' && state.flashcard) {
+                activity = 'flashcard';
+                activityLabel = 'Flashcard · Bab ' + state.flashcard.bab;
+                progressText = 'Kartu ' + (state.flashcard.index + 1) + '/' + state.flashcard.deck.length;
+            } else if (state.view === 'jft' && state.jft) {
+                activity = 'jft';
+                if (state.jft.isFinished) {
+                    activityLabel = 'Simulasi JFT (Selesai)';
+                    progressText = 'Selesai';
+                } else {
+                    const sec = state.jft.sections[state.jft.secIdx];
+                    activityLabel = 'Simulasi JFT · ' + (sec ? sec.shortLabel : '');
+                    progressText = sec ? ('Soal ' + (state.jft.qIdx + 1) + '/' + sec.questions.length) : '';
+                }
+            } else if (state.view === 'adventure' && state.adventure) {
+                const adv = state.adventure;
+                const ph = adv.phase || 'map';
+                if (ph === 'convo' && adv.convo) {
+                    activity = 'convo';
+                    activityLabel = 'Percakapan · Bab ' + adv.bab;
+                    progressText = adv.convo.isFinished ? 'Selesai' : ('Soal ' + (adv.convo.index + 1) + '/' + adv.convo.total);
+                } else if (ph === 'mensetsu' && adv.mensetsu) {
+                    activity = 'mensetsu';
+                    activityLabel = 'Wawancara · ' + (adv.mensetsu.packTitle || '');
+                    progressText = adv.mensetsu.isFinished ? 'Selesai' : ('Soal ' + (adv.mensetsu.index + 1) + '/' + adv.mensetsu.total);
+                } else if (ph === 'blitz' && adv.blitz) {
+                    activity = 'blitz';
+                    activityLabel = 'Dengar & Tangkap · Bab ' + adv.bab;
+                    progressText = adv.blitz.isFinished ? 'Selesai' : ('Soal ' + (adv.blitz.index + 1) + '/' + adv.blitz.total);
+                } else if (ph === 'timeattack' && adv.timeAttack) {
+                    activity = 'timeattack';
+                    activityLabel = 'Time Attack · Bab ' + adv.bab;
+                    progressText = 'Skor ' + (adv.timeAttack.score || 0);
+                } else if (ph === 'bunpou' && adv.bunpou) {
+                    activity = 'bunpou';
+                    activityLabel = 'Bunpou · ' + (adv.bunpou.packTitle || '');
+                    progressText = adv.bunpou.isFinished ? 'Selesai' : ('Soal ' + (adv.bunpou.index + 1) + '/' + adv.bunpou.total);
+                } else if (ph === 'choukai' && adv.choukai) {
+                    activity = 'choukai';
+                    activityLabel = 'Choukai · ' + (adv.choukai.packTitle || '');
+                    progressText = adv.choukai.isFinished ? 'Selesai' : ('Soal ' + (adv.choukai.index + 1) + '/' + adv.choukai.total);
+                } else {
+                    activity = 'adventure';
+                    activityLabel = 'Jelajah Hutan · Bab ' + adv.bab;
+                    const memCount = adv.memorizedSet ? adv.memorizedSet.size : 0;
+                    progressText = memCount > 0 ? ('Hafal ' + memCount + ' kata') : 'Berpetualang';
+                }
+            } else if (state.view === 'gameover') {
+                activity = 'idle';
+                activityLabel = 'Baru Selesai Latihan';
+                progressText = '';
+            } else if (state.view === 'dashboard') {
+                activity = 'idle';
+                activityLabel = 'Di Beranda';
+                progressText = '';
+            }
+
+            return {
+                studentName: upperName,
+                activity: activity,
+                activityLabel: activityLabel,
+                progressText: progressText
+            };
+        }
+
+        function syncRealtimePresence(forceSend) {
+            const payload = buildCurrentPresencePayload();
+            if (!payload) return;
+            const serialized = JSON.stringify(payload);
+            if (!forceSend && serialized === lastSentPresenceJson) return;
+            if (!presenceWs || presenceWs.readyState !== 1) return;
+            try {
+                presenceWs.send(JSON.stringify({
+                    type: forceSend ? 'presence:join' : 'presence:update',
+                    studentName: payload.studentName,
+                    activity: payload.activity,
+                    activityLabel: payload.activityLabel,
+                    progressText: payload.progressText
+                }));
+                lastSentPresenceJson = serialized;
+            } catch (_e) {}
+        }
+
+        function sendPresenceLeave() {
+            lastSentPresenceJson = '';
+            if (presenceWs && presenceWs.readyState === 1) {
+                try {
+                    presenceWs.send(JSON.stringify({ type: 'presence:leave' }));
+                } catch (_e) {}
+            }
+        }
+
+        function renderLivePresenceUI() {
+            const users = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            const upperMe = getUpperStudentName();
+            const workingCount = users.filter((u) => u && u.activity && u.activity !== 'idle').length;
+            const totalOnline = users.length;
+
+            if (liveUsersHeaderCount) {
+                liveUsersHeaderCount.textContent = workingCount > 0
+                    ? (workingCount + ' Mengerjakan · ' + totalOnline + ' Online')
+                    : (totalOnline + ' Online');
+            }
+            if (liveUsersHeaderDot) {
+                liveUsersHeaderDot.classList.toggle('idle', workingCount === 0);
+            }
+            if (homeLiveCountMeta) {
+                homeLiveCountMeta.textContent = workingCount > 0
+                    ? (workingCount + ' mengerjakan · ' + totalOnline + ' online')
+                    : (totalOnline + ' online');
+            }
+
+            if (homeLiveUsersList) {
+                if (users.length === 0) {
+                    homeLiveUsersList.innerHTML = '<div class="top-rank-sub" style="padding:6px 2px;">Belum ada siswa yang online.</div>';
+                } else {
+                    const topLive = users.slice(0, 6);
+                    homeLiveUsersList.innerHTML = topLive.map((u) => {
+                        const isWorking = u.activity && u.activity !== 'idle';
+                        const isMe = u.studentName === upperMe;
+                        return (
+                            '<div class="live-activity-row' + (isWorking ? ' working' : '') + (isMe ? ' me' : '') + '">' +
+                                '<span class="live-dot' + (isWorking ? '' : ' idle') + '"></span>' +
+                                '<div class="live-activity-info">' +
+                                    '<div class="live-activity-name">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
+                                    '<div class="live-activity-task">' + escapeHtml(u.activityLabel || 'Di Beranda') + '</div>' +
+                                '</div>' +
+                                (u.progressText ? '<span class="live-activity-prog">' + escapeHtml(u.progressText) + '</span>' : '<span class="top-rank-sub">Online</span>') +
+                            '</div>'
+                        );
+                    }).join('');
+                }
+            }
+
+            if (liveActivityMeta) {
+                liveActivityMeta.textContent = workingCount + ' sedang mengerjakan · ' + totalOnline + ' siswa online';
+            }
+            if (liveActivityTableBody && liveActivityModal && !liveActivityModal.classList.contains('hidden')) {
+                if (users.length === 0) {
+                    liveActivityTableBody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada siswa online.</td></tr>';
+                } else {
+                    liveActivityTableBody.innerHTML = users.map((u, idx) => {
+                        const isWorking = u.activity && u.activity !== 'idle';
+                        const isMe = u.studentName === upperMe;
+                        const statusHtml = isWorking
+                            ? '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;"><span class="live-dot"></span>Mengerjakan</span>'
+                            : '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-subtle);"><span class="live-dot idle"></span>Online</span>';
+                        return (
+                            '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
+                                '<td class="monitor-num">' + (idx + 1) + '</td>' +
+                                '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</td>' +
+                                '<td>' + statusHtml + '</td>' +
+                                '<td>' + escapeHtml(u.activityLabel || 'Di Beranda') + '</td>' +
+                                '<td class="monitor-num">' + escapeHtml(u.progressText || '—') + '</td>' +
+                            '</tr>'
+                        );
+                    }).join('');
+                }
+            }
+        }
+
+        function openLiveActivityModal() {
+            if (!liveActivityModal) return;
+            liveActivityModal.classList.remove('hidden');
+            renderLivePresenceUI();
+            fetchPresenceSnapshot();
+        }
+
+        function closeLiveActivityModal() {
+            if (liveActivityModal) liveActivityModal.classList.add('hidden');
+        }
+
+        async function fetchPresenceSnapshot() {
+            try {
+                const res = await fetch('/api/presence', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.users)) {
+                    state.liveUsers = data.users;
+                    renderLivePresenceUI();
+                }
+            } catch (_e) {}
+        }
+
+        function connectPresenceSocket() {
+            if (typeof window === 'undefined' || typeof window.WebSocket === 'undefined') return;
+            if (presenceWs && (presenceWs.readyState === 0 || presenceWs.readyState === 1)) return;
+            if (presenceReconnectTimer) {
+                clearTimeout(presenceReconnectTimer);
+                presenceReconnectTimer = null;
+            }
+
+            const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = proto + '//' + window.location.host + '/ws';
+            try {
+                const ws = new WebSocket(wsUrl);
+                presenceWs = ws;
+
+                ws.addEventListener('open', () => {
+                    presenceReconnectAttempts = 0;
+                    lastSentPresenceJson = '';
+                    syncRealtimePresence(true);
+                });
+
+                ws.addEventListener('message', (ev) => {
+                    let msg = null;
+                    try {
+                        msg = JSON.parse(String(ev.data || ''));
+                    } catch (_e) {
+                        return;
+                    }
+                    if (!msg || typeof msg !== 'object') return;
+                    if ((msg.type === 'presence:init' || msg.type === 'presence:list') && Array.isArray(msg.users)) {
+                        state.liveUsers = msg.users;
+                        renderLivePresenceUI();
+                    } else if (msg.type === 'db:updated') {
+                        refreshSharedDb(true);
+                    }
+                });
+
+                const scheduleReconnect = () => {
+                    if (presenceWs === ws) presenceWs = null;
+                    if (presenceReconnectTimer) return;
+                    const delay = Math.min(10000, 1000 * Math.pow(2, presenceReconnectAttempts));
+                    presenceReconnectAttempts = Math.min(4, presenceReconnectAttempts + 1);
+                    presenceReconnectTimer = setTimeout(() => {
+                        presenceReconnectTimer = null;
+                        connectPresenceSocket();
+                    }, delay);
+                };
+
+                ws.addEventListener('close', scheduleReconnect);
+                ws.addEventListener('error', () => {
+                    try { ws.close(); } catch (_e) {}
+                });
+            } catch (_e) {}
+        }
+
+        connectPresenceSocket();
         refreshSharedDb(false);
         setInterval(() => {
             if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
