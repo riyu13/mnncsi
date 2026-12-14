@@ -9,8 +9,12 @@
     "build": "node --check server.js",
     "lint": "node --check server.js"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "express": "^4.21.2",
+    "firebase-admin": "^14.6.0",
     "ws": "^8.23.2"
   }
 }
