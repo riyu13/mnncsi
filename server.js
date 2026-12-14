@@ -312,6 +312,9 @@ function sanitizeStudentRecord(nameKey, raw) {
         jftBest: sanitizeJftBest(r.jftBest),
         adventure: sanitizeAdventure(r.adventure),
         flashcard: sanitizeFlashcardProgress(r.flashcard),
+        bestAccuracyPct: typeof r.bestAccuracyPct === 'number' && Number.isFinite(r.bestAccuracyPct) ? clampInt(r.bestAccuracyPct, -1, 100, -1) : -1,
+        bestExamLabel: sanitizeText(r.bestExamLabel, 100),
+        deviceType: sanitizeText(r.deviceType, 64),
         updatedAtMs: clampInt(r.updatedAtMs, 0, Number.MAX_SAFE_INTEGER, Date.now())
     };
 }
@@ -419,6 +422,11 @@ function mergeStudentRecords(existing, incoming, options = {}) {
     let lastActiveDate = a.lastActiveDate >= b.lastActiveDate ? a.lastActiveDate : b.lastActiveDate;
     if (b.lastActiveDate > a.lastActiveDate) streakDays = b.streakDays;
 
+    const aBest = typeof a.bestAccuracyPct === 'number' ? a.bestAccuracyPct : -1;
+    const bBest = typeof b.bestAccuracyPct === 'number' ? b.bestAccuracyPct : -1;
+    const bestAccuracyPct = Math.max(aBest, bBest);
+    const bestExamLabel = bBest >= aBest ? (b.bestExamLabel || a.bestExamLabel || '') : (a.bestExamLabel || b.bestExamLabel || '');
+
     return {
         studentName: a.studentName,
         xp: Math.max(a.xp, b.xp),
@@ -432,6 +440,9 @@ function mergeStudentRecords(existing, incoming, options = {}) {
         jftBest,
         adventure: mergeAdventure(a.adventure, b.adventure),
         flashcard: mergeFlashcardProgress(a.flashcard, b.flashcard, preferIncomingFlashcard),
+        bestAccuracyPct,
+        bestExamLabel,
+        deviceType: b.deviceType || a.deviceType || '',
         updatedAtMs: Math.max(a.updatedAtMs || 0, b.updatedAtMs || 0, Date.now())
     };
 }
@@ -980,6 +991,7 @@ function createApp(storageOptions = {}) {
                     ...clean,
                     startedAtMs: prevStarted
                 };
+                activePresenceMap.set(clean.studentName, ws.presence);
                 broadcastPresence();
             }
         });
@@ -1115,7 +1127,8 @@ function createApp(storageOptions = {}) {
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: body.jftBest,
                     adventure: body.adventure,
-                    flashcard: body.flashcard
+                    flashcard: body.flashcard,
+                    deviceType: body.deviceType
                 });
                 draft.students[studentName] = existing
                     ? mergeStudentRecords(existing, seed)
@@ -1209,7 +1222,8 @@ function createApp(storageOptions = {}) {
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: incomingJftBest,
                     adventure: body.adventure,
-                    flashcard: body.flashcard
+                    flashcard: body.flashcard,
+                    deviceType: body.deviceType || record.deviceType
                 });
                 draft.students[studentName] = existingStudent
                     ? mergeStudentRecords(existingStudent, incomingStudent, {
@@ -1246,7 +1260,8 @@ function createApp(storageOptions = {}) {
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: body.jftBest,
                     adventure: body.adventure,
-                    flashcard: body.flashcard
+                    flashcard: body.flashcard,
+                    deviceType: body.deviceType
                 });
                 draft.students[studentName] = existingStudent
                     ? mergeStudentRecords(existingStudent, incomingStudent, {

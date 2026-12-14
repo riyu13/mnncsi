@@ -2911,9 +2911,26 @@
 
         .monitor-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             margin-bottom: 14px;
+        }
+
+        .monitor-section-gap {
+            margin-bottom: 14px;
+        }
+
+        .monitor-section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--heading);
+            margin: 0;
+        }
+
+        .monitor-section-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .monitor-kpi-card {
@@ -4452,16 +4469,24 @@
             <div class="monitor-panel hidden" id="monitorPanel">
                 <div class="monitor-kpi-grid">
                     <div class="monitor-kpi-card">
-                        <div class="monitor-kpi-val" id="monStatTotal">0</div>
-                        <div class="monitor-kpi-lbl">Total Setoran Nilai</div>
+                        <div class="monitor-kpi-val" id="monStatOnline">0</div>
+                        <div class="monitor-kpi-lbl">Online Sekarang</div>
+                    </div>
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatWorking" style="color:var(--ok);">0</div>
+                        <div class="monitor-kpi-lbl">Mengerjakan Soal</div>
                     </div>
                     <div class="monitor-kpi-card">
                         <div class="monitor-kpi-val" id="monStatStudents">0</div>
-                        <div class="monitor-kpi-lbl">Siswa Aktif</div>
+                        <div class="monitor-kpi-lbl">Total Anak</div>
+                    </div>
+                    <div class="monitor-kpi-card">
+                        <div class="monitor-kpi-val" id="monStatTotal">0</div>
+                        <div class="monitor-kpi-lbl">Setoran Nilai</div>
                     </div>
                     <div class="monitor-kpi-card">
                         <div class="monitor-kpi-val" id="monStatAvgAcc">0%</div>
-                        <div class="monitor-kpi-lbl">Rata-rata Akurasi</div>
+                        <div class="monitor-kpi-lbl">Rata-rata Nilai</div>
                     </div>
                     <div class="monitor-kpi-card">
                         <div class="monitor-kpi-val" id="monStatAvgVoice">—</div>
@@ -4469,12 +4494,89 @@
                     </div>
                 </div>
 
-                <div class="vocab-section">
+                <div class="vocab-section monitor-section-gap hidden" id="monitorLiveSection">
+                    <div class="table-toolbar">
+                        <div>
+                            <h3 class="monitor-section-title">Aktif Online &amp; Mengerjakan Soal (Realtime)</h3>
+                            <div class="monitor-section-sub" id="monitorLiveSummary">0 sedang mengerjakan soal · 0 aktif online</div>
+                        </div>
+                        <div class="table-meta-right">
+                            <label class="fc-check">
+                                <input type="checkbox" id="monitorWorkingOnly" />
+                                <span>Hanya Mengerjakan Soal</span>
+                            </label>
+                            <button class="fc-btn" id="monitorLiveRefreshBtn" type="button">Muat Ulang</button>
+                        </div>
+                    </div>
+                    <div class="vocab-table-wrap">
+                        <table class="monitor-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nama</th>
+                                    <th>Status</th>
+                                    <th>Soal / Aktivitas Saat Ini</th>
+                                    <th style="text-align:right;">Progres Soal</th>
+                                    <th>Perangkat / HP</th>
+                                    <th style="text-align:right;">Aktif</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monitorLiveTableBody">
+                                <tr><td colspan="7" class="empty-row">Belum ada pengguna yang aktif online.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="vocab-section monitor-section-gap hidden" id="monitorStudentsSection">
+                    <div class="table-toolbar">
+                        <div>
+                            <h3 class="monitor-section-title">Daftar Nilai Semua Anak</h3>
+                            <div class="monitor-section-sub" id="monitorStudentSummaryCount">0 anak terdaftar</div>
+                        </div>
+                        <div class="table-filter-group">
+                            <div class="search-input-wrap">
+                                <input type="search" id="monitorStudentSearch" class="search-input" placeholder="Cari nama anak atau HP..." aria-label="Cari nama anak" />
+                            </div>
+                            <select class="select-control" id="monitorStudentSort" aria-label="Urutkan daftar nilai anak">
+                                <option value="best_high">Urut: Nilai Tertinggi</option>
+                                <option value="xp_high">Urut: XP Tertinggi</option>
+                                <option value="online_first">Urut: Online Dulu</option>
+                                <option value="recent">Urut: Terbaru Aktif</option>
+                                <option value="name_asc">Urut: Nama A–Z</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="vocab-table-wrap">
+                        <table class="monitor-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nama Anak</th>
+                                    <th>Status / Aktivitas</th>
+                                    <th style="text-align:right;">Nilai Tertinggi</th>
+                                    <th style="text-align:right;">JFT Terbaik</th>
+                                    <th style="text-align:right;">XP &amp; Ujian</th>
+                                    <th>Perangkat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monitorStudentsTableBody">
+                                <tr><td colspan="8" class="empty-row">Belum ada data siswa.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="vocab-section" id="monitorResultsSection">
                     <div class="table-toolbar">
                         <div class="table-filter-group">
                             <div class="search-input-wrap">
                                 <input type="search" id="monitorSearchInput" class="search-input" placeholder="Cari nama, jenis ujian, atau jenis HP..." aria-label="Cari hasil siswa" />
                             </div>
+                            <select class="select-control" id="monitorStudentFilter" aria-label="Filter nama anak">
+                                <option value="all">Semua Anak</option>
+                            </select>
                             <select class="select-control" id="monitorModeFilter" aria-label="Filter mode latihan">
                                 <option value="all">Semua Mode</option>
                                 <option value="quiz">Ujian Kuis</option>
@@ -5924,10 +6026,24 @@
         const vocabSectionBox = $('vocabSectionBox');
         const goCloudStatus = $('goCloudStatus');
         const monitorPanel = $('monitorPanel');
+        const monStatOnline = $('monStatOnline');
+        const monStatWorking = $('monStatWorking');
         const monStatTotal = $('monStatTotal');
         const monStatStudents = $('monStatStudents');
         const monStatAvgAcc = $('monStatAvgAcc');
         const monStatAvgVoice = $('monStatAvgVoice');
+        const monitorLiveSection = $('monitorLiveSection');
+        const monitorLiveSummary = $('monitorLiveSummary');
+        const monitorWorkingOnly = $('monitorWorkingOnly');
+        const monitorLiveRefreshBtn = $('monitorLiveRefreshBtn');
+        const monitorLiveTableBody = $('monitorLiveTableBody');
+        const monitorStudentsSection = $('monitorStudentsSection');
+        const monitorStudentSummaryCount = $('monitorStudentSummaryCount');
+        const monitorStudentSearch = $('monitorStudentSearch');
+        const monitorStudentSort = $('monitorStudentSort');
+        const monitorStudentsTableBody = $('monitorStudentsTableBody');
+        const monitorResultsSection = $('monitorResultsSection');
+        const monitorStudentFilter = $('monitorStudentFilter');
         const monitorSearchInput = $('monitorSearchInput');
         const monitorModeFilter = $('monitorModeFilter');
         const monitorSortSelect = $('monitorSortSelect');
@@ -6716,12 +6832,17 @@
                 tabMonitorBtn.classList.toggle('hidden', !canMonitor);
                 tabMonitorBtn.classList.toggle('active', activeTab === 'monitor');
                 tabMonitorBtn.setAttribute('aria-selected', String(activeTab === 'monitor'));
+                const isAdminMonitor = Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
+                tabMonitorBtn.textContent = isAdminMonitor ? 'Monitor Admin' : 'Riwayat Nilai';
             }
 
             if (activeTab === 'home') dashboardTitle.textContent = 'Semangat Belajar Jepang';
             else if (activeTab === 'vocab') dashboardTitle.textContent = 'Daftar Kosakata';
             else if (activeTab === 'jft') dashboardTitle.textContent = 'Simulasi JFT';
-            else if (activeTab === 'monitor') dashboardTitle.textContent = 'Riwayat Nilai Bersama';
+            else if (activeTab === 'monitor') {
+                const isAdminMonitor = Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
+                dashboardTitle.textContent = isAdminMonitor ? 'Monitor Admin · Siswa Online & Nilai' : 'Riwayat Nilai Bersama';
+            }
             else if (activeTab === 'quiz') dashboardTitle.textContent = 'Pilih Ujian';
             else if (activeTab === 'flashcard') dashboardTitle.textContent = 'Flashcard Belajar';
             else if (state.advSubMode === 'convo') dashboardTitle.textContent = 'Latihan Percakapan & Shadowing';
@@ -10093,6 +10214,7 @@
             advOptionsGrid.innerHTML = '';
 
             advWordMain.textContent = item.arti;
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             if (inputType === 'voice') {
                 stopAdventureMic();
@@ -10285,6 +10407,7 @@
                 advMonsterHpText.textContent = '1 / 1';
                 advMonsterHpBar.style.width = '18%';
             }
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             const frag = document.createDocumentFragment();
             for (let i = 0; i < totalParas; i++) {
@@ -10500,6 +10623,7 @@
 
             updateAdvMetaStrip();
             showAdvSubPanel('summary');
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
 
             saveSessionResultLocally({
                 mode: 'adventure',
@@ -18769,7 +18893,8 @@
                 motivation: mStore[upperName] || getDefaultStudentMotivation(),
                 jftBest: jStore[upperName] || {},
                 adventure: aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} },
-                flashcard: getStudentFlashcardProgress()
+                flashcard: getStudentFlashcardProgress(),
+                deviceType: getDeviceLabel()
             };
         }
 
@@ -18823,6 +18948,7 @@
                         stamps: mergedStamps,
                         bestAccuracyPct: bestAccuracyPct,
                         bestExamLabel: bestExamLabel,
+                        deviceType: String(s.deviceType || (localM && localM.deviceType) || ''),
                         dailyDate: today,
                         dailyQuests: mergedQuests,
                         updatedAtMs: Math.max(localUpdated, serverUpdated)
@@ -18905,7 +19031,7 @@
                 }
                 const mergedResults = Array.from(map.values())
                     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))
-                    .slice(0, 300);
+                    .slice(0, 500);
                 try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(mergedResults)); } catch (_e) {}
             }
 
@@ -19437,8 +19563,309 @@
                 '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + (subParts.join(' · ') || '—') + escapeHtml(voiceLabel) + '</div>';
         }
 
+        function formatRelativeSeconds(ms) {
+            if (!ms) return 'Baru saja';
+            const diffSec = Math.max(0, Math.round((getSyncedNowMs() - Number(ms)) / 1000));
+            if (diffSec < 10) return 'Baru saja';
+            if (diffSec < 60) return diffSec + ' dtk lalu';
+            const diffMin = Math.round(diffSec / 60);
+            return diffMin + ' mnt lalu';
+        }
+
+        function isAdminDashboardUser() {
+            return Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
+        }
+
+        function getAllStudentsMonitorSummary() {
+            const mStore = loadMotivationStore();
+            const jStore = loadJftBestStore();
+            const rList = loadLocalResults();
+            const liveList = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            const liveMap = new Map();
+            for (let i = 0; i < liveList.length; i++) {
+                const u = liveList[i];
+                const key = String((u && u.studentName) || '').trim().toUpperCase();
+                if (!key || key === 'ADMIN' || u.role === 'admin') continue;
+                liveMap.set(key, u);
+            }
+
+            const map = new Map();
+            const ensureEntry = (key) => {
+                if (!key || key === 'ADMIN') return null;
+                let entry = map.get(key);
+                if (!entry) {
+                    entry = {
+                        studentName: key,
+                        xp: 0,
+                        sessions: 0,
+                        examCount: 0,
+                        bestAccuracyPct: -1,
+                        bestExamLabel: '',
+                        jftBestScore: 0,
+                        jftBestLevel: '',
+                        latestResultAtMs: 0,
+                        latestResultLabel: '',
+                        deviceType: '',
+                        updatedAtMs: 0,
+                        isOnline: false,
+                        isWorking: false,
+                        activityLabel: '',
+                        progressText: ''
+                    };
+                    map.set(key, entry);
+                }
+                return entry;
+            };
+
+            Object.keys(mStore).forEach((rawKey) => {
+                const key = String(rawKey || '').trim().toUpperCase();
+                const entry = ensureEntry(key);
+                if (!entry) return;
+                const rec = mStore[rawKey] || {};
+                entry.xp = Math.max(entry.xp, Number(rec.xp || 0));
+                entry.sessions = Math.max(entry.sessions, Number(rec.sessions || 0));
+                if (typeof rec.bestAccuracyPct === 'number' && rec.bestAccuracyPct > entry.bestAccuracyPct) {
+                    entry.bestAccuracyPct = rec.bestAccuracyPct;
+                    entry.bestExamLabel = String(rec.bestExamLabel || '');
+                }
+                if (rec.deviceType && !entry.deviceType) entry.deviceType = String(rec.deviceType);
+                if (Number(rec.updatedAtMs || 0) > entry.updatedAtMs) entry.updatedAtMs = Number(rec.updatedAtMs || 0);
+            });
+
+            Object.keys(jStore).forEach((rawKey) => {
+                const key = String(rawKey || '').trim().toUpperCase();
+                const entry = ensureEntry(key);
+                if (!entry) return;
+                const jRec = jStore[rawKey] && jStore[rawKey].jft_250;
+                if (jRec && Number(jRec.bestScore || 0) > entry.jftBestScore) {
+                    entry.jftBestScore = Number(jRec.bestScore || 0);
+                    entry.jftBestLevel = String(jRec.bestLevel || evaluateJftScore(entry.jftBestScore).level);
+                }
+            });
+
+            for (let i = 0; i < rList.length; i++) {
+                const r = rList[i];
+                if (!r) continue;
+                const key = String(r.studentName || '').trim().toUpperCase();
+                const entry = ensureEntry(key);
+                if (!entry) continue;
+                entry.examCount += 1;
+                const pct = getMonitorValuePct(r);
+                const lbl = String(r.modeLabel || r.mode || 'Latihan') + (r.targetLabel ? (' · ' + r.targetLabel) : '');
+                if (pct > entry.bestAccuracyPct) {
+                    entry.bestAccuracyPct = pct;
+                    entry.bestExamLabel = lbl;
+                }
+                if (r.mode === 'jft' && Number(r.score || 0) > entry.jftBestScore) {
+                    entry.jftBestScore = Number(r.score || 0);
+                    entry.jftBestLevel = evaluateJftScore(entry.jftBestScore).level;
+                }
+                const cMs = Number(r.createdAtMs || 0);
+                if (cMs >= entry.latestResultAtMs) {
+                    entry.latestResultAtMs = cMs;
+                    entry.latestResultLabel = lbl + ' (' + pct + '%)';
+                    if (r.deviceType) entry.deviceType = String(r.deviceType);
+                }
+                if (cMs > entry.updatedAtMs) entry.updatedAtMs = cMs;
+            }
+
+            liveMap.forEach((u, key) => {
+                const entry = ensureEntry(key);
+                if (!entry) return;
+                entry.isOnline = true;
+                entry.isWorking = Boolean(u.activity && u.activity !== 'idle');
+                entry.activityLabel = String(u.activityLabel || 'Di Beranda');
+                entry.progressText = String(u.progressText || '');
+                if (u.deviceType) entry.deviceType = String(u.deviceType);
+                if (typeof u.xp === 'number' && u.xp > entry.xp) entry.xp = u.xp;
+                if (typeof u.bestAccuracyPct === 'number' && u.bestAccuracyPct > entry.bestAccuracyPct) {
+                    entry.bestAccuracyPct = u.bestAccuracyPct;
+                    if (u.bestExamLabel) entry.bestExamLabel = String(u.bestExamLabel);
+                }
+                if (typeof u.jftBestScore === 'number' && u.jftBestScore > entry.jftBestScore) {
+                    entry.jftBestScore = u.jftBestScore;
+                    entry.jftBestLevel = evaluateJftScore(entry.jftBestScore).level;
+                }
+                if (Number(u.updatedAtMs || 0) > entry.updatedAtMs) entry.updatedAtMs = Number(u.updatedAtMs || 0);
+            });
+
+            return Array.from(map.values());
+        }
+
+        let lastMonitorStudentFilterKey = '';
+
+        function syncMonitorStudentFilterOptions(allStudentsList) {
+            if (!monitorStudentFilter) return;
+            const prevVal = monitorStudentFilter.value || 'all';
+            const names = Array.from(new Set(
+                (allStudentsList || []).map((s) => s.studentName).filter(Boolean)
+            )).sort((a, b) => a.localeCompare(b, 'id'));
+            const nextKey = names.join('|');
+            if (nextKey === lastMonitorStudentFilterKey && monitorStudentFilter.options.length > 0) {
+                return;
+            }
+            lastMonitorStudentFilterKey = nextKey;
+            const opts = ['<option value="all">Semua Anak (' + names.length + ')</option>'];
+            for (let i = 0; i < names.length; i++) {
+                opts.push('<option value="' + escapeHtml(names[i]) + '">' + escapeHtml(names[i]) + '</option>');
+            }
+            monitorStudentFilter.innerHTML = opts.join('');
+            monitorStudentFilter.value = names.includes(prevVal) ? prevVal : 'all';
+        }
+
+        function renderMonitorLiveSection() {
+            const users = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            const studentUsers = users.filter((u) => u && u.role !== 'admin' && u.studentName !== 'ADMIN');
+            const workingStudents = studentUsers.filter((u) => u.activity && u.activity !== 'idle');
+            const workingTotal = users.filter((u) => u && u.activity && u.activity !== 'idle').length;
+
+            if (monStatOnline) monStatOnline.textContent = String(users.length);
+            if (monStatWorking) monStatWorking.textContent = String(workingStudents.length);
+
+            const isAdmin = isAdminDashboardUser();
+            if (monitorLiveSection) monitorLiveSection.classList.toggle('hidden', !isAdmin);
+            if (!isAdmin) return;
+
+            if (monitorLiveSummary) {
+                monitorLiveSummary.textContent = workingStudents.length + ' siswa mengerjakan soal · ' +
+                    studentUsers.length + ' siswa online · ' + users.length + ' total aktif';
+            }
+            if (!monitorLiveTableBody) return;
+
+            const workingOnly = Boolean(monitorWorkingOnly && monitorWorkingOnly.checked);
+            const list = workingOnly
+                ? users.filter((u) => u && u.activity && u.activity !== 'idle')
+                : users;
+
+            if (list.length === 0) {
+                monitorLiveTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">' +
+                    (workingOnly ? 'Saat ini belum ada siswa yang sedang mengerjakan soal.' : 'Belum ada pengguna yang aktif online.') +
+                    '</td></tr>';
+                return;
+            }
+
+            const upperMe = getUpperStudentName();
+            monitorLiveTableBody.innerHTML = list.map((u, idx) => {
+                const isWorking = Boolean(u.activity && u.activity !== 'idle');
+                const isMe = u.studentName === upperMe;
+                const isAdminRow = u.role === 'admin' || u.studentName === 'ADMIN';
+                const statusBadge = isWorking
+                    ? '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;"><span class="live-dot"></span>Mengerjakan Soal</span>'
+                    : '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;"><span class="live-dot online-idle"></span>Online</span>';
+                const progText = u.progressText || (isWorking ? 'Sedang aktif' : 'Di Beranda');
+                return (
+                    '<tr' + (isWorking ? ' style="background:rgba(22,163,74,0.05);"' : (isMe ? ' style="background:var(--orange-soft);"' : '')) + '>' +
+                        '<td class="monitor-num">' + (idx + 1) + '</td>' +
+                        '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + (isAdminRow ? ' · Admin' : '') + '</td>' +
+                        '<td>' + statusBadge + '</td>' +
+                        '<td style="font-weight:600;color:var(--heading);">' + escapeHtml(u.activityLabel || 'Di Beranda') + '</td>' +
+                        '<td class="monitor-num" style="color:' + (isWorking ? 'var(--ok)' : 'var(--text-muted)') + ';">' + escapeHtml(progText) + '</td>' +
+                        '<td style="font-size:12px;color:var(--text-muted);white-space:nowrap;">' + escapeHtml(u.deviceType || '—') + '</td>' +
+                        '<td class="monitor-num" style="font-size:12px;color:var(--text-muted);">' + escapeHtml(formatRelativeSeconds(u.updatedAtMs)) + '</td>' +
+                    '</tr>'
+                );
+            }).join('');
+        }
+
+        function renderMonitorStudentsSection(allStudentsList) {
+            const allList = Array.isArray(allStudentsList) ? allStudentsList : getAllStudentsMonitorSummary();
+            if (monStatStudents) monStatStudents.textContent = String(allList.length);
+
+            const isAdmin = isAdminDashboardUser();
+            if (monitorStudentsSection) monitorStudentsSection.classList.toggle('hidden', !isAdmin);
+            if (!isAdmin || !monitorStudentsTableBody) return;
+
+            const q = monitorStudentSearch ? monitorStudentSearch.value.trim().toLowerCase() : '';
+            const sortMode = monitorStudentSort ? monitorStudentSort.value : 'best_high';
+
+            let list = allList.filter((s) => {
+                if (!q) return true;
+                const hay = (s.studentName + ' ' + s.bestExamLabel + ' ' + s.deviceType + ' ' + s.activityLabel).toLowerCase();
+                return hay.includes(q);
+            });
+
+            list.sort((a, b) => {
+                if (sortMode === 'xp_high') {
+                    return (b.xp - a.xp) || (b.bestAccuracyPct - a.bestAccuracyPct) || a.studentName.localeCompare(b.studentName, 'id');
+                }
+                if (sortMode === 'online_first') {
+                    return (Number(b.isWorking) - Number(a.isWorking)) || (Number(b.isOnline) - Number(a.isOnline)) || (b.bestAccuracyPct - a.bestAccuracyPct) || a.studentName.localeCompare(b.studentName, 'id');
+                }
+                if (sortMode === 'recent') {
+                    return (b.updatedAtMs - a.updatedAtMs) || (b.bestAccuracyPct - a.bestAccuracyPct);
+                }
+                if (sortMode === 'name_asc') {
+                    return a.studentName.localeCompare(b.studentName, 'id');
+                }
+                return (b.bestAccuracyPct - a.bestAccuracyPct) || (b.jftBestScore - a.jftBestScore) || (b.xp - a.xp) || a.studentName.localeCompare(b.studentName, 'id');
+            });
+
+            const onlineCount = allList.filter((s) => s.isOnline).length;
+            if (monitorStudentSummaryCount) {
+                monitorStudentSummaryCount.textContent = list.length + ' anak · ' + onlineCount + ' online sekarang';
+            }
+
+            if (list.length === 0) {
+                monitorStudentsTableBody.innerHTML = '<tr><td colspan="8" class="empty-row">Belum ada data anak yang cocok.</td></tr>';
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < list.length; i++) {
+                const s = list[i];
+                const tr = document.createElement('tr');
+                const onlineTag = s.isWorking
+                    ? '<span style="display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:700;"><span class="live-dot"></span>Mengerjakan</span>'
+                    : (s.isOnline
+                        ? '<span style="display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:600;"><span class="live-dot online-idle"></span>Online</span>'
+                        : '<span style="color:var(--text-subtle);font-size:12px;">Offline</span>');
+                const activityDesc = s.isOnline
+                    ? ('<div style="font-size:12px;color:var(--heading);font-weight:600;">' + escapeHtml(s.activityLabel || 'Di Beranda') + '</div>' +
+                       (s.progressText ? '<div style="font-size:11px;color:var(--ok);font-weight:600;">' + escapeHtml(s.progressText) + '</div>' : ''))
+                    : (s.latestResultLabel ? '<div style="font-size:11.5px;color:var(--text-muted);">Terakhir: ' + escapeHtml(s.latestResultLabel) + '</div>' : '');
+                const bestHtml = s.bestAccuracyPct >= 0
+                    ? ('<div style="font-weight:700;color:var(--heading);">' + s.bestAccuracyPct + '%</div>' +
+                       (s.bestExamLabel ? '<div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(s.bestExamLabel) + '</div>' : ''))
+                    : '<span style="color:var(--text-subtle);font-weight:500;">Belum ujian</span>';
+                const jftText = s.jftBestScore > 0 ? (s.jftBestScore + '/250 (' + (s.jftBestLevel || '') + ')') : '—';
+                const totalTries = Math.max(s.examCount, s.sessions);
+
+                tr.innerHTML =
+                    '<td class="monitor-num">' + (i + 1) + '</td>' +
+                    '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(s.studentName) + '</td>' +
+                    '<td>' + onlineTag + activityDesc + '</td>' +
+                    '<td class="monitor-num">' + bestHtml + '</td>' +
+                    '<td class="monitor-num">' + escapeHtml(jftText) + '</td>' +
+                    '<td class="monitor-num">' + s.xp + ' XP<div style="font-size:11px;color:var(--text-muted);font-weight:500;">' + totalTries + 'x ujian</div></td>' +
+                    '<td style="font-size:12px;color:var(--text-muted);white-space:nowrap;">' + escapeHtml(s.deviceType || '—') + '</td>' +
+                    '<td><button type="button" class="fc-btn" style="min-height:28px;padding:3px 9px;font-size:11.5px;">Lihat Nilai</button></td>';
+
+                const viewBtn = tr.querySelector('button');
+                if (viewBtn) {
+                    viewBtn.addEventListener('click', () => {
+                        if (monitorStudentFilter) {
+                            monitorStudentFilter.value = s.studentName;
+                        }
+                        renderMonitorTable();
+                        if (monitorResultsSection && typeof monitorResultsSection.scrollIntoView === 'function') {
+                            monitorResultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                }
+                frag.appendChild(tr);
+            }
+            monitorStudentsTableBody.innerHTML = '';
+            monitorStudentsTableBody.appendChild(frag);
+        }
+
         function renderMonitorTable() {
+            const allStudentsList = getAllStudentsMonitorSummary();
+            syncMonitorStudentFilterOptions(allStudentsList);
+            renderMonitorLiveSection();
+            renderMonitorStudentsSection(allStudentsList);
+
             if (!monitorTableBody) return;
+            const studentFilter = monitorStudentFilter ? monitorStudentFilter.value : 'all';
             const modeFilter = monitorModeFilter ? monitorModeFilter.value : 'all';
             const sortBy = monitorSortSelect ? monitorSortSelect.value : 'date_mode_high';
             const qText = monitorSearchInput ? monitorSearchInput.value.trim().toLowerCase() : '';
@@ -19446,11 +19873,10 @@
             const onlineSet = onlineOnly ? getOnlineUsersSet() : null;
 
             const filtered = (state.monitorResults || []).filter((r) => {
+                const upperOwner = String(r.studentName || '').trim().toUpperCase();
+                if (studentFilter !== 'all' && upperOwner !== studentFilter) return false;
                 if (modeFilter !== 'all' && r.mode !== modeFilter) return false;
-                if (onlineSet) {
-                    const upperOwner = String(r.studentName || '').trim().toUpperCase();
-                    if (!onlineSet.has(upperOwner)) return false;
-                }
+                if (onlineSet && !onlineSet.has(upperOwner)) return false;
                 if (qText) {
                     const hay = (
                         (r.studentName || '') + ' ' +
@@ -19493,13 +19919,11 @@
                 return (b.createdAtMs || 0) - (a.createdAtMs || 0);
             });
 
-            const uniqueStudents = new Set();
             let accSum = 0;
             let voiceSum = 0;
             let voiceCount = 0;
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
-                uniqueStudents.add(String(r.studentName || '').trim().toUpperCase());
                 accSum += getMonitorValuePct(r);
                 if (typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0) {
                     voiceSum += r.voiceAccPct;
@@ -19508,7 +19932,6 @@
             }
 
             if (monStatTotal) monStatTotal.textContent = String(filtered.length);
-            if (monStatStudents) monStatStudents.textContent = String(uniqueStudents.size);
             if (monStatAvgAcc) monStatAvgAcc.textContent = filtered.length > 0 ? Math.round(accSum / filtered.length) + '%' : '0%';
             if (monStatAvgVoice) monStatAvgVoice.textContent = voiceCount > 0 ? Math.round(voiceSum / voiceCount) + '%' : '—';
             if (monitorCountText) monitorCountText.textContent = filtered.length + ' hasil';
@@ -19519,7 +19942,7 @@
             }
 
             const activeStudent = getUpperStudentName();
-            const isAdmin = Boolean(state.user && state.user.canManageJson);
+            const isAdmin = isAdminDashboardUser();
             const frag = document.createDocumentFragment();
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
@@ -19585,6 +20008,7 @@
             state.monitorResults = loadLocalResults().sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
             renderMonitorTable();
             if (forceServerRefresh) {
+                fetchPresenceSnapshot();
                 refreshSharedDb(true);
             }
         }
@@ -19808,9 +20232,13 @@
         function startFirestoreSessionSync() {
             if (!canUseFirestore() || !state.user || state.view === 'login') return;
             startFirestorePresenceListener();
-            startFirestoreResultsListener();
             updateFirestorePresence(true);
             fetchStudentsFromFirestore();
+            if (state.user.role === 'admin' || state.user.canManageJson) {
+                startFirestoreResultsListener();
+            } else {
+                fetchResultsFromFirestore();
+            }
         }
 
         async function verifyOrRegisterStudent(name, pin, isRegister) {
@@ -19938,6 +20366,9 @@
                                 attempts: 1
                             }
                         } : {},
+                        bestAccuracyPct: typeof data.bestAccuracyPct === 'number' ? data.bestAccuracyPct : -1,
+                        bestExamLabel: data.bestExamLabel ? String(data.bestExamLabel) : '',
+                        deviceType: data.deviceType ? String(data.deviceType) : '',
                         updatedAtMs: Number(data.updatedAtMs || 0)
                     };
                     if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
@@ -20098,7 +20529,7 @@
             renderLivePresenceUI();
             if (state.user && state.view === 'dashboard') {
                 if (state.activityTab === 'home') renderHomeTopRanking();
-                else if (state.activityTab === 'monitor' && monitorOnlineOnly && monitorOnlineOnly.checked) renderMonitorTable();
+                else if (state.activityTab === 'monitor') renderMonitorTable();
             }
             if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
                 renderLeaderboardRows();
@@ -20130,16 +20561,19 @@
             }
         }
 
+        let lastFirestorePresenceActivity = '';
+
         async function updateFirestorePresence(forceWrite) {
             if (!canUseFirestore() || !state.user || state.view === 'login') return;
             const payload = buildCurrentPresencePayload();
             if (!payload) return;
             const serialized = JSON.stringify(payload);
             const now = Date.now();
-            if (!forceWrite && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 60000)) {
+            const activityChanged = payload.activity !== lastFirestorePresenceActivity;
+            if (!forceWrite && !activityChanged && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 120000)) {
                 return;
             }
-            if (!forceWrite && serialized !== lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 2000)) {
+            if (!forceWrite && !activityChanged && serialized !== lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 15000)) {
                 return;
             }
             if (firestorePresenceWriteInFlight) return;
@@ -20163,6 +20597,7 @@
                 });
                 lastFirestorePresenceAtMs = Date.now();
                 lastFirestorePresenceJson = serialized;
+                lastFirestorePresenceActivity = payload.activity;
             } catch (err) {
                 handleFirestoreError(err, OperationType.WRITE, 'presence/' + docId);
             } finally {
@@ -20256,7 +20691,7 @@
             state.searchQuery = '';
             tableSearch.value = '';
             state.currentPage = 1;
-            state.activityTab = 'home';
+            state.activityTab = isAdminTab ? 'monitor' : 'home';
             state.cachedTableItems = null;
             state.vocabTableDirty = true;
 
@@ -20265,13 +20700,15 @@
             if (shouldAutoOpenJson && allowJson) {
                 openJsonToolModal();
             }
-            syncStudentLoginToServer();
-            syncStudentToFirestore();
+            if (!isSecretAdminLogin) {
+                syncStudentLoginToServer();
+                syncStudentToFirestore();
+            }
             connectPresenceSocket();
             syncRealtimePresence(true);
             startFirestoreSessionSync();
             fetchPresenceSnapshot();
-            refreshSharedDb(false);
+            refreshSharedDb(isAdminTab || allowJson);
             rebuildMergedLiveUsers();
         }
 
@@ -20516,11 +20953,16 @@
             });
         }
 
+        if (monitorStudentFilter) monitorStudentFilter.addEventListener('change', renderMonitorTable);
         if (monitorSearchInput) monitorSearchInput.addEventListener('input', renderMonitorTable);
         if (monitorModeFilter) monitorModeFilter.addEventListener('change', renderMonitorTable);
         if (monitorSortSelect) monitorSortSelect.addEventListener('change', renderMonitorTable);
         if (monitorOnlineOnly) monitorOnlineOnly.addEventListener('change', renderMonitorTable);
         if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
+        if (monitorWorkingOnly) monitorWorkingOnly.addEventListener('change', renderMonitorLiveSection);
+        if (monitorLiveRefreshBtn) monitorLiveRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
+        if (monitorStudentSearch) monitorStudentSearch.addEventListener('input', () => renderMonitorStudentsSection());
+        if (monitorStudentSort) monitorStudentSort.addEventListener('change', () => renderMonitorStudentsSection());
 
         examMode.addEventListener('change', renderExamGrid);
         advModeForestBtn.addEventListener('click', () => {
@@ -21600,6 +22042,21 @@
                     activity = 'choukai';
                     activityLabel = 'Choukai · ' + (adv.choukai.packTitle || '');
                     progressText = adv.choukai.isFinished ? 'Selesai' : ('Soal ' + (adv.choukai.index + 1) + '/' + adv.choukai.total);
+                } else if (ph === 'battle' && adv.activeMonster) {
+                    activity = 'adventure';
+                    const monsterLabel = adv.activeMonster.isBoss ? 'Raja Terakhir' : (adv.activeMonster.name || 'Monster');
+                    activityLabel = 'Jelajah Hutan · Bab ' + adv.bab + ' (' + monsterLabel + ')';
+                    const totalQ = Math.max(1, adv.totalInBattle || 1);
+                    const remainingQ = adv.queue ? adv.queue.length : 0;
+                    const currQ = Math.min(totalQ, Math.max(1, totalQ - remainingQ + 1));
+                    progressText = 'Soal ' + currQ + '/' + totalQ;
+                } else if (ph === 'boss-story' && adv.bossStory) {
+                    activity = 'adventure';
+                    activityLabel = 'Raja Terakhir · Bab ' + adv.bab + ' (Cerita)';
+                    const paras = adv.bossStory.story && Array.isArray(adv.bossStory.story.paragraf) ? adv.bossStory.story.paragraf.length : 1;
+                    progressText = adv.bossStory.stage === 'quiz'
+                        ? 'Kuis Cerita Raja'
+                        : ('Paragraf ' + (adv.bossStory.paraIndex + 1) + '/' + paras);
                 } else {
                     activity = 'adventure';
                     activityLabel = 'Jelajah Hutan · Bab ' + adv.bab;
@@ -21655,13 +22112,29 @@
                         xp: payload.xp
                     }));
                     lastSentPresenceJson = serialized;
+                    return;
                 } catch (_e) {}
             }
+            lastSentPresenceJson = serialized;
+            fetch('/api/presence', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: serialized,
+                cache: 'no-store'
+            })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((data) => {
+                    if (data && data.ok && Array.isArray(data.users)) {
+                        serverLiveUsers = data.users;
+                        rebuildMergedLiveUsers();
+                    }
+                })
+                .catch(() => {});
         }
 
         function forceWriteNeeded(forceSend) {
             if (forceSend) return true;
-            return (Date.now() - lastFirestorePresenceAtMs) >= 90000;
+            return (Date.now() - lastFirestorePresenceAtMs) >= 120000;
         }
 
         function sendPresenceLeave() {
