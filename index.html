@@ -17921,6 +17921,9 @@
 
         function getTodayDateKey() {
             const d = new Date();
+            if (d.getHours() < 7) {
+                d.setTime(d.getTime() - 24 * 60 * 60 * 1000);
+            }
             const y = d.getFullYear();
             const m = String(d.getMonth() + 1).padStart(2, '0');
             const day = String(d.getDate()).padStart(2, '0');
@@ -20358,9 +20361,17 @@
         async function fetchPresenceSnapshot() {
             try {
                 const payload = buildCurrentPresencePayload();
-                const headers = { 'Content-Type': 'application/json' };
-                const url = payload ? '/api/presence' : '/api/presence';
-                const res = await fetch(url, { cache: 'no-store' });
+                let res;
+                if (payload) {
+                    res = await fetch('/api/presence', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        cache: 'no-store'
+                    });
+                } else {
+                    res = await fetch('/api/presence', { cache: 'no-store' });
+                }
                 if (!res.ok) return;
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.users)) {

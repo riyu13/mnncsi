@@ -861,12 +861,22 @@ function createApp(storageOptions = {}) {
     });
 
     const storage = createSharedStorage(storageOptions);
+    const activePresenceMap = new Map();
 
     function getActiveUsersList() {
         const byStudent = new Map();
+        const now = Date.now();
+        for (const [name, p] of activePresenceMap.entries()) {
+            if (now - (p.updatedAtMs || 0) < 45000) {
+                byStudent.set(name, p);
+            } else {
+                activePresenceMap.delete(name);
+            }
+        }
         for (const client of wss.clients) {
             if (client.readyState !== 1 || !client.presence) continue;
             const p = client.presence;
+            activePresenceMap.set(p.studentName, p);
             const prev = byStudent.get(p.studentName);
             if (!prev) {
                 byStudent.set(p.studentName, p);
@@ -1017,6 +1027,20 @@ function createApp(storageOptions = {}) {
             return res.status(413).json({ ok: false, error: 'Ukuran data melebihi batas.' });
         }
         next(err);
+    });
+
+    app.post('/api/presence', (req, res) => {
+        const body = req.body && typeof req.body === 'object' ? req.body : {};
+        const clean = sanitizePresencePayload(body);
+        if (clean) {
+            activePresenceMap.set(clean.studentName, clean);
+            broadcastPresence();
+        }
+        return res.json({
+            ok: true,
+            users: getActiveUsersList(),
+            serverTimeMs: Date.now()
+        });
     });
 
     app.get('/api/presence', (_req, res) => {
