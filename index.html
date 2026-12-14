@@ -3424,10 +3424,78 @@
             animation: livePulse 1.8s ease-in-out infinite;
         }
 
+        .live-dot.online-idle {
+            background: #16a34a;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+            animation: none;
+        }
+
         .live-dot.idle {
             background: var(--text-subtle);
             box-shadow: none;
             animation: none;
+        }
+
+        .user-online-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ok);
+            white-space: nowrap;
+        }
+
+        .rank-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .rank-mode-card {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-alt);
+            cursor: pointer;
+            transition: border-color 140ms ease, background 140ms ease;
+        }
+
+        .rank-mode-card:hover {
+            border-color: var(--border);
+        }
+
+        .rank-mode-card.active {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .rank-mode-card-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .rank-mode-card-champ {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--heading);
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rank-mode-card-val {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--orange);
+            font-variant-numeric: tabular-nums;
         }
 
         @keyframes livePulse {
@@ -4300,8 +4368,9 @@
                     <span id="themeLabel">Mode Gelap</span>
                 </button>
                 <div class="user-bar hidden" id="userBadge">
-                    <div class="user-meta">
+                    <div class="user-meta" style="display:flex;align-items:center;gap:8px;">
                         <strong id="userNameDisplay">—</strong>
+                        <span class="user-online-tag" id="userOnlineTag" title="Perangkat sedang online"><span class="live-dot online-idle"></span><span>Online</span></span>
                     </div>
                     <button class="logout-btn" id="logoutBtn" type="button">Keluar</button>
                 </div>
@@ -4330,7 +4399,7 @@
                 
                 <label class="field-label" id="loginPasswordLabel" for="loginStudentPassword" style="margin-top:10px;">PIN / Kata Sandi</label>
                 <input class="field-input" type="password" id="loginStudentPassword" maxlength="32" placeholder="••••" autocomplete="current-password" />
-                <div class="sub hidden" id="loginAdminHint" style="margin-top:-8px;margin-bottom:12px;font-size:12px;text-align:left;">Masuk sebagai Admin untuk mengelola dan mengimpor JSON Bab.</div>
+                <div class="sub hidden" id="loginAdminHint" style="margin-top:-8px;margin-bottom:12px;font-size:12px;text-align:left;">Masuk sebagai Admin untuk memantau aktivitas &amp; nilai siswa serta mengelola JSON Bab.</div>
 
                 <button class="login-btn" id="loginBtn" type="button" style="margin-top:16px;">Masuk Belajar</button>
                 <div class="login-error" id="loginError"></div>
@@ -4425,6 +4494,10 @@
                                 <option value="newest">Urut: Waktu Terbaru</option>
                                 <option value="highest">Urut: Nilai Tertinggi</option>
                             </select>
+                            <label class="fc-check" style="margin-left:2px;">
+                                <input type="checkbox" id="monitorOnlineOnly" />
+                                <span>Hanya Siswa Online</span>
+                            </label>
                         </div>
                         <div class="table-meta-right">
                             <span class="filter-count" id="monitorCountText">0 hasil</span>
@@ -4510,9 +4583,22 @@
                         <div class="live-activity-list" id="homeLiveUsersList"></div>
                     </div>
                     <div class="motiv-subbox top-rank-box">
-                        <div class="motiv-subhead">
+                        <div class="motiv-subhead" style="flex-wrap:wrap;gap:6px;">
                             <h3>Top Ranking Bersama</h3>
-                            <div style="display:flex;gap:6px;align-items:center;">
+                            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                                <select class="select-control" id="homeRankModeSelect" aria-label="Pilih jenis ujian untuk ranking" style="min-height:30px;padding:3px 8px;font-size:12px;">
+                                    <option value="all">Semua (XP)</option>
+                                    <option value="quiz">Ujian Kuis</option>
+                                    <option value="jft">Simulasi JFT</option>
+                                    <option value="adventure">Jelajah Hutan</option>
+                                    <option value="convo">Percakapan</option>
+                                    <option value="bunpou">Bunpou</option>
+                                    <option value="choukai">Choukai</option>
+                                    <option value="mensetsu">Wawancara</option>
+                                    <option value="blitz">Dengar &amp; Tangkap</option>
+                                    <option value="timeattack">Time Attack</option>
+                                    <option value="flashcard">Flashcard</option>
+                                </select>
                                 <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
                                 <button class="fc-btn" id="homeRankAllBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Semua</button>
                             </div>
@@ -5615,23 +5701,38 @@
         <!-- ===== PAPAN PERINGKAT BERSAMA SISWA MODAL ===== -->
         <div class="adv-modal-backdrop hidden" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
             <div class="adv-modal-card">
-                <div class="adv-modal-head">
+                <div class="adv-modal-head" style="flex-wrap:wrap;gap:8px;">
                     <div>
-                        <h3 id="leaderboardTitle">Top Ranking Bersama</h3>
+                        <h3 id="leaderboardTitle">Top Ranking Per Jenis Ujian</h3>
                     </div>
-                    <div style="display:flex;gap:8px;align-items:center;">
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <select class="select-control" id="leaderboardModeSelect" aria-label="Filter jenis ujian ranking" style="min-height:34px;padding:4px 10px;font-size:12.5px;">
+                            <option value="all">Semua Jenis (XP &amp; Terbaik)</option>
+                            <option value="quiz">Ujian Kuis</option>
+                            <option value="jft">Simulasi JFT (250)</option>
+                            <option value="adventure">Jelajah Hutan</option>
+                            <option value="convo">Percakapan</option>
+                            <option value="bunpou">Bunpou</option>
+                            <option value="choukai">Choukai</option>
+                            <option value="mensetsu">Wawancara (Mensetsu)</option>
+                            <option value="blitz">Dengar &amp; Tangkap</option>
+                            <option value="timeattack">Time Attack</option>
+                            <option value="flashcard">Flashcard</option>
+                        </select>
                         <button class="fc-btn" id="leaderboardRefreshBtn" type="button" style="min-height:34px;padding:6px 12px;font-size:12.5px;">Muat Ulang</button>
                         <button class="quit-btn" id="closeLeaderboardBtn" type="button">Tutup</button>
                     </div>
                 </div>
+                <div class="rank-mode-grid" id="leaderboardModeSummary"></div>
                 <div class="vocab-table-wrap">
                     <table class="monitor-table">
-                        <thead>
+                        <thead id="leaderboardTableHead">
                             <tr>
                                 <th>#</th>
                                 <th>Nama Siswa</th>
                                 <th>Pangkat</th>
                                 <th style="text-align:right;">XP</th>
+                                <th style="text-align:right;">Nilai Tertinggi</th>
                                 <th style="text-align:right;">JFT Terbaik</th>
                                 <th style="text-align:right;">Streak</th>
                                 <th style="text-align:right;">Stempel</th>
@@ -5639,7 +5740,7 @@
                             </tr>
                         </thead>
                         <tbody id="leaderboardTableBody">
-                            <tr><td colspan="8" class="empty-row">Belum ada data siswa.</td></tr>
+                            <tr><td colspan="9" class="empty-row">Belum ada data siswa.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -5665,11 +5766,12 @@
                                 <th>Status</th>
                                 <th>Aktivitas Saat Ini</th>
                                 <th>Jenis HP</th>
+                                <th style="text-align:right;">Nilai Tertinggi</th>
                                 <th style="text-align:right;">Progres</th>
                             </tr>
                         </thead>
                         <tbody id="liveActivityTableBody">
-                            <tr><td colspan="6" class="empty-row">Belum ada siswa online.</td></tr>
+                            <tr><td colspan="7" class="empty-row">Belum ada siswa online.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -6206,6 +6308,7 @@
         const stampDetailText = $('stampDetailText');
         const stampDetailSpeakBtn = $('stampDetailSpeakBtn');
 
+        const userOnlineTag = $('userOnlineTag');
         const liveUsersHeaderBtn = $('liveUsersHeaderBtn');
         const liveUsersHeaderDot = $('liveUsersHeaderDot');
         const liveUsersHeaderCount = $('liveUsersHeaderCount');
@@ -6214,12 +6317,17 @@
         const homeLiveUsersList = $('homeLiveUsersList');
 
         const homeTopRankList = $('homeTopRankList');
+        const homeRankModeSelect = $('homeRankModeSelect');
         const homeRankRefreshBtn = $('homeRankRefreshBtn');
         const homeRankAllBtn = $('homeRankAllBtn');
+        const monitorOnlineOnly = $('monitorOnlineOnly');
 
         const leaderboardModal = $('leaderboardModal');
         const closeLeaderboardBtn = $('closeLeaderboardBtn');
+        const leaderboardModeSelect = $('leaderboardModeSelect');
+        const leaderboardModeSummary = $('leaderboardModeSummary');
         const leaderboardRefreshBtn = $('leaderboardRefreshBtn');
+        const leaderboardTableHead = $('leaderboardTableHead');
         const leaderboardTableBody = $('leaderboardTableBody');
 
         const liveActivityModal = $('liveActivityModal');
@@ -6574,6 +6682,9 @@
             if (liveUsersHeaderBtn) liveUsersHeaderBtn.classList.toggle('hidden', view === 'login');
             syncStudentScoreBadges();
             if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
+            if (view !== 'login' && state.user && typeof rebuildMergedLiveUsers === 'function') {
+                rebuildMergedLiveUsers();
+            }
         }
 
         // ===== RENDER: DASHBOARD =====
@@ -6656,6 +6767,7 @@
 
             const isAdmin = !!(state.user && state.user.canManageJson);
             openJsonToolBtn.classList.toggle('hidden', !isAdmin);
+            if (isAdmin) openJsonToolBtn.textContent = 'Editor JSON Bab';
             advConvoJsonBtn.classList.toggle('hidden', !isAdmin);
         }
 
@@ -7890,7 +8002,7 @@
         }
 
         function digitsToJapaneseKana(str) {
-            const s = String(str || '');
+            const s = String(str || '').replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
             if (!/[0-9]/.test(s)) return s;
             const map = {
                 '0': 'ぜろ', '1': 'いち', '2': 'に', '3': 'さん', '4': 'よん',
@@ -8084,11 +8196,12 @@
             return variants;
         }
 
-        function checkVoiceAnswer(alternatives, currentQ) {
+        function checkVoiceAnswer(alternatives, currentQ, strictFull) {
             if (!alternatives || alternatives.length === 0 || !currentQ || !currentQ.item) {
                 return { match: false, score: 0 };
             }
             const item = currentQ.item;
+            const requireExact100 = Boolean(strictFull);
 
             const jpReadParts = buildJpReadingParts(item.jp);
             if (item._strippedJp && item._strippedJp !== item.jp) {
@@ -8131,10 +8244,12 @@
                 const raw = String(alternatives[a] || '').trim();
                 if (!raw) continue;
                 expandedInputs.push(raw);
-                const tokens = raw.split(/[\s、,。・！？!?]+/).filter(Boolean);
-                if (tokens.length > 1) {
-                    for (let tk = 0; tk < tokens.length; tk++) {
-                        if (expandedInputs.indexOf(tokens[tk]) === -1) expandedInputs.push(tokens[tk]);
+                if (!requireExact100) {
+                    const tokens = raw.split(/[\s、,。・！？!?]+/).filter(Boolean);
+                    if (tokens.length > 1) {
+                        for (let tk = 0; tk < tokens.length; tk++) {
+                            if (expandedInputs.indexOf(tokens[tk]) === -1) expandedInputs.push(tokens[tk]);
+                        }
                     }
                 }
             }
@@ -8155,7 +8270,7 @@
                         for (let j = 0; j < jpTargets.length; j++) {
                             const t = jpTargets[j];
                             if (spokenJp === t) return { match: true, score: 1 };
-                            if (t.length >= 2 && spokenJp.indexOf(t) !== -1 && (t.length / spokenJp.length) >= 0.45) {
+                            if (!requireExact100 && t.length >= 2 && spokenJp.indexOf(t) !== -1 && (t.length / spokenJp.length) >= 0.45) {
                                 bestScore = Math.max(bestScore, Math.min(0.95, Math.max(0.80, t.length / spokenJp.length)));
                             }
                             const s = levenshteinSimilarity(spokenJp, t);
@@ -8167,18 +8282,17 @@
                         for (let r = 0; r < romTargets.length; r++) {
                             const t = romTargets[r];
                             if (spokenRom === t) return { match: true, score: 1 };
-                            if (t.length >= 3 && spokenRom.indexOf(t) !== -1 && (t.length / spokenRom.length) >= 0.5) {
+                            if (!requireExact100 && t.length >= 3 && spokenRom.indexOf(t) !== -1 && (t.length / spokenRom.length) >= 0.5) {
                                 bestScore = Math.max(bestScore, 0.84);
                             }
-                            const s = Math.max(
-                                levenshteinSimilarity(spokenRom, t),
-                                phoneticSimilarity(spokenRom, t)
-                            );
+                            const s = requireExact100
+                                ? levenshteinSimilarity(spokenRom, t)
+                                : Math.max(levenshteinSimilarity(spokenRom, t), phoneticSimilarity(spokenRom, t));
                             if (s > bestScore) bestScore = s;
                         }
                     }
 
-                    if (spokenPhon) {
+                    if (spokenPhon && !requireExact100) {
                         for (let p = 0; p < phonTargets.length; p++) {
                             const t = phonTargets[p];
                             if (spokenPhon === t) return { match: true, score: 1 };
@@ -8193,12 +8307,15 @@
                         }
                     }
 
-                    if (bestScore >= VOICE_SIMILARITY_THRESHOLD) {
+                    if (!requireExact100 && bestScore >= VOICE_SIMILARITY_THRESHOLD) {
                         return { match: true, score: bestScore };
                     }
                 }
             }
 
+            if (requireExact100) {
+                return { match: false, score: Math.min(0.99, bestScore) };
+            }
             return { match: bestScore >= VOICE_SIMILARITY_THRESHOLD, score: bestScore };
         }
 
@@ -8481,11 +8598,12 @@
             playChunk(0);
         }
 
-        function checkStoryParagraphVoice(alternatives, bossStory, paragraph) {
+        function checkStoryParagraphVoice(alternatives, bossStory, paragraph, strictFull) {
             if (!alternatives || alternatives.length === 0 || !paragraph) {
                 return { match: false, score: 0, matchedSentencesCount: 0, totalSentences: 1 };
             }
-            const paraHiraClean = convertKanjiTextToKana(paragraph.hira || paragraph.kanji || '');
+            const requireExact100 = Boolean(strictFull);
+            const paraHiraClean = digitsToJapaneseKana(convertKanjiTextToKana(paragraph.hira || paragraph.kanji || ''));
             const targetHiraFull = normalizeJpText(paraHiraClean);
             const targetKanjiFull = normalizeJpText(paragraph.kanji || '');
             const targetRomFull = kanaToRomaji(paraHiraClean);
@@ -8501,6 +8619,7 @@
             if (combinedText && candidates.indexOf(combinedText) === -1) candidates.unshift(combinedText);
 
             let bestScore = 0;
+            let exactFullMatch = false;
             for (let a = 0; a < candidates.length; a++) {
                 const baseRaw = String(candidates[a] || '').trim();
                 if (!baseRaw) continue;
@@ -8516,20 +8635,27 @@
                     const spPhon = toPhoneticRomaji(raw);
 
                     if (spJp) {
-                        if (targetHiraFull) bestScore = Math.max(bestScore, levenshteinSimilarity(spJp, targetHiraFull));
-                        if (targetKanjiFull) bestScore = Math.max(bestScore, levenshteinSimilarity(spJp, targetKanjiFull));
+                        if (targetHiraFull) {
+                            if (spJp === targetHiraFull) exactFullMatch = true;
+                            bestScore = Math.max(bestScore, levenshteinSimilarity(spJp, targetHiraFull));
+                        }
+                        if (targetKanjiFull) {
+                            if (spJp === targetKanjiFull) exactFullMatch = true;
+                            bestScore = Math.max(bestScore, levenshteinSimilarity(spJp, targetKanjiFull));
+                        }
                     }
                     if (spRom && targetRomFull) {
-                        bestScore = Math.max(bestScore, phoneticSimilarity(spRom, targetRomFull));
+                        if (spRom === targetRomFull) exactFullMatch = true;
+                        bestScore = Math.max(bestScore, requireExact100 ? levenshteinSimilarity(spRom, targetRomFull) : phoneticSimilarity(spRom, targetRomFull));
                     }
-                    if (spPhon && targetPhonFull) {
+                    if (!requireExact100 && spPhon && targetPhonFull) {
                         bestScore = Math.max(bestScore, phoneticSimilarity(spPhon, targetPhonFull));
                     }
 
                     // Check individual sentence hits so pausing mid-paragraph still accumulates progress
                     for (let sIdx = 0; sIdx < totalSentences; sIdx++) {
                         if (bossStory.matchedSentences.has(sIdx)) continue;
-                        const sHiraText = convertKanjiTextToKana(hiraSentences[sIdx] || kanjiSentences[sIdx] || '');
+                        const sHiraText = digitsToJapaneseKana(convertKanjiTextToKana(hiraSentences[sIdx] || kanjiSentences[sIdx] || ''));
                         const sHira = normalizeJpText(sHiraText);
                         const sKanji = normalizeJpText(kanjiSentences[sIdx] || '');
                         const sRom = kanaToRomaji(sHiraText);
@@ -8539,23 +8665,23 @@
                         if (spJp) {
                             if (sHira) {
                                 sScore = Math.max(sScore, levenshteinSimilarity(spJp, sHira));
-                                if (spJp.indexOf(sHira) !== -1) sScore = 1;
+                                if (spJp === sHira || spJp.indexOf(sHira) !== -1) sScore = 1;
                             }
                             if (sKanji) {
                                 sScore = Math.max(sScore, levenshteinSimilarity(spJp, sKanji));
-                                if (spJp.indexOf(sKanji) !== -1) sScore = 1;
+                                if (spJp === sKanji || spJp.indexOf(sKanji) !== -1) sScore = 1;
                             }
                         }
                         if (spRom && sRom) {
-                            sScore = Math.max(sScore, phoneticSimilarity(spRom, sRom));
-                            if (spRom.indexOf(sRom) !== -1) sScore = 1;
+                            sScore = Math.max(sScore, requireExact100 ? levenshteinSimilarity(spRom, sRom) : phoneticSimilarity(spRom, sRom));
+                            if (spRom === sRom || spRom.indexOf(sRom) !== -1) sScore = 1;
                         }
-                        if (spPhon && sPhon) {
+                        if (!requireExact100 && spPhon && sPhon) {
                             sScore = Math.max(sScore, phoneticSimilarity(spPhon, sPhon));
                             if (spPhon.indexOf(sPhon) !== -1) sScore = 1;
                         }
 
-                        if (sScore >= VOICE_SIMILARITY_THRESHOLD) {
+                        if (requireExact100 ? (sScore >= 1) : (sScore >= VOICE_SIMILARITY_THRESHOLD)) {
                             bossStory.matchedSentences.add(sIdx);
                         }
                     }
@@ -8563,10 +8689,21 @@
             }
 
             if (bestAlt) {
-                bossStory.spokenBuffer = combinedText.slice(-260);
+                bossStory.spokenBuffer = combinedText.slice(-360);
             }
 
             const sentRatio = bossStory.matchedSentences.size / totalSentences;
+            if (requireExact100) {
+                const isAllExact = exactFullMatch || bossStory.matchedSentences.size >= totalSentences;
+                const finalScore = isAllExact ? 1 : Math.min(0.99, Math.max(bestScore, sentRatio * 0.95));
+                return {
+                    match: isAllExact,
+                    score: finalScore,
+                    matchedSentencesCount: bossStory.matchedSentences.size,
+                    totalSentences: totalSentences
+                };
+            }
+
             const effectiveScore = Math.max(bestScore, sentRatio);
             return {
                 match: effectiveScore >= VOICE_SIMILARITY_THRESHOLD,
@@ -9006,18 +9143,21 @@
             const evaluateAndSubmit = (alts, topText, allowIncomplete) => {
                 const active = getActiveVoiceTarget();
                 if (!active || !alts || alts.length === 0) return false;
+                const strictBoss = isStrictLastBossActive();
                 const verdict = active.question && active.question.isStoryParagraph
-                    ? checkStoryParagraphVoice(alts, active.question.bossStory, active.question.paragraph)
+                    ? checkStoryParagraphVoice(alts, active.question.bossStory, active.question.paragraph, strictBoss)
                     : (active.question && active.question.isMensetsu
                         ? evaluateMensetsuVoice(alts, active.question.mensetsuQ)
-                        : checkVoiceAnswer(alts, active.question));
+                        : checkVoiceAnswer(alts, active.question, strictBoss));
 
                 if (allowIncomplete) {
-                    const fastThreshold = (active.question && active.question.isMensetsu)
-                        ? 0.94
-                        : ((active.question && (active.question.isConvoSentence || active.question.isConvoPassage))
-                            ? 0.92
-                            : (active.question && active.question.isStoryParagraph ? VOICE_SIMILARITY_THRESHOLD : 0.80));
+                    const fastThreshold = strictBoss
+                        ? 1
+                        : ((active.question && active.question.isMensetsu)
+                            ? 0.94
+                            : ((active.question && (active.question.isConvoSentence || active.question.isConvoPassage))
+                                ? 0.92
+                                : (active.question && active.question.isStoryParagraph ? VOICE_SIMILARITY_THRESHOLD : 0.80)));
                     if (!verdict.match || verdict.score < fastThreshold) return false;
                 }
 
@@ -9119,11 +9259,12 @@
 
                 // Safari WebKit frequently emits interim results then fires onend without isFinal=true
                 if (pendingAlts.length > 0 && pendingTop) {
+                    const strictBoss = isStrictLastBossActive();
                     const verdict = active.question && active.question.isStoryParagraph
-                        ? checkStoryParagraphVoice(pendingAlts, active.question.bossStory, active.question.paragraph)
+                        ? checkStoryParagraphVoice(pendingAlts, active.question.bossStory, active.question.paragraph, strictBoss)
                         : (active.question && active.question.isMensetsu
                             ? evaluateMensetsuVoice(pendingAlts, active.question.mensetsuQ)
-                            : checkVoiceAnswer(pendingAlts, active.question));
+                            : checkVoiceAnswer(pendingAlts, active.question, strictBoss));
                     setMicUIState('idle');
                     active.onVerdict(verdict, pendingTop);
                     return;
@@ -10069,6 +10210,9 @@
                 resolveBattleOutcome(true, 'Tepat!', voicePct);
             } else {
                 resolveBattleOutcome(false, '', voicePct);
+                if (isStrictLastBossActive() && typeof voicePct === 'number') {
+                    setAdvVoiceStatus('Suara belum 100% (' + voicePct + '%). Raja Terakhir wajib tepat 100%!', true);
+                }
             }
         }
 
@@ -10224,7 +10368,14 @@
             if (verdict.match) {
                 advanceBossStoryParagraph();
             } else {
-                advStatusLine.textContent = 'Belum cocok';
+                const pct = verdict && typeof verdict.score === 'number' ? Math.round(verdict.score * 100) : 0;
+                const matched = verdict && typeof verdict.matchedSentencesCount === 'number' ? verdict.matchedSentencesCount : 0;
+                const total = verdict && typeof verdict.totalSentences === 'number' ? verdict.totalSentences : 1;
+                if (total > 1 && matched > 0 && matched < total) {
+                    advStatusLine.textContent = 'Kalimat cocok ' + matched + '/' + total + ' (' + pct + '%) — lanjutkan baca sampai 100%';
+                } else {
+                    advStatusLine.textContent = 'Belum 100% (' + pct + '%) — baca lengkap seluruh paragraf';
+                }
                 setMicUIState('idle');
             }
         }
@@ -18118,6 +18269,11 @@
 
             rec.xp = (rec.xp || 0) + xpGained;
             rec.tickets = (rec.tickets || 0) + bonusTicket;
+            const prevBestAcc = typeof rec.bestAccuracyPct === 'number' ? rec.bestAccuracyPct : -1;
+            if (acc >= prevBestAcc) {
+                rec.bestAccuracyPct = acc;
+                rec.bestExamLabel = String(entry.modeLabel || entry.mode || 'Latihan') + (entry.targetLabel ? (' · ' + entry.targetLabel) : '');
+            }
             rec.updatedAtMs = Date.now();
             store[key] = rec;
             saveMotivationStore(store);
@@ -18136,10 +18292,87 @@
             motivPhraseId.textContent = item.id;
         }
 
+        function getOnlineUsersSet() {
+            const set = new Set();
+            const list = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            for (let i = 0; i < list.length; i++) {
+                const u = list[i];
+                if (u && u.studentName) {
+                    set.add(String(u.studentName).trim().toUpperCase());
+                }
+            }
+            return set;
+        }
+
+        function getStudentHighestSummary(studentName) {
+            const upper = String(studentName || '').trim().toUpperCase();
+            const mStore = loadMotivationStore();
+            const jStore = loadJftBestStore();
+            const rList = loadLocalResults();
+
+            const mRec = upper ? mStore[upper] : null;
+            const jRec = upper && jStore[upper] ? jStore[upper].jft_250 : null;
+            let xp = mRec ? Number(mRec.xp || 0) : 0;
+            let bestPct = mRec && typeof mRec.bestAccuracyPct === 'number' ? mRec.bestAccuracyPct : -1;
+            let bestExamLabel = mRec && mRec.bestExamLabel ? String(mRec.bestExamLabel) : '';
+            let jftBestScore = jRec ? Number(jRec.bestScore || 0) : 0;
+            let jftBestLevel = jRec ? String(jRec.bestLevel || '') : '';
+
+            for (let i = 0; i < rList.length; i++) {
+                const r = rList[i];
+                if (!r || String(r.studentName || '').trim().toUpperCase() !== upper) continue;
+                const pct = getMonitorValuePct(r);
+                if (pct > bestPct) {
+                    bestPct = pct;
+                    bestExamLabel = String(r.modeLabel || r.mode || 'Latihan') + (r.targetLabel ? (' · ' + r.targetLabel) : '');
+                }
+                if (r.mode === 'jft' && Number(r.score || 0) > jftBestScore) {
+                    jftBestScore = Number(r.score || 0);
+                    jftBestLevel = jftBestScore >= 200 ? 'A2.2' : (jftBestScore >= 175 ? 'A2.1' : (jftBestScore >= 145 ? 'A1' : 'GAGAL'));
+                }
+            }
+
+            // Fallback ke snapshot live presence jika data hasil belum ditarik penuh
+            const liveList = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            const liveUser = liveList.find((u) => u && String(u.studentName || '').trim().toUpperCase() === upper);
+            if (liveUser) {
+                if (typeof liveUser.xp === 'number' && liveUser.xp > xp) xp = liveUser.xp;
+                if (typeof liveUser.bestAccuracyPct === 'number' && liveUser.bestAccuracyPct > bestPct) {
+                    bestPct = liveUser.bestAccuracyPct;
+                    if (liveUser.bestExamLabel) bestExamLabel = String(liveUser.bestExamLabel);
+                }
+                if (typeof liveUser.jftBestScore === 'number' && liveUser.jftBestScore > jftBestScore) {
+                    jftBestScore = liveUser.jftBestScore;
+                    jftBestLevel = jftBestScore >= 200 ? 'A2.2' : (jftBestScore >= 175 ? 'A2.1' : (jftBestScore >= 145 ? 'A1' : 'GAGAL'));
+                }
+            }
+
+            let shortText = 'Belum ada nilai';
+            if (bestPct >= 0 && jftBestScore > 0) {
+                shortText = 'Tertinggi ' + bestPct + '% · JFT ' + jftBestScore;
+            } else if (bestPct >= 0) {
+                shortText = 'Tertinggi ' + bestPct + '%' + (bestExamLabel ? (' · ' + bestExamLabel) : '');
+            } else if (jftBestScore > 0) {
+                shortText = 'JFT ' + jftBestScore + ' (' + (jftBestLevel || '') + ')';
+            } else if (xp > 0) {
+                shortText = xp + ' XP';
+            }
+
+            return {
+                xp,
+                bestAccuracyPct: bestPct,
+                bestExamLabel,
+                jftBestScore,
+                jftBestLevel,
+                shortText
+            };
+        }
+
         function getLeaderboardRows() {
             const mStore = loadMotivationStore();
             const jStore = loadJftBestStore();
             const rList = loadLocalResults();
+            const onlineSet = getOnlineUsersSet();
             const map = new Map();
 
             Object.keys(mStore).forEach((nameKey) => {
@@ -18153,8 +18386,11 @@
                     streakDays: Number(rec.streakDays || 0),
                     stampsCount: Array.isArray(rec.stamps) ? rec.stamps.length : 0,
                     sessions: Number(rec.sessions || 0),
+                    bestAccuracyPct: typeof rec.bestAccuracyPct === 'number' ? rec.bestAccuracyPct : -1,
+                    bestExamLabel: rec.bestExamLabel ? String(rec.bestExamLabel) : '',
                     jftBestScore: jftRec ? Number(jftRec.bestScore || 0) : 0,
-                    jftBestLevel: jftRec ? String(jftRec.bestLevel || '') : ''
+                    jftBestLevel: jftRec ? String(jftRec.bestLevel || '') : '',
+                    isOnline: onlineSet.has(upper)
                 });
             });
 
@@ -18162,6 +18398,8 @@
                 const r = rList[i];
                 const upper = String(r.studentName || 'SISWA').trim().toUpperCase();
                 if (!upper) continue;
+                const pct = getMonitorValuePct(r);
+                const examLbl = String(r.modeLabel || r.mode || 'Latihan') + (r.targetLabel ? (' · ' + r.targetLabel) : '');
                 const existing = map.get(upper);
                 if (!existing) {
                     const jftRec = jStore[upper] && jStore[upper].jft_250;
@@ -18173,36 +18411,205 @@
                         streakDays: 1,
                         stampsCount: 0,
                         sessions: 1,
+                        bestAccuracyPct: pct,
+                        bestExamLabel: examLbl,
                         jftBestScore: bestJft,
-                        jftBestLevel: bestJft >= 200 ? 'A2.2' : (bestJft >= 175 ? 'A2.1' : (bestJft >= 145 ? 'A1' : (bestJft > 0 ? 'GAGAL' : '')))
+                        jftBestLevel: bestJft >= 200 ? 'A2.2' : (bestJft >= 175 ? 'A2.1' : (bestJft >= 145 ? 'A1' : (bestJft > 0 ? 'GAGAL' : ''))),
+                        isOnline: onlineSet.has(upper)
                     });
-                } else if (r.mode === 'jft' && Number(r.score || 0) > existing.jftBestScore) {
-                    const s = Number(r.score || 0);
-                    existing.jftBestScore = s;
-                    existing.jftBestLevel = s >= 200 ? 'A2.2' : (s >= 175 ? 'A2.1' : (s >= 145 ? 'A1' : 'GAGAL'));
+                } else {
+                    if (pct > existing.bestAccuracyPct) {
+                        existing.bestAccuracyPct = pct;
+                        existing.bestExamLabel = examLbl;
+                    }
+                    if (r.mode === 'jft' && Number(r.score || 0) > existing.jftBestScore) {
+                        const s = Number(r.score || 0);
+                        existing.jftBestScore = s;
+                        existing.jftBestLevel = s >= 200 ? 'A2.2' : (s >= 175 ? 'A2.1' : (s >= 145 ? 'A1' : 'GAGAL'));
+                    }
+                }
+            }
+
+            // Pastikan user yang sedang online tetap masuk daftar peringkat & nilai tertinggi
+            const liveList = Array.isArray(state.liveUsers) ? state.liveUsers : [];
+            for (let i = 0; i < liveList.length; i++) {
+                const u = liveList[i];
+                const upper = String((u && u.studentName) || '').trim().toUpperCase();
+                if (!upper || upper === 'ADMIN' || u.role === 'admin') continue;
+                const existing = map.get(upper);
+                if (!existing) {
+                    map.set(upper, {
+                        studentName: upper,
+                        xp: Number(u.xp || 0),
+                        streakDays: 1,
+                        stampsCount: 0,
+                        sessions: 0,
+                        bestAccuracyPct: typeof u.bestAccuracyPct === 'number' ? u.bestAccuracyPct : -1,
+                        bestExamLabel: u.bestExamLabel ? String(u.bestExamLabel) : '',
+                        jftBestScore: Number(u.jftBestScore || 0),
+                        jftBestLevel: u.jftBestScore >= 200 ? 'A2.2' : (u.jftBestScore >= 175 ? 'A2.1' : (u.jftBestScore >= 145 ? 'A1' : '')),
+                        isOnline: true
+                    });
+                } else {
+                    existing.isOnline = true;
+                    if (typeof u.xp === 'number' && u.xp > existing.xp) existing.xp = u.xp;
+                    if (typeof u.bestAccuracyPct === 'number' && u.bestAccuracyPct > existing.bestAccuracyPct) {
+                        existing.bestAccuracyPct = u.bestAccuracyPct;
+                        if (u.bestExamLabel) existing.bestExamLabel = String(u.bestExamLabel);
+                    }
+                    if (typeof u.jftBestScore === 'number' && u.jftBestScore > existing.jftBestScore) {
+                        existing.jftBestScore = u.jftBestScore;
+                        existing.jftBestLevel = u.jftBestScore >= 200 ? 'A2.2' : (u.jftBestScore >= 175 ? 'A2.1' : (u.jftBestScore >= 145 ? 'A1' : 'GAGAL'));
+                    }
                 }
             }
 
             return Array.from(map.values()).sort((a, b) =>
-                (b.xp - a.xp) || (b.jftBestScore - a.jftBestScore) || (b.sessions - a.sessions)
+                (b.xp - a.xp) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.jftBestScore - a.jftBestScore) || (b.sessions - a.sessions)
             );
         }
 
-        function buildTopRankRowHtml(row, rankIdx, isMe) {
+        const EXAM_RANK_MODES = [
+            { id: 'all', label: 'Semua Jenis (XP)', short: 'Semua (XP)' },
+            { id: 'quiz', label: 'Ujian Kuis', short: 'Ujian Kuis' },
+            { id: 'jft', label: 'Simulasi JFT (250)', short: 'Simulasi JFT' },
+            { id: 'adventure', label: 'Jelajah Hutan', short: 'Jelajah Hutan' },
+            { id: 'convo', label: 'Percakapan', short: 'Percakapan' },
+            { id: 'bunpou', label: 'Bunpou', short: 'Bunpou' },
+            { id: 'choukai', label: 'Choukai', short: 'Choukai' },
+            { id: 'mensetsu', label: 'Wawancara (Mensetsu)', short: 'Wawancara' },
+            { id: 'blitz', label: 'Dengar & Tangkap', short: 'Dengar & Tangkap' },
+            { id: 'timeattack', label: 'Time Attack', short: 'Time Attack' },
+            { id: 'flashcard', label: 'Flashcard', short: 'Flashcard' }
+        ];
+
+        let selectedRankMode = 'all';
+
+        function setSelectedRankMode(modeId) {
+            const valid = EXAM_RANK_MODES.some((m) => m.id === modeId) ? modeId : 'all';
+            selectedRankMode = valid;
+            if (homeRankModeSelect && homeRankModeSelect.value !== valid) homeRankModeSelect.value = valid;
+            if (leaderboardModeSelect && leaderboardModeSelect.value !== valid) leaderboardModeSelect.value = valid;
+        }
+
+        function getExamModeLeaderboardRows(modeId) {
+            if (!modeId || modeId === 'all') {
+                return getLeaderboardRows().filter((r) => r.studentName !== 'ADMIN');
+            }
+            const rList = loadLocalResults();
+            const onlineSet = getOnlineUsersSet();
+            const map = new Map();
+
+            for (let i = 0; i < rList.length; i++) {
+                const r = rList[i];
+                if (!r || String(r.mode || '').toLowerCase() !== modeId) continue;
+                const upper = String(r.studentName || '').trim().toUpperCase();
+                if (!upper || upper === 'ADMIN') continue;
+
+                const pct = getMonitorValuePct(r);
+                const score = Math.round(Number(r.score || 0));
+                const maxScore = Math.round(Number(r.maxScore || 0));
+                const voicePct = typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0 ? Math.round(r.voiceAccPct) : -1;
+                const stars = Number(r.stars || 0);
+                const createdAt = Number(r.createdAtMs || 0);
+                const targetLbl = String(r.targetLabel || r.modeLabel || modeId);
+                const prev = map.get(upper);
+
+                if (!prev) {
+                    map.set(upper, {
+                        studentName: upper,
+                        mode: modeId,
+                        bestAccuracyPct: pct,
+                        bestScore: score,
+                        bestMaxScore: maxScore,
+                        bestVoiceAccPct: voicePct,
+                        bestStars: stars,
+                        bestTargetLabel: targetLbl,
+                        attempts: 1,
+                        bestCreatedAtMs: createdAt,
+                        latestCreatedAtMs: createdAt,
+                        isOnline: onlineSet.has(upper)
+                    });
+                } else {
+                    prev.attempts += 1;
+                    if (createdAt > prev.latestCreatedAtMs) prev.latestCreatedAtMs = createdAt;
+                    if (voicePct > prev.bestVoiceAccPct) prev.bestVoiceAccPct = voicePct;
+                    if (stars > prev.bestStars) prev.bestStars = stars;
+
+                    const isBetter = modeId === 'jft'
+                        ? (score > prev.bestScore || (score === prev.bestScore && pct > prev.bestAccuracyPct))
+                        : (pct > prev.bestAccuracyPct || (pct === prev.bestAccuracyPct && score > prev.bestScore) || (pct === prev.bestAccuracyPct && score === prev.bestScore && createdAt > prev.bestCreatedAtMs));
+
+                    if (isBetter) {
+                        prev.bestAccuracyPct = pct;
+                        prev.bestScore = score;
+                        prev.bestMaxScore = maxScore;
+                        prev.bestTargetLabel = targetLbl;
+                        prev.bestCreatedAtMs = createdAt;
+                    }
+                }
+            }
+
+            return Array.from(map.values()).sort((a, b) => {
+                if (modeId === 'jft') {
+                    return (b.bestScore - a.bestScore) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
+                }
+                return (b.bestAccuracyPct - a.bestAccuracyPct) || (b.bestScore - a.bestScore) || (b.bestVoiceAccPct - a.bestVoiceAccPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
+            });
+        }
+
+        function formatModeRankBadge(modeId, row) {
+            if (modeId === 'jft') {
+                const lvl = evaluateJftScore(row.bestScore || 0).level;
+                return row.bestScore + '/250 (' + lvl + ')';
+            }
+            if (modeId === 'timeattack') {
+                return row.bestAccuracyPct + '% · Skor ' + row.bestScore;
+            }
+            return row.bestAccuracyPct + '%' + (row.bestMaxScore > 0 ? (' · ' + row.bestScore + '/' + row.bestMaxScore) : '');
+        }
+
+        function buildTopRankRowHtml(row, rankIdx, isMe, modeId) {
             const rankNum = rankIdx + 1;
             const rankClass = rankNum === 1 ? 'r1' : (rankNum === 2 ? 'r2' : (rankNum === 3 ? 'r3' : ''));
+            const onlineDot = row.isOnline ? '<span class="live-dot online-idle" style="display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle;" title="Sedang Online"></span>' : '';
+
+            if (modeId && modeId !== 'all') {
+                const mainMetric = modeId === 'jft' ? (row.bestScore + '/250') : (row.bestAccuracyPct + '%');
+                const targetChip = row.bestTargetLabel
+                    ? ('<span class="top-rank-jft">' + escapeHtml(row.bestTargetLabel) + '</span>')
+                    : '';
+                const subParts = [row.attempts + 'x ujian'];
+                if (row.bestMaxScore > 0 && modeId !== 'jft') subParts.push(row.bestScore + '/' + row.bestMaxScore);
+                if (row.bestVoiceAccPct >= 0) subParts.push('Suara ' + row.bestVoiceAccPct + '%');
+                return (
+                    '<div class="top-rank-row' + (isMe ? ' me' : '') + '">' +
+                        '<span class="top-rank-pos ' + rankClass + '">' + rankNum + '</span>' +
+                        '<div class="top-rank-info">' +
+                            '<div class="top-rank-name">' + onlineDot + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
+                            '<div class="top-rank-sub">' + escapeHtml(subParts.join(' · ')) + '</div>' +
+                        '</div>' +
+                        targetChip +
+                        '<span class="top-rank-xp">' + escapeHtml(mainMetric) + '</span>' +
+                    '</div>'
+                );
+            }
+
             const rankTitle = getRankForXp(row.xp).current;
-            const jftBadge = row.jftBestScore > 0
+            const bestBadge = row.jftBestScore > 0
                 ? ('<span class="top-rank-jft">JFT ' + row.jftBestScore + ' · ' + escapeHtml(row.jftBestLevel || '') + '</span>')
-                : '<span class="top-rank-jft" style="color:var(--text-subtle);">JFT —</span>';
+                : (row.bestAccuracyPct >= 0
+                    ? ('<span class="top-rank-jft">Tertinggi ' + row.bestAccuracyPct + '%</span>')
+                    : '<span class="top-rank-jft" style="color:var(--text-subtle);">Belum ujian</span>');
+            const subInfo = 'Lv. ' + rankTitle.level + (row.bestAccuracyPct >= 0 ? (' · Nilai ' + row.bestAccuracyPct + '%') : (' · ' + row.stampsCount + ' stempel'));
             return (
                 '<div class="top-rank-row' + (isMe ? ' me' : '') + '">' +
                     '<span class="top-rank-pos ' + rankClass + '">' + rankNum + '</span>' +
                     '<div class="top-rank-info">' +
-                        '<div class="top-rank-name">' + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
-                        '<div class="top-rank-sub">' + escapeHtml('Lv. ' + rankTitle.level + ' · ' + rankTitle.title + ' · ' + row.stampsCount + ' stempel') + '</div>' +
+                        '<div class="top-rank-name">' + onlineDot + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
+                        '<div class="top-rank-sub">' + escapeHtml(subInfo) + '</div>' +
                     '</div>' +
-                    jftBadge +
+                    bestBadge +
                     '<span class="top-rank-xp">' + row.xp + ' XP</span>' +
                 '</div>'
             );
@@ -18211,38 +18618,133 @@
         function renderHomeTopRanking() {
             if (!homeTopRankList) return;
             const upperMe = getUpperStudentName();
-            const rows = getLeaderboardRows();
+            const modeId = homeRankModeSelect ? homeRankModeSelect.value : selectedRankMode;
+            const rows = getExamModeLeaderboardRows(modeId);
             if (rows.length === 0) {
-                homeTopRankList.innerHTML = '<div class="top-rank-sub" style="padding:6px 2px;">Belum ada peringkat siswa.</div>';
+                const modeObj = EXAM_RANK_MODES.find((m) => m.id === modeId);
+                const label = modeObj ? modeObj.short : 'ujian ini';
+                homeTopRankList.innerHTML = '<div class="top-rank-sub" style="padding:6px 2px;">Belum ada data nilai untuk ' + escapeHtml(label) + '.</div>';
                 return;
             }
             const topRows = rows.slice(0, 5);
-            let html = topRows.map((row, idx) => buildTopRankRowHtml(row, idx, row.studentName === upperMe)).join('');
+            let html = topRows.map((row, idx) => buildTopRankRowHtml(row, idx, row.studentName === upperMe, modeId)).join('');
             const myIdx = upperMe ? rows.findIndex((r) => r.studentName === upperMe) : -1;
             if (myIdx >= 5) {
-                html += '<div class="top-rank-divider">•••</div>' + buildTopRankRowHtml(rows[myIdx], myIdx, true);
+                html += '<div class="top-rank-divider">•••</div>' + buildTopRankRowHtml(rows[myIdx], myIdx, true, modeId);
             }
             homeTopRankList.innerHTML = html;
+        }
+
+        function renderLeaderboardModeSummary() {
+            if (!leaderboardModeSummary) return;
+            const activeMode = leaderboardModeSelect ? leaderboardModeSelect.value : selectedRankMode;
+            const cardsHtml = EXAM_RANK_MODES.filter((m) => m.id !== 'all').map((m) => {
+                const rows = getExamModeLeaderboardRows(m.id);
+                const champ = rows[0] || null;
+                const valText = champ ? formatModeRankBadge(m.id, champ) : 'Belum ada data';
+                const champText = champ ? ('#1 ' + champ.studentName) : '—';
+                return (
+                    '<button type="button" class="rank-mode-card' + (activeMode === m.id ? ' active' : '') + '" data-rank-mode="' + escapeHtml(m.id) + '">' +
+                        '<span class="rank-mode-card-title">' + escapeHtml(m.short) + ' (' + rows.length + ')</span>' +
+                        '<span class="rank-mode-card-champ">' + escapeHtml(champText) + '</span>' +
+                        '<span class="rank-mode-card-val"' + (!champ ? ' style="color:var(--text-subtle);font-weight:600;"' : '') + '>' + escapeHtml(valText) + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+            leaderboardModeSummary.innerHTML = cardsHtml;
+            const cardBtns = leaderboardModeSummary.querySelectorAll('[data-rank-mode]');
+            for (let i = 0; i < cardBtns.length; i++) {
+                cardBtns[i].addEventListener('click', () => {
+                    const nextMode = cardBtns[i].getAttribute('data-rank-mode') || 'all';
+                    setSelectedRankMode(selectedRankMode === nextMode ? 'all' : nextMode);
+                    renderLeaderboardRows();
+                    renderHomeTopRanking();
+                });
+            }
         }
 
         function renderLeaderboardRows() {
             if (!leaderboardTableBody) return;
             const upperMe = getUpperStudentName();
-            const rows = getLeaderboardRows();
+            const modeId = leaderboardModeSelect ? leaderboardModeSelect.value : selectedRankMode;
+            renderLeaderboardModeSummary();
+
+            if (modeId && modeId !== 'all') {
+                if (leaderboardTableHead) {
+                    leaderboardTableHead.innerHTML =
+                        '<tr>' +
+                            '<th>#</th>' +
+                            '<th>Nama Siswa</th>' +
+                            '<th style="text-align:right;">Nilai Tertinggi</th>' +
+                            '<th>Skor / Bab Terbaik</th>' +
+                            '<th style="text-align:right;">Suara</th>' +
+                            '<th style="text-align:right;">Percobaan</th>' +
+                            '<th>Tanggal Terbaik</th>' +
+                        '</tr>';
+                }
+                const rows = getExamModeLeaderboardRows(modeId);
+                if (rows.length === 0) {
+                    const modeObj = EXAM_RANK_MODES.find((m) => m.id === modeId);
+                    leaderboardTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada data hasil database untuk ' + escapeHtml(modeObj ? modeObj.label : modeId) + '.</td></tr>';
+                    return;
+                }
+                leaderboardTableBody.innerHTML = rows.map((row, idx) => {
+                    const isMe = row.studentName === upperMe;
+                    const onlineBadge = row.isOnline ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:700;color:var(--ok);"><span class="live-dot online-idle" style="width:6px;height:6px;"></span>Online</span>' : '';
+                    const mainMetric = modeId === 'jft'
+                        ? ('<div style="font-weight:800;color:var(--heading);">' + row.bestScore + '/250</div><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(evaluateJftScore(row.bestScore).level) + ' · ' + row.bestAccuracyPct + '%</div>')
+                        : ('<div style="font-weight:800;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' + (row.bestMaxScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">' + row.bestScore + '/' + row.bestMaxScore + '</div>' : (row.bestScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">Skor ' + row.bestScore + '</div>' : '')));
+                    const voiceText = row.bestVoiceAccPct >= 0 ? (row.bestVoiceAccPct + '%') : '—';
+                    return (
+                        '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
+                            '<td class="monitor-num">' + (idx + 1) + '</td>' +
+                            '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + onlineBadge + '</td>' +
+                            '<td class="monitor-num">' + mainMetric + '</td>' +
+                            '<td>' + escapeHtml(row.bestTargetLabel || '—') + '</td>' +
+                            '<td class="monitor-num">' + escapeHtml(voiceText) + '</td>' +
+                            '<td class="monitor-num">' + row.attempts + 'x</td>' +
+                            '<td style="font-size:12px;color:var(--text-muted);white-space:nowrap;">' + escapeHtml(formatMonitorTime(row.bestCreatedAtMs)) + '</td>' +
+                        '</tr>'
+                    );
+                }).join('');
+                return;
+            }
+
+            if (leaderboardTableHead) {
+                leaderboardTableHead.innerHTML =
+                    '<tr>' +
+                        '<th>#</th>' +
+                        '<th>Nama Siswa</th>' +
+                        '<th>Pangkat</th>' +
+                        '<th style="text-align:right;">XP</th>' +
+                        '<th style="text-align:right;">Nilai Tertinggi</th>' +
+                        '<th style="text-align:right;">JFT Terbaik</th>' +
+                        '<th style="text-align:right;">Streak</th>' +
+                        '<th style="text-align:right;">Stempel</th>' +
+                        '<th style="text-align:right;">Latihan</th>' +
+                    '</tr>';
+            }
+            const rows = getLeaderboardRows().filter((r) => r.studentName !== 'ADMIN');
             if (rows.length === 0) {
-                leaderboardTableBody.innerHTML = '<tr><td colspan="8" class="empty-row">Belum ada data siswa tersimpan.</td></tr>';
+                leaderboardTableBody.innerHTML = '<tr><td colspan="9" class="empty-row">Belum ada data siswa tersimpan.</td></tr>';
                 return;
             }
             leaderboardTableBody.innerHTML = rows.map((row, idx) => {
                 const rank = getRankForXp(row.xp).current;
                 const isMe = row.studentName === upperMe;
+                const onlineBadge = row.isOnline ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:700;color:var(--ok);"><span class="live-dot online-idle" style="width:6px;height:6px;"></span>Online</span>' : '';
+                const bestHtml = row.bestAccuracyPct >= 0
+                    ? ('<div style="font-weight:700;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' +
+                       (row.bestExamLabel ? '<div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(row.bestExamLabel) + '</div>' : ''))
+                    : '—';
                 const jftText = row.jftBestScore > 0 ? (row.jftBestScore + '/250 (' + (row.jftBestLevel || 'GAGAL') + ')') : '—';
                 return (
                     '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
                         '<td class="monitor-num">' + (idx + 1) + '</td>' +
-                        '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + '</td>' +
+                        '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(row.studentName) + (isMe ? ' (Anda)' : '') + onlineBadge + '</td>' +
                         '<td>' + escapeHtml('Lv. ' + rank.level + ' · ' + rank.title) + '</td>' +
                         '<td class="monitor-num" style="color:var(--orange);">' + row.xp + ' XP</td>' +
+                        '<td class="monitor-num">' + bestHtml + '</td>' +
                         '<td class="monitor-num">' + escapeHtml(jftText) + '</td>' +
                         '<td class="monitor-num">' + row.streakDays + ' hr</td>' +
                         '<td class="monitor-num">' + row.stampsCount + '/' + CULTURAL_STAMPS.length + '</td>' +
@@ -18305,6 +18807,13 @@
                     const localUpdated = Number((localM && localM.updatedAtMs) || 0);
                     const useServerTickets = serverUpdated >= localUpdated && typeof s.tickets === 'number';
 
+                    const localBestPct = localM && typeof localM.bestAccuracyPct === 'number' ? localM.bestAccuracyPct : -1;
+                    const serverBestPct = typeof s.bestAccuracyPct === 'number' ? s.bestAccuracyPct : -1;
+                    const bestAccuracyPct = Math.max(localBestPct, serverBestPct);
+                    const bestExamLabel = serverBestPct >= localBestPct
+                        ? String(s.bestExamLabel || (localM && localM.bestExamLabel) || '')
+                        : String((localM && localM.bestExamLabel) || s.bestExamLabel || '');
+
                     mStore[key] = {
                         xp: Math.max(Number((localM && localM.xp) || 0), Number(s.xp || 0)),
                         sessions: Math.max(Number((localM && localM.sessions) || 0), Number(s.sessions || 0)),
@@ -18312,6 +18821,8 @@
                         lastActiveDate: String((s.lastActiveDate || '') >= ((localM && localM.lastActiveDate) || '') ? (s.lastActiveDate || '') : ((localM && localM.lastActiveDate) || '')),
                         tickets: useServerTickets ? Number(s.tickets || 0) : Math.max(Number((localM && localM.tickets) || 0), Number(s.tickets || 0)),
                         stamps: mergedStamps,
+                        bestAccuracyPct: bestAccuracyPct,
+                        bestExamLabel: bestExamLabel,
                         dailyDate: today,
                         dailyQuests: mergedQuests,
                         updatedAtMs: Math.max(localUpdated, serverUpdated)
@@ -18443,6 +18954,8 @@
             }
         }
 
+        let lastFirestoreManualFetchAtMs = 0;
+
         async function refreshSharedDb(forceRefresh) {
             if (sharedFetchInFlight && !forceRefresh) return sharedFetchInFlight;
             const url = forceRefresh ? '/api/shared-db?refresh=1' : '/api/shared-db';
@@ -18455,10 +18968,18 @@
                     return data;
                 })
                 .catch(() => null);
-            const firestoreReq = typeof fetchResultsFromFirestore === 'function'
-                ? fetchResultsFromFirestore()
-                : Promise.resolve([]);
-            const req = Promise.all([serverReq, firestoreReq])
+            const firestoreTasks = [];
+            const now = Date.now();
+            if (forceRefresh && (now - lastFirestoreManualFetchAtMs >= 25000)) {
+                lastFirestoreManualFetchAtMs = now;
+                if (typeof fetchResultsFromFirestore === 'function') {
+                    firestoreTasks.push(fetchResultsFromFirestore());
+                }
+                if (typeof fetchStudentsFromFirestore === 'function') {
+                    firestoreTasks.push(fetchStudentsFromFirestore());
+                }
+            }
+            const req = Promise.all([serverReq, ...firestoreTasks])
                 .then(([serverData]) => serverData)
                 .finally(() => {
                     if (sharedFetchInFlight === req) sharedFetchInFlight = null;
@@ -18498,6 +19019,9 @@
             if (!payload) return null;
             payload.preferIncomingTickets = Boolean(preferIncomingTickets);
             payload.preferIncomingFlashcard = Boolean(preferIncomingFlashcard);
+            if (typeof syncStudentToFirestore === 'function') {
+                syncStudentToFirestore();
+            }
             try {
                 const res = await fetch('/api/student/sync', {
                     method: 'POST',
@@ -18536,6 +19060,9 @@
             }
             fcPendingPreferIncoming = false;
             payload.preferIncomingFlashcard = preferFc;
+            if (typeof syncStudentToFirestore === 'function') {
+                syncStudentToFirestore();
+            }
             try {
                 const res = await fetch('/api/session', {
                     method: 'POST',
@@ -18726,6 +19253,7 @@
 
         function openLeaderboardModal() {
             if (!leaderboardModal || !leaderboardTableBody) return;
+            setSelectedRankMode(selectedRankMode);
             renderLeaderboardRows();
             leaderboardModal.classList.remove('hidden');
             refreshSharedDb(true);
@@ -18914,9 +19442,15 @@
             const modeFilter = monitorModeFilter ? monitorModeFilter.value : 'all';
             const sortBy = monitorSortSelect ? monitorSortSelect.value : 'date_mode_high';
             const qText = monitorSearchInput ? monitorSearchInput.value.trim().toLowerCase() : '';
+            const onlineOnly = Boolean(monitorOnlineOnly && monitorOnlineOnly.checked);
+            const onlineSet = onlineOnly ? getOnlineUsersSet() : null;
 
             const filtered = (state.monitorResults || []).filter((r) => {
                 if (modeFilter !== 'all' && r.mode !== modeFilter) return false;
+                if (onlineSet) {
+                    const upperOwner = String(r.studentName || '').trim().toUpperCase();
+                    if (!onlineSet.has(upperOwner)) return false;
+                }
                 if (qText) {
                     const hay = (
                         (r.studentName || '') + ' ' +
@@ -19133,7 +19667,7 @@
                 if (loginPasswordLabel) loginPasswordLabel.textContent = 'Kode Akses Admin';
                 if (loginStudentPassword) loginStudentPassword.placeholder = 'Masukkan kode akses admin';
                 if (loginAdminHint) loginAdminHint.classList.remove('hidden');
-                if (loginBtn) loginBtn.textContent = 'Masuk Admin & Buka JSON';
+                if (loginBtn) loginBtn.textContent = 'Masuk Dashboard Admin';
                 if (loginStudentPassword) loginStudentPassword.focus();
             } else if (nextMode === 'register') {
                 if (loginHeading) loginHeading.textContent = 'Daftar Akun Baru';
@@ -19169,18 +19703,57 @@
 
         let firestoreDb = null;
         let firestoreSdk = null;
+        let firestoreConfig = null;
         let firestoreUnsubPresence = null;
+        let firestoreUnsubResults = null;
         let firestoreLiveUsers = [];
         let serverLiveUsers = [];
         let lastFirestorePresenceAtMs = 0;
         let lastFirestorePresenceJson = '';
         let firestorePresenceWriteInFlight = false;
+        let firestoreQuotaCooldownUntilMs = 0;
+        let serverClockOffsetMs = 0;
+
+        function getSyncedNowMs() {
+            return Date.now() + serverClockOffsetMs;
+        }
 
         function toFirestoreDocId(raw) {
             return String(raw || '').trim().toUpperCase().replace(/[\/.#$\[\]]+/g, '_').slice(0, 60) || 'SISWA';
         }
 
+        function isFirestoreQuotaError(error) {
+            if (!error) return false;
+            const code = String(error.code || '').toLowerCase();
+            const msg = String(error.message || error || '').toLowerCase();
+            return code.includes('resource-exhausted') || msg.includes('quota exceeded') || msg.includes('resource-exhausted');
+        }
+
+        function canUseFirestore() {
+            if (!firestoreDb || !firestoreSdk) return false;
+            if (firestoreQuotaCooldownUntilMs > Date.now()) return false;
+            if (firestoreQuotaCooldownUntilMs > 0) {
+                firestoreQuotaCooldownUntilMs = 0;
+            }
+            return true;
+        }
+
+        function stopFirestoreListeners() {
+            if (firestoreUnsubPresence) {
+                try { firestoreUnsubPresence(); } catch (_e) {}
+                firestoreUnsubPresence = null;
+            }
+            if (firestoreUnsubResults) {
+                try { firestoreUnsubResults(); } catch (_e) {}
+                firestoreUnsubResults = null;
+            }
+        }
+
         function handleFirestoreError(error, operationType, path) {
+            if (isFirestoreQuotaError(error)) {
+                firestoreQuotaCooldownUntilMs = Date.now() + 10 * 60 * 1000;
+                stopFirestoreListeners();
+            }
             const errInfo = {
                 error: error instanceof Error ? error.message : String(error),
                 authInfo: {
@@ -19203,35 +19776,45 @@
                 if (!res.ok) return;
                 const config = await res.json();
                 if (!config || !config.apiKey) return;
+                firestoreConfig = config;
 
                 const appMod = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js");
                 const fsMod = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js");
-                
+
                 const app = appMod.initializeApp(config);
                 firestoreDb = fsMod.getFirestore(app, config.firestoreDatabaseId || 'mnncsi-db');
                 firestoreSdk = fsMod;
 
-                // Test Firestore connection at boot
                 try {
                     await fsMod.getDocFromServer(fsMod.doc(firestoreDb, 'test', 'connection'));
                 } catch (connErr) {
+                    if (isFirestoreQuotaError(connErr)) {
+                        handleFirestoreError(connErr, OperationType.GET, 'test/connection');
+                        return;
+                    }
                     const msg = connErr && connErr.message ? connErr.message : String(connErr || '');
                     if (msg.includes('the client is offline')) {
                         console.error('Please check your Firebase configuration.');
                     }
                 }
 
-                startFirestorePresenceListener();
                 if (state.user && state.view !== 'login') {
-                    updateFirestorePresence(true);
+                    startFirestoreSessionSync();
                 }
-                fetchResultsFromFirestore();
             } catch (_e) {}
         }
         initFirebaseClient();
 
+        function startFirestoreSessionSync() {
+            if (!canUseFirestore() || !state.user || state.view === 'login') return;
+            startFirestorePresenceListener();
+            startFirestoreResultsListener();
+            updateFirestorePresence(true);
+            fetchStudentsFromFirestore();
+        }
+
         async function verifyOrRegisterStudent(name, pin, isRegister) {
-            if (!firestoreDb || !firestoreSdk) return { ok: true, studentName: name };
+            if (!canUseFirestore()) return { ok: true, studentName: name };
             const docPath = 'students/' + toFirestoreDocId(name);
             try {
                 const { doc, getDoc, setDoc } = firestoreSdk;
@@ -19250,13 +19833,19 @@
                         sessions: 0,
                         streakDays: 1,
                         tickets: 1,
-                        updatedAtMs: Date.now()
+                        stampsCount: 0,
+                        stamps: [],
+                        jftBestScore: 0,
+                        jftBestLevel: '',
+                        bestAccuracyPct: 0,
+                        bestExamLabel: '',
+                        deviceType: getDeviceLabel(),
+                        updatedAtMs: getSyncedNowMs()
                     };
                     await setDoc(ref, newStudent);
                     return { ok: true, studentName: name };
                 } else {
                     if (!snap.exists()) {
-                        // Auto register for children convenience if not found
                         const newStudent = {
                             studentName: name,
                             passwordPin: pin || '1234',
@@ -19265,7 +19854,14 @@
                             sessions: 0,
                             streakDays: 1,
                             tickets: 1,
-                            updatedAtMs: Date.now()
+                            stampsCount: 0,
+                            stamps: [],
+                            jftBestScore: 0,
+                            jftBestLevel: '',
+                            bestAccuracyPct: 0,
+                            bestExamLabel: '',
+                            deviceType: getDeviceLabel(),
+                            updatedAtMs: getSyncedNowMs()
                         };
                         await setDoc(ref, newStudent);
                         return { ok: true, studentName: name };
@@ -19282,8 +19878,91 @@
             }
         }
 
+        async function syncStudentToFirestore() {
+            if (!canUseFirestore() || !state.user || state.view === 'login') return;
+            const upperName = getUpperStudentName();
+            if (!upperName || upperName === 'ADMIN' || state.user.role === 'admin') return;
+            const docId = toFirestoreDocId(upperName);
+            const docPath = 'students/' + docId;
+            try {
+                const { doc, setDoc } = firestoreSdk;
+                const { rec } = ensureStudentMotivation(upperName);
+                const summary = getStudentHighestSummary(upperName);
+                const payload = {
+                    studentName: upperName.slice(0, 60),
+                    role: 'siswa',
+                    xp: Math.max(0, Math.round(Number(rec.xp || 0))),
+                    sessions: Math.max(0, Math.round(Number(rec.sessions || 0))),
+                    streakDays: Math.max(0, Math.round(Number(rec.streakDays || 1))),
+                    tickets: Math.max(0, Math.round(Number(rec.tickets || 0))),
+                    stampsCount: Array.isArray(rec.stamps) ? Math.min(32, rec.stamps.length) : 0,
+                    stamps: Array.isArray(rec.stamps) ? rec.stamps.slice(0, 32) : [],
+                    jftBestScore: Math.max(0, Math.min(250, Math.round(summary.jftBestScore || 0))),
+                    jftBestLevel: String(summary.jftBestLevel || '').slice(0, 16),
+                    bestAccuracyPct: Math.max(0, Math.min(100, Math.round(summary.bestAccuracyPct >= 0 ? summary.bestAccuracyPct : 0))),
+                    bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
+                    deviceType: getDeviceLabel().slice(0, 64),
+                    updatedAtMs: getSyncedNowMs()
+                };
+                await setDoc(doc(firestoreDb, 'students', docId), payload, { merge: true });
+            } catch (err) {
+                handleFirestoreError(err, OperationType.WRITE, docPath);
+            }
+        }
+
+        async function fetchStudentsFromFirestore() {
+            if (!canUseFirestore()) return {};
+            try {
+                const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
+                const q = query(collection(firestoreDb, 'students'), orderBy('xp', 'desc'), limit(80));
+                const snap = await getDocs(q);
+                const studentsObj = {};
+                snap.forEach((d) => {
+                    const data = d.data();
+                    if (!data || !data.studentName || data.role === 'admin' || data.studentName === 'ADMIN') return;
+                    const key = String(data.studentName).trim().toUpperCase();
+                    if (!key) return;
+                    const jScore = Number(data.jftBestScore || 0);
+                    studentsObj[key] = {
+                        studentName: key,
+                        xp: Number(data.xp || 0),
+                        sessions: Number(data.sessions || 0),
+                        streakDays: Number(data.streakDays || 0),
+                        tickets: typeof data.tickets === 'number' ? data.tickets : 1,
+                        stamps: Array.isArray(data.stamps) ? data.stamps : [],
+                        jftBest: jScore > 0 ? {
+                            jft_250: {
+                                bestScore: jScore,
+                                bestLevel: String(data.jftBestLevel || evaluateJftScore(jScore).level),
+                                maxScore: 250,
+                                attempts: 1
+                            }
+                        } : {},
+                        updatedAtMs: Number(data.updatedAtMs || 0)
+                    };
+                    if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
+                        const mStore = loadMotivationStore();
+                        const prevM = mStore[key] || getDefaultStudentMotivation();
+                        if (typeof prevM.bestAccuracyPct !== 'number' || data.bestAccuracyPct >= prevM.bestAccuracyPct) {
+                            prevM.bestAccuracyPct = data.bestAccuracyPct;
+                            if (data.bestExamLabel) prevM.bestExamLabel = String(data.bestExamLabel);
+                            mStore[key] = prevM;
+                            saveMotivationStore(mStore);
+                        }
+                    }
+                });
+                if (Object.keys(studentsObj).length > 0) {
+                    applySharedDbSnapshot({ students: studentsObj });
+                }
+                return studentsObj;
+            } catch (err) {
+                handleFirestoreError(err, OperationType.LIST, 'students');
+                return {};
+            }
+        }
+
         async function saveResultToFirestore(rec) {
-            if (!firestoreDb || !firestoreSdk || !rec || !rec.id) return;
+            if (!canUseFirestore() || !rec || !rec.id) return;
             const docPath = 'results/' + rec.id;
             try {
                 const { doc, setDoc } = firestoreSdk;
@@ -19310,7 +19989,7 @@
         }
 
         async function deleteResultFromFirestore(resultId) {
-            if (!firestoreDb || !firestoreSdk || !resultId) return;
+            if (!canUseFirestore() || !resultId) return;
             const docPath = 'results/' + resultId;
             try {
                 const { doc, deleteDoc } = firestoreSdk;
@@ -19321,10 +20000,10 @@
         }
 
         async function fetchResultsFromFirestore() {
-            if (!firestoreDb || !firestoreSdk) return [];
+            if (!canUseFirestore()) return [];
             try {
                 const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(200));
+                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(80));
                 const snap = await getDocs(q);
                 const list = [];
                 snap.forEach((d) => {
@@ -19341,15 +20020,38 @@
             }
         }
 
+        function startFirestoreResultsListener() {
+            if (!canUseFirestore() || !state.user || state.view === 'login') return;
+            if (firestoreUnsubResults) return;
+            try {
+                const { collection, query, orderBy, limit, onSnapshot } = firestoreSdk;
+                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(60));
+                firestoreUnsubResults = onSnapshot(q, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((d) => {
+                        const data = d.data();
+                        if (data && data.id && data.studentName) list.push(data);
+                    });
+                    if (list.length > 0) {
+                        applySharedDbSnapshot({ results: list });
+                    }
+                }, (err) => {
+                    handleFirestoreError(err, OperationType.LIST, 'results');
+                });
+            } catch (err) {
+                handleFirestoreError(err, OperationType.LIST, 'results');
+            }
+        }
+
         function rebuildMergedLiveUsers() {
             const byName = new Map();
-            const now = Date.now();
+            const now = getSyncedNowMs();
             const mergeItem = (u) => {
                 if (!u || !u.studentName) return;
                 const key = String(u.studentName).trim().toUpperCase();
                 if (!key) return;
                 const updatedAt = Number(u.updatedAtMs || now);
-                if (now - updatedAt > 95000) return;
+                if (now - updatedAt > 180000) return;
                 const prev = byName.get(key);
                 const candidate = {
                     ...u,
@@ -19376,7 +20078,6 @@
             for (let i = 0; i < serverLiveUsers.length; i++) mergeItem(serverLiveUsers[i]);
             for (let i = 0; i < firestoreLiveUsers.length; i++) mergeItem(firestoreLiveUsers[i]);
 
-            // Pastikan akun sendiri yang sedang login selalu tampil realtime
             const selfPayload = buildCurrentPresencePayload();
             if (selfPayload) {
                 mergeItem({
@@ -19386,26 +20087,36 @@
             }
 
             state.liveUsers = Array.from(byName.values()).sort((a, b) => {
+                const aStudent = a.role !== 'admin' && a.studentName !== 'ADMIN' ? 1 : 0;
+                const bStudent = b.role !== 'admin' && b.studentName !== 'ADMIN' ? 1 : 0;
+                if (aStudent !== bStudent) return bStudent - aStudent;
                 const aWork = a.activity && a.activity !== 'idle' ? 1 : 0;
                 const bWork = b.activity && b.activity !== 'idle' ? 1 : 0;
                 if (aWork !== bWork) return bWork - aWork;
                 return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
             });
             renderLivePresenceUI();
+            if (state.user && state.view === 'dashboard') {
+                if (state.activityTab === 'home') renderHomeTopRanking();
+                else if (state.activityTab === 'monitor' && monitorOnlineOnly && monitorOnlineOnly.checked) renderMonitorTable();
+            }
+            if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
+                renderLeaderboardRows();
+            }
         }
 
         function startFirestorePresenceListener() {
-            if (!firestoreDb || !firestoreSdk) return;
+            if (!canUseFirestore() || !state.user || state.view === 'login') return;
             try {
-                const { collection, query, limit, onSnapshot } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'presence'), limit(100));
+                const { collection, query, orderBy, limit, onSnapshot } = firestoreSdk;
+                const q = query(collection(firestoreDb, 'presence'), orderBy('updatedAtMs', 'desc'), limit(50));
                 if (firestoreUnsubPresence) firestoreUnsubPresence();
                 firestoreUnsubPresence = onSnapshot(q, (snapshot) => {
                     const list = [];
-                    const now = Date.now();
+                    const now = getSyncedNowMs();
                     snapshot.forEach((d) => {
                         const p = d.data();
-                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 95000)) {
+                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 180000)) {
                             list.push(p);
                         }
                     });
@@ -19420,12 +20131,15 @@
         }
 
         async function updateFirestorePresence(forceWrite) {
-            if (!firestoreDb || !firestoreSdk || !state.user || state.view === 'login') return;
+            if (!canUseFirestore() || !state.user || state.view === 'login') return;
             const payload = buildCurrentPresencePayload();
             if (!payload) return;
             const serialized = JSON.stringify(payload);
             const now = Date.now();
-            if (!forceWrite && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 25000)) {
+            if (!forceWrite && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 60000)) {
+                return;
+            }
+            if (!forceWrite && serialized !== lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 2000)) {
                 return;
             }
             if (firestorePresenceWriteInFlight) return;
@@ -19436,11 +20150,16 @@
                 const ref = doc(firestoreDb, 'presence', docId);
                 await setDoc(ref, {
                     studentName: payload.studentName.slice(0, 60),
+                    role: payload.role === 'admin' ? 'admin' : 'siswa',
                     activity: String(payload.activity || 'idle').slice(0, 32),
                     activityLabel: String(payload.activityLabel || 'Di Beranda').slice(0, 100),
                     progressText: String(payload.progressText || '').slice(0, 100),
                     deviceType: String(payload.deviceType || getDeviceLabel()).slice(0, 64),
-                    updatedAtMs: Date.now()
+                    bestAccuracyPct: typeof payload.bestAccuracyPct === 'number' ? payload.bestAccuracyPct : -1,
+                    bestExamLabel: String(payload.bestExamLabel || '').slice(0, 100),
+                    jftBestScore: Number(payload.jftBestScore || 0),
+                    xp: Number(payload.xp || 0),
+                    updatedAtMs: getSyncedNowMs()
                 });
                 lastFirestorePresenceAtMs = Date.now();
                 lastFirestorePresenceJson = serialized;
@@ -19452,7 +20171,7 @@
         }
 
         async function removeFirestorePresence(studentName) {
-            if (!firestoreDb || !firestoreSdk || !studentName) return;
+            if (!canUseFirestore() || !studentName) return;
             const docId = toFirestoreDocId(studentName);
             try {
                 const { doc, deleteDoc } = firestoreSdk;
@@ -19510,6 +20229,8 @@
                 }
             }
 
+            const shouldAutoOpenJson = !isAdminTab && (parsed.isSecretAdmin || pendingSecretJsonUnlock);
+
             loginError.textContent = '';
             pendingSecretJsonUnlock = false;
             if (loginStudentName) loginStudentName.value = isSecretAdminLogin ? '' : finalName;
@@ -19541,14 +20262,16 @@
 
             showView('dashboard');
             renderDashboard();
-            if (isAdminTab && allowJson) {
+            if (shouldAutoOpenJson && allowJson) {
                 openJsonToolModal();
             }
             syncStudentLoginToServer();
+            syncStudentToFirestore();
             connectPresenceSocket();
             syncRealtimePresence(true);
-            updateFirestorePresence(true);
+            startFirestoreSessionSync();
             fetchPresenceSnapshot();
+            refreshSharedDb(false);
             rebuildMergedLiveUsers();
         }
 
@@ -19570,6 +20293,7 @@
             closeLeaderboardModal();
             closeLiveActivityModal();
             sendPresenceLeave();
+            stopFirestoreListeners();
             state.user = null;
             state.currentExam = null;
             state.flashcard = null;
@@ -19795,6 +20519,7 @@
         if (monitorSearchInput) monitorSearchInput.addEventListener('input', renderMonitorTable);
         if (monitorModeFilter) monitorModeFilter.addEventListener('change', renderMonitorTable);
         if (monitorSortSelect) monitorSortSelect.addEventListener('change', renderMonitorTable);
+        if (monitorOnlineOnly) monitorOnlineOnly.addEventListener('change', renderMonitorTable);
         if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
 
         examMode.addEventListener('change', renderExamGrid);
@@ -20332,6 +21057,19 @@
             stampDetailSpeakBtn.addEventListener('click', () => {
                 const st = CULTURAL_STAMPS.find((s) => s.id === selectedStampId);
                 if (st) speakJapaneseText(st.speak);
+            });
+        }
+        if (homeRankModeSelect) {
+            homeRankModeSelect.addEventListener('change', () => {
+                setSelectedRankMode(homeRankModeSelect.value);
+                renderHomeTopRanking();
+            });
+        }
+        if (leaderboardModeSelect) {
+            leaderboardModeSelect.addEventListener('change', () => {
+                setSelectedRankMode(leaderboardModeSelect.value);
+                renderLeaderboardRows();
+                renderHomeTopRanking();
             });
         }
         if (homeRankAllBtn) homeRankAllBtn.addEventListener('click', openLeaderboardModal);
@@ -20878,12 +21616,20 @@
                 progressText = '';
             }
 
+            const isAdmin = state.user.role === 'admin' || upperName === 'ADMIN';
+            const summary = isAdmin ? { bestAccuracyPct: -1, bestExamLabel: '', jftBestScore: 0, xp: 0 } : getStudentHighestSummary(upperName);
+
             return {
                 studentName: upperName,
+                role: isAdmin ? 'admin' : 'siswa',
                 activity: activity,
                 activityLabel: activityLabel,
                 progressText: progressText,
-                deviceType: getDeviceLabel()
+                deviceType: getDeviceLabel(),
+                bestAccuracyPct: typeof summary.bestAccuracyPct === 'number' ? summary.bestAccuracyPct : -1,
+                bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
+                jftBestScore: Number(summary.jftBestScore || 0),
+                xp: Number(summary.xp || 0)
             };
         }
 
@@ -20898,10 +21644,15 @@
                     presenceWs.send(JSON.stringify({
                         type: forceSend ? 'presence:join' : 'presence:update',
                         studentName: payload.studentName,
+                        role: payload.role,
                         activity: payload.activity,
                         activityLabel: payload.activityLabel,
                         progressText: payload.progressText,
-                        deviceType: payload.deviceType
+                        deviceType: payload.deviceType,
+                        bestAccuracyPct: payload.bestAccuracyPct,
+                        bestExamLabel: payload.bestExamLabel,
+                        jftBestScore: payload.jftBestScore,
+                        xp: payload.xp
                     }));
                     lastSentPresenceJson = serialized;
                 } catch (_e) {}
@@ -20910,7 +21661,7 @@
 
         function forceWriteNeeded(forceSend) {
             if (forceSend) return true;
-            return (Date.now() - lastFirestorePresenceAtMs) >= 25000;
+            return (Date.now() - lastFirestorePresenceAtMs) >= 90000;
         }
 
         function sendPresenceLeave() {
@@ -20941,40 +21692,66 @@
         function renderLivePresenceUI() {
             const users = Array.isArray(state.liveUsers) ? state.liveUsers : [];
             const upperMe = getUpperStudentName();
-            const workingCount = users.filter((u) => u && u.activity && u.activity !== 'idle').length;
+            const studentUsers = users.filter((u) => u && u.role !== 'admin' && u.studentName !== 'ADMIN');
+            const workingCount = studentUsers.filter((u) => u.activity && u.activity !== 'idle').length;
+            const totalStudentsOnline = studentUsers.length;
             const totalOnline = users.length;
 
+            if (userOnlineTag && state.user) {
+                const devLabel = getDeviceLabel();
+                const quotaPaused = firestoreQuotaCooldownUntilMs > Date.now();
+                userOnlineTag.title = 'Perangkat terdeteksi online (' + devLabel + ')' + (quotaPaused ? ' · Server lokal aktif' : '');
+            }
+
             if (liveUsersHeaderCount) {
-                liveUsersHeaderCount.textContent = workingCount > 0
-                    ? (workingCount + ' Mengerjakan · ' + totalOnline + ' Online')
-                    : (totalOnline + ' Online');
+                if (workingCount > 0) {
+                    liveUsersHeaderCount.textContent = workingCount + ' Mengerjakan · ' + totalStudentsOnline + ' Siswa Online';
+                } else if (totalStudentsOnline > 0) {
+                    liveUsersHeaderCount.textContent = totalStudentsOnline + ' Siswa Online';
+                } else if (totalOnline > 0) {
+                    liveUsersHeaderCount.textContent = 'Admin Online (' + totalOnline + ')';
+                } else {
+                    liveUsersHeaderCount.textContent = '0 Online';
+                }
             }
             if (liveUsersHeaderDot) {
-                liveUsersHeaderDot.classList.toggle('idle', workingCount === 0);
+                liveUsersHeaderDot.classList.toggle('idle', totalOnline === 0);
+                liveUsersHeaderDot.classList.toggle('online-idle', totalOnline > 0 && workingCount === 0);
             }
             if (homeLiveCountMeta) {
                 homeLiveCountMeta.textContent = workingCount > 0
-                    ? (workingCount + ' mengerjakan · ' + totalOnline + ' online')
-                    : (totalOnline + ' online');
+                    ? (workingCount + ' mengerjakan · ' + totalStudentsOnline + ' siswa online')
+                    : (totalStudentsOnline + ' siswa · ' + totalOnline + ' online');
             }
 
             if (homeLiveUsersList) {
                 if (users.length === 0) {
-                    homeLiveUsersList.innerHTML = '<div class="top-rank-sub" style="padding:6px 2px;">Belum ada siswa yang online.</div>';
+                    homeLiveUsersList.innerHTML = '<div class="top-rank-sub" style="padding:6px 2px;">Belum ada pengguna yang online.</div>';
                 } else {
-                    const topLive = users.slice(0, 6);
+                    let topLive = users.slice(0, 6);
+                    if (upperMe && !topLive.some((u) => u && u.studentName === upperMe)) {
+                        const meObj = users.find((u) => u && u.studentName === upperMe);
+                        if (meObj) topLive = users.slice(0, 5).concat([meObj]);
+                    }
                     homeLiveUsersList.innerHTML = topLive.map((u) => {
                         const isWorking = u.activity && u.activity !== 'idle';
                         const isMe = u.studentName === upperMe;
-                        const taskWithDevice = (u.activityLabel || 'Di Beranda') + (u.deviceType ? (' · ' + u.deviceType) : '');
+                        const isAdminRow = u.role === 'admin' || u.studentName === 'ADMIN';
+                        const sum = isAdminRow ? null : getStudentHighestSummary(u.studentName);
+                        const bestPart = sum && sum.shortText && sum.shortText !== 'Belum ada nilai' ? (' · ' + sum.shortText) : '';
+                        const taskWithDevice = (u.activityLabel || 'Di Beranda') + (u.deviceType ? (' · ' + u.deviceType) : '') + bestPart;
+                        const rightText = u.progressText
+                            ? u.progressText
+                            : (sum && sum.bestAccuracyPct >= 0 ? ('Max ' + sum.bestAccuracyPct + '%') : 'Online');
+                        const dotCls = isWorking ? 'live-dot' : 'live-dot online-idle';
                         return (
                             '<div class="live-activity-row' + (isWorking ? ' working' : '') + (isMe ? ' me' : '') + '">' +
-                                '<span class="live-dot' + (isWorking ? '' : ' idle') + '"></span>' +
+                                '<span class="' + dotCls + '" title="' + (isWorking ? 'Sedang Mengerjakan' : 'Sedang Online') + '"></span>' +
                                 '<div class="live-activity-info">' +
-                                    '<div class="live-activity-name">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
+                                    '<div class="live-activity-name">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + (isAdminRow ? ' · Admin' : '') + '</div>' +
                                     '<div class="live-activity-task">' + escapeHtml(taskWithDevice) + '</div>' +
                                 '</div>' +
-                                (u.progressText ? '<span class="live-activity-prog">' + escapeHtml(u.progressText) + '</span>' : '<span class="top-rank-sub">Online</span>') +
+                                '<span class="live-activity-prog">' + escapeHtml(rightText) + '</span>' +
                             '</div>'
                         );
                     }).join('');
@@ -20982,25 +21759,32 @@
             }
 
             if (liveActivityMeta) {
-                liveActivityMeta.textContent = workingCount + ' sedang mengerjakan · ' + totalOnline + ' siswa online';
+                liveActivityMeta.textContent = workingCount + ' sedang mengerjakan · ' + totalStudentsOnline + ' siswa online (' + totalOnline + ' total)';
             }
             if (liveActivityTableBody && liveActivityModal && !liveActivityModal.classList.contains('hidden')) {
                 if (users.length === 0) {
-                    liveActivityTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada siswa online.</td></tr>';
+                    liveActivityTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada pengguna online.</td></tr>';
                 } else {
                     liveActivityTableBody.innerHTML = users.map((u, idx) => {
                         const isWorking = u.activity && u.activity !== 'idle';
                         const isMe = u.studentName === upperMe;
+                        const isAdminRow = u.role === 'admin' || u.studentName === 'ADMIN';
+                        const sum = isAdminRow ? null : getStudentHighestSummary(u.studentName);
+                        const bestHtml = sum && sum.bestAccuracyPct >= 0
+                            ? ('<div style="font-weight:700;color:var(--heading);">' + sum.bestAccuracyPct + '%</div>' +
+                               (sum.bestExamLabel ? '<div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(sum.bestExamLabel) + '</div>' : ''))
+                            : (sum && sum.jftBestScore > 0 ? ('JFT ' + sum.jftBestScore) : '—');
                         const statusHtml = isWorking
                             ? '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;"><span class="live-dot"></span>Mengerjakan</span>'
-                            : '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-subtle);"><span class="live-dot idle"></span>Online</span>';
+                            : '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;"><span class="live-dot online-idle"></span>Online</span>';
                         return (
                             '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
                                 '<td class="monitor-num">' + (idx + 1) + '</td>' +
-                                '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</td>' +
+                                '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + (isAdminRow ? ' · Admin' : '') + '</td>' +
                                 '<td>' + statusHtml + '</td>' +
                                 '<td>' + escapeHtml(u.activityLabel || 'Di Beranda') + '</td>' +
                                 '<td style="font-size:12px;color:var(--text-muted);">' + escapeHtml(u.deviceType || '—') + '</td>' +
+                                '<td class="monitor-num">' + bestHtml + '</td>' +
                                 '<td class="monitor-num">' + escapeHtml(u.progressText || '—') + '</td>' +
                             '</tr>'
                         );
@@ -21036,6 +21820,9 @@
                 }
                 if (!res.ok) return;
                 const data = await res.json();
+                if (data && typeof data.serverTimeMs === 'number' && data.serverTimeMs > 0) {
+                    serverClockOffsetMs = data.serverTimeMs - Date.now();
+                }
                 if (data && data.ok && Array.isArray(data.users)) {
                     serverLiveUsers = data.users;
                     rebuildMergedLiveUsers();
@@ -21074,11 +21861,14 @@
                         return;
                     }
                     if (!msg || typeof msg !== 'object') return;
+                    if (typeof msg.serverTimeMs === 'number' && msg.serverTimeMs > 0) {
+                        serverClockOffsetMs = msg.serverTimeMs - Date.now();
+                    }
                     if ((msg.type === 'presence:init' || msg.type === 'presence:list') && Array.isArray(msg.users)) {
                         serverLiveUsers = msg.users;
                         rebuildMergedLiveUsers();
                     } else if (msg.type === 'db:updated') {
-                        refreshSharedDb(true);
+                        refreshSharedDb(false);
                     }
                 });
 
@@ -21104,6 +21894,11 @@
         refreshSharedDb(false);
         fetchPresenceSnapshot();
 
+        window.addEventListener('pagehide', () => {
+            if (state.user && state.view !== 'login') {
+                sendPresenceLeave();
+            }
+        });
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible' && state.user && state.view !== 'login') {
                 connectPresenceSocket();
@@ -21125,7 +21920,7 @@
             connectPresenceSocket();
             syncRealtimePresence(false);
             fetchPresenceSnapshot();
-        }, 4000);
+        }, 5000);
 
         setInterval(() => {
             if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;

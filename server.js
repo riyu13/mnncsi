@@ -838,13 +838,25 @@ function sanitizePresencePayload(raw, fallbackName = null) {
     const activityLabel = sanitizeText(raw.activityLabel || (activity === 'idle' ? 'Di Beranda' : activity), 80);
     const progressText = sanitizeText(raw.progressText, 48);
     const deviceType = sanitizeText(raw.deviceType, 64);
+    const role = raw.role === 'admin' ? 'admin' : 'siswa';
+    const bestAccuracyPct = typeof raw.bestAccuracyPct === 'number' && Number.isFinite(raw.bestAccuracyPct)
+        ? clampInt(raw.bestAccuracyPct, -1, 100, -1)
+        : -1;
+    const bestExamLabel = sanitizeText(raw.bestExamLabel, 100);
+    const jftBestScore = clampInt(raw.jftBestScore, 0, 250, 0);
+    const xp = clampInt(raw.xp, 0, 10000000, 0);
     const now = Date.now();
     return {
         studentName,
+        role,
         activity,
         activityLabel,
         progressText,
         deviceType,
+        bestAccuracyPct,
+        bestExamLabel,
+        jftBestScore,
+        xp,
         updatedAtMs: now
     };
 }
@@ -867,7 +879,7 @@ function createApp(storageOptions = {}) {
         const byStudent = new Map();
         const now = Date.now();
         for (const [name, p] of activePresenceMap.entries()) {
-            if (now - (p.updatedAtMs || 0) < 45000) {
+            if (now - (p.updatedAtMs || 0) < 90000) {
                 byStudent.set(name, p);
             } else {
                 activePresenceMap.delete(name);
@@ -889,6 +901,9 @@ function createApp(storageOptions = {}) {
             }
         }
         return Array.from(byStudent.values()).sort((a, b) => {
+            const aStudent = a.role !== 'admin' && a.studentName !== 'ADMIN' ? 1 : 0;
+            const bStudent = b.role !== 'admin' && b.studentName !== 'ADMIN' ? 1 : 0;
+            if (aStudent !== bStudent) return bStudent - aStudent;
             const aWorking = a.activity !== 'idle' ? 1 : 0;
             const bWorking = b.activity !== 'idle' ? 1 : 0;
             if (aWorking !== bWorking) return bWorking - aWorking;
@@ -929,6 +944,10 @@ function createApp(storageOptions = {}) {
 
         ws.on('pong', () => {
             ws.isAlive = true;
+            if (ws.presence) {
+                ws.presence.updatedAtMs = Date.now();
+                activePresenceMap.set(ws.presence.studentName, ws.presence);
+            }
         });
 
         ws.on('message', (rawBuf) => {

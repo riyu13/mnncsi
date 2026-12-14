@@ -7,20 +7,47 @@ service cloud.firestore {
 
     function isValidStudent(data) {
       return data.keys().hasAll(['studentName', 'role']) &&
-             data.keys().hasOnly(['studentName', 'passwordPin', 'role', 'xp', 'sessions', 'streakDays', 'tickets', 'updatedAtMs']) &&
+             data.keys().hasOnly([
+               'studentName', 'passwordPin', 'role', 'xp', 'sessions',
+               'streakDays', 'tickets', 'stampsCount', 'stamps',
+               'jftBestScore', 'jftBestLevel', 'bestAccuracyPct',
+               'bestExamLabel', 'deviceType', 'updatedAtMs'
+             ]) &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
              (!('passwordPin' in data) || (data.passwordPin is string && data.passwordPin.size() <= 32)) &&
-             data.role is string && (data.role == 'siswa' || data.role == 'admin');
+             data.role is string && (data.role == 'siswa' || data.role == 'admin') &&
+             (!('xp' in data) || (data.xp is number && data.xp >= 0 && data.xp <= 10000000)) &&
+             (!('sessions' in data) || (data.sessions is number && data.sessions >= 0 && data.sessions <= 1000000)) &&
+             (!('streakDays' in data) || (data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 36500)) &&
+             (!('tickets' in data) || (data.tickets is number && data.tickets >= 0 && data.tickets <= 10000)) &&
+             (!('stampsCount' in data) || (data.stampsCount is number && data.stampsCount >= 0 && data.stampsCount <= 32)) &&
+             (!('stamps' in data) || (data.stamps is list && data.stamps.size() <= 32 && (data.stamps.size() == 0 || data.stamps[0] is string))) &&
+             (!('jftBestScore' in data) || (data.jftBestScore is number && data.jftBestScore >= 0 && data.jftBestScore <= 250)) &&
+             (!('jftBestLevel' in data) || (data.jftBestLevel is string && data.jftBestLevel.size() <= 16)) &&
+             (!('bestAccuracyPct' in data) || (data.bestAccuracyPct is number && data.bestAccuracyPct >= 0 && data.bestAccuracyPct <= 100)) &&
+             (!('bestExamLabel' in data) || (data.bestExamLabel is string && data.bestExamLabel.size() <= 100)) &&
+             (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
+             (!('updatedAtMs' in data) || data.updatedAtMs is number);
     }
 
     function isValidResult(data) {
       return data.keys().hasAll(['id', 'studentName', 'mode', 'createdAtMs']) &&
-             data.keys().hasOnly(['id', 'studentName', 'mode', 'modeLabel', 'targetLabel', 'bab', 'score', 'maxScore', 'accuracyPct', 'voiceAccPct', 'stars', 'detailsSummary', 'deviceType', 'createdAtMs']) &&
+             data.keys().hasOnly([
+               'id', 'studentName', 'mode', 'modeLabel', 'targetLabel',
+               'bab', 'score', 'maxScore', 'accuracyPct', 'voiceAccPct',
+               'stars', 'detailsSummary', 'deviceType', 'createdAtMs'
+             ]) &&
              data.id is string && data.id.size() >= 3 && data.id.size() <= 80 &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
              data.mode is string && data.mode.size() >= 1 && data.mode.size() <= 32 &&
              (!('modeLabel' in data) || (data.modeLabel is string && data.modeLabel.size() <= 60)) &&
              (!('targetLabel' in data) || (data.targetLabel is string && data.targetLabel.size() <= 100)) &&
+             (!('bab' in data) || (data.bab is number && data.bab >= 0 && data.bab <= 200)) &&
+             (!('score' in data) || (data.score is number && data.score >= 0 && data.score <= 100000)) &&
+             (!('maxScore' in data) || (data.maxScore is number && data.maxScore >= 0 && data.maxScore <= 100000)) &&
+             (!('accuracyPct' in data) || (data.accuracyPct is number && data.accuracyPct >= 0 && data.accuracyPct <= 100)) &&
+             (!('voiceAccPct' in data) || (data.voiceAccPct is number && data.voiceAccPct >= -1 && data.voiceAccPct <= 100)) &&
+             (!('stars' in data) || (data.stars is number && data.stars >= 0 && data.stars <= 3)) &&
              (!('detailsSummary' in data) || (data.detailsSummary is string && data.detailsSummary.size() <= 240)) &&
              (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
              data.createdAtMs is number;
@@ -28,12 +55,21 @@ service cloud.firestore {
 
     function isValidPresence(data) {
       return data.keys().hasAll(['studentName', 'updatedAtMs']) &&
-             data.keys().hasOnly(['studentName', 'activity', 'activityLabel', 'progressText', 'deviceType', 'updatedAtMs']) &&
+             data.keys().hasOnly([
+               'studentName', 'role', 'activity', 'activityLabel',
+               'progressText', 'deviceType', 'bestAccuracyPct',
+               'bestExamLabel', 'jftBestScore', 'xp', 'updatedAtMs'
+             ]) &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
+             (!('role' in data) || (data.role is string && (data.role == 'siswa' || data.role == 'admin'))) &&
              (!('activity' in data) || (data.activity is string && data.activity.size() <= 32)) &&
              (!('activityLabel' in data) || (data.activityLabel is string && data.activityLabel.size() <= 100)) &&
              (!('progressText' in data) || (data.progressText is string && data.progressText.size() <= 100)) &&
              (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
+             (!('bestAccuracyPct' in data) || (data.bestAccuracyPct is number && data.bestAccuracyPct >= -1 && data.bestAccuracyPct <= 100)) &&
+             (!('bestExamLabel' in data) || (data.bestExamLabel is string && data.bestExamLabel.size() <= 100)) &&
+             (!('jftBestScore' in data) || (data.jftBestScore is number && data.jftBestScore >= 0 && data.jftBestScore <= 250)) &&
+             (!('xp' in data) || (data.xp is number && data.xp >= 0 && data.xp <= 10000000)) &&
              data.updatedAtMs is number;
     }
 

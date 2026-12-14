@@ -2,7 +2,7 @@
   "entities": {
     "Student": {
       "title": "Student",
-      "description": "Student user account profile and learning stats",
+      "description": "Student user account profile, learning stats, and highest scores",
       "type": "object",
       "properties": {
         "studentName": { "type": "string", "maxLength": 60, "pattern": "^[A-Z0-9_ \\-]+$" },
@@ -12,6 +12,13 @@
         "sessions": { "type": "number" },
         "streakDays": { "type": "number" },
         "tickets": { "type": "number" },
+        "stampsCount": { "type": "number" },
+        "stamps": { "type": "array" },
+        "jftBestScore": { "type": "number" },
+        "jftBestLevel": { "type": "string", "maxLength": 16 },
+        "bestAccuracyPct": { "type": "number" },
+        "bestExamLabel": { "type": "string", "maxLength": 100 },
+        "deviceType": { "type": "string", "maxLength": 64 },
         "updatedAtMs": { "type": "number" }
       },
       "required": ["studentName", "role"]
@@ -40,14 +47,19 @@
     },
     "Presence": {
       "title": "Presence",
-      "description": "Live online presence status with device type",
+      "description": "Live online presence status with device type and best score snapshot",
       "type": "object",
       "properties": {
         "studentName": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "enum": ["siswa", "admin"] },
         "activity": { "type": "string", "maxLength": 32 },
         "activityLabel": { "type": "string", "maxLength": 100 },
         "progressText": { "type": "string", "maxLength": 100 },
         "deviceType": { "type": "string", "maxLength": 64 },
+        "bestAccuracyPct": { "type": "number" },
+        "bestExamLabel": { "type": "string", "maxLength": 100 },
+        "jftBestScore": { "type": "number" },
+        "xp": { "type": "number" },
         "updatedAtMs": { "type": "number" }
       },
       "required": ["studentName", "updatedAtMs"]
@@ -56,7 +68,7 @@
   "firestore": {
     "/students/{studentName}": {
       "schema": { "$ref": "#/entities/Student" },
-      "description": "Student user profiles"
+      "description": "Student user profiles and leaderboard stats"
     },
     "/results/{resultId}": {
       "schema": { "$ref": "#/entities/ResultRecord" },
