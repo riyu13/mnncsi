@@ -4404,7 +4404,7 @@
                     <div class="table-toolbar">
                         <div class="table-filter-group">
                             <div class="search-input-wrap">
-                                <input type="search" id="monitorSearchInput" class="search-input" placeholder="Cari nama siswa atau materi..." aria-label="Cari hasil siswa" />
+                                <input type="search" id="monitorSearchInput" class="search-input" placeholder="Cari nama, jenis ujian, atau jenis HP..." aria-label="Cari hasil siswa" />
                             </div>
                             <select class="select-control" id="monitorModeFilter" aria-label="Filter mode latihan">
                                 <option value="all">Semua Mode</option>
@@ -4419,6 +4419,12 @@
                                 <option value="timeattack">Time Attack</option>
                                 <option value="jft">Simulasi JFT</option>
                             </select>
+                            <select class="select-control" id="monitorSortSelect" aria-label="Urutan riwayat nilai">
+                                <option value="date_mode_high">Urut: Tanggal Terbaru · Jenis Ujian · Nilai Tertinggi</option>
+                                <option value="date_high">Urut: Tanggal Terbaru · Nilai Tertinggi</option>
+                                <option value="newest">Urut: Waktu Terbaru</option>
+                                <option value="highest">Urut: Nilai Tertinggi</option>
+                            </select>
                         </div>
                         <div class="table-meta-right">
                             <span class="filter-count" id="monitorCountText">0 hasil</span>
@@ -4429,20 +4435,17 @@
                         <table class="monitor-table">
                             <thead>
                                 <tr>
-                                    <th>Waktu</th>
-                                    <th>Nama Siswa</th>
-                                    <th>Mode</th>
-                                    <th>Materi / Bab</th>
-                                    <th style="text-align:right;">Skor</th>
-                                    <th style="text-align:right;">Akurasi</th>
-                                    <th style="text-align:right;">Suara</th>
-                                    <th style="text-align:right;">Bintang</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Ujian</th>
+                                    <th style="text-align:right;">Nilai</th>
+                                    <th>Nama</th>
+                                    <th>Jenis HP</th>
                                     <th>Ringkasan</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="monitorTableBody">
-                                <tr><td colspan="10" class="empty-row">Memuat data hasil belajar...</td></tr>
+                                <tr><td colspan="7" class="empty-row">Memuat data hasil belajar...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -5661,11 +5664,12 @@
                                 <th>Nama Siswa</th>
                                 <th>Status</th>
                                 <th>Aktivitas Saat Ini</th>
+                                <th>Jenis HP</th>
                                 <th style="text-align:right;">Progres</th>
                             </tr>
                         </thead>
                         <tbody id="liveActivityTableBody">
-                            <tr><td colspan="5" class="empty-row">Belum ada siswa online.</td></tr>
+                            <tr><td colspan="6" class="empty-row">Belum ada siswa online.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -5824,6 +5828,7 @@
         const monStatAvgVoice = $('monStatAvgVoice');
         const monitorSearchInput = $('monitorSearchInput');
         const monitorModeFilter = $('monitorModeFilter');
+        const monitorSortSelect = $('monitorSortSelect');
         const monitorRefreshBtn = $('monitorRefreshBtn');
         const monitorCountText = $('monitorCountText');
         const monitorTableBody = $('monitorTableBody');
@@ -18441,7 +18446,7 @@
         async function refreshSharedDb(forceRefresh) {
             if (sharedFetchInFlight && !forceRefresh) return sharedFetchInFlight;
             const url = forceRefresh ? '/api/shared-db?refresh=1' : '/api/shared-db';
-            const req = fetch(url, { cache: 'no-store' })
+            const serverReq = fetch(url, { cache: 'no-store' })
                 .then((r) => (r.ok ? r.json() : null))
                 .then((data) => {
                     if (data && data.ok) {
@@ -18449,7 +18454,12 @@
                     }
                     return data;
                 })
-                .catch(() => null)
+                .catch(() => null);
+            const firestoreReq = typeof fetchResultsFromFirestore === 'function'
+                ? fetchResultsFromFirestore()
+                : Promise.resolve([]);
+            const req = Promise.all([serverReq, firestoreReq])
+                .then(([serverData]) => serverData)
                 .finally(() => {
                     if (sharedFetchInFlight === req) sharedFetchInFlight = null;
                 });
@@ -18725,6 +18735,97 @@
             if (leaderboardModal) leaderboardModal.classList.add('hidden');
         }
 
+        // ===== DETEKSI JENIS HP / PERANGKAT =====
+        let cachedDeviceLabel = '';
+
+        function formatPhoneModelName(rawModel, fallbackOs) {
+            const m = String(rawModel || '').trim();
+            if (!m || m === 'K' || m.length < 2) return fallbackOs || 'HP Android';
+            const upper = m.toUpperCase();
+            if (/^(SAMSUNG|SM-|GT-|SC-|SHV-)/.test(upper)) {
+                return (upper.startsWith('SAMSUNG') ? m : ('Samsung ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(REDMI|POCO|XIAOMI|MI |M2\d{3}|2[1-9]\d{2,})/.test(upper)) {
+                return (/^(REDMI|POCO|XIAOMI|MI )/.test(upper) ? m : ('Xiaomi ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(OPPO|CPH\d|PE[A-Z]{2}\d)/.test(upper)) {
+                return (upper.startsWith('OPPO') ? m : ('OPPO ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(REALME|RMX\d)/.test(upper)) {
+                return (upper.startsWith('REALME') ? m : ('Realme ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(VIVO|V2\d{3}|V1\d{3}|I2\d{3})/.test(upper)) {
+                return (upper.startsWith('VIVO') ? m : ('vivo ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(INFINIX|X6\d{3})/.test(upper)) {
+                return (upper.startsWith('INFINIX') ? m : ('Infinix ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (/^(ASUS|ROG|ZS\d|AI\d)/.test(upper)) {
+                return (upper.startsWith('ASUS') || upper.startsWith('ROG') ? m : ('ASUS ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            if (upper.includes('PIXEL')) {
+                return (upper.startsWith('GOOGLE') ? m : ('Google ' + m)) + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+            }
+            return m + (fallbackOs ? ' (' + fallbackOs + ')' : '');
+        }
+
+        function detectDeviceSync() {
+            if (typeof navigator === 'undefined') return 'Perangkat Web';
+            const ua = String(navigator.userAgent || '');
+            if (/iPhone/i.test(ua)) {
+                const iosMatch = ua.match(/OS (\d+)[._](\d+)/i);
+                return iosMatch ? ('iPhone (iOS ' + iosMatch[1] + ')') : 'iPhone (iOS)';
+            }
+            if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints || 0) > 1)) {
+                return 'iPad (iPadOS)';
+            }
+            if (/Android/i.test(ua)) {
+                const androidMatch = ua.match(/Android\s*[\d.]*;\s*([^;)]+?)(?:\s+Build\/|\))/i);
+                const rawModel = androidMatch ? androidMatch[1].replace(/\bwv\b/i, '').trim() : '';
+                if (rawModel && rawModel !== 'K' && !/^Linux/i.test(rawModel)) {
+                    return formatPhoneModelName(rawModel, 'Android');
+                }
+                return 'HP Android';
+            }
+            if (/CrOS/i.test(ua)) return 'Chromebook';
+            if (/Windows/i.test(ua)) return 'PC / Laptop Windows';
+            if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac / MacBook';
+            if (/Linux/i.test(ua)) return 'PC / Laptop Linux';
+            return 'Browser Web';
+        }
+
+        function getDeviceLabel() {
+            if (!cachedDeviceLabel) {
+                cachedDeviceLabel = detectDeviceSync().slice(0, 64);
+            }
+            return cachedDeviceLabel;
+        }
+
+        function initDeviceDetection() {
+            cachedDeviceLabel = detectDeviceSync().slice(0, 64);
+            try {
+                if (typeof navigator !== 'undefined' && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+                    navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion'])
+                        .then((info) => {
+                            if (!info) return;
+                            const model = String(info.model || '').trim();
+                            const plat = String(info.platform || '').trim();
+                            if (model && model !== 'K') {
+                                const osTag = /android/i.test(plat) ? 'Android' : (plat || '');
+                                cachedDeviceLabel = formatPhoneModelName(model, osTag).slice(0, 64);
+                            } else if (/android/i.test(plat) && cachedDeviceLabel === 'Perangkat Web') {
+                                cachedDeviceLabel = 'HP Android';
+                            }
+                            if (state.user && state.view !== 'login' && typeof syncRealtimePresence === 'function') {
+                                syncRealtimePresence(false);
+                            }
+                        })
+                        .catch(() => {});
+                }
+            } catch (_e) {}
+        }
+        initDeviceDetection();
+
         function saveSessionResultLocally(entry) {
             if (!state.user) return false;
             const upperName = getUpperStudentName() || 'SISWA';
@@ -18741,6 +18842,7 @@
                 voiceAccPct: typeof entry.voiceAccPct === 'number' ? Math.round(entry.voiceAccPct) : -1,
                 stars: Math.round(entry.stars || 0),
                 detailsSummary: String(entry.detailsSummary || '').slice(0, 240),
+                deviceType: getDeviceLabel(),
                 createdAtMs: Date.now()
             };
             saveLocalResult(localRec);
@@ -18750,6 +18852,9 @@
                 advSyncTimerId = null;
             }
             syncSessionToServer(localRec);
+            if (typeof saveResultToFirestore === 'function') {
+                saveResultToFirestore(localRec);
+            }
             return earned;
         }
 
@@ -18757,25 +18862,101 @@
             if (!ms) return '—';
             try {
                 const d = new Date(ms);
-                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
-                    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+                return dateStr + ', ' + timeStr;
             } catch (_e) {
                 return '—';
             }
         }
 
+        function getMonitorDateKey(ms) {
+            if (!ms) return '0000-00-00';
+            const d = new Date(ms);
+            if (Number.isNaN(d.getTime())) return '0000-00-00';
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return y + '-' + m + '-' + day;
+        }
+
+        function getMonitorValuePct(r) {
+            if (!r) return 0;
+            if (typeof r.accuracyPct === 'number' && Number.isFinite(r.accuracyPct) && r.accuracyPct >= 0) {
+                return r.accuracyPct;
+            }
+            const maxS = Number(r.maxScore || 0);
+            if (maxS > 0) return Math.round((Number(r.score || 0) / maxS) * 100);
+            return Number(r.score || 0);
+        }
+
+        function formatMonitorNilaiHtml(r) {
+            const pct = getMonitorValuePct(r);
+            const score = Math.round(Number(r.score || 0));
+            const maxScore = Math.round(Number(r.maxScore || 0));
+            const starLabel = r.stars > 0 ? ('★'.repeat(Math.min(3, r.stars))) : '';
+            const voiceLabel = typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0 ? (' · Suara ' + r.voiceAccPct + '%') : '';
+
+            if (r.mode === 'jft') {
+                return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + score + '/' + (maxScore || 250) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + pct + '%' + (starLabel ? (' · <span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>') : '') + '</div>';
+            }
+            const subParts = [];
+            if (maxScore > 0) subParts.push(score + '/' + maxScore);
+            else if (score > 0) subParts.push('Skor ' + score);
+            if (starLabel) subParts.push('<span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>');
+            return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + pct + '%</div>' +
+                '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + (subParts.join(' · ') || '—') + escapeHtml(voiceLabel) + '</div>';
+        }
+
         function renderMonitorTable() {
             if (!monitorTableBody) return;
             const modeFilter = monitorModeFilter ? monitorModeFilter.value : 'all';
+            const sortBy = monitorSortSelect ? monitorSortSelect.value : 'date_mode_high';
             const qText = monitorSearchInput ? monitorSearchInput.value.trim().toLowerCase() : '';
 
             const filtered = (state.monitorResults || []).filter((r) => {
                 if (modeFilter !== 'all' && r.mode !== modeFilter) return false;
                 if (qText) {
-                    const hay = (r.studentName + ' ' + r.targetLabel + ' ' + r.modeLabel + ' ' + r.detailsSummary).toLowerCase();
+                    const hay = (
+                        (r.studentName || '') + ' ' +
+                        (r.targetLabel || '') + ' ' +
+                        (r.modeLabel || '') + ' ' +
+                        (r.deviceType || '') + ' ' +
+                        (r.detailsSummary || '')
+                    ).toLowerCase();
                     if (!hay.includes(qText)) return false;
                 }
                 return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'newest') {
+                    return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                }
+                if (sortBy === 'highest') {
+                    const pctDiff = getMonitorValuePct(b) - getMonitorValuePct(a);
+                    if (pctDiff !== 0) return pctDiff;
+                    const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
+                    if (scoreDiff !== 0) return scoreDiff;
+                    return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                }
+                const dateA = getMonitorDateKey(a.createdAtMs);
+                const dateB = getMonitorDateKey(b.createdAtMs);
+                if (dateB !== dateA) return dateB.localeCompare(dateA);
+
+                if (sortBy === 'date_mode_high') {
+                    const modeA = String(a.modeLabel || a.mode || '');
+                    const modeB = String(b.modeLabel || b.mode || '');
+                    const modeCmp = modeA.localeCompare(modeB, 'id');
+                    if (modeCmp !== 0) return modeCmp;
+                }
+
+                const pctDiff = getMonitorValuePct(b) - getMonitorValuePct(a);
+                if (pctDiff !== 0) return pctDiff;
+                const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
+                if (scoreDiff !== 0) return scoreDiff;
+                return (b.createdAtMs || 0) - (a.createdAtMs || 0);
             });
 
             const uniqueStudents = new Set();
@@ -18785,7 +18966,7 @@
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
                 uniqueStudents.add(String(r.studentName || '').trim().toUpperCase());
-                accSum += Number(r.accuracyPct || 0);
+                accSum += getMonitorValuePct(r);
                 if (typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0) {
                     voiceSum += r.voiceAccPct;
                     voiceCount++;
@@ -18799,7 +18980,7 @@
             if (monitorCountText) monitorCountText.textContent = filtered.length + ' hasil';
 
             if (filtered.length === 0) {
-                monitorTableBody.innerHTML = '<tr><td colspan="10" class="empty-row">Belum ada hasil siswa yang tersimpan.</td></tr>';
+                monitorTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada hasil siswa yang tersimpan.</td></tr>';
                 return;
             }
 
@@ -18809,20 +18990,19 @@
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
                 const tr = document.createElement('tr');
-                const voiceLabel = typeof r.voiceAccPct === 'number' && r.voiceAccPct >= 0 ? (r.voiceAccPct + '%') : '—';
-                const starLabel = r.stars > 0 ? ('★'.repeat(Math.min(3, r.stars))) : '—';
                 const upperStudentName = String(r.studentName || 'SISWA').trim().toUpperCase();
                 const canDelete = isAdmin || upperStudentName === activeStudent;
+                const examTypeText = r.modeLabel || r.mode || 'Latihan';
+                const examTargetText = r.targetLabel || '';
+                const deviceText = r.deviceType ? String(r.deviceType) : '—';
 
                 tr.innerHTML =
                     '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + escapeHtml(formatMonitorTime(r.createdAtMs)) + '</td>' +
+                    '<td><div style="font-weight:700;color:var(--heading);">' + escapeHtml(examTypeText) + '</div>' +
+                        (examTargetText ? '<div style="font-size:11.5px;color:var(--text-muted);">' + escapeHtml(examTargetText) + '</div>' : '') + '</td>' +
+                    '<td class="monitor-num">' + formatMonitorNilaiHtml(r) + '</td>' +
                     '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(upperStudentName) + '</td>' +
-                    '<td>' + escapeHtml(r.modeLabel) + '</td>' +
-                    '<td>' + escapeHtml(r.targetLabel) + '</td>' +
-                    '<td class="monitor-num">' + r.score + '/' + r.maxScore + '</td>' +
-                    '<td class="monitor-num">' + r.accuracyPct + '%</td>' +
-                    '<td class="monitor-num">' + escapeHtml(voiceLabel) + '</td>' +
-                    '<td class="monitor-num" style="color:var(--orange);">' + escapeHtml(starLabel) + '</td>' +
+                    '<td style="font-size:12px;color:var(--text);white-space:nowrap;">' + escapeHtml(deviceText) + '</td>' +
                     '<td style="color:var(--text-muted);font-size:12px;">' + escapeHtml(r.detailsSummary || '—') + '</td>' +
                     '<td>' + (canDelete ? '<button type="button" class="monitor-del-btn">Hapus</button>' : '—') + '</td>';
 
@@ -18845,6 +19025,10 @@
             try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(updated)); } catch (_e) {}
             state.monitorResults = state.monitorResults.filter((item) => item.id !== rec.id);
             renderMonitorTable();
+
+            if (typeof deleteResultFromFirestore === 'function') {
+                deleteResultFromFirestore(rec.id);
+            }
 
             try {
                 const res = await fetch('/api/results/' + encodeURIComponent(rec.id), {
@@ -18974,8 +19158,41 @@
         if (authTabRegisterBtn) authTabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
         if (authTabAdminBtn) authTabAdminBtn.addEventListener('click', () => setAuthMode('admin'));
 
+        const OperationType = {
+            CREATE: 'create',
+            UPDATE: 'update',
+            DELETE: 'delete',
+            LIST: 'list',
+            GET: 'get',
+            WRITE: 'write'
+        };
+
         let firestoreDb = null;
+        let firestoreSdk = null;
         let firestoreUnsubPresence = null;
+        let firestoreLiveUsers = [];
+        let serverLiveUsers = [];
+        let lastFirestorePresenceAtMs = 0;
+        let lastFirestorePresenceJson = '';
+        let firestorePresenceWriteInFlight = false;
+
+        function toFirestoreDocId(raw) {
+            return String(raw || '').trim().toUpperCase().replace(/[\/.#$\[\]]+/g, '_').slice(0, 60) || 'SISWA';
+        }
+
+        function handleFirestoreError(error, operationType, path) {
+            const errInfo = {
+                error: error instanceof Error ? error.message : String(error),
+                authInfo: {
+                    userId: state.user ? state.user.studentName : null,
+                    role: state.user ? state.user.role : null
+                },
+                operationType: operationType,
+                path: path || null
+            };
+            console.error('Firestore Error: ', JSON.stringify(errInfo));
+            return errInfo;
+        }
 
         async function initFirebaseClient() {
             try {
@@ -18987,21 +19204,38 @@
                 const config = await res.json();
                 if (!config || !config.apiKey) return;
 
-                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-                const { getFirestore, collection, onSnapshot } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                const appMod = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js");
+                const fsMod = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js");
                 
-                const app = initializeApp(config);
-                firestoreDb = getFirestore(app, config.firestoreDatabaseId || 'mnncsi-db');
-                startFirestorePresenceListener(collection, onSnapshot);
+                const app = appMod.initializeApp(config);
+                firestoreDb = fsMod.getFirestore(app, config.firestoreDatabaseId || 'mnncsi-db');
+                firestoreSdk = fsMod;
+
+                // Test Firestore connection at boot
+                try {
+                    await fsMod.getDocFromServer(fsMod.doc(firestoreDb, 'test', 'connection'));
+                } catch (connErr) {
+                    const msg = connErr && connErr.message ? connErr.message : String(connErr || '');
+                    if (msg.includes('the client is offline')) {
+                        console.error('Please check your Firebase configuration.');
+                    }
+                }
+
+                startFirestorePresenceListener();
+                if (state.user && state.view !== 'login') {
+                    updateFirestorePresence(true);
+                }
+                fetchResultsFromFirestore();
             } catch (_e) {}
         }
         initFirebaseClient();
 
         async function verifyOrRegisterStudent(name, pin, isRegister) {
-            if (!firestoreDb) return { ok: true, studentName: name };
+            if (!firestoreDb || !firestoreSdk) return { ok: true, studentName: name };
+            const docPath = 'students/' + toFirestoreDocId(name);
             try {
-                const { doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-                const ref = doc(firestoreDb, 'students', name);
+                const { doc, getDoc, setDoc } = firestoreSdk;
+                const ref = doc(firestoreDb, 'students', toFirestoreDocId(name));
                 const snap = await getDoc(ref);
 
                 if (isRegister) {
@@ -19042,47 +19276,187 @@
                     }
                     return { ok: true, studentName: name };
                 }
-            } catch (_e) {
+            } catch (err) {
+                handleFirestoreError(err, OperationType.WRITE, docPath);
                 return { ok: true, studentName: name };
             }
         }
 
-        function startFirestorePresenceListener(collection, onSnapshot) {
-            if (!firestoreDb) return;
+        async function saveResultToFirestore(rec) {
+            if (!firestoreDb || !firestoreSdk || !rec || !rec.id) return;
+            const docPath = 'results/' + rec.id;
             try {
-                const colRef = collection(firestoreDb, 'presence');
+                const { doc, setDoc } = firestoreSdk;
+                const ref = doc(firestoreDb, 'results', rec.id);
+                await setDoc(ref, {
+                    id: String(rec.id).slice(0, 80),
+                    studentName: String(rec.studentName || 'SISWA').slice(0, 60),
+                    mode: String(rec.mode || 'quiz').slice(0, 32),
+                    modeLabel: String(rec.modeLabel || rec.mode || 'Latihan').slice(0, 60),
+                    targetLabel: String(rec.targetLabel || 'Latihan').slice(0, 100),
+                    bab: Number(rec.bab || 0),
+                    score: Number(rec.score || 0),
+                    maxScore: Number(rec.maxScore || 0),
+                    accuracyPct: Number(rec.accuracyPct || 0),
+                    voiceAccPct: typeof rec.voiceAccPct === 'number' ? rec.voiceAccPct : -1,
+                    stars: Number(rec.stars || 0),
+                    detailsSummary: String(rec.detailsSummary || '').slice(0, 240),
+                    deviceType: String(rec.deviceType || getDeviceLabel()).slice(0, 64),
+                    createdAtMs: Number(rec.createdAtMs || Date.now())
+                });
+            } catch (err) {
+                handleFirestoreError(err, OperationType.WRITE, docPath);
+            }
+        }
+
+        async function deleteResultFromFirestore(resultId) {
+            if (!firestoreDb || !firestoreSdk || !resultId) return;
+            const docPath = 'results/' + resultId;
+            try {
+                const { doc, deleteDoc } = firestoreSdk;
+                await deleteDoc(doc(firestoreDb, 'results', String(resultId)));
+            } catch (err) {
+                handleFirestoreError(err, OperationType.DELETE, docPath);
+            }
+        }
+
+        async function fetchResultsFromFirestore() {
+            if (!firestoreDb || !firestoreSdk) return [];
+            try {
+                const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
+                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(200));
+                const snap = await getDocs(q);
+                const list = [];
+                snap.forEach((d) => {
+                    const data = d.data();
+                    if (data && data.id && data.studentName) list.push(data);
+                });
+                if (list.length > 0) {
+                    applySharedDbSnapshot({ results: list });
+                }
+                return list;
+            } catch (err) {
+                handleFirestoreError(err, OperationType.LIST, 'results');
+                return [];
+            }
+        }
+
+        function rebuildMergedLiveUsers() {
+            const byName = new Map();
+            const now = Date.now();
+            const mergeItem = (u) => {
+                if (!u || !u.studentName) return;
+                const key = String(u.studentName).trim().toUpperCase();
+                if (!key) return;
+                const updatedAt = Number(u.updatedAtMs || now);
+                if (now - updatedAt > 95000) return;
+                const prev = byName.get(key);
+                const candidate = {
+                    ...u,
+                    studentName: key,
+                    updatedAtMs: updatedAt
+                };
+                if (!prev) {
+                    byName.set(key, candidate);
+                    return;
+                }
+                const prevActive = prev.activity && prev.activity !== 'idle';
+                const nextActive = candidate.activity && candidate.activity !== 'idle';
+                if (updatedAt >= (prev.updatedAtMs || 0) || (nextActive && !prevActive)) {
+                    byName.set(key, {
+                        ...prev,
+                        ...candidate,
+                        deviceType: candidate.deviceType || prev.deviceType || ''
+                    });
+                } else if (!prev.deviceType && candidate.deviceType) {
+                    prev.deviceType = candidate.deviceType;
+                }
+            };
+
+            for (let i = 0; i < serverLiveUsers.length; i++) mergeItem(serverLiveUsers[i]);
+            for (let i = 0; i < firestoreLiveUsers.length; i++) mergeItem(firestoreLiveUsers[i]);
+
+            // Pastikan akun sendiri yang sedang login selalu tampil realtime
+            const selfPayload = buildCurrentPresencePayload();
+            if (selfPayload) {
+                mergeItem({
+                    ...selfPayload,
+                    updatedAtMs: now
+                });
+            }
+
+            state.liveUsers = Array.from(byName.values()).sort((a, b) => {
+                const aWork = a.activity && a.activity !== 'idle' ? 1 : 0;
+                const bWork = b.activity && b.activity !== 'idle' ? 1 : 0;
+                if (aWork !== bWork) return bWork - aWork;
+                return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
+            });
+            renderLivePresenceUI();
+        }
+
+        function startFirestorePresenceListener() {
+            if (!firestoreDb || !firestoreSdk) return;
+            try {
+                const { collection, query, limit, onSnapshot } = firestoreSdk;
+                const q = query(collection(firestoreDb, 'presence'), limit(100));
                 if (firestoreUnsubPresence) firestoreUnsubPresence();
-                firestoreUnsubPresence = onSnapshot(colRef, (snapshot) => {
+                firestoreUnsubPresence = onSnapshot(q, (snapshot) => {
                     const list = [];
                     const now = Date.now();
                     snapshot.forEach((d) => {
                         const p = d.data();
-                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 90000)) {
+                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 95000)) {
                             list.push(p);
                         }
                     });
-                    state.liveUsers = list.sort((a, b) => {
-                        const aWork = a.activity && a.activity !== 'idle' ? 1 : 0;
-                        const bWork = b.activity && b.activity !== 'idle' ? 1 : 0;
-                        if (aWork !== bWork) return bWork - aWork;
-                        return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
-                    });
-                    renderLivePresenceUI();
-                }, () => {});
-            } catch (_e) {}
+                    firestoreLiveUsers = list;
+                    rebuildMergedLiveUsers();
+                }, (err) => {
+                    handleFirestoreError(err, OperationType.LIST, 'presence');
+                });
+            } catch (err) {
+                handleFirestoreError(err, OperationType.LIST, 'presence');
+            }
         }
 
-        async function updateFirestorePresence() {
-            if (!firestoreDb || !state.user) return;
+        async function updateFirestorePresence(forceWrite) {
+            if (!firestoreDb || !firestoreSdk || !state.user || state.view === 'login') return;
             const payload = buildCurrentPresencePayload();
             if (!payload) return;
+            const serialized = JSON.stringify(payload);
+            const now = Date.now();
+            if (!forceWrite && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 25000)) {
+                return;
+            }
+            if (firestorePresenceWriteInFlight) return;
+            firestorePresenceWriteInFlight = true;
+            const docId = toFirestoreDocId(payload.studentName);
             try {
-                const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-                const ref = doc(firestoreDb, 'presence', payload.studentName);
+                const { doc, setDoc } = firestoreSdk;
+                const ref = doc(firestoreDb, 'presence', docId);
                 await setDoc(ref, {
-                    ...payload,
+                    studentName: payload.studentName.slice(0, 60),
+                    activity: String(payload.activity || 'idle').slice(0, 32),
+                    activityLabel: String(payload.activityLabel || 'Di Beranda').slice(0, 100),
+                    progressText: String(payload.progressText || '').slice(0, 100),
+                    deviceType: String(payload.deviceType || getDeviceLabel()).slice(0, 64),
                     updatedAtMs: Date.now()
                 });
+                lastFirestorePresenceAtMs = Date.now();
+                lastFirestorePresenceJson = serialized;
+            } catch (err) {
+                handleFirestoreError(err, OperationType.WRITE, 'presence/' + docId);
+            } finally {
+                firestorePresenceWriteInFlight = false;
+            }
+        }
+
+        async function removeFirestorePresence(studentName) {
+            if (!firestoreDb || !firestoreSdk || !studentName) return;
+            const docId = toFirestoreDocId(studentName);
+            try {
+                const { doc, deleteDoc } = firestoreSdk;
+                await deleteDoc(doc(firestoreDb, 'presence', docId));
             } catch (_e) {}
         }
 
@@ -19173,8 +19547,9 @@
             syncStudentLoginToServer();
             connectPresenceSocket();
             syncRealtimePresence(true);
-            updateFirestorePresence();
+            updateFirestorePresence(true);
             fetchPresenceSnapshot();
+            rebuildMergedLiveUsers();
         }
 
         function handleLogout() {
@@ -19419,6 +19794,7 @@
 
         if (monitorSearchInput) monitorSearchInput.addEventListener('input', renderMonitorTable);
         if (monitorModeFilter) monitorModeFilter.addEventListener('change', renderMonitorTable);
+        if (monitorSortSelect) monitorSortSelect.addEventListener('change', renderMonitorTable);
         if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
 
         examMode.addEventListener('change', renderExamGrid);
@@ -20506,16 +20882,17 @@
                 studentName: upperName,
                 activity: activity,
                 activityLabel: activityLabel,
-                progressText: progressText
+                progressText: progressText,
+                deviceType: getDeviceLabel()
             };
         }
 
         function syncRealtimePresence(forceSend) {
             const payload = buildCurrentPresencePayload();
             if (!payload) return;
+            updateFirestorePresence(Boolean(forceWriteNeeded(forceSend)));
             const serialized = JSON.stringify(payload);
             if (!forceSend && serialized === lastSentPresenceJson) return;
-            updateFirestorePresence();
             if (presenceWs && presenceWs.readyState === 1) {
                 try {
                     presenceWs.send(JSON.stringify({
@@ -20523,15 +20900,37 @@
                         studentName: payload.studentName,
                         activity: payload.activity,
                         activityLabel: payload.activityLabel,
-                        progressText: payload.progressText
+                        progressText: payload.progressText,
+                        deviceType: payload.deviceType
                     }));
                     lastSentPresenceJson = serialized;
                 } catch (_e) {}
             }
         }
 
+        function forceWriteNeeded(forceSend) {
+            if (forceSend) return true;
+            return (Date.now() - lastFirestorePresenceAtMs) >= 25000;
+        }
+
         function sendPresenceLeave() {
+            const leavingName = getUpperStudentName();
             lastSentPresenceJson = '';
+            lastFirestorePresenceJson = '';
+            lastFirestorePresenceAtMs = 0;
+            if (leavingName) {
+                removeFirestorePresence(leavingName);
+                try {
+                    fetch('/api/presence', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ studentName: leavingName, leave: true }),
+                        keepalive: true
+                    }).catch(() => {});
+                } catch (_e) {}
+                serverLiveUsers = serverLiveUsers.filter((u) => u && u.studentName !== leavingName);
+                firestoreLiveUsers = firestoreLiveUsers.filter((u) => u && u.studentName !== leavingName);
+            }
             if (presenceWs && presenceWs.readyState === 1) {
                 try {
                     presenceWs.send(JSON.stringify({ type: 'presence:leave' }));
@@ -20567,12 +20966,13 @@
                     homeLiveUsersList.innerHTML = topLive.map((u) => {
                         const isWorking = u.activity && u.activity !== 'idle';
                         const isMe = u.studentName === upperMe;
+                        const taskWithDevice = (u.activityLabel || 'Di Beranda') + (u.deviceType ? (' · ' + u.deviceType) : '');
                         return (
                             '<div class="live-activity-row' + (isWorking ? ' working' : '') + (isMe ? ' me' : '') + '">' +
                                 '<span class="live-dot' + (isWorking ? '' : ' idle') + '"></span>' +
                                 '<div class="live-activity-info">' +
                                     '<div class="live-activity-name">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</div>' +
-                                    '<div class="live-activity-task">' + escapeHtml(u.activityLabel || 'Di Beranda') + '</div>' +
+                                    '<div class="live-activity-task">' + escapeHtml(taskWithDevice) + '</div>' +
                                 '</div>' +
                                 (u.progressText ? '<span class="live-activity-prog">' + escapeHtml(u.progressText) + '</span>' : '<span class="top-rank-sub">Online</span>') +
                             '</div>'
@@ -20586,7 +20986,7 @@
             }
             if (liveActivityTableBody && liveActivityModal && !liveActivityModal.classList.contains('hidden')) {
                 if (users.length === 0) {
-                    liveActivityTableBody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada siswa online.</td></tr>';
+                    liveActivityTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada siswa online.</td></tr>';
                 } else {
                     liveActivityTableBody.innerHTML = users.map((u, idx) => {
                         const isWorking = u.activity && u.activity !== 'idle';
@@ -20600,6 +21000,7 @@
                                 '<td style="font-weight:700;color:var(--heading);text-transform:uppercase;">' + escapeHtml(u.studentName) + (isMe ? ' (Anda)' : '') + '</td>' +
                                 '<td>' + statusHtml + '</td>' +
                                 '<td>' + escapeHtml(u.activityLabel || 'Di Beranda') + '</td>' +
+                                '<td style="font-size:12px;color:var(--text-muted);">' + escapeHtml(u.deviceType || '—') + '</td>' +
                                 '<td class="monitor-num">' + escapeHtml(u.progressText || '—') + '</td>' +
                             '</tr>'
                         );
@@ -20611,7 +21012,7 @@
         function openLiveActivityModal() {
             if (!liveActivityModal) return;
             liveActivityModal.classList.remove('hidden');
-            renderLivePresenceUI();
+            rebuildMergedLiveUsers();
             fetchPresenceSnapshot();
         }
 
@@ -20636,8 +21037,8 @@
                 if (!res.ok) return;
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.users)) {
-                    state.liveUsers = data.users;
-                    renderLivePresenceUI();
+                    serverLiveUsers = data.users;
+                    rebuildMergedLiveUsers();
                 }
             } catch (_e) {}
         }
@@ -20674,8 +21075,8 @@
                     }
                     if (!msg || typeof msg !== 'object') return;
                     if ((msg.type === 'presence:init' || msg.type === 'presence:list') && Array.isArray(msg.users)) {
-                        state.liveUsers = msg.users;
-                        renderLivePresenceUI();
+                        serverLiveUsers = msg.users;
+                        rebuildMergedLiveUsers();
                     } else if (msg.type === 'db:updated') {
                         refreshSharedDb(true);
                     }
@@ -20702,6 +21103,21 @@
         connectPresenceSocket();
         refreshSharedDb(false);
         fetchPresenceSnapshot();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && state.user && state.view !== 'login') {
+                connectPresenceSocket();
+                syncRealtimePresence(true);
+                fetchPresenceSnapshot();
+            }
+        });
+        window.addEventListener('focus', () => {
+            if (state.user && state.view !== 'login') {
+                connectPresenceSocket();
+                syncRealtimePresence(false);
+                fetchPresenceSnapshot();
+            }
+        });
 
         setInterval(() => {
             if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;

@@ -460,6 +460,7 @@ function sanitizeResultRecord(raw) {
         voiceAccPct,
         stars: clampInt(raw.stars, 0, 3, 0),
         detailsSummary: sanitizeText(raw.detailsSummary, 240),
+        deviceType: sanitizeText(raw.deviceType, 64),
         createdAtMs: clampInt(raw.createdAtMs, 1000000000000, Number.MAX_SAFE_INTEGER, Date.now())
     };
 }
@@ -836,12 +837,14 @@ function sanitizePresencePayload(raw, fallbackName = null) {
     const activity = ALLOWED_ACTIVITIES.has(rawAct) ? rawAct : 'idle';
     const activityLabel = sanitizeText(raw.activityLabel || (activity === 'idle' ? 'Di Beranda' : activity), 80);
     const progressText = sanitizeText(raw.progressText, 48);
+    const deviceType = sanitizeText(raw.deviceType, 64);
     const now = Date.now();
     return {
         studentName,
         activity,
         activityLabel,
         progressText,
+        deviceType,
         updatedAtMs: now
     };
 }
@@ -940,6 +943,7 @@ function createApp(storageOptions = {}) {
 
             if (kind === 'presence:leave') {
                 if (ws.presence) {
+                    activePresenceMap.delete(ws.presence.studentName);
                     ws.presence = null;
                     broadcastPresence();
                 }
@@ -1028,6 +1032,18 @@ function createApp(storageOptions = {}) {
 
     app.post('/api/presence', (req, res) => {
         const body = req.body && typeof req.body === 'object' ? req.body : {};
+        if (body.leave === true) {
+            const leaveName = normalizeStudentName(body.studentName);
+            if (leaveName) {
+                activePresenceMap.delete(leaveName);
+                broadcastPresence();
+            }
+            return res.json({
+                ok: true,
+                users: getActiveUsersList(),
+                serverTimeMs: Date.now()
+            });
+        }
         const clean = sanitizePresencePayload(body);
         if (clean) {
             activePresenceMap.set(clean.studentName, clean);

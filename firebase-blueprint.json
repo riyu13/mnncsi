@@ -18,7 +18,7 @@
     },
     "ResultRecord": {
       "title": "ResultRecord",
-      "description": "Study session and quiz result",
+      "description": "Study session and quiz result including device type",
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 80 },
@@ -30,20 +30,24 @@
         "score": { "type": "number" },
         "maxScore": { "type": "number" },
         "accuracyPct": { "type": "number" },
+        "voiceAccPct": { "type": "number" },
         "stars": { "type": "number" },
+        "detailsSummary": { "type": "string", "maxLength": 240 },
+        "deviceType": { "type": "string", "maxLength": 64 },
         "createdAtMs": { "type": "number" }
       },
-      "required": ["id", "studentName", "mode"]
+      "required": ["id", "studentName", "mode", "createdAtMs"]
     },
     "Presence": {
       "title": "Presence",
-      "description": "Live online presence status",
+      "description": "Live online presence status with device type",
       "type": "object",
       "properties": {
         "studentName": { "type": "string", "maxLength": 60 },
         "activity": { "type": "string", "maxLength": 32 },
         "activityLabel": { "type": "string", "maxLength": 100 },
         "progressText": { "type": "string", "maxLength": 100 },
+        "deviceType": { "type": "string", "maxLength": 64 },
         "updatedAtMs": { "type": "number" }
       },
       "required": ["studentName", "updatedAtMs"]

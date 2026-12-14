@@ -1,23 +1,39 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function incoming() {
+      return request.resource.data;
+    }
+
     function isValidStudent(data) {
       return data.keys().hasAll(['studentName', 'role']) &&
              data.keys().hasOnly(['studentName', 'passwordPin', 'role', 'xp', 'sessions', 'streakDays', 'tickets', 'updatedAtMs']) &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
+             (!('passwordPin' in data) || (data.passwordPin is string && data.passwordPin.size() <= 32)) &&
              data.role is string && (data.role == 'siswa' || data.role == 'admin');
     }
+
     function isValidResult(data) {
-      return data.keys().hasAll(['id', 'studentName', 'mode']) &&
-             data.keys().hasOnly(['id', 'studentName', 'mode', 'modeLabel', 'targetLabel', 'bab', 'score', 'maxScore', 'accuracyPct', 'stars', 'createdAtMs']) &&
-             data.id is string && data.id.size() <= 80 &&
-             data.studentName is string && data.studentName.size() <= 60 &&
-             data.mode is string && data.mode.size() <= 32;
+      return data.keys().hasAll(['id', 'studentName', 'mode', 'createdAtMs']) &&
+             data.keys().hasOnly(['id', 'studentName', 'mode', 'modeLabel', 'targetLabel', 'bab', 'score', 'maxScore', 'accuracyPct', 'voiceAccPct', 'stars', 'detailsSummary', 'deviceType', 'createdAtMs']) &&
+             data.id is string && data.id.size() >= 3 && data.id.size() <= 80 &&
+             data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
+             data.mode is string && data.mode.size() >= 1 && data.mode.size() <= 32 &&
+             (!('modeLabel' in data) || (data.modeLabel is string && data.modeLabel.size() <= 60)) &&
+             (!('targetLabel' in data) || (data.targetLabel is string && data.targetLabel.size() <= 100)) &&
+             (!('detailsSummary' in data) || (data.detailsSummary is string && data.detailsSummary.size() <= 240)) &&
+             (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
+             data.createdAtMs is number;
     }
+
     function isValidPresence(data) {
       return data.keys().hasAll(['studentName', 'updatedAtMs']) &&
-             data.keys().hasOnly(['studentName', 'activity', 'activityLabel', 'progressText', 'updatedAtMs']) &&
-             data.studentName is string && data.studentName.size() <= 60 &&
+             data.keys().hasOnly(['studentName', 'activity', 'activityLabel', 'progressText', 'deviceType', 'updatedAtMs']) &&
+             data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
+             (!('activity' in data) || (data.activity is string && data.activity.size() <= 32)) &&
+             (!('activityLabel' in data) || (data.activityLabel is string && data.activityLabel.size() <= 100)) &&
+             (!('progressText' in data) || (data.progressText is string && data.progressText.size() <= 100)) &&
+             (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
              data.updatedAtMs is number;
     }
 
@@ -25,16 +41,23 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    match /test/{docId} {
+      allow read: if docId == 'connection';
+    }
+
     match /students/{studentName} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isValidStudent(incoming());
     }
 
     match /results/{resultId} {
-      allow read, write: if true;
+      allow read, delete: if true;
+      allow create, update: if isValidResult(incoming());
     }
 
     match /presence/{studentName} {
-      allow read, write: if true;
+      allow read, delete: if true;
+      allow create, update: if isValidPresence(incoming());
     }
   }
 }
