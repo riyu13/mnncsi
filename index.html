@@ -20357,7 +20357,10 @@
 
         async function fetchPresenceSnapshot() {
             try {
-                const res = await fetch('/api/presence', { cache: 'no-store' });
+                const payload = buildCurrentPresencePayload();
+                const headers = { 'Content-Type': 'application/json' };
+                const url = payload ? '/api/presence' : '/api/presence';
+                const res = await fetch(url, { cache: 'no-store' });
                 if (!res.ok) return;
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.users)) {
@@ -20369,7 +20372,10 @@
 
         function connectPresenceSocket() {
             if (typeof window === 'undefined' || typeof window.WebSocket === 'undefined') return;
-            if (presenceWs && (presenceWs.readyState === 0 || presenceWs.readyState === 1)) return;
+            if (presenceWs && (presenceWs.readyState === 0 || presenceWs.readyState === 1)) {
+                syncRealtimePresence(false);
+                return;
+            }
             if (presenceReconnectTimer) {
                 clearTimeout(presenceReconnectTimer);
                 presenceReconnectTimer = null;
@@ -20406,7 +20412,7 @@
                 const scheduleReconnect = () => {
                     if (presenceWs === ws) presenceWs = null;
                     if (presenceReconnectTimer) return;
-                    const delay = Math.min(10000, 1000 * Math.pow(2, presenceReconnectAttempts));
+                    const delay = Math.min(6000, 1000 * Math.pow(2, presenceReconnectAttempts));
                     presenceReconnectAttempts = Math.min(4, presenceReconnectAttempts + 1);
                     presenceReconnectTimer = setTimeout(() => {
                         presenceReconnectTimer = null;
@@ -20423,6 +20429,16 @@
 
         connectPresenceSocket();
         refreshSharedDb(false);
+        fetchPresenceSnapshot();
+
+        setInterval(() => {
+            if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+            if (!state.user) return;
+            connectPresenceSocket();
+            syncRealtimePresence(false);
+            fetchPresenceSnapshot();
+        }, 4000);
+
         setInterval(() => {
             if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
             if (!state.user) return;
