@@ -4,6 +4,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
+import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getDatabase } from 'firebase-admin/database';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -638,6 +640,37 @@ function getGitHubSettings() {
     };
 }
 
+function getFirebaseDatabaseRef() {
+    const databaseURL = String(process.env.FIREBASE_DATABASE_URL || '').trim();
+    const serviceAccountJson = String(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
+    if (!databaseURL && !serviceAccountJson) return null;
+    if (!databaseURL || !serviceAccountJson) {
+        throw new Error('FIREBASE_DATABASE_URL and FIREBASE_SERVICE_ACCOUNT_JSON must both be configured');
+    }
+
+    let serviceAccount;
+    try {
+        serviceAccount = JSON.parse(serviceAccountJson);
+    } catch (err) {
+        throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON must contain valid JSON', { cause: err });
+    }
+    if (!serviceAccount || typeof serviceAccount !== 'object' || Array.isArray(serviceAccount)) {
+        throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON must contain a service-account object');
+    }
+
+    const databasePath = String(process.env.FIREBASE_DATABASE_PATH || 'shared-db').trim() || 'shared-db';
+    if (databasePath.split('/').some((part) => !part || /[.#$\[\]\u0000-\u001f\u007f]/.test(part))) {
+        throw new Error('FIREBASE_DATABASE_PATH contains an invalid Realtime Database key');
+    }
+
+    const existingApp = getApps().find((app) => app.name === 'mnncsi');
+    const app = existingApp || initializeApp({
+        credential: cert(serviceAccount),
+        databaseURL
+    }, 'mnncsi');
+    return getDatabase(app).ref(databasePath);
+}
+
 function buildGitHubContentsUrl(cfg, includeRef = false) {
     const encodedPath = cfg.filePath.split('/').map((seg) => encodeURIComponent(seg)).join('/');
     const base = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}`;
@@ -653,6 +686,7 @@ function createSharedStorage(options = {}) {
 
     const fetchImpl = options.fetchImpl || globalThis.fetch;
     const getConfigFn = options.getConfigFn || getGitHubSettings;
+    const getFirebaseRefFn = options.getFirebaseRefFn || getFirebaseDatabaseRef;
 
     let cachedDb = null;
     let cachedAtMs = 0;
@@ -757,6 +791,27 @@ function createSharedStorage(options = {}) {
             return cachedDb;
         }
 
+        const firebaseRef = getFirebaseRefFn();
+        if (firebaseRef) {
+            try {
+                const snapshot = await firebaseRef.once('value');
+                let remoteDb = snapshot.val();
+                if (remoteDb === null) {
+                    const seed = await readLocalDb();
+                    const seedTransaction = await firebaseRef.transaction((current) => current === null ? seed : undefined);
+                    remoteDb = seedTransaction.snapshot.val();
+                }
+                const db = normalizeDatabase(remoteDb || {});
+                cachedDb = db;
+                cachedAtMs = Date.now();
+                await writeLocalDb(db).catch(() => {});
+                return db;
+            } catch (_err) {
+                if (cachedDb) return cachedDb;
+                return await readLocalDb();
+            }
+        }
+
         const cfg = getConfigFn();
         if (!cfg) {
             const local = await readLocalDb();
@@ -780,6 +835,29 @@ function createSharedStorage(options = {}) {
 
     function mutateDb(mutatorFn) {
         const run = async () => {
+            const firebaseRef = getFirebaseRefFn();
+            if (firebaseRef) {
+                const localSeed = await readLocalDb();
+                let extra;
+                const transaction = await firebaseRef.transaction((current) => {
+                    const working = normalizeDatabase(structuredClone(current || localSeed));
+                    extra = mutatorFn(working);
+                    if (extra && typeof extra.then === 'function') {
+                        throw new Error('Firebase database mutators must be synchronous');
+                    }
+                    working.updatedAtMs = Date.now();
+                    return normalizeDatabase(working);
+                });
+                if (!transaction.committed) {
+                    throw new Error('Firebase Realtime Database transaction was not committed');
+                }
+                const finalDb = normalizeDatabase(transaction.snapshot.val());
+                cachedDb = finalDb;
+                cachedAtMs = Date.now();
+                await writeLocalDb(finalDb).catch(() => {});
+                return { db: finalDb, extra };
+            }
+
             const cfg = getConfigFn();
             if (!cfg) {
                 const current = await readLocalDb();
@@ -827,7 +905,8 @@ function createSharedStorage(options = {}) {
     return {
         getDb,
         mutateDb,
-        hasGitHub: () => Boolean(getConfigFn())
+        hasGitHub: () => Boolean(getConfigFn()),
+        backend: () => getFirebaseRefFn() ? 'firebase' : getConfigFn() ? 'github' : 'server'
     };
 }
 
@@ -1033,7 +1112,7 @@ function createApp(storageOptions = {}) {
             const db = await storage.getDb(force);
             return res.json({
                 ok: true,
-                backend: storage.hasGitHub() ? 'github' : 'server',
+                backend: storage.backend(),
                 updatedAtMs: db.updatedAtMs,
                 students: db.students,
                 results: db.results,
@@ -1100,7 +1179,7 @@ function createApp(storageOptions = {}) {
 
             return res.json({
                 ok: true,
-                backend: storage.hasGitHub() ? 'github' : 'server',
+                backend: storage.backend(),
                 updatedAtMs: db.updatedAtMs,
                 student: db.students[studentName],
                 students: db.students,
