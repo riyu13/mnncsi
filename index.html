@@ -892,6 +892,12 @@
             color: var(--ok);
         }
 
+        .fc-btn.active {
+            background: var(--orange-soft);
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
         .fc-btn:disabled {
             opacity: 0.45;
             cursor: not-allowed;
@@ -5675,6 +5681,8 @@
         const CUSTOM_BAB_KEY = 'csi_custom_bab_v1';
         const LAST_NAME_KEY = 'csi_last_student_name_v1';
         const LOCAL_RESULTS_KEY = 'csi_local_results_v1';
+        const FLASHCARD_STORAGE_KEY = 'csi_flashcard_v1';
+        const DELETED_RESULTS_KEY = 'csi_deleted_result_ids_v1';
 
         const state = {
             view: 'login',
@@ -6724,7 +6732,19 @@
                 let subText = totalWords + ' kata';
 
                 if (tab === 'flashcard') {
-                    subText = totalWords + ' kata';
+                    const fcProg = getStudentFlashcardProgress();
+                    const babFc = fcProg && fcProg.babs && fcProg.babs[String(babNum)];
+                    const masteredCnt = babFc && Array.isArray(babFc.masteredWords) ? babFc.masteredWords.length : 0;
+                    const weakCnt = babFc && Array.isArray(babFc.weakWords) ? babFc.weakWords.length : 0;
+                    if (masteredCnt > 0 && weakCnt > 0) {
+                        subText = masteredCnt + '/' + totalWords + ' hafal · ' + weakCnt + ' ulang';
+                    } else if (masteredCnt > 0) {
+                        subText = masteredCnt + '/' + totalWords + ' hafal';
+                    } else if (weakCnt > 0) {
+                        subText = totalWords + ' kata · ' + weakCnt + ' ulang';
+                    } else {
+                        subText = totalWords + ' kata';
+                    }
                 } else if (tab === 'adventure' && advProg) {
                     if (state.advSubMode === 'convo') {
                         const convoCount = (CONVO_BY_BAB.get(babNum) || []).length;
@@ -7023,20 +7043,242 @@
             renderPaginationControls(totalPages);
         }
 
-        // ===== FLASHCARD LOGIC =====
+        // ===== FLASHCARD LOGIC & PERSISTENCE =====
+        let fcSyncTimerId = null;
+        let fcPendingPreferIncoming = false;
+
+        function loadFlashcardStore() {
+            try {
+                const raw = localStorage.getItem(FLASHCARD_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (_e) {
+                return {};
+            }
+        }
+
+        function saveFlashcardStore(store) {
+            try {
+                localStorage.setItem(FLASHCARD_STORAGE_KEY, JSON.stringify(store));
+            } catch (_e) {}
+        }
+
+        function sanitizeLocalFlashcardBab(rawBab) {
+            const b = rawBab && typeof rawBab === 'object' ? rawBab : {};
+            const cleanWords = (arr) => {
+                if (!Array.isArray(arr)) return [];
+                const seen = new Set();
+                const out = [];
+                for (let i = 0; i < arr.length && out.length < 300; i++) {
+                    const w = String(arr[i] || '').trim().slice(0, 80);
+                    if (w && !seen.has(w)) {
+                        seen.add(w);
+                        out.push(w);
+                    }
+                }
+                return out;
+            };
+            const masteredWords = cleanWords(b.masteredWords);
+            const masteredSet = new Set(masteredWords);
+            const weakWords = cleanWords(b.weakWords).filter((w) => !masteredSet.has(w));
+            const orderMode = b.orderMode === 'ordered' || b.orderMode === 'shuffled' ? b.orderMode : 'srs';
+            return {
+                masteredWords,
+                weakWords,
+                lastWordJp: String(b.lastWordJp || '').trim().slice(0, 80),
+                lastIndex: Math.max(0, Math.min(500, Math.round(Number(b.lastIndex) || 0))),
+                direction: b.direction === 'id-jp' ? 'id-jp' : 'jp-id',
+                showHiragana: b.showHiragana !== false,
+                orderMode,
+                updatedAtMs: Math.max(0, Math.round(Number(b.updatedAtMs) || 0))
+            };
+        }
+
+        function sanitizeLocalFlashcardProgress(raw) {
+            const out = { babs: {}, updatedAtMs: 0 };
+            if (!raw || typeof raw !== 'object') return out;
+            out.updatedAtMs = Math.max(0, Math.round(Number(raw.updatedAtMs) || 0));
+            const rawBabs = raw.babs && typeof raw.babs === 'object' ? raw.babs : {};
+            Object.keys(rawBabs).slice(0, 80).forEach((bk) => {
+                if (!bk || bk === '__proto__' || bk === 'constructor' || bk === 'prototype') return;
+                out.babs[String(bk).slice(0, 16)] = sanitizeLocalFlashcardBab(rawBabs[bk]);
+            });
+            return out;
+        }
+
+        function mergeLocalFlashcardProgress(existingFc, incomingFc, preferIncoming) {
+            const a = sanitizeLocalFlashcardProgress(existingFc);
+            const b = sanitizeLocalFlashcardProgress(incomingFc);
+            const outBabs = {};
+            const allKeys = new Set([...Object.keys(a.babs), ...Object.keys(b.babs)]);
+            allKeys.forEach((bk) => {
+                const aBab = a.babs[bk];
+                const bBab = b.babs[bk];
+                if (!aBab) {
+                    outBabs[bk] = bBab;
+                } else if (!bBab) {
+                    outBabs[bk] = aBab;
+                } else if (preferIncoming && bBab.updatedAtMs >= aBab.updatedAtMs) {
+                    outBabs[bk] = bBab;
+                } else if (!preferIncoming && fcSyncTimerId && aBab.updatedAtMs > bBab.updatedAtMs) {
+                    // Keep unsynced local state until pending debounce completes
+                    outBabs[bk] = aBab;
+                } else {
+                    const masteredWords = Array.from(new Set([...aBab.masteredWords, ...bBab.masteredWords])).slice(0, 300);
+                    const masteredSet = new Set(masteredWords);
+                    const weakWords = Array.from(new Set([...aBab.weakWords, ...bBab.weakWords]))
+                        .filter((w) => !masteredSet.has(w))
+                        .slice(0, 300);
+                    const newer = bBab.updatedAtMs >= aBab.updatedAtMs ? bBab : aBab;
+                    outBabs[bk] = {
+                        masteredWords,
+                        weakWords,
+                        lastWordJp: newer.lastWordJp || aBab.lastWordJp || bBab.lastWordJp || '',
+                        lastIndex: newer.lastIndex,
+                        direction: newer.direction,
+                        showHiragana: newer.showHiragana,
+                        orderMode: newer.orderMode,
+                        updatedAtMs: Math.max(aBab.updatedAtMs || 0, bBab.updatedAtMs || 0)
+                    };
+                }
+            });
+            return {
+                babs: outBabs,
+                updatedAtMs: Math.max(a.updatedAtMs || 0, b.updatedAtMs || 0)
+            };
+        }
+
+        function getStudentFlashcardProgress() {
+            if (!state.user) return { babs: {}, updatedAtMs: 0 };
+            const store = loadFlashcardStore();
+            const key = getAdventureStorageKey();
+            return sanitizeLocalFlashcardProgress(store[key]);
+        }
+
+        function getFlashcardBabProgress(bab) {
+            const prog = getStudentFlashcardProgress();
+            return (prog.babs && prog.babs[String(bab)]) || null;
+        }
+
+        function scheduleFlashcardSync(preferIncoming) {
+            if (preferIncoming) fcPendingPreferIncoming = true;
+            if (fcSyncTimerId) clearTimeout(fcSyncTimerId);
+            fcSyncTimerId = setTimeout(() => {
+                const usePrefer = fcPendingPreferIncoming;
+                fcPendingPreferIncoming = false;
+                fcSyncTimerId = null;
+                if (typeof syncStudentProgressToServer === 'function') {
+                    syncStudentProgressToServer(false, usePrefer);
+                }
+            }, 700);
+        }
+
+        function flushFlashcardSync() {
+            if (!fcSyncTimerId) return;
+            clearTimeout(fcSyncTimerId);
+            fcSyncTimerId = null;
+            const usePrefer = fcPendingPreferIncoming;
+            fcPendingPreferIncoming = false;
+            if (state.user && typeof syncStudentProgressToServer === 'function') {
+                syncStudentProgressToServer(false, usePrefer);
+            }
+        }
+
+        function saveCurrentFlashcardState(preferIncoming, skipRemoteSync) {
+            const fc = state.flashcard;
+            if (!fc || !state.user) return;
+            const key = getAdventureStorageKey();
+            const store = loadFlashcardStore();
+            const currentProg = sanitizeLocalFlashcardProgress(store[key]);
+            const babKey = String(fc.bab);
+
+            const masteredWords = [];
+            const weakWords = [];
+            for (let i = 0; i < fc.original.length; i++) {
+                const w = fc.original[i];
+                if (!w || !w.jp) continue;
+                if (fc.masteredIds.has(w._id)) {
+                    if (masteredWords.indexOf(w.jp) === -1) masteredWords.push(w.jp);
+                } else if (fc.weakIds && fc.weakIds.has(w._id)) {
+                    if (weakWords.indexOf(w.jp) === -1) weakWords.push(w.jp);
+                }
+            }
+
+            const currentItem = fc.deck[fc.index];
+            const now = Date.now();
+            currentProg.babs[babKey] = {
+                masteredWords: masteredWords.slice(0, 300),
+                weakWords: weakWords.slice(0, 300),
+                lastWordJp: currentItem && currentItem.jp ? String(currentItem.jp).slice(0, 80) : '',
+                lastIndex: fc.index,
+                direction: fcDirection.value === 'id-jp' ? 'id-jp' : 'jp-id',
+                showHiragana: fcShowFurigana.checked !== false,
+                orderMode: fc.orderMode === 'ordered' || fc.orderMode === 'shuffled' ? fc.orderMode : 'srs',
+                updatedAtMs: now
+            };
+            currentProg.updatedAtMs = now;
+            store[key] = currentProg;
+            saveFlashcardStore(store);
+            if (!skipRemoteSync) {
+                scheduleFlashcardSync(Boolean(preferIncoming));
+            }
+        }
+
         function startFlashcard(bab) {
             if (!state.user || bab > state.user.maxBab) return;
             const original = (VOCAB_BY_BAB.get(bab) || []).slice();
             if (original.length === 0) return;
 
-            const srsDeck = sortItemsBySrs(original, (w) => getSrsKey('v', bab, w.jp));
+            const savedBab = getFlashcardBabProgress(bab);
+            const savedDirection = savedBab && savedBab.direction === 'id-jp' ? 'id-jp' : 'jp-id';
+            const savedShowHira = savedBab ? (savedBab.showHiragana !== false) : true;
+            const savedOrderMode = (savedBab && (savedBab.orderMode === 'ordered' || savedBab.orderMode === 'shuffled'))
+                ? savedBab.orderMode
+                : 'srs';
+
+            fcDirection.value = savedDirection;
+            fcShowFurigana.checked = savedShowHira;
+
+            let deck;
+            if (savedOrderMode === 'ordered') {
+                deck = original.slice();
+            } else if (savedOrderMode === 'shuffled') {
+                deck = shuffle(original.slice());
+            } else {
+                deck = sortItemsBySrs(original, (w) => getSrsKey('v', bab, w.jp));
+            }
+
+            const masteredWordSet = new Set((savedBab && Array.isArray(savedBab.masteredWords)) ? savedBab.masteredWords : []);
+            const weakWordSet = new Set((savedBab && Array.isArray(savedBab.weakWords)) ? savedBab.weakWords : []);
+            const masteredIds = new Set();
+            const weakIds = new Set();
+            for (let i = 0; i < original.length; i++) {
+                const w = original[i];
+                if (masteredWordSet.has(w.jp)) masteredIds.add(w._id);
+                else if (weakWordSet.has(w.jp)) weakIds.add(w._id);
+            }
+
+            let startIdx = 0;
+            if (savedBab && savedBab.lastWordJp) {
+                const foundIdx = deck.findIndex((item) => item.jp === savedBab.lastWordJp);
+                if (foundIdx >= 0) startIdx = foundIdx;
+                else if (typeof savedBab.lastIndex === 'number' && savedBab.lastIndex >= 0 && savedBab.lastIndex < deck.length) {
+                    startIdx = savedBab.lastIndex;
+                }
+            } else if (savedBab && typeof savedBab.lastIndex === 'number' && savedBab.lastIndex >= 0 && savedBab.lastIndex < deck.length) {
+                startIdx = savedBab.lastIndex;
+            }
+
             state.flashcard = {
                 bab: bab,
                 original: original,
-                deck: srsDeck,
-                index: 0,
+                deck: deck,
+                index: startIdx,
                 isFlipped: false,
-                masteredIds: new Set()
+                orderMode: savedOrderMode,
+                masteredIds: masteredIds,
+                weakIds: weakIds,
+                sessionChanged: false
             };
 
             showView('flashcard');
@@ -7083,14 +7325,20 @@
             fcNextBtn.disabled = fc.index >= total - 1;
 
             const isMastered = fc.masteredIds.has(item._id);
+            const isWeak = Boolean(fc.weakIds && fc.weakIds.has(item._id));
             fcMasteredBtn.classList.toggle('mastered', isMastered);
             fcMasteredBtn.textContent = isMastered ? 'Sudah Paham' : 'Tandai Paham';
+            if (fcWeakBtn) {
+                fcWeakBtn.classList.toggle('active', isWeak);
+                fcWeakBtn.textContent = isWeak ? 'Perlu Ulang ✓' : 'Perlu Ulang';
+            }
             if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
         }
 
         function flipFlashcard() {
             if (!state.flashcard) return;
             state.flashcard.isFlipped = !state.flashcard.isFlipped;
+            state.flashcard.sessionChanged = true;
             flashcardCard.classList.toggle('flipped', state.flashcard.isFlipped);
         }
 
@@ -7101,6 +7349,8 @@
             if (next < 0 || next >= fc.deck.length) return;
             fc.index = next;
             fc.isFlipped = false;
+            fc.sessionChanged = true;
+            saveCurrentFlashcardState(false);
             renderFlashcard();
         }
 
@@ -7927,39 +8177,283 @@
             return { match: bestScore >= VOICE_SIMILARITY_THRESHOLD, score: bestScore };
         }
 
-        function speakJapaneseText(text, onEnd, rate) {
-            if (!text || typeof window.speechSynthesis === 'undefined') {
-                if (typeof onEnd === 'function') onEnd();
+        const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        let sharedTtsAudio = null;
+        let ttsAudioUnlocked = false;
+        let ttsSpeakingActive = false;
+        let ttsPlayToken = 0;
+        let ttsActiveTimerIds = [];
+        let cachedJaVoice = null;
+
+        function clearTtsTimers() {
+            for (let i = 0; i < ttsActiveTimerIds.length; i++) {
+                clearTimeout(ttsActiveTimerIds[i]);
+            }
+            ttsActiveTimerIds = [];
+        }
+
+        function addTtsTimer(fn, ms) {
+            const id = setTimeout(fn, ms);
+            ttsActiveTimerIds.push(id);
+            return id;
+        }
+
+        function resolveJapaneseSpeechVoice() {
+            if (typeof window.speechSynthesis === 'undefined') return null;
+            try {
+                const voices = window.speechSynthesis.getVoices() || [];
+                if (!voices.length) return cachedJaVoice;
+                const exact = voices.find((v) => /^ja[-_]?jp$/i.test(v.lang || '')) ||
+                    voices.find((v) => /^ja/i.test(v.lang || '') || /japanese|日本語/i.test(v.name || ''));
+                if (exact) cachedJaVoice = exact;
+                return exact || null;
+            } catch (_e) {
+                return null;
+            }
+        }
+
+        if (typeof window.speechSynthesis !== 'undefined') {
+            resolveJapaneseSpeechVoice();
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', resolveJapaneseSpeechVoice);
+            } else {
+                window.speechSynthesis.onvoiceschanged = resolveJapaneseSpeechVoice;
+            }
+        }
+
+        function ensureSharedTtsAudio() {
+            if (sharedTtsAudio) return sharedTtsAudio;
+            try {
+                sharedTtsAudio = new Audio();
+                sharedTtsAudio.preload = 'auto';
+                sharedTtsAudio.setAttribute('playsinline', '');
+            } catch (_e) {
+                sharedTtsAudio = null;
+            }
+            return sharedTtsAudio;
+        }
+
+        function unlockSharedTtsAudio() {
+            const audio = ensureSharedTtsAudio();
+            if (!audio || ttsAudioUnlocked || ttsSpeakingActive) return;
+            ttsAudioUnlocked = true;
+            try {
+                audio.src = SILENT_WAV_DATA_URI;
+                audio.volume = 0;
+                const p = audio.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        if (!ttsSpeakingActive) {
+                            audio.pause();
+                            audio.volume = 1;
+                        }
+                    }).catch(() => {
+                        ttsAudioUnlocked = false;
+                        audio.volume = 1;
+                    });
+                }
+            } catch (_e) {
+                ttsAudioUnlocked = false;
+            }
+        }
+
+        document.addEventListener('pointerdown', unlockSharedTtsAudio, { passive: true, capture: true });
+        document.addEventListener('keydown', unlockSharedTtsAudio, { passive: true, capture: true });
+
+        function splitTtsChunks(rawText, maxLen) {
+            const limit = maxLen || 150;
+            const cleaned = replaceTildeInJp(String(rawText || '')).replace(/\s+/g, ' ').trim();
+            if (!cleaned) return [];
+            if (cleaned.length <= limit) return [cleaned];
+            const sentences = cleaned.split(/(?<=[。！？!?])\s*/);
+            const chunks = [];
+            let current = '';
+            for (let i = 0; i < sentences.length; i++) {
+                const part = sentences[i].trim();
+                if (!part) continue;
+                if (part.length > limit) {
+                    if (current) {
+                        chunks.push(current);
+                        current = '';
+                    }
+                    for (let j = 0; j < part.length; j += limit) {
+                        chunks.push(part.slice(j, j + limit));
+                    }
+                } else if (current && (current.length + 1 + part.length) > limit) {
+                    chunks.push(current);
+                    current = part;
+                } else {
+                    current = current ? (current + ' ' + part) : part;
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        function speakChunkWithWebSpeech(chunk, speed, token, onChunkDone) {
+            if (token !== ttsPlayToken) return;
+            if (typeof window.speechSynthesis === 'undefined') {
+                onChunkDone();
+                return;
+            }
+            const jaVoice = resolveJapaneseSpeechVoice();
+            if (!jaVoice) {
+                onChunkDone();
                 return;
             }
             try {
-                window.speechSynthesis.cancel();
-                const cleanText = replaceTildeInJp(String(text));
-                const utt = new SpeechSynthesisUtterance(cleanText);
-                utt.lang = 'ja-JP';
-                utt.rate = typeof rate === 'number' && rate > 0 ? rate : 0.88;
-                if (typeof onEnd === 'function') {
-                    let called = false;
-                    const finish = () => {
-                        if (called) return;
-                        called = true;
-                        onEnd();
-                    };
-                    utt.onend = finish;
-                    utt.onerror = finish;
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
                 }
-                window.speechSynthesis.speak(utt);
+                let settled = false;
+                const settle = () => {
+                    if (settled) return;
+                    settled = true;
+                    onChunkDone();
+                };
+                const utt = new SpeechSynthesisUtterance(chunk);
+                utt.lang = jaVoice.lang || 'ja-JP';
+                utt.voice = jaVoice;
+                utt.rate = speed;
+                utt.onend = settle;
+                utt.onerror = settle;
+                addTtsTimer(settle, Math.min(18000, Math.max(4500, Math.round((chunk.length * 260) / speed) + 2500)));
+                addTtsTimer(() => {
+                    if (token !== ttsPlayToken || settled) return;
+                    try {
+                        window.speechSynthesis.speak(utt);
+                    } catch (_e) {
+                        settle();
+                    }
+                }, 40);
             } catch (_e) {
-                if (typeof onEnd === 'function') onEnd();
+                onChunkDone();
             }
         }
 
         function stopJapaneseSpeech() {
+            ttsPlayToken++;
+            ttsSpeakingActive = false;
+            clearTtsTimers();
+            if (sharedTtsAudio) {
+                try {
+                    sharedTtsAudio.onended = null;
+                    sharedTtsAudio.onerror = null;
+                    sharedTtsAudio.onloadedmetadata = null;
+                    sharedTtsAudio.pause();
+                } catch (_e) {}
+            }
             if (typeof window.speechSynthesis !== 'undefined') {
                 try {
                     window.speechSynthesis.cancel();
                 } catch (_e) {}
             }
+        }
+
+        function speakJapaneseText(text, onEnd, rate) {
+            const chunks = splitTtsChunks(text, 150);
+            if (chunks.length === 0) {
+                if (typeof onEnd === 'function') onEnd();
+                return;
+            }
+            stopJapaneseSpeech();
+            const myToken = ttsPlayToken;
+            const speed = typeof rate === 'number' && rate > 0 ? Math.max(0.5, Math.min(1.8, rate)) : 0.92;
+            ttsSpeakingActive = true;
+
+            let finished = false;
+            const finishAll = () => {
+                if (finished) return;
+                finished = true;
+                if (myToken === ttsPlayToken) {
+                    ttsSpeakingActive = false;
+                    clearTtsTimers();
+                }
+                if (myToken === ttsPlayToken && typeof onEnd === 'function') {
+                    onEnd();
+                }
+            };
+
+            const playChunk = (idx) => {
+                if (myToken !== ttsPlayToken) return;
+                if (idx >= chunks.length) {
+                    finishAll();
+                    return;
+                }
+                const chunk = chunks[idx];
+                const nextChunk = chunks[idx + 1];
+                if (nextChunk) {
+                    fetch('/api/tts?tl=ja&q=' + encodeURIComponent(nextChunk)).catch(() => {});
+                }
+
+                const audio = ensureSharedTtsAudio();
+                if (!audio) {
+                    speakChunkWithWebSpeech(chunk, speed, myToken, () => playChunk(idx + 1));
+                    return;
+                }
+
+                let chunkDone = false;
+                let guardTimer = null;
+                const clearAudioHandlers = () => {
+                    audio.onended = null;
+                    audio.onerror = null;
+                    audio.onloadedmetadata = null;
+                    if (guardTimer) {
+                        clearTimeout(guardTimer);
+                        guardTimer = null;
+                    }
+                };
+                const nextStep = () => {
+                    if (chunkDone) return;
+                    chunkDone = true;
+                    clearAudioHandlers();
+                    if (myToken !== ttsPlayToken) return;
+                    playChunk(idx + 1);
+                };
+                const fallbackSpeech = () => {
+                    if (chunkDone) return;
+                    chunkDone = true;
+                    clearAudioHandlers();
+                    if (myToken !== ttsPlayToken) return;
+                    speakChunkWithWebSpeech(chunk, speed, myToken, () => playChunk(idx + 1));
+                };
+
+                guardTimer = addTtsTimer(
+                    nextStep,
+                    Math.min(18000, Math.max(5500, Math.round((chunk.length * 260) / speed) + 3500))
+                );
+
+                audio.onloadedmetadata = () => {
+                    if (chunkDone || myToken !== ttsPlayToken) return;
+                    if (isFinite(audio.duration) && audio.duration > 0) {
+                        if (guardTimer) clearTimeout(guardTimer);
+                        guardTimer = addTtsTimer(nextStep, Math.ceil((audio.duration / speed) * 1000) + 2500);
+                    }
+                };
+                audio.onended = nextStep;
+                audio.onerror = fallbackSpeech;
+
+                try {
+                    ttsAudioUnlocked = true;
+                    audio.volume = 1;
+                    audio.src = '/api/tts?tl=ja&q=' + encodeURIComponent(chunk);
+                    audio.playbackRate = speed;
+                    if ('preservesPitch' in audio) audio.preservesPitch = true;
+                    if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {
+                            if (!chunkDone && myToken === ttsPlayToken) {
+                                fallbackSpeech();
+                            }
+                        });
+                    }
+                } catch (_e) {
+                    fallbackSpeech();
+                }
+            };
+
+            playChunk(0);
         }
 
         function checkStoryParagraphVoice(alternatives, bossStory, paragraph) {
@@ -13638,20 +14132,14 @@
                         lineGuard = null;
                     }
                     if (myToken !== advChoukaiSeqToken) return;
-                    if (typeof window.speechSynthesis === 'undefined') {
+                    advModeDelayTimerId = setTimeout(() => {
+                        advModeDelayTimerId = null;
                         speakStep(lineIdx + 1);
-                    } else {
-                        advModeDelayTimerId = setTimeout(() => {
-                            advModeDelayTimerId = null;
-                            speakStep(lineIdx + 1);
-                        }, 260);
-                    }
+                    }, 260);
                 };
 
-                if (typeof window.speechSynthesis !== 'undefined') {
-                    const estMs = Math.min(9000, Math.max(1800, Math.round((line.jp.length * 145) / cs.speed)));
-                    lineGuard = setTimeout(onLineDone, estMs);
-                }
+                const estMs = Math.min(20000, Math.max(6000, Math.round((line.jp.length * 260) / cs.speed) + 3500));
+                lineGuard = setTimeout(onLineDone, estMs);
                 speakJapaneseText(line.jp, onLineDone, cs.speed);
             };
 
@@ -16807,17 +17295,11 @@
                     advanced = true;
                     if (guardId) clearTimeout(guardId);
                     if (myToken !== jftAudioSeqToken) return;
-                    if (typeof window.speechSynthesis === 'undefined') {
-                        speakLine(idx + 1);
-                    } else {
-                        setTimeout(() => speakLine(idx + 1), 280);
-                    }
+                    setTimeout(() => speakLine(idx + 1), 280);
                 };
-                if (typeof window.speechSynthesis !== 'undefined') {
-                    const estMs = Math.min(9500, Math.max(1800, Math.round((line.jp.length * 145) / jft.audioSpeed)));
-                    guardId = setTimeout(onDone, estMs);
-                }
-                speakJapaneseText(line.hira || line.jp, onDone, jft.audioSpeed);
+                const estMs = Math.min(20000, Math.max(6000, Math.round((line.jp.length * 260) / jft.audioSpeed) + 3500));
+                guardId = setTimeout(onDone, estMs);
+                speakJapaneseText(line.jp || line.hira, onDone, jft.audioSpeed);
             };
 
             speakLine(0);
@@ -17280,6 +17762,25 @@
         }
 
         // ===== LOCAL SCORE PERSISTENCE & HISTORY =====
+        function loadDeletedResultIds() {
+            try {
+                const raw = localStorage.getItem(DELETED_RESULTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(parsed) ? parsed.map((x) => String(x || '')) : []);
+            } catch (_e) {
+                return new Set();
+            }
+        }
+
+        function markDeletedResultId(id) {
+            if (!id) return;
+            try {
+                const set = loadDeletedResultIds();
+                set.add(String(id));
+                localStorage.setItem(DELETED_RESULTS_KEY, JSON.stringify(Array.from(set).slice(-300)));
+            } catch (_e) {}
+        }
+
         function loadLocalResults() {
             try {
                 const raw = localStorage.getItem(LOCAL_RESULTS_KEY);
@@ -17291,10 +17792,11 @@
         }
 
         function saveLocalResult(record) {
+            if (!record || !record.id) return;
             try {
-                const list = loadLocalResults();
+                const list = loadLocalResults().filter((r) => r && r.id !== record.id);
                 list.unshift(record);
-                localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(list.slice(0, 200)));
+                localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(list.slice(0, 300)));
             } catch (_e) {}
         }
 
@@ -17736,17 +18238,20 @@
                 studentName: upperName,
                 motivation: mStore[upperName] || getDefaultStudentMotivation(),
                 jftBest: jStore[upperName] || {},
-                adventure: aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} }
+                adventure: aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} },
+                flashcard: getStudentFlashcardProgress()
             };
         }
 
-        function applySharedDbSnapshot(payload) {
+        function applySharedDbSnapshot(payload, options) {
             if (!payload || typeof payload !== 'object') return;
+            const opts = options && typeof options === 'object' ? options : {};
 
             if (payload.students && typeof payload.students === 'object') {
                 const mStore = loadMotivationStore();
                 const jStore = loadJftBestStore();
                 const aStore = loadAdventureStore();
+                const fcStore = loadFlashcardStore();
                 const today = getTodayDateKey();
 
                 Object.keys(payload.students).forEach((rawKey) => {
@@ -17831,23 +18336,31 @@
                         });
                         aStore[key] = mergedA;
                     }
+
+                    if (s.flashcard && typeof s.flashcard === 'object') {
+                        const preferServerFc = Boolean(opts.preferServerFlashcardForStudent && opts.preferServerFlashcardForStudent === key);
+                        fcStore[key] = mergeLocalFlashcardProgress(fcStore[key], s.flashcard, preferServerFc);
+                    }
                 });
 
                 saveMotivationStore(mStore);
                 try { localStorage.setItem(JFT_BEST_KEY, JSON.stringify(jStore)); } catch (_e) {}
                 saveAdventureStore(aStore);
+                saveFlashcardStore(fcStore);
             }
 
             if (Array.isArray(payload.results)) {
+                const deletedIds = loadDeletedResultIds();
                 const localList = loadLocalResults();
                 const map = new Map();
                 for (let i = 0; i < payload.results.length; i++) {
                     const r = payload.results[i];
-                    if (r && r.id) map.set(r.id, r);
+                    if (r && r.id && !deletedIds.has(r.id)) map.set(r.id, r);
                 }
+                // Selalu pertahankan riwayat cache lokal yang belum ada di server (jangan dihapus saat login/refresh)
                 for (let i = 0; i < localList.length; i++) {
                     const r = localList[i];
-                    if (r && r.id && !map.has(r.id) && (Date.now() - (r.createdAtMs || 0)) < 120000) {
+                    if (r && r.id && !deletedIds.has(r.id) && !map.has(r.id)) {
                         map.set(r.id, r);
                     }
                 }
@@ -17870,6 +18383,22 @@
             }
 
             if (state.user) {
+                if (state.view === 'flashcard' && state.flashcard && !fcSyncTimerId) {
+                    const fc = state.flashcard;
+                    const updatedBab = getFlashcardBabProgress(fc.bab);
+                    if (updatedBab) {
+                        const mSet = new Set(updatedBab.masteredWords || []);
+                        const wSet = new Set(updatedBab.weakWords || []);
+                        fc.masteredIds = new Set();
+                        fc.weakIds = new Set();
+                        for (let i = 0; i < fc.original.length; i++) {
+                            const w = fc.original[i];
+                            if (mSet.has(w.jp)) fc.masteredIds.add(w._id);
+                            else if (wSet.has(w.jp)) fc.weakIds.add(w._id);
+                        }
+                        renderFlashcard();
+                    }
+                }
                 if (state.activityTab === 'home') renderMotivationHub();
                 else if (state.activityTab === 'jft') renderJftLobby();
                 else if (state.activityTab === 'monitor') {
@@ -17908,6 +18437,14 @@
         async function syncStudentLoginToServer() {
             const payload = buildCurrentStudentPayload();
             if (!payload) return null;
+            const localResults = loadLocalResults();
+            payload.cachedResults = localResults
+                .filter((r) => {
+                    if (!r || typeof r !== 'object') return false;
+                    const owner = String(r.studentName || '').trim().toUpperCase();
+                    return !owner || owner === payload.studentName;
+                })
+                .slice(0, 100);
             try {
                 const res = await fetch('/api/student/login', {
                     method: 'POST',
@@ -17923,10 +18460,11 @@
             }
         }
 
-        async function syncStudentProgressToServer(preferIncomingTickets) {
+        async function syncStudentProgressToServer(preferIncomingTickets, preferIncomingFlashcard) {
             const payload = buildCurrentStudentPayload();
             if (!payload) return null;
             payload.preferIncomingTickets = Boolean(preferIncomingTickets);
+            payload.preferIncomingFlashcard = Boolean(preferIncomingFlashcard);
             try {
                 const res = await fetch('/api/student/sync', {
                     method: 'POST',
@@ -17935,7 +18473,11 @@
                 });
                 if (!res.ok) return null;
                 const data = await res.json();
-                if (data && data.ok) applySharedDbSnapshot(data);
+                if (data && data.ok) {
+                    applySharedDbSnapshot(data, {
+                        preferServerFlashcardForStudent: preferIncomingFlashcard ? payload.studentName : ''
+                    });
+                }
                 return data;
             } catch (_e) {
                 return null;
@@ -17954,6 +18496,13 @@
             const payload = buildCurrentStudentPayload();
             if (!payload) return null;
             payload.record = localRec;
+            const preferFc = Boolean(fcPendingPreferIncoming);
+            if (fcSyncTimerId) {
+                clearTimeout(fcSyncTimerId);
+                fcSyncTimerId = null;
+            }
+            fcPendingPreferIncoming = false;
+            payload.preferIncomingFlashcard = preferFc;
             try {
                 const res = await fetch('/api/session', {
                     method: 'POST',
@@ -17962,7 +18511,11 @@
                 });
                 if (!res.ok) return null;
                 const data = await res.json();
-                if (data && data.ok) applySharedDbSnapshot(data);
+                if (data && data.ok) {
+                    applySharedDbSnapshot(data, {
+                        preferServerFlashcardForStudent: preferFc ? payload.studentName : ''
+                    });
+                }
                 return data;
             } catch (_e) {
                 return null;
@@ -18264,6 +18817,7 @@
 
         async function handleDeleteMonitorRecord(rec) {
             if (!rec || !state.user) return;
+            markDeletedResultId(rec.id);
             const updated = loadLocalResults().filter((item) => item.id !== rec.id);
             try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(updated)); } catch (_e) {}
             state.monitorResults = state.monitorResults.filter((item) => item.id !== rec.id);
@@ -18368,6 +18922,10 @@
         }
 
         function handleLogout() {
+            if (state.flashcard) {
+                saveCurrentFlashcardState(fcPendingPreferIncoming, true);
+            }
+            flushFlashcardSync();
             if (state.currentExam && state.currentExam.timerId) {
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
@@ -18445,22 +19003,27 @@
         logoutBtn.addEventListener('click', handleLogout);
         quitQuizBtn.addEventListener('click', goToDashboard);
         quitFlashcardBtn.addEventListener('click', () => {
-            if (state.flashcard && state.flashcard.masteredIds.size > 0) {
+            if (state.flashcard) {
                 const fc = state.flashcard;
-                const total = Math.max(1, fc.deck.length);
-                const acc = Math.round((fc.masteredIds.size / total) * 100);
-                saveSessionResultLocally({
-                    mode: 'flashcard',
-                    modeLabel: 'Flashcard',
-                    targetLabel: 'Bab ' + fc.bab,
-                    bab: fc.bab,
-                    score: fc.masteredIds.size,
-                    maxScore: total,
-                    accuracyPct: acc,
-                    voiceAccPct: -1,
-                    stars: acc >= 85 ? 3 : (acc >= 50 ? 2 : 1),
-                    detailsSummary: fc.masteredIds.size + '/' + total + ' kartu dikuasai'
-                });
+                saveCurrentFlashcardState(fcPendingPreferIncoming, true);
+                if (fc.sessionChanged && fc.masteredIds.size > 0) {
+                    const total = Math.max(1, fc.deck.length);
+                    const acc = Math.round((fc.masteredIds.size / total) * 100);
+                    saveSessionResultLocally({
+                        mode: 'flashcard',
+                        modeLabel: 'Flashcard',
+                        targetLabel: 'Bab ' + fc.bab,
+                        bab: fc.bab,
+                        score: fc.masteredIds.size,
+                        maxScore: total,
+                        accuracyPct: acc,
+                        voiceAccPct: -1,
+                        stars: acc >= 85 ? 3 : (acc >= 50 ? 2 : 1),
+                        detailsSummary: fc.masteredIds.size + '/' + total + ' kartu dikuasai'
+                    });
+                } else {
+                    flushFlashcardSync();
+                }
             }
             goToDashboard();
         });
@@ -19273,24 +19836,38 @@
         fcDirection.addEventListener('change', () => {
             if (state.flashcard) {
                 state.flashcard.isFlipped = false;
+                state.flashcard.sessionChanged = true;
+                saveCurrentFlashcardState(false);
                 renderFlashcard();
             }
         });
-        fcShowFurigana.addEventListener('change', renderFlashcard);
+        fcShowFurigana.addEventListener('change', () => {
+            if (state.flashcard) {
+                state.flashcard.sessionChanged = true;
+                saveCurrentFlashcardState(false);
+            }
+            renderFlashcard();
+        });
 
         fcShuffleBtn.addEventListener('click', () => {
             if (!state.flashcard) return;
             state.flashcard.deck = shuffle(state.flashcard.deck.slice());
+            state.flashcard.orderMode = 'shuffled';
             state.flashcard.index = 0;
             state.flashcard.isFlipped = false;
+            state.flashcard.sessionChanged = true;
+            saveCurrentFlashcardState(false);
             renderFlashcard();
         });
 
         fcResetBtn.addEventListener('click', () => {
             if (!state.flashcard) return;
             state.flashcard.deck = state.flashcard.original.slice();
+            state.flashcard.orderMode = 'ordered';
             state.flashcard.index = 0;
             state.flashcard.isFlipped = false;
+            state.flashcard.sessionChanged = true;
+            saveCurrentFlashcardState(false);
             renderFlashcard();
         });
 
@@ -19300,8 +19877,13 @@
                 if (!fc) return;
                 const item = fc.deck[fc.index];
                 if (!item) return;
+                const hadMastered = fc.masteredIds.has(item._id);
                 fc.masteredIds.delete(item._id);
+                if (!fc.weakIds) fc.weakIds = new Set();
+                fc.weakIds.add(item._id);
+                fc.sessionChanged = true;
                 recordSrsResult(getSrsKey('v', fc.bab, item.jp), false, null);
+                saveCurrentFlashcardState(hadMastered || true);
                 renderFlashcard();
             });
         }
@@ -19311,12 +19893,17 @@
             if (!fc) return;
             const item = fc.deck[fc.index];
             if (!item) return;
+            let preferIncoming = false;
             if (fc.masteredIds.has(item._id)) {
                 fc.masteredIds.delete(item._id);
+                preferIncoming = true;
             } else {
                 fc.masteredIds.add(item._id);
+                if (fc.weakIds) fc.weakIds.delete(item._id);
                 recordSrsResult(getSrsKey('v', fc.bab, item.jp), true, null);
             }
+            fc.sessionChanged = true;
+            saveCurrentFlashcardState(preferIncoming);
             renderFlashcard();
         });
 

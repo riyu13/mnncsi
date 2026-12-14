@@ -208,6 +208,93 @@ function sanitizeAdventure(raw) {
     return base;
 }
 
+function sanitizeWordList(arr, maxItems = 300) {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    const out = [];
+    for (let i = 0; i < arr.length && out.length < maxItems; i++) {
+        const w = sanitizeText(arr[i], 80);
+        if (w && !seen.has(w)) {
+            seen.add(w);
+            out.push(w);
+        }
+    }
+    return out;
+}
+
+function sanitizeFlashcardProgress(raw) {
+    const out = { babs: {}, updatedAtMs: 0 };
+    if (!raw || typeof raw !== 'object') return out;
+    out.updatedAtMs = clampInt(raw.updatedAtMs, 0, Number.MAX_SAFE_INTEGER, 0);
+    const rawBabs = raw.babs && typeof raw.babs === 'object' ? raw.babs : {};
+    const bOut = createSafeRecord();
+    const keys = Object.keys(rawBabs).slice(0, 80);
+    for (const bk of keys) {
+        if (isForbiddenKey(bk)) continue;
+        const safeBk = sanitizeText(bk, 16);
+        const item = rawBabs[bk];
+        if (!safeBk || !item || typeof item !== 'object') continue;
+        const masteredWords = sanitizeWordList(item.masteredWords, 300);
+        const masteredSet = new Set(masteredWords);
+        const weakWords = sanitizeWordList(item.weakWords, 300).filter((w) => !masteredSet.has(w));
+        const orderMode = item.orderMode === 'ordered' || item.orderMode === 'shuffled' ? item.orderMode : 'srs';
+        bOut[safeBk] = {
+            masteredWords,
+            weakWords,
+            lastWordJp: sanitizeText(item.lastWordJp, 80),
+            lastIndex: clampInt(item.lastIndex, 0, 500, 0),
+            direction: item.direction === 'id-jp' ? 'id-jp' : 'jp-id',
+            showHiragana: item.showHiragana !== false,
+            orderMode,
+            updatedAtMs: clampInt(item.updatedAtMs, 0, Number.MAX_SAFE_INTEGER, 0)
+        };
+    }
+    out.babs = JSON.parse(JSON.stringify(bOut));
+    return out;
+}
+
+function mergeFlashcardProgress(existingFc, incomingFc, preferIncoming = false) {
+    const a = sanitizeFlashcardProgress(existingFc);
+    const b = sanitizeFlashcardProgress(incomingFc);
+    const outBabs = createSafeRecord();
+    const allKeys = new Set([...Object.keys(a.babs), ...Object.keys(b.babs)]);
+
+    for (const bk of allKeys) {
+        if (isForbiddenKey(bk)) continue;
+        const aBab = a.babs[bk];
+        const bBab = b.babs[bk];
+        if (!aBab) {
+            outBabs[bk] = bBab;
+        } else if (!bBab) {
+            outBabs[bk] = aBab;
+        } else if (preferIncoming && bBab.updatedAtMs >= aBab.updatedAtMs) {
+            outBabs[bk] = bBab;
+        } else {
+            const masteredWords = Array.from(new Set([...aBab.masteredWords, ...bBab.masteredWords])).slice(0, 300);
+            const masteredSet = new Set(masteredWords);
+            const weakWords = Array.from(new Set([...aBab.weakWords, ...bBab.weakWords]))
+                .filter((w) => !masteredSet.has(w))
+                .slice(0, 300);
+            const newer = bBab.updatedAtMs >= aBab.updatedAtMs ? bBab : aBab;
+            outBabs[bk] = {
+                masteredWords,
+                weakWords,
+                lastWordJp: newer.lastWordJp || aBab.lastWordJp || bBab.lastWordJp || '',
+                lastIndex: newer.lastIndex,
+                direction: newer.direction,
+                showHiragana: newer.showHiragana,
+                orderMode: newer.orderMode,
+                updatedAtMs: Math.max(aBab.updatedAtMs || 0, bBab.updatedAtMs || 0)
+            };
+        }
+    }
+
+    return {
+        babs: JSON.parse(JSON.stringify(outBabs)),
+        updatedAtMs: Math.max(a.updatedAtMs || 0, b.updatedAtMs || 0)
+    };
+}
+
 function sanitizeStudentRecord(nameKey, raw) {
     const studentName = normalizeStudentName(nameKey || (raw && raw.studentName)) || 'SISWA';
     const today = getTodayDateKey();
@@ -227,6 +314,7 @@ function sanitizeStudentRecord(nameKey, raw) {
         dailyQuests: sameDay ? sanitizeDailyQuests(r.dailyQuests) : { ...DEFAULT_DAILY_QUESTS },
         jftBest: sanitizeJftBest(r.jftBest),
         adventure: sanitizeAdventure(r.adventure),
+        flashcard: sanitizeFlashcardProgress(r.flashcard),
         updatedAtMs: clampInt(r.updatedAtMs, 0, Number.MAX_SAFE_INTEGER, Date.now())
     };
 }
@@ -301,6 +389,7 @@ function mergeAdventure(existingAdv, incomingAdv) {
 
 function mergeStudentRecords(existing, incoming, options = {}) {
     const preferIncomingTickets = Boolean(options.preferIncomingTickets);
+    const preferIncomingFlashcard = Boolean(options.preferIncomingFlashcard);
     const a = existing ? sanitizeStudentRecord(existing.studentName, existing) : null;
     const b = incoming ? sanitizeStudentRecord((a && a.studentName) || incoming.studentName, incoming) : null;
     if (!a) return b;
@@ -345,6 +434,7 @@ function mergeStudentRecords(existing, incoming, options = {}) {
         dailyQuests,
         jftBest,
         adventure: mergeAdventure(a.adventure, b.adventure),
+        flashcard: mergeFlashcardProgress(a.flashcard, b.flashcard, preferIncomingFlashcard),
         updatedAtMs: Math.max(a.updatedAtMs || 0, b.updatedAtMs || 0, Date.now())
     };
 }
@@ -917,7 +1007,7 @@ function createApp(storageOptions = {}) {
         next();
     });
 
-    app.use(express.json({ limit: '512kb' }));
+    app.use(express.json({ limit: '1mb' }));
 
     app.use((err, _req, res, next) => {
         if (err && err.type === 'entity.parse.failed') {
@@ -962,18 +1052,51 @@ function createApp(storageOptions = {}) {
         }
 
         try {
-            const { db } = await storage.mutateDb((draft) => {
+            const { db, extra } = await storage.mutateDb((draft) => {
                 const existing = draft.students[studentName] || null;
                 const seed = sanitizeStudentRecord(studentName, {
                     studentName,
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: body.jftBest,
-                    adventure: body.adventure
+                    adventure: body.adventure,
+                    flashcard: body.flashcard
                 });
                 draft.students[studentName] = existing
                     ? mergeStudentRecords(existing, seed)
                     : seed;
+
+                let restoredCount = 0;
+                if (Array.isArray(body.cachedResults) && body.cachedResults.length > 0) {
+                    const existingIds = new Set(draft.results.map((r) => r && r.id).filter(Boolean));
+                    const additions = [];
+                    const maxAccept = Math.min(body.cachedResults.length, 100);
+                    for (let i = 0; i < maxAccept; i++) {
+                        const rawItem = body.cachedResults[i];
+                        if (!rawItem || typeof rawItem !== 'object') continue;
+                        const itemOwner = normalizeStudentName(rawItem.studentName);
+                        if (itemOwner && itemOwner !== studentName) continue;
+                        const clean = sanitizeResultRecord({
+                            ...rawItem,
+                            studentName
+                        });
+                        if (clean && !existingIds.has(clean.id)) {
+                            existingIds.add(clean.id);
+                            additions.push(clean);
+                        }
+                    }
+                    if (additions.length > 0) {
+                        restoredCount = additions.length;
+                        const combined = [...additions, ...draft.results];
+                        combined.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                        draft.results = combined.slice(0, MAX_RESULTS);
+                    }
+                }
+                return { restoredCount };
             });
+
+            if (extra && extra.restoredCount > 0) {
+                broadcastWsJson({ type: 'db:updated', updatedAtMs: db.updatedAtMs });
+            }
 
             return res.json({
                 ok: true,
@@ -1029,10 +1152,13 @@ function createApp(storageOptions = {}) {
                     studentName,
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: incomingJftBest,
-                    adventure: body.adventure
+                    adventure: body.adventure,
+                    flashcard: body.flashcard
                 });
                 draft.students[studentName] = existingStudent
-                    ? mergeStudentRecords(existingStudent, incomingStudent)
+                    ? mergeStudentRecords(existingStudent, incomingStudent, {
+                        preferIncomingFlashcard: Boolean(body.preferIncomingFlashcard)
+                    })
                     : incomingStudent;
             });
 
@@ -1063,11 +1189,13 @@ function createApp(storageOptions = {}) {
                     studentName,
                     ...(body.motivation && typeof body.motivation === 'object' ? body.motivation : {}),
                     jftBest: body.jftBest,
-                    adventure: body.adventure
+                    adventure: body.adventure,
+                    flashcard: body.flashcard
                 });
                 draft.students[studentName] = existingStudent
                     ? mergeStudentRecords(existingStudent, incomingStudent, {
-                        preferIncomingTickets: Boolean(body.preferIncomingTickets)
+                        preferIncomingTickets: Boolean(body.preferIncomingTickets),
+                        preferIncomingFlashcard: Boolean(body.preferIncomingFlashcard)
                     })
                     : incomingStudent;
             });
@@ -1156,6 +1284,67 @@ function createApp(storageOptions = {}) {
         } catch (_err) {
             return res.status(503).json({ ok: false, error: 'Gagal menghapus riwayat.' });
         }
+    });
+
+    const ttsCache = new Map();
+    const MAX_TTS_CACHE = 300;
+
+    async function fetchTtsAudioBuffer(text, lang) {
+        const encoded = encodeURIComponent(text);
+        const urls = [
+            `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encoded}`,
+            `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(lang)}&q=${encoded}`
+        ];
+        for (const url of urls) {
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 7000);
+                const resp = await fetch(url, {
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+                        'Accept': 'audio/mpeg,audio/*;q=0.9,*/*;q=0.8',
+                        'Referer': 'https://translate.google.com/'
+                    },
+                    signal: controller.signal
+                }).finally(() => clearTimeout(timer));
+                if (!resp.ok) continue;
+                const ct = String(resp.headers.get('content-type') || '').toLowerCase();
+                if (!ct.includes('audio') && !ct.includes('octet-stream')) continue;
+                const buf = Buffer.from(await resp.arrayBuffer());
+                if (buf.length > 200) {
+                    return { buffer: buf, contentType: 'audio/mpeg' };
+                }
+            } catch (_e) {}
+        }
+        return null;
+    }
+
+    app.get('/api/tts', async (req, res) => {
+        const rawQ = sanitizeText(req.query.q, 220);
+        const rawLang = String(req.query.tl || req.query.lang || 'ja').trim().toLowerCase();
+        const lang = rawLang === 'id' ? 'id' : 'ja';
+        if (!rawQ) {
+            return res.status(400).json({ ok: false, error: 'Teks audio kosong.' });
+        }
+        const cacheKey = `${lang}:${rawQ}`;
+        const cached = ttsCache.get(cacheKey);
+        if (cached) {
+            res.set('Content-Type', cached.contentType);
+            res.set('Cache-Control', 'public, max-age=86400');
+            return res.send(cached.buffer);
+        }
+        const fetched = await fetchTtsAudioBuffer(rawQ, lang);
+        if (!fetched) {
+            return res.status(502).json({ ok: false, error: 'Audio TTS sementara tidak tersedia.' });
+        }
+        if (ttsCache.size >= MAX_TTS_CACHE) {
+            const oldestKey = ttsCache.keys().next().value;
+            if (oldestKey !== undefined) ttsCache.delete(oldestKey);
+        }
+        ttsCache.set(cacheKey, fetched);
+        res.set('Content-Type', fetched.contentType);
+        res.set('Cache-Control', 'public, max-age=86400');
+        return res.send(fetched.buffer);
     });
 
     app.use(express.static(__dirname, { index: 'index.html' }));

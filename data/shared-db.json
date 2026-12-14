@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "updatedAtMs": 1797218235638,
+  "students": {
+    "SITI": {
+      "studentName": "SITI",
+      "xp": 0,
+      "sessions": 0,
+      "streakDays": 0,
+      "lastActiveDate": "",
+      "tickets": 1,
+      "stamps": [],
+      "dailyDate": "2026-12-14",
+      "dailyQuests": {
+        "q_quiz": false,
+        "q_adventure": false,
+        "q_blitz": false,
+        "q_choukai": false,
+        "q_bunpou": false,
+        "q_convo": false,
+        "bonusClaimed": false
+      },
+      "jftBest": {},
+      "adventure": {
+        "babs": {},
+        "mastered": {},
+        "srs": {},
+        "convoBabs": {},
+        "mensetsu": {},
+        "blitzBabs": {},
+        "timeAttackBabs": {},
+        "bunpou": {},
+        "choukai": {}
+      },
+      "flashcard": {
+        "babs": {
+          "1": {
+            "masteredWords": [
+              "わたし",
+              "がくせい"
+            ],
+            "weakWords": [
+              "せんせい",
+              "あなた"
+            ],
+            "lastWordJp": "あなた",
+            "lastIndex": 2,
+            "direction": "jp-id",
+            "showHiragana": true,
+            "orderMode": "srs",
+            "updatedAtMs": 1797218236133
+          }
+        },
+        "updatedAtMs": 1797218236133
+      },
+      "updatedAtMs": 1797218235638
+    }
+  },
+  "results": [
+    {
+      "id": "res_old_cache_1",
+      "studentName": "SITI",
+      "mode": "flashcard",
+      "modeLabel": "Flashcard",
+      "targetLabel": "Bab 1",
+      "bab": 1,
+      "score": 2,
+      "maxScore": 40,
+      "accuracyPct": 5,
+      "voiceAccPct": -1,
+      "stars": 1,
+      "detailsSummary": "2/40 kartu dikuasai",
+      "createdAtMs": 1796786235561
+    }
+  ],
+  "customBabs": {
+    "vocabBabs": {},
+    "convoBabs": {},
+    "storyBabs": {},
+    "updatedAtMs": 0
+  }
+}
