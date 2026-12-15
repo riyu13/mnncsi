@@ -5,13 +5,44 @@ service cloud.firestore {
       return request.resource.data;
     }
 
+    function isValidDocId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 80 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAdventureProgress(adv) {
+      return adv is map &&
+             adv.keys().hasOnly([
+               'babs', 'convoBabs', 'mensetsu', 'blitzBabs',
+               'timeAttackBabs', 'bunpou', 'choukai', 'mastered'
+             ]) &&
+             (!('babs' in adv) || (adv.babs is map && adv.babs.size() <= 80)) &&
+             (!('convoBabs' in adv) || (adv.convoBabs is map && adv.convoBabs.size() <= 80)) &&
+             (!('mensetsu' in adv) || (adv.mensetsu is map && adv.mensetsu.size() <= 80)) &&
+             (!('blitzBabs' in adv) || (adv.blitzBabs is map && adv.blitzBabs.size() <= 80)) &&
+             (!('timeAttackBabs' in adv) || (adv.timeAttackBabs is map && adv.timeAttackBabs.size() <= 80)) &&
+             (!('bunpou' in adv) || (adv.bunpou is map && adv.bunpou.size() <= 80)) &&
+             (!('choukai' in adv) || (adv.choukai is map && adv.choukai.size() <= 80)) &&
+             (!('mastered' in adv) || (adv.mastered is map && adv.mastered.size() <= 60));
+    }
+
+    function isValidFlashcardProgress(fc) {
+      return fc is map &&
+             fc.keys().hasOnly(['babs', 'updatedAtMs']) &&
+             (!('babs' in fc) || (fc.babs is map && fc.babs.size() <= 80)) &&
+             (!('updatedAtMs' in fc) || fc.updatedAtMs is number);
+    }
+
     function isValidStudent(data) {
       return data.keys().hasAll(['studentName', 'role']) &&
              data.keys().hasOnly([
                'studentName', 'passwordPin', 'role', 'xp', 'sessions',
                'streakDays', 'tickets', 'stampsCount', 'stamps',
                'jftBestScore', 'jftBestLevel', 'bestAccuracyPct',
-               'bestExamLabel', 'deviceType', 'updatedAtMs'
+               'bestExamLabel', 'adventure', 'flashcard',
+               'deviceType', 'updatedAtMs'
              ]) &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
              (!('passwordPin' in data) || (data.passwordPin is string && data.passwordPin.size() <= 32)) &&
@@ -26,6 +57,8 @@ service cloud.firestore {
              (!('jftBestLevel' in data) || (data.jftBestLevel is string && data.jftBestLevel.size() <= 16)) &&
              (!('bestAccuracyPct' in data) || (data.bestAccuracyPct is number && data.bestAccuracyPct >= 0 && data.bestAccuracyPct <= 100)) &&
              (!('bestExamLabel' in data) || (data.bestExamLabel is string && data.bestExamLabel.size() <= 100)) &&
+             (!('adventure' in data) || isValidAdventureProgress(data.adventure)) &&
+             (!('flashcard' in data) || isValidFlashcardProgress(data.flashcard)) &&
              (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
              (!('updatedAtMs' in data) || data.updatedAtMs is number);
     }
@@ -53,47 +86,27 @@ service cloud.firestore {
              data.createdAtMs is number;
     }
 
-    function isValidPresence(data) {
-      return data.keys().hasAll(['studentName', 'updatedAtMs']) &&
-             data.keys().hasOnly([
-               'studentName', 'role', 'activity', 'activityLabel',
-               'progressText', 'deviceType', 'bestAccuracyPct',
-               'bestExamLabel', 'jftBestScore', 'xp', 'updatedAtMs'
-             ]) &&
-             data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
-             (!('role' in data) || (data.role is string && (data.role == 'siswa' || data.role == 'admin'))) &&
-             (!('activity' in data) || (data.activity is string && data.activity.size() <= 32)) &&
-             (!('activityLabel' in data) || (data.activityLabel is string && data.activityLabel.size() <= 100)) &&
-             (!('progressText' in data) || (data.progressText is string && data.progressText.size() <= 100)) &&
-             (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
-             (!('bestAccuracyPct' in data) || (data.bestAccuracyPct is number && data.bestAccuracyPct >= -1 && data.bestAccuracyPct <= 100)) &&
-             (!('bestExamLabel' in data) || (data.bestExamLabel is string && data.bestExamLabel.size() <= 100)) &&
-             (!('jftBestScore' in data) || (data.jftBestScore is number && data.jftBestScore >= 0 && data.jftBestScore <= 250)) &&
-             (!('xp' in data) || (data.xp is number && data.xp >= 0 && data.xp <= 10000000)) &&
-             data.updatedAtMs is number;
-    }
-
     match /{document=**} {
       allow read, write: if false;
     }
 
     match /test/{docId} {
-      allow read: if docId == 'connection';
+      allow get: if docId == 'connection';
     }
 
     match /students/{studentName} {
-      allow read: if true;
-      allow create, update: if isValidStudent(incoming());
+      allow get: if isValidDocId(studentName);
+      allow list: if true;
+      allow create: if isValidDocId(studentName) && isValidStudent(incoming());
+      allow update: if isValidDocId(studentName) && isValidStudent(incoming());
     }
 
     match /results/{resultId} {
-      allow read, delete: if true;
-      allow create, update: if isValidResult(incoming());
-    }
-
-    match /presence/{studentName} {
-      allow read, delete: if true;
-      allow create, update: if isValidPresence(incoming());
+      allow get: if isValidDocId(resultId);
+      allow list: if true;
+      allow create: if isValidDocId(resultId) && isValidResult(incoming());
+      allow update: if isValidDocId(resultId) && isValidResult(incoming());
+      allow delete: if isValidDocId(resultId);
     }
   }
 }

@@ -20128,13 +20128,8 @@
         let firestoreDb = null;
         let firestoreSdk = null;
         let firestoreConfig = null;
-        let firestoreUnsubPresence = null;
-        let firestoreUnsubResults = null;
-        let firestoreLiveUsers = [];
         let serverLiveUsers = [];
-        let lastFirestorePresenceAtMs = 0;
-        let lastFirestorePresenceJson = '';
-        let firestorePresenceWriteInFlight = false;
+        let lastSyncedStudentFirestoreJson = '';
         let firestoreQuotaCooldownUntilMs = 0;
         let serverClockOffsetMs = 0;
 
@@ -20143,7 +20138,13 @@
         }
 
         function toFirestoreDocId(raw) {
-            return String(raw || '').trim().toUpperCase().replace(/[\/.#$\[\]]+/g, '_').slice(0, 60) || 'SISWA';
+            const cleaned = String(raw || '')
+                .trim()
+                .toUpperCase()
+                .replace(/[^A-Z0-9_\-]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 60);
+            return cleaned || 'SISWA';
         }
 
         function isFirestoreQuotaError(error) {
@@ -20163,20 +20164,12 @@
         }
 
         function stopFirestoreListeners() {
-            if (firestoreUnsubPresence) {
-                try { firestoreUnsubPresence(); } catch (_e) {}
-                firestoreUnsubPresence = null;
-            }
-            if (firestoreUnsubResults) {
-                try { firestoreUnsubResults(); } catch (_e) {}
-                firestoreUnsubResults = null;
-            }
+            lastSyncedStudentFirestoreJson = '';
         }
 
         function handleFirestoreError(error, operationType, path) {
             if (isFirestoreQuotaError(error)) {
                 firestoreQuotaCooldownUntilMs = Date.now() + 10 * 60 * 1000;
-                stopFirestoreListeners();
             }
             const errInfo = {
                 error: error instanceof Error ? error.message : String(error),
@@ -20231,22 +20224,71 @@
 
         function startFirestoreSessionSync() {
             if (!canUseFirestore() || !state.user || state.view === 'login') return;
-            startFirestorePresenceListener();
-            updateFirestorePresence(true);
             fetchStudentsFromFirestore();
-            if (state.user.role === 'admin' || state.user.canManageJson) {
-                startFirestoreResultsListener();
-            } else {
-                fetchResultsFromFirestore();
+            fetchResultsFromFirestore();
+        }
+
+        function buildCompactAdventureForFirestore(advRaw) {
+            const raw = advRaw && typeof advRaw === 'object' ? advRaw : {};
+            const sections = ['babs', 'convoBabs', 'mensetsu', 'blitzBabs', 'timeAttackBabs', 'bunpou', 'choukai'];
+            const out = { mastered: {} };
+            for (let s = 0; s < sections.length; s++) {
+                const sec = sections[s];
+                const src = raw[sec] && typeof raw[sec] === 'object' ? raw[sec] : {};
+                const cleanSec = {};
+                const keys = Object.keys(src).slice(0, 80);
+                for (let i = 0; i < keys.length; i++) {
+                    const k = String(keys[i] || '').trim().slice(0, 24);
+                    const item = src[keys[i]];
+                    if (!k || k === '__proto__' || k === 'constructor' || k === 'prototype' || !item || typeof item !== 'object') continue;
+                    const entry = {
+                        stars: Math.max(0, Math.min(3, Math.round(Number(item.stars || 0)))),
+                        bestAcc: Math.max(0, Math.min(100, Math.round(Number(item.bestAcc || 0))))
+                    };
+                    if (typeof item.voiceAcc === 'number' && Number.isFinite(item.voiceAcc)) entry.voiceAcc = Math.max(0, Math.min(100, Math.round(item.voiceAcc)));
+                    if (typeof item.bestVoiceAcc === 'number' && Number.isFinite(item.bestVoiceAcc)) entry.bestVoiceAcc = Math.max(0, Math.min(100, Math.round(item.bestVoiceAcc)));
+                    if (typeof item.lastAcc === 'number' && Number.isFinite(item.lastAcc)) entry.lastAcc = Math.max(0, Math.min(100, Math.round(item.lastAcc)));
+                    if (typeof item.bestMonsters === 'number' && Number.isFinite(item.bestMonsters)) entry.bestMonsters = Math.max(0, Math.min(1000, Math.round(item.bestMonsters)));
+                    if (typeof item.bestScore === 'number' && Number.isFinite(item.bestScore)) entry.bestScore = Math.max(0, Math.min(100000, Math.round(item.bestScore)));
+                    cleanSec[k] = entry;
+                }
+                out[sec] = cleanSec;
             }
+            const rawM = raw.mastered && typeof raw.mastered === 'object' ? raw.mastered : {};
+            const mKeys = Object.keys(rawM).slice(0, 60);
+            for (let i = 0; i < mKeys.length; i++) {
+                const bk = String(mKeys[i] || '').trim().slice(0, 16);
+                const arr = rawM[mKeys[i]];
+                if (!bk || bk === '__proto__' || bk === 'constructor' || bk === 'prototype' || !Array.isArray(arr)) continue;
+                const seen = new Set();
+                const cleanArr = [];
+                for (let j = 0; j < arr.length && cleanArr.length < 200; j++) {
+                    const w = String(arr[j] || '').trim().slice(0, 80);
+                    if (w && !seen.has(w)) {
+                        seen.add(w);
+                        cleanArr.push(w);
+                    }
+                }
+                out.mastered[bk] = cleanArr;
+            }
+            return out;
+        }
+
+        function buildCompactFlashcardForFirestore(fcRaw) {
+            const clean = sanitizeLocalFlashcardProgress(fcRaw);
+            return {
+                babs: clean.babs || {},
+                updatedAtMs: Number(clean.updatedAtMs || 0)
+            };
         }
 
         async function verifyOrRegisterStudent(name, pin, isRegister) {
             if (!canUseFirestore()) return { ok: true, studentName: name };
-            const docPath = 'students/' + toFirestoreDocId(name);
+            const docId = toFirestoreDocId(name);
+            const docPath = 'students/' + docId;
             try {
                 const { doc, getDoc, setDoc } = firestoreSdk;
-                const ref = doc(firestoreDb, 'students', toFirestoreDocId(name));
+                const ref = doc(firestoreDb, 'students', docId);
                 const snap = await getDoc(ref);
 
                 if (isRegister) {
@@ -20267,6 +20309,8 @@
                         jftBestLevel: '',
                         bestAccuracyPct: 0,
                         bestExamLabel: '',
+                        adventure: buildCompactAdventureForFirestore(null),
+                        flashcard: buildCompactFlashcardForFirestore(null),
                         deviceType: getDeviceLabel(),
                         updatedAtMs: getSyncedNowMs()
                     };
@@ -20288,6 +20332,8 @@
                             jftBestLevel: '',
                             bestAccuracyPct: 0,
                             bestExamLabel: '',
+                            adventure: buildCompactAdventureForFirestore(null),
+                            flashcard: buildCompactFlashcardForFirestore(null),
                             deviceType: getDeviceLabel(),
                             updatedAtMs: getSyncedNowMs()
                         };
@@ -20316,7 +20362,11 @@
                 const { doc, setDoc } = firestoreSdk;
                 const { rec } = ensureStudentMotivation(upperName);
                 const summary = getStudentHighestSummary(upperName);
-                const payload = {
+                const aStore = loadAdventureStore();
+                const advRaw = aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} };
+                const fcRaw = getStudentFlashcardProgress();
+
+                const stablePayload = {
                     studentName: upperName.slice(0, 60),
                     role: 'siswa',
                     xp: Math.max(0, Math.round(Number(rec.xp || 0))),
@@ -20329,10 +20379,19 @@
                     jftBestLevel: String(summary.jftBestLevel || '').slice(0, 16),
                     bestAccuracyPct: Math.max(0, Math.min(100, Math.round(summary.bestAccuracyPct >= 0 ? summary.bestAccuracyPct : 0))),
                     bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
-                    deviceType: getDeviceLabel().slice(0, 64),
+                    adventure: buildCompactAdventureForFirestore(advRaw),
+                    flashcard: buildCompactFlashcardForFirestore(fcRaw),
+                    deviceType: getDeviceLabel().slice(0, 64)
+                };
+                const signature = JSON.stringify(stablePayload);
+                if (signature === lastSyncedStudentFirestoreJson) return;
+
+                const payload = {
+                    ...stablePayload,
                     updatedAtMs: getSyncedNowMs()
                 };
                 await setDoc(doc(firestoreDb, 'students', docId), payload, { merge: true });
+                lastSyncedStudentFirestoreJson = signature;
             } catch (err) {
                 handleFirestoreError(err, OperationType.WRITE, docPath);
             }
@@ -20351,7 +20410,7 @@
                     const key = String(data.studentName).trim().toUpperCase();
                     if (!key) return;
                     const jScore = Number(data.jftBestScore || 0);
-                    studentsObj[key] = {
+                    const studentEntry = {
                         studentName: key,
                         xp: Number(data.xp || 0),
                         sessions: Number(data.sessions || 0),
@@ -20371,6 +20430,13 @@
                         deviceType: data.deviceType ? String(data.deviceType) : '',
                         updatedAtMs: Number(data.updatedAtMs || 0)
                     };
+                    if (data.adventure && typeof data.adventure === 'object') {
+                        studentEntry.adventure = data.adventure;
+                    }
+                    if (data.flashcard && typeof data.flashcard === 'object') {
+                        studentEntry.flashcard = data.flashcard;
+                    }
+                    studentsObj[key] = studentEntry;
                     if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
                         const mStore = loadMotivationStore();
                         const prevM = mStore[key] || getDefaultStudentMotivation();
@@ -20451,29 +20517,6 @@
             }
         }
 
-        function startFirestoreResultsListener() {
-            if (!canUseFirestore() || !state.user || state.view === 'login') return;
-            if (firestoreUnsubResults) return;
-            try {
-                const { collection, query, orderBy, limit, onSnapshot } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(60));
-                firestoreUnsubResults = onSnapshot(q, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach((d) => {
-                        const data = d.data();
-                        if (data && data.id && data.studentName) list.push(data);
-                    });
-                    if (list.length > 0) {
-                        applySharedDbSnapshot({ results: list });
-                    }
-                }, (err) => {
-                    handleFirestoreError(err, OperationType.LIST, 'results');
-                });
-            } catch (err) {
-                handleFirestoreError(err, OperationType.LIST, 'results');
-            }
-        }
-
         function rebuildMergedLiveUsers() {
             const byName = new Map();
             const now = getSyncedNowMs();
@@ -20507,7 +20550,6 @@
             };
 
             for (let i = 0; i < serverLiveUsers.length; i++) mergeItem(serverLiveUsers[i]);
-            for (let i = 0; i < firestoreLiveUsers.length; i++) mergeItem(firestoreLiveUsers[i]);
 
             const selfPayload = buildCurrentPresencePayload();
             if (selfPayload) {
@@ -20534,84 +20576,6 @@
             if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
                 renderLeaderboardRows();
             }
-        }
-
-        function startFirestorePresenceListener() {
-            if (!canUseFirestore() || !state.user || state.view === 'login') return;
-            try {
-                const { collection, query, orderBy, limit, onSnapshot } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'presence'), orderBy('updatedAtMs', 'desc'), limit(50));
-                if (firestoreUnsubPresence) firestoreUnsubPresence();
-                firestoreUnsubPresence = onSnapshot(q, (snapshot) => {
-                    const list = [];
-                    const now = getSyncedNowMs();
-                    snapshot.forEach((d) => {
-                        const p = d.data();
-                        if (p && p.studentName && (now - (p.updatedAtMs || 0) < 180000)) {
-                            list.push(p);
-                        }
-                    });
-                    firestoreLiveUsers = list;
-                    rebuildMergedLiveUsers();
-                }, (err) => {
-                    handleFirestoreError(err, OperationType.LIST, 'presence');
-                });
-            } catch (err) {
-                handleFirestoreError(err, OperationType.LIST, 'presence');
-            }
-        }
-
-        let lastFirestorePresenceActivity = '';
-
-        async function updateFirestorePresence(forceWrite) {
-            if (!canUseFirestore() || !state.user || state.view === 'login') return;
-            const payload = buildCurrentPresencePayload();
-            if (!payload) return;
-            const serialized = JSON.stringify(payload);
-            const now = Date.now();
-            const activityChanged = payload.activity !== lastFirestorePresenceActivity;
-            if (!forceWrite && !activityChanged && serialized === lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 120000)) {
-                return;
-            }
-            if (!forceWrite && !activityChanged && serialized !== lastFirestorePresenceJson && (now - lastFirestorePresenceAtMs < 15000)) {
-                return;
-            }
-            if (firestorePresenceWriteInFlight) return;
-            firestorePresenceWriteInFlight = true;
-            const docId = toFirestoreDocId(payload.studentName);
-            try {
-                const { doc, setDoc } = firestoreSdk;
-                const ref = doc(firestoreDb, 'presence', docId);
-                await setDoc(ref, {
-                    studentName: payload.studentName.slice(0, 60),
-                    role: payload.role === 'admin' ? 'admin' : 'siswa',
-                    activity: String(payload.activity || 'idle').slice(0, 32),
-                    activityLabel: String(payload.activityLabel || 'Di Beranda').slice(0, 100),
-                    progressText: String(payload.progressText || '').slice(0, 100),
-                    deviceType: String(payload.deviceType || getDeviceLabel()).slice(0, 64),
-                    bestAccuracyPct: typeof payload.bestAccuracyPct === 'number' ? payload.bestAccuracyPct : -1,
-                    bestExamLabel: String(payload.bestExamLabel || '').slice(0, 100),
-                    jftBestScore: Number(payload.jftBestScore || 0),
-                    xp: Number(payload.xp || 0),
-                    updatedAtMs: getSyncedNowMs()
-                });
-                lastFirestorePresenceAtMs = Date.now();
-                lastFirestorePresenceJson = serialized;
-                lastFirestorePresenceActivity = payload.activity;
-            } catch (err) {
-                handleFirestoreError(err, OperationType.WRITE, 'presence/' + docId);
-            } finally {
-                firestorePresenceWriteInFlight = false;
-            }
-        }
-
-        async function removeFirestorePresence(studentName) {
-            if (!canUseFirestore() || !studentName) return;
-            const docId = toFirestoreDocId(studentName);
-            try {
-                const { doc, deleteDoc } = firestoreSdk;
-                await deleteDoc(doc(firestoreDb, 'presence', docId));
-            } catch (_e) {}
         }
 
         async function handleLogin() {
@@ -22093,7 +22057,6 @@
         function syncRealtimePresence(forceSend) {
             const payload = buildCurrentPresencePayload();
             if (!payload) return;
-            updateFirestorePresence(Boolean(forceWriteNeeded(forceSend)));
             const serialized = JSON.stringify(payload);
             if (!forceSend && serialized === lastSentPresenceJson) return;
             if (presenceWs && presenceWs.readyState === 1) {
@@ -22132,18 +22095,10 @@
                 .catch(() => {});
         }
 
-        function forceWriteNeeded(forceSend) {
-            if (forceSend) return true;
-            return (Date.now() - lastFirestorePresenceAtMs) >= 120000;
-        }
-
         function sendPresenceLeave() {
             const leavingName = getUpperStudentName();
             lastSentPresenceJson = '';
-            lastFirestorePresenceJson = '';
-            lastFirestorePresenceAtMs = 0;
             if (leavingName) {
-                removeFirestorePresence(leavingName);
                 try {
                     fetch('/api/presence', {
                         method: 'POST',
@@ -22153,7 +22108,6 @@
                     }).catch(() => {});
                 } catch (_e) {}
                 serverLiveUsers = serverLiveUsers.filter((u) => u && u.studentName !== leavingName);
-                firestoreLiveUsers = firestoreLiveUsers.filter((u) => u && u.studentName !== leavingName);
             }
             if (presenceWs && presenceWs.readyState === 1) {
                 try {
@@ -22172,8 +22126,7 @@
 
             if (userOnlineTag && state.user) {
                 const devLabel = getDeviceLabel();
-                const quotaPaused = firestoreQuotaCooldownUntilMs > Date.now();
-                userOnlineTag.title = 'Perangkat terdeteksi online (' + devLabel + ')' + (quotaPaused ? ' · Server lokal aktif' : '');
+                userOnlineTag.title = 'Perangkat terdeteksi online (' + devLabel + ')';
             }
 
             if (liveUsersHeaderCount) {
