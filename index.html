@@ -4359,6 +4359,537 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
+
+        /* ===== SPEED MATCH MINI-GAME ===== */
+        .sm-lobby-panel {
+            margin-bottom: 18px;
+        }
+
+        .sm-lobby-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .sm-lobby-intro h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 2px;
+        }
+
+        .sm-lobby-intro p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .sm-mode-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sm-mode-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .sm-resume-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .sm-resume-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .sm-resume-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sm-range-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .sm-range-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: left;
+            min-height: 82px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            transition: border-color 150ms, background-color 150ms, transform 120ms;
+        }
+
+        .sm-range-card:hover {
+            border-color: var(--orange);
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .sm-range-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .sm-range-meta {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-range-best {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--orange);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-range-best.empty {
+            color: var(--text-subtle);
+            font-weight: 600;
+        }
+
+        .sm-custom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            margin-bottom: 14px;
+        }
+
+        .sm-custom-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sm-history-box {
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .sm-history-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .sm-history-head h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .sm-history-meta {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sm-history-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 12.5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-history-left {
+            color: var(--heading);
+            font-weight: 600;
+        }
+
+        .sm-history-right {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sm-history-time {
+            font-weight: 800;
+            color: var(--orange);
+        }
+
+        .sm-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .sm-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .sm-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sm-hud {
+            display: grid;
+            grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .sm-hud-box {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 60px;
+        }
+
+        .sm-hud-box.timer {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .sm-hud-lbl {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .sm-hud-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        .sm-timer-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .sm-timer-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--orange);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .sm-penalty-cue {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--err);
+            opacity: 0;
+            transition: opacity 160ms;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-penalty-cue.show {
+            opacity: 1;
+        }
+
+        .sm-start-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            min-height: 20px;
+        }
+
+        .sm-board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .sm-card {
+            position: relative;
+            min-height: 98px;
+            padding: 12px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--heading);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+            user-select: none;
+            transition: transform 130ms, border-color 130ms, background-color 130ms, opacity 180ms;
+        }
+
+        .sm-card:hover:not(:disabled):not(.is-matched) {
+            border-color: var(--orange);
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .sm-card:active:not(:disabled):not(.is-matched) {
+            transform: scale(0.98);
+        }
+
+        .sm-card-kind {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+        }
+
+        .sm-card-main {
+            font-size: clamp(14px, 2.2vw, 17px);
+            font-weight: 700;
+            line-height: 1.3;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .sm-card[data-side="jp"] .sm-card-main {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: clamp(15px, 2.5vw, 19px);
+        }
+
+        .sm-card-sub {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+
+        .sm-card-badge {
+            font-size: 11px;
+            font-weight: 700;
+            min-height: 15px;
+        }
+
+        .sm-card.is-selected {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+            box-shadow: inset 0 0 0 1px var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .sm-card.is-selected .sm-card-kind,
+        .sm-card.is-selected .sm-card-badge {
+            color: var(--orange);
+        }
+
+        .sm-card.is-matched-flash {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            animation: smPop 180ms ease-out;
+        }
+
+        .sm-card.is-matched {
+            border-color: var(--ok-border);
+            background: var(--ok-soft);
+            opacity: 0.42;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .sm-card.is-matched .sm-card-badge,
+        .sm-card.is-matched-flash .sm-card-badge {
+            color: var(--ok);
+        }
+
+        .sm-card.is-wrong {
+            border-color: var(--err);
+            background: var(--err-soft);
+            animation: smShake 200ms ease-in-out;
+        }
+
+        .sm-card.is-wrong .sm-card-badge {
+            color: var(--err);
+        }
+
+        @keyframes smShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            55% { transform: translateX(5px); }
+            80% { transform: translateX(-3px); }
+        }
+
+        @keyframes smPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .sm-result-card {
+            padding: 20px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            text-align: center;
+        }
+
+        .sm-result-card h2 {
+            font-size: 22px;
+            color: var(--heading);
+            margin-bottom: 4px;
+        }
+
+        .sm-record-banner {
+            display: inline-block;
+            margin: 8px 0 4px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--ok-border);
+            background: var(--ok-soft);
+            color: var(--ok);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .sm-result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .sm-metric-box {
+            padding: 12px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .sm-metric-lbl {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .sm-metric-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        .sm-metric-val.accent {
+            color: var(--orange);
+        }
+
+        .sm-metric-val.ok {
+            color: var(--ok);
+        }
+
+        .sm-metric-sub {
+            font-size: 11.5px;
+            color: var(--text-subtle);
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sm-result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .sm-hud {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .sm-board {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .sm-card {
+                min-height: 86px;
+                padding: 8px 6px;
+            }
+            .sm-result-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 360px) {
+            .sm-board {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sm-card,
+            .sm-card.is-matched-flash,
+            .sm-card.is-wrong {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -4447,6 +4978,7 @@
                         <button class="seg-btn active" id="tabHomeBtn" type="button" role="tab" aria-selected="true">Beranda</button>
                         <button class="seg-btn" id="tabQuizBtn" type="button" role="tab" aria-selected="false">Ujian Kuis</button>
                         <button class="seg-btn" id="tabFlashcardBtn" type="button" role="tab" aria-selected="false">Flashcard</button>
+                        <button class="seg-btn" id="tabSpeedMatchBtn" type="button" role="tab" aria-selected="false">Speed Match</button>
                         <button class="seg-btn" id="tabAdventureBtn" type="button" role="tab" aria-selected="false">Petualangan</button>
                         <button class="seg-btn" id="tabVocabBtn" type="button" role="tab" aria-selected="false">Kosakata</button>
                         <button class="seg-btn" id="tabJftBtn" type="button" role="tab" aria-selected="false">Simulasi JFT</button>
@@ -4588,6 +5120,7 @@
                                 <option value="mensetsu">Wawancara</option>
                                 <option value="blitz">Dengar &amp; Tangkap</option>
                                 <option value="timeattack">Time Attack</option>
+                                <option value="speedmatch">Speed Match</option>
                                 <option value="jft">Simulasi JFT</option>
                             </select>
                             <select class="select-control" id="monitorSortSelect" aria-label="Urutan riwayat nilai">
@@ -4699,6 +5232,7 @@
                                     <option value="mensetsu">Wawancara</option>
                                     <option value="blitz">Dengar &amp; Tangkap</option>
                                     <option value="timeattack">Time Attack</option>
+                                    <option value="speedmatch">Speed Match</option>
                                     <option value="flashcard">Flashcard</option>
                                 </select>
                                 <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
@@ -4712,9 +5246,56 @@
                     <div class="motiv-start-btns">
                         <button class="btn-retry" id="motivGoQuizBtn" type="button" style="min-height:40px;padding:8px 16px;font-size:13px;">Mulai Ujian Kuis</button>
                         <button class="motiv-action-btn" id="motivGoFlashcardBtn" type="button">Buka Flashcard</button>
+                        <button class="motiv-action-btn" id="motivGoSpeedMatchBtn" type="button">Main Speed Match</button>
                         <button class="motiv-action-btn" id="motivGoAdventureBtn" type="button">Masuk Petualangan</button>
                         <button class="motiv-action-btn" id="motivGoJftBtn" type="button">Simulasi JFT</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- Lobby Speed Match -->
+            <div class="sm-lobby-panel hidden" id="speedMatchLobbyPanel">
+                <div class="sm-lobby-header">
+                    <div class="sm-lobby-intro">
+                        <h3>Speed Match · Adu Cepat Kosakata</h3>
+                        <p>Cocokkan 6 pasang kartu (12 kartu acak) secepat mungkin. Salah pilih menambah penalti +1,50 detik.</p>
+                    </div>
+                    <div class="sm-mode-bar">
+                        <span class="sm-mode-label">Tampilan Kartu:</span>
+                        <div class="segmented" role="tablist" aria-label="Mode tampilan kartu Speed Match">
+                            <button class="seg-btn active" id="smModeKanjiBtn" type="button" role="tab" aria-selected="true">Kanji/Kana ↔ Arti</button>
+                            <button class="seg-btn" id="smModeKanaBtn" type="button" role="tab" aria-selected="false">Kana Saja ↔ Arti</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm-resume-banner hidden" id="smResumeBanner">
+                    <div class="sm-resume-text" id="smResumeText">Ada ronde Speed Match yang belum selesai di perangkat ini.</div>
+                    <div class="sm-resume-actions">
+                        <button class="fc-btn primary" id="smResumeBtn" type="button">Lanjutkan Ronde</button>
+                        <button class="fc-btn" id="smDiscardResumeBtn" type="button">Buang</button>
+                    </div>
+                </div>
+
+                <div class="sm-range-grid" id="smRangeGrid"></div>
+
+                <div class="sm-custom-row">
+                    <div>
+                        <div style="font-size:13.5px;font-weight:700;color:var(--heading);">Pilih 1 Bab Spesifik</div>
+                        <div style="font-size:12px;color:var(--text-muted);" id="smSingleBabBestMeta">Latihan fokus pada satu bab tertentu.</div>
+                    </div>
+                    <div class="sm-custom-controls">
+                        <select class="select-control" id="smSingleBabSelect" aria-label="Pilih bab untuk Speed Match"></select>
+                        <button class="fc-btn primary" id="smStartSingleBabBtn" type="button">Mainkan Bab</button>
+                    </div>
+                </div>
+
+                <div class="sm-history-box" id="smLocalStatsBox">
+                    <div class="sm-history-head">
+                        <h4>Rekor &amp; Riwayat Ronde Terakhir (Perangkat Ini)</h4>
+                        <span class="sm-history-meta" id="smLocalStatsMeta">0 ronde · Best Time: —</span>
+                    </div>
+                    <div class="sm-history-list" id="smHistoryList"></div>
                 </div>
             </div>
 
@@ -4854,6 +5435,85 @@
                         <button class="fc-btn primary" id="fcFlipBtn" type="button">Balik Kartu</button>
                     </div>
                     <button class="fc-btn" id="fcNextBtn" type="button">Berikutnya</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SPEED MATCH MINI-GAME ===== -->
+        <section id="speedMatchSection" class="hidden">
+            <div class="sm-container">
+                <div class="sm-top">
+                    <div>
+                        <div class="chapter-label" id="smRangeTitle">Speed Match · Bab 1–5</div>
+                        <div class="quiz-progress"><span class="score-student-inline" data-student-name></span> · <span id="smModeMeta">Kanji/Kana ↔ Arti</span></div>
+                    </div>
+                    <div class="sm-top-actions">
+                        <button class="fc-btn" id="smRestartHeaderBtn" type="button">Acak Ulang</button>
+                        <button class="quit-btn" id="smBackBtn" type="button">Kembali</button>
+                    </div>
+                </div>
+
+                <div id="smPlayArea">
+                    <div class="sm-hud">
+                        <div class="sm-hud-box timer">
+                            <div class="sm-hud-lbl">Waktu</div>
+                            <div class="sm-timer-row">
+                                <span class="sm-timer-val" id="smTimerDisplay">00.00s</span>
+                                <span class="sm-penalty-cue" id="smPenaltyCue">+1.50s</span>
+                            </div>
+                        </div>
+                        <div class="sm-hud-box">
+                            <div class="sm-hud-lbl">Pasangan</div>
+                            <div class="sm-hud-val" id="smPairsStat">0 / 6</div>
+                        </div>
+                        <div class="sm-hud-box">
+                            <div class="sm-hud-lbl">Streak</div>
+                            <div class="sm-hud-val" id="smStreakStat">0x</div>
+                        </div>
+                        <div class="sm-hud-box">
+                            <div class="sm-hud-lbl">Akurasi</div>
+                            <div class="sm-hud-val" id="smAccuracyStat">100%</div>
+                        </div>
+                    </div>
+
+                    <div class="sm-start-hint" id="smStartHint">Klik kartu pertama untuk mulai menghitung waktu.</div>
+
+                    <div class="sm-board" id="smCardGrid" aria-label="Papan kartu Speed Match"></div>
+                </div>
+
+                <div class="sm-result-card hidden" id="smResultCard">
+                    <h2>Ronde Selesai!</h2>
+                    <p class="gameover-sub" id="smResultSubtitle">Speed Match · Bab 1–5</p>
+                    <div class="sm-record-banner hidden" id="smRecordBanner">Rekor Waktu Tercepat Baru!</div>
+
+                    <div class="sm-result-grid">
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Waktu Akhir</div>
+                            <div class="sm-metric-val accent" id="smFinalTimeVal">00.00s</div>
+                            <div class="sm-metric-sub" id="smFinalTimeSub">0 salah</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Best Time</div>
+                            <div class="sm-metric-val ok" id="smBestTimeVal">00.00s</div>
+                            <div class="sm-metric-sub" id="smBestTimeSub">Bab 1–5</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Akurasi</div>
+                            <div class="sm-metric-val" id="smResultAccVal">100%</div>
+                            <div class="sm-metric-sub" id="smResultAccSub">6/6 percobaan</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Perolehan XP</div>
+                            <div class="sm-metric-val accent" id="smResultXpVal">+0 XP</div>
+                            <div class="sm-metric-sub" id="smResultStreakSub">Streak maks 0x</div>
+                        </div>
+                    </div>
+
+                    <div class="sm-result-actions">
+                        <button class="btn-retry" id="smPlayAgainBtn" type="button">Main Lagi</button>
+                        <button class="btn-dashboard" id="smBackMenuBtn" type="button">Kembali ke Menu</button>
+                    </div>
+                    <div class="cloud-save-status" id="smCloudStatus"></div>
                 </div>
             </div>
         </section>
@@ -5819,6 +6479,7 @@
                             <option value="mensetsu">Wawancara (Mensetsu)</option>
                             <option value="blitz">Dengar &amp; Tangkap</option>
                             <option value="timeattack">Time Attack</option>
+                            <option value="speedmatch">Speed Match</option>
                             <option value="flashcard">Flashcard</option>
                         </select>
                         <button class="fc-btn" id="leaderboardRefreshBtn" type="button" style="min-height:34px;padding:6px 12px;font-size:12.5px;">Muat Ulang</button>
@@ -5902,17 +6563,20 @@
         const LAST_NAME_KEY = 'csi_last_student_name_v1';
         const LOCAL_RESULTS_KEY = 'csi_local_results_v1';
         const FLASHCARD_STORAGE_KEY = 'csi_flashcard_v1';
+        const SPEED_MATCH_STORE_KEY = 'csi_speedmatch_store_v1';
+        const SPEED_MATCH_ACTIVE_KEY = 'csi_speedmatch_active_v1';
         const DELETED_RESULTS_KEY = 'csi_deleted_result_ids_v1';
 
         const state = {
             view: 'login',
             user: null,
-            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'adventure' | 'jft' | 'monitor'
+            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'speedmatch' | 'adventure' | 'jft' | 'monitor'
             advSubMode: 'forest', // 'forest' | 'convo' | 'bunpou' | 'choukai' | 'mensetsu' | 'blitz' | 'timeattack'
             convoMode: 'qa', // 'qa' | 'shadow'
             shadowPauseMs: 600,
             currentExam: null,
             flashcard: null,
+            speedMatch: null,
             adventure: null,
             jft: null,
             filteredBab: 'all',
@@ -5934,6 +6598,7 @@
         const loginSection = $('loginSection');
         const dashboardSection = $('dashboardSection');
         const flashcardSection = $('flashcardSection');
+        const speedMatchSection = $('speedMatchSection');
         const quizSection = $('quizSection');
         const gameoverSection = $('gameoverSection');
         const adventureSection = $('adventureSection');
@@ -5959,14 +6624,55 @@
         const tabHomeBtn = $('tabHomeBtn');
         const tabQuizBtn = $('tabQuizBtn');
         const tabFlashcardBtn = $('tabFlashcardBtn');
+        const tabSpeedMatchBtn = $('tabSpeedMatchBtn');
         const tabAdventureBtn = $('tabAdventureBtn');
         const tabVocabBtn = $('tabVocabBtn');
         const tabJftBtn = $('tabJftBtn');
         const tabMonitorBtn = $('tabMonitorBtn');
         const motivGoQuizBtn = $('motivGoQuizBtn');
         const motivGoFlashcardBtn = $('motivGoFlashcardBtn');
+        const motivGoSpeedMatchBtn = $('motivGoSpeedMatchBtn');
         const motivGoAdventureBtn = $('motivGoAdventureBtn');
         const motivGoJftBtn = $('motivGoJftBtn');
+        const speedMatchLobbyPanel = $('speedMatchLobbyPanel');
+        const smModeKanjiBtn = $('smModeKanjiBtn');
+        const smModeKanaBtn = $('smModeKanaBtn');
+        const smResumeBanner = $('smResumeBanner');
+        const smResumeText = $('smResumeText');
+        const smResumeBtn = $('smResumeBtn');
+        const smDiscardResumeBtn = $('smDiscardResumeBtn');
+        const smRangeGrid = $('smRangeGrid');
+        const smSingleBabSelect = $('smSingleBabSelect');
+        const smSingleBabBestMeta = $('smSingleBabBestMeta');
+        const smStartSingleBabBtn = $('smStartSingleBabBtn');
+        const smLocalStatsMeta = $('smLocalStatsMeta');
+        const smHistoryList = $('smHistoryList');
+        const smRangeTitle = $('smRangeTitle');
+        const smModeMeta = $('smModeMeta');
+        const smRestartHeaderBtn = $('smRestartHeaderBtn');
+        const smBackBtn = $('smBackBtn');
+        const smPlayArea = $('smPlayArea');
+        const smTimerDisplay = $('smTimerDisplay');
+        const smPenaltyCue = $('smPenaltyCue');
+        const smPairsStat = $('smPairsStat');
+        const smStreakStat = $('smStreakStat');
+        const smAccuracyStat = $('smAccuracyStat');
+        const smStartHint = $('smStartHint');
+        const smCardGrid = $('smCardGrid');
+        const smResultCard = $('smResultCard');
+        const smResultSubtitle = $('smResultSubtitle');
+        const smRecordBanner = $('smRecordBanner');
+        const smFinalTimeVal = $('smFinalTimeVal');
+        const smFinalTimeSub = $('smFinalTimeSub');
+        const smBestTimeVal = $('smBestTimeVal');
+        const smBestTimeSub = $('smBestTimeSub');
+        const smResultAccVal = $('smResultAccVal');
+        const smResultAccSub = $('smResultAccSub');
+        const smResultXpVal = $('smResultXpVal');
+        const smResultStreakSub = $('smResultStreakSub');
+        const smPlayAgainBtn = $('smPlayAgainBtn');
+        const smBackMenuBtn = $('smBackMenuBtn');
+        const smCloudStatus = $('smCloudStatus');
         const jftLobbyPanel = $('jftLobbyPanel');
         const jftTierGrid = $('jftTierGrid');
         const jftExamTitle = $('jftExamTitle');
@@ -6790,6 +7496,7 @@
             loginSection.classList.toggle('hidden', view !== 'login');
             dashboardSection.classList.toggle('hidden', view !== 'dashboard');
             flashcardSection.classList.toggle('hidden', view !== 'flashcard');
+            if (speedMatchSection) speedMatchSection.classList.toggle('hidden', view !== 'speedmatch');
             quizSection.classList.toggle('hidden', view !== 'quiz');
             gameoverSection.classList.toggle('hidden', view !== 'gameover');
             adventureSection.classList.toggle('hidden', view !== 'adventure');
@@ -6818,6 +7525,10 @@
             tabQuizBtn.setAttribute('aria-selected', String(activeTab === 'quiz'));
             tabFlashcardBtn.classList.toggle('active', activeTab === 'flashcard');
             tabFlashcardBtn.setAttribute('aria-selected', String(activeTab === 'flashcard'));
+            if (tabSpeedMatchBtn) {
+                tabSpeedMatchBtn.classList.toggle('active', activeTab === 'speedmatch');
+                tabSpeedMatchBtn.setAttribute('aria-selected', String(activeTab === 'speedmatch'));
+            }
             tabAdventureBtn.classList.toggle('active', activeTab === 'adventure');
             tabAdventureBtn.setAttribute('aria-selected', String(activeTab === 'adventure'));
             if (tabVocabBtn) {
@@ -6839,6 +7550,7 @@
             if (activeTab === 'home') dashboardTitle.textContent = 'Semangat Belajar Jepang';
             else if (activeTab === 'vocab') dashboardTitle.textContent = 'Daftar Kosakata';
             else if (activeTab === 'jft') dashboardTitle.textContent = 'Simulasi JFT';
+            else if (activeTab === 'speedmatch') dashboardTitle.textContent = 'Speed Match · Cocokkan Kosakata';
             else if (activeTab === 'monitor') {
                 const isAdminMonitor = Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
                 dashboardTitle.textContent = isAdminMonitor ? 'Monitor Admin · Siswa Online & Nilai' : 'Riwayat Nilai Bersama';
@@ -6856,9 +7568,10 @@
             examModeWrap.classList.toggle('hidden', activeTab !== 'quiz');
             advSubModeWrap.classList.toggle('hidden', activeTab !== 'adventure');
             if (motivationHub) motivationHub.classList.toggle('hidden', activeTab !== 'home');
+            if (speedMatchLobbyPanel) speedMatchLobbyPanel.classList.toggle('hidden', activeTab !== 'speedmatch');
             if (jftLobbyPanel) jftLobbyPanel.classList.toggle('hidden', activeTab !== 'jft');
             if (monitorPanel) monitorPanel.classList.toggle('hidden', activeTab !== 'monitor');
-            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab');
+            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab' || activeTab === 'speedmatch');
             if (vocabSectionBox) vocabSectionBox.classList.toggle('hidden', activeTab !== 'vocab');
 
             advModeForestBtn.classList.toggle('active', state.advSubMode === 'forest');
@@ -7099,6 +7812,8 @@
                 renderMotivationHub();
             } else if (tab === 'vocab') {
                 ensureVocabTableReady();
+            } else if (tab === 'speedmatch') {
+                if (typeof renderSpeedMatchLobby === 'function') renderSpeedMatchLobby();
             } else if (tab === 'jft') {
                 renderJftLobby();
             } else if (tab === 'monitor') {
@@ -11577,6 +12292,7 @@
             advConvoSeqToken++;
             advChoukaiSeqToken++;
             stopJftTimer();
+            if (typeof stopSpeedMatchTimer === 'function') stopSpeedMatchTimer();
             if (advModeTimerId) {
                 clearInterval(advModeTimerId);
                 advModeTimerId = null;
@@ -18604,6 +19320,7 @@
             { id: 'mensetsu', label: 'Wawancara (Mensetsu)', short: 'Wawancara' },
             { id: 'blitz', label: 'Dengar & Tangkap', short: 'Dengar & Tangkap' },
             { id: 'timeattack', label: 'Time Attack', short: 'Time Attack' },
+            { id: 'speedmatch', label: 'Speed Match', short: 'Speed Match' },
             { id: 'flashcard', label: 'Flashcard', short: 'Flashcard' }
         ];
 
@@ -18614,6 +19331,11 @@
             selectedRankMode = valid;
             if (homeRankModeSelect && homeRankModeSelect.value !== valid) homeRankModeSelect.value = valid;
             if (leaderboardModeSelect && leaderboardModeSelect.value !== valid) leaderboardModeSelect.value = valid;
+        }
+
+        function formatSpeedMatchCentis(cs) {
+            const n = Math.max(0, Math.round(Number(cs || 0)));
+            return (n / 100).toFixed(2) + 's';
         }
 
         function getExamModeLeaderboardRows(modeId) {
@@ -18660,9 +19382,15 @@
                     if (voicePct > prev.bestVoiceAccPct) prev.bestVoiceAccPct = voicePct;
                     if (stars > prev.bestStars) prev.bestStars = stars;
 
-                    const isBetter = modeId === 'jft'
-                        ? (score > prev.bestScore || (score === prev.bestScore && pct > prev.bestAccuracyPct))
-                        : (pct > prev.bestAccuracyPct || (pct === prev.bestAccuracyPct && score > prev.bestScore) || (pct === prev.bestAccuracyPct && score === prev.bestScore && createdAt > prev.bestCreatedAtMs));
+                    let isBetter = false;
+                    if (modeId === 'jft') {
+                        isBetter = (score > prev.bestScore || (score === prev.bestScore && pct > prev.bestAccuracyPct));
+                    } else if (modeId === 'speedmatch') {
+                        if (score > 0 && (prev.bestScore <= 0 || score < prev.bestScore)) isBetter = true;
+                        else if (score === prev.bestScore && pct > prev.bestAccuracyPct) isBetter = true;
+                    } else {
+                        isBetter = (pct > prev.bestAccuracyPct || (pct === prev.bestAccuracyPct && score > prev.bestScore) || (pct === prev.bestAccuracyPct && score === prev.bestScore && createdAt > prev.bestCreatedAtMs));
+                    }
 
                     if (isBetter) {
                         prev.bestAccuracyPct = pct;
@@ -18678,6 +19406,11 @@
                 if (modeId === 'jft') {
                     return (b.bestScore - a.bestScore) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
                 }
+                if (modeId === 'speedmatch') {
+                    const aTime = a.bestScore > 0 ? a.bestScore : 9999999;
+                    const bTime = b.bestScore > 0 ? b.bestScore : 9999999;
+                    return (aTime - bTime) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
+                }
                 return (b.bestAccuracyPct - a.bestAccuracyPct) || (b.bestScore - a.bestScore) || (b.bestVoiceAccPct - a.bestVoiceAccPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
             });
         }
@@ -18686,6 +19419,9 @@
             if (modeId === 'jft') {
                 const lvl = evaluateJftScore(row.bestScore || 0).level;
                 return row.bestScore + '/250 (' + lvl + ')';
+            }
+            if (modeId === 'speedmatch') {
+                return (row.bestScore > 0 ? formatSpeedMatchCentis(row.bestScore) : '—') + ' · ' + row.bestAccuracyPct + '%';
             }
             if (modeId === 'timeattack') {
                 return row.bestAccuracyPct + '% · Skor ' + row.bestScore;
@@ -18699,12 +19435,15 @@
             const onlineDot = row.isOnline ? '<span class="live-dot online-idle" style="display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle;" title="Sedang Online"></span>' : '';
 
             if (modeId && modeId !== 'all') {
-                const mainMetric = modeId === 'jft' ? (row.bestScore + '/250') : (row.bestAccuracyPct + '%');
+                const mainMetric = modeId === 'jft'
+                    ? (row.bestScore + '/250')
+                    : (modeId === 'speedmatch' && row.bestScore > 0 ? formatSpeedMatchCentis(row.bestScore) : (row.bestAccuracyPct + '%'));
                 const targetChip = row.bestTargetLabel
                     ? ('<span class="top-rank-jft">' + escapeHtml(row.bestTargetLabel) + '</span>')
                     : '';
                 const subParts = [row.attempts + 'x ujian'];
-                if (row.bestMaxScore > 0 && modeId !== 'jft') subParts.push(row.bestScore + '/' + row.bestMaxScore);
+                if (modeId === 'speedmatch') subParts.push('Akurasi ' + row.bestAccuracyPct + '%');
+                else if (row.bestMaxScore > 0 && modeId !== 'jft') subParts.push(row.bestScore + '/' + row.bestMaxScore);
                 if (row.bestVoiceAccPct >= 0) subParts.push('Suara ' + row.bestVoiceAccPct + '%');
                 return (
                     '<div class="top-rank-row' + (isMe ? ' me' : '') + '">' +
@@ -18817,7 +19556,9 @@
                     const onlineBadge = row.isOnline ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:700;color:var(--ok);"><span class="live-dot online-idle" style="width:6px;height:6px;"></span>Online</span>' : '';
                     const mainMetric = modeId === 'jft'
                         ? ('<div style="font-weight:800;color:var(--heading);">' + row.bestScore + '/250</div><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(evaluateJftScore(row.bestScore).level) + ' · ' + row.bestAccuracyPct + '%</div>')
-                        : ('<div style="font-weight:800;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' + (row.bestMaxScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">' + row.bestScore + '/' + row.bestMaxScore + '</div>' : (row.bestScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">Skor ' + row.bestScore + '</div>' : '')));
+                        : (modeId === 'speedmatch' && row.bestScore > 0
+                            ? ('<div style="font-weight:800;color:var(--heading);">' + formatSpeedMatchCentis(row.bestScore) + '</div><div style="font-size:11px;color:var(--text-muted);">Akurasi ' + row.bestAccuracyPct + '%</div>')
+                            : ('<div style="font-weight:800;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' + (row.bestMaxScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">' + row.bestScore + '/' + row.bestMaxScore + '</div>' : (row.bestScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">Skor ' + row.bestScore + '</div>' : ''))));
                     const voiceText = row.bestVoiceAccPct >= 0 ? (row.bestVoiceAccPct + '%') : '—';
                     return (
                         '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
@@ -18894,6 +19635,9 @@
                 jftBest: jStore[upperName] || {},
                 adventure: aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} },
                 flashcard: getStudentFlashcardProgress(),
+                speedMatch: typeof buildCompactSpeedMatchForFirestore === 'function'
+                    ? buildCompactSpeedMatchForFirestore(getStudentSpeedMatchProgress())
+                    : { bestTimes: {}, bestOverallMs: 0, totalRounds: 0, updatedAtMs: 0 },
                 deviceType: getDeviceLabel()
             };
         }
@@ -19006,6 +19750,10 @@
                         const preferServerFc = Boolean(opts.preferServerFlashcardForStudent && opts.preferServerFlashcardForStudent === key);
                         fcStore[key] = mergeLocalFlashcardProgress(fcStore[key], s.flashcard, preferServerFc);
                     }
+
+                    if (s.speedMatch && typeof s.speedMatch === 'object' && typeof mergeSpeedMatchRecordFromServer === 'function') {
+                        mergeSpeedMatchRecordFromServer(key, s.speedMatch);
+                    }
                 });
 
                 saveMotivationStore(mStore);
@@ -19065,6 +19813,9 @@
                     }
                 }
                 if (state.activityTab === 'home') renderMotivationHub();
+                else if (state.activityTab === 'speedmatch') {
+                    if (typeof renderSpeedMatchLobby === 'function') renderSpeedMatchLobby();
+                }
                 else if (state.activityTab === 'jft') renderJftLobby();
                 else if (state.activityTab === 'monitor') {
                     state.monitorResults = loadLocalResults().sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
@@ -19175,7 +19926,8 @@
             }, 900);
         }
 
-        async function syncSessionToServer(localRec) {
+        async function syncSessionToServer(localRec, options) {
+            const opts = options && typeof options === 'object' ? options : {};
             const payload = buildCurrentStudentPayload();
             if (!payload) return null;
             payload.record = localRec;
@@ -19186,7 +19938,7 @@
             }
             fcPendingPreferIncoming = false;
             payload.preferIncomingFlashcard = preferFc;
-            if (typeof syncStudentToFirestore === 'function') {
+            if (!opts.skipStudentFirestoreSync && typeof syncStudentToFirestore === 'function') {
                 syncStudentToFirestore();
             }
             try {
@@ -19480,8 +20232,9 @@
         }
         initDeviceDetection();
 
-        function saveSessionResultLocally(entry) {
+        function saveSessionResultLocally(entry, options) {
             if (!state.user) return false;
+            const opts = options && typeof options === 'object' ? options : {};
             const upperName = getUpperStudentName() || 'SISWA';
             const localRec = {
                 id: 'res_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
@@ -19505,7 +20258,7 @@
                 clearTimeout(advSyncTimerId);
                 advSyncTimerId = null;
             }
-            syncSessionToServer(localRec);
+            syncSessionToServer(localRec, { skipStudentFirestoreSync: Boolean(opts.skipStudentFirestoreSync) });
             if (typeof saveResultToFirestore === 'function') {
                 saveResultToFirestore(localRec);
             }
@@ -19554,6 +20307,10 @@
             if (r.mode === 'jft') {
                 return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + score + '/' + (maxScore || 250) + '</div>' +
                     '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + pct + '%' + (starLabel ? (' · <span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>') : '') + '</div>';
+            }
+            if (r.mode === 'speedmatch' && score > 0) {
+                return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + formatSpeedMatchCentis(score) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">Akurasi ' + pct + '%' + (starLabel ? (' · <span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>') : '') + '</div>';
             }
             const subParts = [];
             if (maxScore > 0) subParts.push(score + '/' + maxScore);
@@ -20206,7 +20963,7 @@
                     await fsMod.getDocFromServer(fsMod.doc(firestoreDb, 'test', 'connection'));
                 } catch (connErr) {
                     if (isFirestoreQuotaError(connErr)) {
-                        handleFirestoreError(connErr, OperationType.GET, 'test/connection');
+                        firestoreQuotaCooldownUntilMs = Date.now() + 10 * 60 * 1000;
                         return;
                     }
                     const msg = connErr && connErr.message ? connErr.message : String(connErr || '');
@@ -20282,6 +21039,40 @@
             };
         }
 
+        function buildCompactSpeedMatchForFirestore(smRaw) {
+            const raw = smRaw && typeof smRaw === 'object' ? smRaw : {};
+            const rawTimes = raw.bestTimes && typeof raw.bestTimes === 'object' ? raw.bestTimes : {};
+            const entries = [];
+            const keys = Object.keys(rawTimes);
+            for (let i = 0; i < keys.length; i++) {
+                const k = String(keys[i] || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+                const v = Math.round(Number(rawTimes[keys[i]] || 0));
+                if (k && k !== '__proto__' && k !== 'constructor' && k !== 'prototype' && Number.isFinite(v) && v > 0 && v <= 3600000) {
+                    entries.push([k, v]);
+                }
+            }
+            // Prioritaskan rentang preset & waktu tercepat agar selalu <= 40 entri sesuai firestore.rules
+            entries.sort((a, b) => {
+                const aPreset = a[0] === 'all' || a[0].includes('_') && !/^bab_\d+$/.test(a[0]) ? 0 : 1;
+                const bPreset = b[0] === 'all' || b[0].includes('_') && !/^bab_\d+$/.test(b[0]) ? 0 : 1;
+                if (aPreset !== bPreset) return aPreset - bPreset;
+                return a[1] - b[1];
+            });
+            const bestTimes = {};
+            let minOverall = 0;
+            for (let i = 0; i < entries.length && i < 40; i++) {
+                bestTimes[entries[i][0]] = entries[i][1];
+                if (minOverall === 0 || entries[i][1] < minOverall) minOverall = entries[i][1];
+            }
+            const explicitOverall = Math.max(0, Math.min(3600000, Math.round(Number(raw.bestOverallMs || 0))));
+            return {
+                bestTimes: bestTimes,
+                bestOverallMs: minOverall > 0 ? (explicitOverall > 0 ? Math.min(minOverall, explicitOverall) : minOverall) : explicitOverall,
+                totalRounds: Math.max(0, Math.min(1000000, Math.round(Number(raw.totalRounds || 0)))),
+                updatedAtMs: Math.max(0, Math.round(Number(raw.updatedAtMs || 0)))
+            };
+        }
+
         async function verifyOrRegisterStudent(name, pin, isRegister) {
             if (!canUseFirestore()) return { ok: true, studentName: name };
             const docId = toFirestoreDocId(name);
@@ -20311,6 +21102,7 @@
                         bestExamLabel: '',
                         adventure: buildCompactAdventureForFirestore(null),
                         flashcard: buildCompactFlashcardForFirestore(null),
+                        speedMatch: buildCompactSpeedMatchForFirestore(null),
                         deviceType: getDeviceLabel(),
                         updatedAtMs: getSyncedNowMs()
                     };
@@ -20334,6 +21126,7 @@
                             bestExamLabel: '',
                             adventure: buildCompactAdventureForFirestore(null),
                             flashcard: buildCompactFlashcardForFirestore(null),
+                            speedMatch: buildCompactSpeedMatchForFirestore(null),
                             deviceType: getDeviceLabel(),
                             updatedAtMs: getSyncedNowMs()
                         };
@@ -20365,6 +21158,7 @@
                 const aStore = loadAdventureStore();
                 const advRaw = aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} };
                 const fcRaw = getStudentFlashcardProgress();
+                const smRaw = typeof getStudentSpeedMatchProgress === 'function' ? getStudentSpeedMatchProgress() : null;
 
                 const stablePayload = {
                     studentName: upperName.slice(0, 60),
@@ -20381,6 +21175,7 @@
                     bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
                     adventure: buildCompactAdventureForFirestore(advRaw),
                     flashcard: buildCompactFlashcardForFirestore(fcRaw),
+                    speedMatch: buildCompactSpeedMatchForFirestore(smRaw),
                     deviceType: getDeviceLabel().slice(0, 64)
                 };
                 const signature = JSON.stringify(stablePayload);
@@ -20435,6 +21230,9 @@
                     }
                     if (data.flashcard && typeof data.flashcard === 'object') {
                         studentEntry.flashcard = data.flashcard;
+                    }
+                    if (data.speedMatch && typeof data.speedMatch === 'object') {
+                        studentEntry.speedMatch = data.speedMatch;
                     }
                     studentsObj[key] = studentEntry;
                     if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
@@ -20680,6 +21478,9 @@
             if (state.flashcard) {
                 saveCurrentFlashcardState(fcPendingPreferIncoming, true);
             }
+            if (state.speedMatch && !state.speedMatch.isFinished && typeof saveActiveSpeedMatchToLocal === 'function') {
+                saveActiveSpeedMatchToLocal();
+            }
             flushFlashcardSync();
             if (state.currentExam && state.currentExam.timerId) {
                 clearInterval(state.currentExam.timerId);
@@ -20698,6 +21499,7 @@
             state.user = null;
             state.currentExam = null;
             state.flashcard = null;
+            state.speedMatch = null;
             state.adventure = null;
             state.jft = null;
             state.cachedTableItems = null;
@@ -20712,6 +21514,9 @@
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
             }
+            if (state.speedMatch && !state.speedMatch.isFinished && typeof saveActiveSpeedMatchToLocal === 'function') {
+                saveActiveSpeedMatchToLocal();
+            }
             stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
@@ -20721,6 +21526,7 @@
             closeLeaderboardModal();
             state.currentExam = null;
             state.flashcard = null;
+            state.speedMatch = null;
             state.adventure = null;
             state.jft = null;
             showView('dashboard');
@@ -20801,6 +21607,10 @@
 
         tabFlashcardBtn.addEventListener('click', () => switchActivityTab('flashcard'));
 
+        if (tabSpeedMatchBtn) {
+            tabSpeedMatchBtn.addEventListener('click', () => switchActivityTab('speedmatch'));
+        }
+
         tabAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
 
         if (tabVocabBtn) {
@@ -20816,6 +21626,9 @@
         }
         if (motivGoFlashcardBtn) {
             motivGoFlashcardBtn.addEventListener('click', () => switchActivityTab('flashcard'));
+        }
+        if (motivGoSpeedMatchBtn) {
+            motivGoSpeedMatchBtn.addEventListener('click', () => switchActivityTab('speedmatch'));
         }
         if (motivGoAdventureBtn) {
             motivGoAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
@@ -21946,6 +22759,887 @@
             }
         });
 
+        // ===== SPEED MATCH MINI-GAME =====
+        const SPEED_MATCH_PRESET_RANGES = [
+            { key: 'bab_1_5', label: 'Bab 1–5', start: 1, end: 5 },
+            { key: 'bab_6_12', label: 'Bab 6–12', start: 6, end: 12 },
+            { key: 'bab_13_20', label: 'Bab 13–20', start: 13, end: 20 },
+            { key: 'bab_21_25', label: 'Bab 21–25', start: 21, end: 25 },
+            { key: 'bab_26_38', label: 'Bab 26–38', start: 26, end: 38 },
+            { key: 'bab_39_50', label: 'Bab 39–50', start: 39, end: 50 },
+            { key: 'all', label: 'Semua Bab', start: 1, end: 50 }
+        ];
+        const SPEED_MATCH_PENALTY_MS = 1500;
+        let speedMatchRafId = null;
+        let speedMatchMismatchTimerId = null;
+        let speedMatchPenaltyFlashTimerId = null;
+        let speedMatchPreferredDisplayMode = 'kanji-arti';
+
+        function formatSpeedMatchTime(ms) {
+            const safeMs = Math.max(0, Math.round(Number(ms || 0)));
+            return (safeMs / 1000).toFixed(2) + 's';
+        }
+
+        function sanitizeSpeedMatchBestTimesMap(rawMap) {
+            const out = {};
+            if (!rawMap || typeof rawMap !== 'object') return out;
+            const keys = Object.keys(rawMap);
+            for (let i = 0; i < keys.length; i++) {
+                const k = String(keys[i] || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+                const val = Math.round(Number(rawMap[keys[i]] || 0));
+                if (k && k !== '__proto__' && k !== 'constructor' && k !== 'prototype' && Number.isFinite(val) && val > 0 && val <= 3600000) {
+                    out[k] = val;
+                }
+            }
+            return out;
+        }
+
+        function getDefaultSpeedMatchRecord() {
+            return {
+                bestTimes: {},
+                bestOverallMs: 0,
+                totalRounds: 0,
+                displayMode: 'kanji-arti',
+                history: [],
+                updatedAtMs: 0
+            };
+        }
+
+        function loadSpeedMatchStore() {
+            try {
+                const raw = localStorage.getItem(SPEED_MATCH_STORE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (_e) {
+                return {};
+            }
+        }
+
+        function saveSpeedMatchStore(store) {
+            try {
+                localStorage.setItem(SPEED_MATCH_STORE_KEY, JSON.stringify(store));
+            } catch (_e) {}
+        }
+
+        function getStudentSpeedMatchProgress(studentName) {
+            const key = String(studentName || getUpperStudentName() || 'SISWA').trim().toUpperCase();
+            const store = loadSpeedMatchStore();
+            const raw = store[key];
+            if (!raw || typeof raw !== 'object') return getDefaultSpeedMatchRecord();
+            const bestTimes = sanitizeSpeedMatchBestTimesMap(raw.bestTimes);
+            let minOverall = 0;
+            Object.values(bestTimes).forEach((v) => {
+                if (v > 0 && (minOverall === 0 || v < minOverall)) minOverall = v;
+            });
+            const explicitOverall = Math.max(0, Math.round(Number(raw.bestOverallMs || 0)));
+            return {
+                bestTimes: bestTimes,
+                bestOverallMs: minOverall > 0 ? (explicitOverall > 0 ? Math.min(minOverall, explicitOverall) : minOverall) : explicitOverall,
+                totalRounds: Math.max(0, Math.round(Number(raw.totalRounds || 0))),
+                displayMode: raw.displayMode === 'kana-arti' ? 'kana-arti' : 'kanji-arti',
+                history: Array.isArray(raw.history) ? raw.history.slice(0, 25) : [],
+                updatedAtMs: Math.max(0, Math.round(Number(raw.updatedAtMs || 0)))
+            };
+        }
+
+        function mergeSpeedMatchRecordFromServer(studentKey, incomingSm) {
+            if (!studentKey || !incomingSm || typeof incomingSm !== 'object') return;
+            const store = loadSpeedMatchStore();
+            const localRec = getStudentSpeedMatchProgress(studentKey);
+            const incTimes = sanitizeSpeedMatchBestTimesMap(incomingSm.bestTimes);
+            const mergedTimes = { ...localRec.bestTimes };
+            Object.keys(incTimes).forEach((rk) => {
+                const v = incTimes[rk];
+                if (v > 0 && (!mergedTimes[rk] || v < mergedTimes[rk])) {
+                    mergedTimes[rk] = v;
+                }
+            });
+            let minOverall = 0;
+            Object.values(mergedTimes).forEach((v) => {
+                if (v > 0 && (minOverall === 0 || v < minOverall)) minOverall = v;
+            });
+            const incOverall = Math.max(0, Math.round(Number(incomingSm.bestOverallMs || 0)));
+            if (incOverall > 0 && (minOverall === 0 || incOverall < minOverall)) {
+                minOverall = incOverall;
+            }
+            store[studentKey] = {
+                bestTimes: mergedTimes,
+                bestOverallMs: minOverall,
+                totalRounds: Math.max(localRec.totalRounds, Math.max(0, Math.round(Number(incomingSm.totalRounds || 0)))),
+                displayMode: localRec.displayMode || 'kanji-arti',
+                history: localRec.history || [],
+                updatedAtMs: Math.max(localRec.updatedAtMs, Math.round(Number(incomingSm.updatedAtMs || 0)))
+            };
+            saveSpeedMatchStore(store);
+        }
+
+        function loadActiveSpeedMatchFromLocal() {
+            try {
+                const raw = localStorage.getItem(SPEED_MATCH_ACTIVE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.cards) || parsed.cards.length !== 12) {
+                    return null;
+                }
+                const owner = String(parsed.studentName || '').trim().toUpperCase();
+                const current = getUpperStudentName() || 'SISWA';
+                if (owner && owner !== current) return null;
+                return parsed;
+            } catch (_e) {
+                return null;
+            }
+        }
+
+        function saveActiveSpeedMatchToLocal() {
+            const sm = state.speedMatch;
+            if (!sm || sm.isFinished) return;
+            const nowPerf = performance.now();
+            const runningElapsed = sm.started && sm.startedAtPerf > 0
+                ? (sm.elapsedBaseMs + Math.max(0, nowPerf - sm.startedAtPerf))
+                : sm.elapsedBaseMs;
+            try {
+                localStorage.setItem(SPEED_MATCH_ACTIVE_KEY, JSON.stringify({
+                    studentName: getUpperStudentName() || 'SISWA',
+                    rangeKey: sm.rangeKey,
+                    rangeLabel: sm.rangeLabel,
+                    bab: sm.bab || 0,
+                    babs: sm.babs || [],
+                    displayMode: sm.displayMode,
+                    cards: sm.cards.map((c) => ({
+                        id: c.id,
+                        pairId: c.pairId,
+                        side: c.side,
+                        mainText: c.mainText,
+                        subText: c.subText,
+                        matched: Boolean(c.matched)
+                    })),
+                    matchedPairs: sm.matchedPairs,
+                    attempts: sm.attempts,
+                    mistakes: sm.mistakes,
+                    streak: sm.streak,
+                    maxStreak: sm.maxStreak,
+                    elapsedBaseMs: Math.round(runningElapsed),
+                    penaltyMs: sm.penaltyMs,
+                    started: Boolean(sm.started),
+                    updatedAtMs: Date.now()
+                }));
+            } catch (_e) {}
+        }
+
+        function clearActiveSpeedMatchLocal() {
+            try {
+                localStorage.removeItem(SPEED_MATCH_ACTIVE_KEY);
+            } catch (_e) {}
+        }
+
+        function stopSpeedMatchTimer() {
+            if (speedMatchRafId) {
+                cancelAnimationFrame(speedMatchRafId);
+                speedMatchRafId = null;
+            }
+            if (speedMatchMismatchTimerId) {
+                clearTimeout(speedMatchMismatchTimerId);
+                speedMatchMismatchTimerId = null;
+            }
+            if (speedMatchPenaltyFlashTimerId) {
+                clearTimeout(speedMatchPenaltyFlashTimerId);
+                speedMatchPenaltyFlashTimerId = null;
+            }
+        }
+
+        function getSpeedMatchCurrentDisplayMs(sm) {
+            if (!sm) return 0;
+            if (sm.isFinished) return sm.finalTimeMs;
+            const liveElapsed = sm.started && sm.startedAtPerf > 0
+                ? (sm.elapsedBaseMs + Math.max(0, performance.now() - sm.startedAtPerf))
+                : sm.elapsedBaseMs;
+            return liveElapsed + sm.penaltyMs;
+        }
+
+        function startSpeedMatchClock() {
+            const sm = state.speedMatch;
+            if (!sm || sm.isFinished) return;
+            if (!sm.started) {
+                sm.started = true;
+            }
+            sm.startedAtPerf = performance.now();
+            if (smStartHint) {
+                smStartHint.textContent = 'Pasangkan 6 kosakata Jepang dengan artinya secepat mungkin.';
+            }
+            if (speedMatchRafId) cancelAnimationFrame(speedMatchRafId);
+            const tick = () => {
+                if (!state.speedMatch || state.speedMatch.isFinished || state.view !== 'speedmatch') {
+                    speedMatchRafId = null;
+                    return;
+                }
+                if (smTimerDisplay) {
+                    smTimerDisplay.textContent = formatSpeedMatchTime(getSpeedMatchCurrentDisplayMs(state.speedMatch));
+                }
+                speedMatchRafId = requestAnimationFrame(tick);
+            };
+            speedMatchRafId = requestAnimationFrame(tick);
+        }
+
+        function setSpeedMatchDisplayMode(mode) {
+            const nextMode = mode === 'kana-arti' ? 'kana-arti' : 'kanji-arti';
+            speedMatchPreferredDisplayMode = nextMode;
+            if (smModeKanjiBtn) {
+                smModeKanjiBtn.classList.toggle('active', nextMode === 'kanji-arti');
+                smModeKanjiBtn.setAttribute('aria-selected', String(nextMode === 'kanji-arti'));
+            }
+            if (smModeKanaBtn) {
+                smModeKanaBtn.classList.toggle('active', nextMode === 'kana-arti');
+                smModeKanaBtn.setAttribute('aria-selected', String(nextMode === 'kana-arti'));
+            }
+            const upper = getUpperStudentName();
+            if (upper) {
+                const store = loadSpeedMatchStore();
+                const rec = getStudentSpeedMatchProgress(upper);
+                rec.displayMode = nextMode;
+                store[upper] = rec;
+                saveSpeedMatchStore(store);
+            }
+        }
+
+        function getSpeedMatchBabsForRange(preset) {
+            const maxBab = (state.user && state.user.maxBab) || DEFAULT_MAX_BAB;
+            const out = [];
+            const start = Math.max(1, preset.start);
+            const end = Math.min(maxBab, preset.end);
+            for (let b = start; b <= end; b++) out.push(b);
+            return out;
+        }
+
+        function renderSpeedMatchLobby() {
+            if (!state.user || !speedMatchLobbyPanel) return;
+            if (!loadVocabData()) return;
+            const upperName = getUpperStudentName() || 'SISWA';
+            const smRec = getStudentSpeedMatchProgress(upperName);
+            setSpeedMatchDisplayMode(smRec.displayMode || speedMatchPreferredDisplayMode);
+
+            const activeSaved = loadActiveSpeedMatchFromLocal();
+            if (smResumeBanner) {
+                if (activeSaved) {
+                    smResumeBanner.classList.remove('hidden');
+                    if (smResumeText) {
+                        smResumeText.textContent = 'Ronde tertunda: ' + activeSaved.rangeLabel + ' (' + (activeSaved.matchedPairs || 0) + '/6 cocok · ' + formatSpeedMatchTime((activeSaved.elapsedBaseMs || 0) + (activeSaved.penaltyMs || 0)) + ')';
+                    }
+                } else {
+                    smResumeBanner.classList.add('hidden');
+                }
+            }
+
+            if (smRangeGrid) {
+                const frag = document.createDocumentFragment();
+                const maxBab = state.user.maxBab || DEFAULT_MAX_BAB;
+                for (let i = 0; i < SPEED_MATCH_PRESET_RANGES.length; i++) {
+                    const preset = SPEED_MATCH_PRESET_RANGES[i];
+                    if (preset.start > maxBab) continue;
+                    const babs = getSpeedMatchBabsForRange(preset);
+                    const totalWords = countVocabForBabList(babs);
+                    if (totalWords < 6) continue;
+                    const bestMs = smRec.bestTimes[preset.key] || 0;
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'sm-range-card';
+                    card.innerHTML =
+                        '<div class="sm-range-title">' + escapeHtml(preset.label) + '</div>' +
+                        '<div class="sm-range-meta">' + totalWords + ' kosakata · 6 pasang</div>' +
+                        '<div class="sm-range-best' + (bestMs > 0 ? '' : ' empty') + '">' +
+                            (bestMs > 0 ? ('Tercepat: ' + formatSpeedMatchTime(bestMs)) : 'Belum ada rekor') +
+                        '</div>';
+                    card.addEventListener('click', () => {
+                        startSpeedMatchRound({
+                            rangeKey: preset.key,
+                            rangeLabel: preset.label,
+                            babs: babs,
+                            bab: babs.length === 1 ? babs[0] : 0,
+                            displayMode: speedMatchPreferredDisplayMode
+                        });
+                    });
+                    frag.appendChild(card);
+                }
+                smRangeGrid.innerHTML = '';
+                smRangeGrid.appendChild(frag);
+            }
+
+            if (smSingleBabSelect) {
+                const prevVal = smSingleBabSelect.value || '1';
+                const maxBab = state.user.maxBab || DEFAULT_MAX_BAB;
+                const opts = [];
+                for (let b = 1; b <= maxBab; b++) {
+                    const wc = (VOCAB_BY_BAB.get(b) || []).length;
+                    const bBest = smRec.bestTimes['bab_' + b] || 0;
+                    opts.push('<option value="' + b + '">Bab ' + b + ' (' + wc + ' kata' + (bBest > 0 ? (' · ' + formatSpeedMatchTime(bBest)) : '') + ')</option>');
+                }
+                smSingleBabSelect.innerHTML = opts.join('');
+                smSingleBabSelect.value = Number(prevVal) >= 1 && Number(prevVal) <= maxBab ? prevVal : '1';
+                updateSingleBabBestHint(smRec);
+            }
+
+            if (smLocalStatsMeta) {
+                smLocalStatsMeta.textContent = smRec.totalRounds + ' ronde selesai · Best Time: ' + (smRec.bestOverallMs > 0 ? formatSpeedMatchTime(smRec.bestOverallMs) : '—');
+            }
+            if (smHistoryList) {
+                const hist = Array.isArray(smRec.history) ? smRec.history.slice(0, 6) : [];
+                if (hist.length === 0) {
+                    smHistoryList.innerHTML = '<div style="font-size:12.5px;color:var(--text-subtle);">Belum ada riwayat ronde Speed Match di perangkat ini.</div>';
+                } else {
+                    smHistoryList.innerHTML = hist.map((h) => {
+                        const modeTag = h.displayMode === 'kana-arti' ? 'Kana' : 'Kanji/Kana';
+                        return (
+                            '<div class="sm-history-row">' +
+                                '<span class="sm-history-left">' + escapeHtml(h.rangeLabel || 'Speed Match') + ' · ' + escapeHtml(modeTag) + '</span>' +
+                                '<span class="sm-history-right">' +
+                                    '<span>Akurasi ' + Math.round(Number(h.accuracyPct || 0)) + '%</span>' +
+                                    '<span class="sm-history-time">' + escapeHtml(formatSpeedMatchTime(h.timeMs || 0)) + '</span>' +
+                                '</span>' +
+                            '</div>'
+                        );
+                    }).join('');
+                }
+            }
+        }
+
+        function updateSingleBabBestHint(smRec) {
+            if (!smSingleBabBestMeta || !smSingleBabSelect) return;
+            const b = parseInt(smSingleBabSelect.value, 10) || 1;
+            const rec = smRec || getStudentSpeedMatchProgress();
+            const bestMs = rec.bestTimes['bab_' + b] || 0;
+            smSingleBabBestMeta.textContent = bestMs > 0
+                ? ('Rekor tercepat Bab ' + b + ': ' + formatSpeedMatchTime(bestMs))
+                : ('Belum ada rekor waktu di Bab ' + b + '.');
+        }
+
+        function buildSpeedMatchDeck(babs, displayMode) {
+            const pool = shuffle(getQuestionsForBabList(babs).slice());
+            const usedJp = new Set();
+            const usedArti = new Set();
+            const pairs = [];
+
+            const pickFromPool = (source) => {
+                for (let i = 0; i < source.length && pairs.length < 6; i++) {
+                    const item = source[i];
+                    if (!item || !item.jp || !item.arti) continue;
+                    const jpText = displayMode === 'kana-arti'
+                        ? String(item.jp).trim()
+                        : String(item.kanji || item.jp).trim();
+                    const jpKey = jpText.toLowerCase();
+                    const artiText = String(item.arti).trim();
+                    const artiKey = artiText.toLowerCase();
+                    if (!jpKey || !artiKey || usedJp.has(jpKey) || usedArti.has(artiKey)) continue;
+                    usedJp.add(jpKey);
+                    usedArti.add(artiKey);
+                    pairs.push({
+                        pairId: pairs.length,
+                        jpMain: jpText,
+                        jpSub: (displayMode === 'kanji-arti' && item.kanji && item.kanji !== item.jp) ? String(item.jp).trim() : '',
+                        arti: artiText
+                    });
+                }
+            };
+
+            pickFromPool(pool);
+            if (pairs.length < 6) {
+                pickFromPool(shuffle(VOCAB_DATA.slice()));
+            }
+            if (pairs.length < 6) return [];
+
+            const cards = [];
+            for (let i = 0; i < pairs.length; i++) {
+                const p = pairs[i];
+                cards.push({
+                    id: 'sm_jp_' + i,
+                    pairId: p.pairId,
+                    side: 'jp',
+                    mainText: p.jpMain,
+                    subText: p.jpSub,
+                    matched: false
+                });
+                cards.push({
+                    id: 'sm_id_' + i,
+                    pairId: p.pairId,
+                    side: 'id',
+                    mainText: p.arti,
+                    subText: '',
+                    matched: false
+                });
+            }
+            return shuffle(cards);
+        }
+
+        function startSpeedMatchRound(config) {
+            if (!state.user || !loadVocabData()) return;
+            stopAllModeTimers();
+            const displayMode = config.displayMode === 'kana-arti' ? 'kana-arti' : 'kanji-arti';
+            const babs = Array.isArray(config.babs) && config.babs.length > 0 ? config.babs : [1];
+            const cards = buildSpeedMatchDeck(babs, displayMode);
+            if (cards.length !== 12) return;
+
+            state.speedMatch = {
+                rangeKey: String(config.rangeKey || 'bab_1_5').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || 'bab_1_5',
+                rangeLabel: String(config.rangeLabel || formatRangeLabel(babs)),
+                bab: Number(config.bab || (babs.length === 1 ? babs[0] : 0)),
+                babs: babs.slice(),
+                displayMode: displayMode,
+                cards: cards,
+                selectedIdx: -1,
+                wrongPair: null,
+                justMatchedPair: null,
+                isLocked: false,
+                matchedPairs: 0,
+                attempts: 0,
+                mistakes: 0,
+                streak: 0,
+                maxStreak: 0,
+                elapsedBaseMs: 0,
+                startedAtPerf: 0,
+                penaltyMs: 0,
+                started: false,
+                isFinished: false,
+                finalTimeMs: 0
+            };
+
+            if (smPlayArea) smPlayArea.classList.remove('hidden');
+            if (smResultCard) smResultCard.classList.add('hidden');
+            if (smPenaltyCue) smPenaltyCue.classList.remove('show');
+            if (smStartHint) smStartHint.textContent = 'Klik kartu pertama untuk mulai menghitung waktu.';
+            saveActiveSpeedMatchToLocal();
+            showView('speedmatch');
+            renderSpeedMatchBoard();
+        }
+
+        function resumeSavedSpeedMatchRound() {
+            const saved = loadActiveSpeedMatchFromLocal();
+            if (!saved || !state.user) return;
+            stopAllModeTimers();
+            state.speedMatch = {
+                rangeKey: String(saved.rangeKey || 'bab_1_5'),
+                rangeLabel: String(saved.rangeLabel || 'Speed Match'),
+                bab: Number(saved.bab || 0),
+                babs: Array.isArray(saved.babs) ? saved.babs : [1],
+                displayMode: saved.displayMode === 'kana-arti' ? 'kana-arti' : 'kanji-arti',
+                cards: saved.cards.map((c) => ({ ...c, matched: Boolean(c.matched) })),
+                selectedIdx: -1,
+                wrongPair: null,
+                justMatchedPair: null,
+                isLocked: false,
+                matchedPairs: Number(saved.matchedPairs || 0),
+                attempts: Number(saved.attempts || 0),
+                mistakes: Number(saved.mistakes || 0),
+                streak: Number(saved.streak || 0),
+                maxStreak: Number(saved.maxStreak || 0),
+                elapsedBaseMs: Number(saved.elapsedBaseMs || 0),
+                startedAtPerf: 0,
+                penaltyMs: Number(saved.penaltyMs || 0),
+                started: false,
+                isFinished: false,
+                finalTimeMs: 0
+            };
+            if (smPlayArea) smPlayArea.classList.remove('hidden');
+            if (smResultCard) smResultCard.classList.add('hidden');
+            if (smPenaltyCue) smPenaltyCue.classList.remove('show');
+            if (smStartHint) {
+                smStartHint.textContent = (saved.elapsedBaseMs || 0) > 0
+                    ? 'Klik kartu mana saja untuk melanjutkan stopwatch ronde ini.'
+                    : 'Klik kartu pertama untuk mulai menghitung waktu.';
+            }
+            showView('speedmatch');
+            renderSpeedMatchBoard();
+        }
+
+        function updateSpeedMatchHud() {
+            const sm = state.speedMatch;
+            if (!sm) return;
+            if (smTimerDisplay) {
+                smTimerDisplay.textContent = formatSpeedMatchTime(getSpeedMatchCurrentDisplayMs(sm));
+            }
+            if (smPairsStat) smPairsStat.textContent = sm.matchedPairs + ' / 6';
+            if (smStreakStat) {
+                smStreakStat.textContent = sm.streak + 'x';
+                smStreakStat.style.color = sm.streak >= 2 ? 'var(--ok)' : 'var(--heading)';
+            }
+            if (smAccuracyStat) {
+                const acc = sm.attempts > 0 ? Math.round((sm.matchedPairs / sm.attempts) * 100) : 100;
+                smAccuracyStat.textContent = acc + '%';
+            }
+        }
+
+        function renderSpeedMatchBoard() {
+            const sm = state.speedMatch;
+            if (!sm) return;
+            if (smRangeTitle) smRangeTitle.textContent = 'Speed Match · ' + sm.rangeLabel;
+            if (smModeMeta) {
+                smModeMeta.textContent = sm.displayMode === 'kana-arti' ? 'Kana Saja ↔ Arti Indonesia' : 'Kanji/Kana ↔ Arti Indonesia';
+            }
+            updateSpeedMatchHud();
+
+            if (!smCardGrid) return;
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < sm.cards.length; i++) {
+                const card = sm.cards[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sm-card';
+                btn.setAttribute('data-side', card.side);
+                const isSelected = sm.selectedIdx === i;
+                const isWrong = Array.isArray(sm.wrongPair) && (sm.wrongPair[0] === i || sm.wrongPair[1] === i);
+                const isFlashMatch = Array.isArray(sm.justMatchedPair) && (sm.justMatchedPair[0] === i || sm.justMatchedPair[1] === i);
+
+                if (card.matched && isFlashMatch) {
+                    btn.classList.add('is-matched-flash');
+                } else if (card.matched) {
+                    btn.classList.add('is-matched');
+                } else if (isWrong) {
+                    btn.classList.add('is-wrong');
+                } else if (isSelected) {
+                    btn.classList.add('is-selected');
+                }
+
+                if (card.matched) btn.disabled = true;
+
+                let badgeText = '';
+                if (card.matched) badgeText = '✓ Cocok';
+                else if (isWrong) badgeText = '! Salah';
+                else if (isSelected) badgeText = 'Dipilih';
+
+                btn.innerHTML =
+                    '<span class="sm-card-kind">' + (card.side === 'jp' ? 'Jepang' : 'Arti') + '</span>' +
+                    '<span class="sm-card-main">' + escapeHtml(card.mainText) + '</span>' +
+                    (card.subText ? ('<span class="sm-card-sub">' + escapeHtml(card.subText) + '</span>') : '') +
+                    '<span class="sm-card-badge">' + escapeHtml(badgeText) + '</span>';
+
+                btn.addEventListener('click', () => handleSpeedMatchCardClick(i));
+                frag.appendChild(btn);
+            }
+            smCardGrid.innerHTML = '';
+            smCardGrid.appendChild(frag);
+        }
+
+        function triggerSpeedMatchPenaltyCue() {
+            if (!smPenaltyCue) return;
+            smPenaltyCue.classList.add('show');
+            if (speedMatchPenaltyFlashTimerId) clearTimeout(speedMatchPenaltyFlashTimerId);
+            speedMatchPenaltyFlashTimerId = setTimeout(() => {
+                if (smPenaltyCue) smPenaltyCue.classList.remove('show');
+                speedMatchPenaltyFlashTimerId = null;
+            }, 900);
+        }
+
+        function handleSpeedMatchCardClick(idx) {
+            const sm = state.speedMatch;
+            if (!sm || sm.isFinished || sm.isLocked) return;
+            const card = sm.cards[idx];
+            if (!card || card.matched) return;
+
+            if (!sm.started) {
+                startSpeedMatchClock();
+            }
+
+            if (sm.selectedIdx === idx) {
+                sm.selectedIdx = -1;
+                renderSpeedMatchBoard();
+                return;
+            }
+
+            if (sm.selectedIdx < 0) {
+                sm.selectedIdx = idx;
+                playTone(520, 0.05, 'sine', 0.06);
+                renderSpeedMatchBoard();
+                return;
+            }
+
+            const firstIdx = sm.selectedIdx;
+            const firstCard = sm.cards[firstIdx];
+            sm.attempts += 1;
+
+            if (firstCard && firstCard.pairId === card.pairId && firstCard.id !== card.id) {
+                firstCard.matched = true;
+                card.matched = true;
+                sm.selectedIdx = -1;
+                sm.matchedPairs += 1;
+                sm.streak += 1;
+                if (sm.streak > sm.maxStreak) sm.maxStreak = sm.streak;
+                sm.justMatchedPair = [firstIdx, idx];
+                playTone(720, 0.11, 'triangle', 0.12);
+                renderSpeedMatchBoard();
+                saveActiveSpeedMatchToLocal();
+
+                if (typeof syncRealtimePresence === 'function' && (sm.matchedPairs === 1 || sm.matchedPairs === 3 || sm.matchedPairs === 6)) {
+                    syncRealtimePresence(false);
+                }
+
+                if (sm.matchedPairs >= 6) {
+                    setTimeout(() => {
+                        if (state.speedMatch === sm && !sm.isFinished) {
+                            finishSpeedMatchRound();
+                        }
+                    }, 180);
+                } else {
+                    setTimeout(() => {
+                        if (state.speedMatch === sm && sm.justMatchedPair) {
+                            sm.justMatchedPair = null;
+                            renderSpeedMatchBoard();
+                        }
+                    }, 220);
+                }
+            } else {
+                sm.mistakes += 1;
+                sm.streak = 0;
+                sm.penaltyMs += SPEED_MATCH_PENALTY_MS;
+                sm.selectedIdx = -1;
+                sm.wrongPair = [firstIdx, idx];
+                sm.isLocked = true;
+                playTone(220, 0.13, 'sawtooth', 0.08);
+                triggerSpeedMatchPenaltyCue();
+                renderSpeedMatchBoard();
+                saveActiveSpeedMatchToLocal();
+
+                if (speedMatchMismatchTimerId) clearTimeout(speedMatchMismatchTimerId);
+                speedMatchMismatchTimerId = setTimeout(() => {
+                    speedMatchMismatchTimerId = null;
+                    if (!state.speedMatch || state.speedMatch !== sm || sm.isFinished) return;
+                    sm.wrongPair = null;
+                    sm.isLocked = false;
+                    renderSpeedMatchBoard();
+                }, 300);
+            }
+        }
+
+        async function syncSpeedMatchRoundToFirestore(meta) {
+            if (!canUseFirestore() || !state.user || state.user.role === 'admin') return false;
+            const upperName = getUpperStudentName();
+            if (!upperName || upperName === 'ADMIN') return false;
+            const docId = toFirestoreDocId(upperName);
+            const docPath = 'students/' + docId;
+            try {
+                const { doc, updateDoc, setDoc, increment } = firestoreSdk;
+                const ref = doc(firestoreDb, 'students', docId);
+                const nowMs = getSyncedNowMs();
+                const smRec = meta.smRec;
+                const compactSm = buildCompactSpeedMatchForFirestore(smRec);
+
+                const patch = {
+                    xp: increment(Math.max(0, Math.round(meta.xpGained || 0))),
+                    sessions: increment(1),
+                    'speedMatch.totalRounds': increment(1),
+                    'speedMatch.updatedAtMs': nowMs,
+                    updatedAtMs: nowMs
+                };
+                if (meta.bonusTicket > 0) {
+                    patch.tickets = increment(meta.bonusTicket);
+                }
+                if (meta.isNewRangeRecord) {
+                    if (Object.keys(smRec.bestTimes || {}).length <= 40) {
+                        patch['speedMatch.bestTimes.' + meta.rangeKey] = meta.finalTimeMs;
+                    } else {
+                        patch['speedMatch.bestTimes'] = compactSm.bestTimes;
+                    }
+                }
+                if (meta.isNewOverallRecord) {
+                    patch['speedMatch.bestOverallMs'] = compactSm.bestOverallMs;
+                }
+                if (meta.bestAccuracyImproved) {
+                    patch.bestAccuracyPct = meta.accuracyPct;
+                    patch.bestExamLabel = 'Speed Match · ' + meta.rangeLabel;
+                }
+
+                try {
+                    await updateDoc(ref, patch);
+                } catch (updErr) {
+                    const errCode = String((updErr && updErr.code) || '').toLowerCase();
+                    if (errCode.includes('not-found')) {
+                        const { rec } = ensureStudentMotivation(upperName);
+                        const summary = getStudentHighestSummary(upperName);
+                        await setDoc(ref, {
+                            studentName: upperName.slice(0, 60),
+                            role: 'siswa',
+                            xp: Math.max(0, Math.round(Number(rec.xp || 0))),
+                            sessions: Math.max(0, Math.round(Number(rec.sessions || 0))),
+                            streakDays: Math.max(1, Math.round(Number(rec.streakDays || 1))),
+                            tickets: Math.max(0, Math.round(Number(rec.tickets || 0))),
+                            stampsCount: Array.isArray(rec.stamps) ? Math.min(32, rec.stamps.length) : 0,
+                            stamps: Array.isArray(rec.stamps) ? rec.stamps.slice(0, 32) : [],
+                            jftBestScore: Math.max(0, Math.min(250, Math.round(summary.jftBestScore || 0))),
+                            jftBestLevel: String(summary.jftBestLevel || '').slice(0, 16),
+                            bestAccuracyPct: Math.max(0, Math.min(100, Math.round(summary.bestAccuracyPct >= 0 ? summary.bestAccuracyPct : 0))),
+                            bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
+                            speedMatch: compactSm,
+                            deviceType: getDeviceLabel().slice(0, 64),
+                            updatedAtMs: nowMs
+                        }, { merge: true });
+                    } else {
+                        throw updErr;
+                    }
+                }
+                lastSyncedStudentFirestoreJson = '';
+                return true;
+            } catch (err) {
+                handleFirestoreError(err, OperationType.WRITE, docPath);
+                return false;
+            }
+        }
+
+        function finishSpeedMatchRound() {
+            const sm = state.speedMatch;
+            if (!sm || sm.isFinished) return;
+            const rawFinalMs = getSpeedMatchCurrentDisplayMs(sm);
+            sm.isFinished = true;
+            sm.finalTimeMs = Math.max(100, Math.min(3600000, Math.round(rawFinalMs)));
+            stopSpeedMatchTimer();
+            clearActiveSpeedMatchLocal();
+
+            const accuracyPct = Math.max(0, Math.min(100, Math.round((6 / Math.max(6, sm.attempts)) * 100)));
+            const stars = sm.finalTimeMs <= 18000 && accuracyPct >= 90 ? 3 : (sm.finalTimeMs <= 30000 && accuracyPct >= 75 ? 2 : 1);
+            const upperName = getUpperStudentName() || 'SISWA';
+            const store = loadSpeedMatchStore();
+            const smRec = getStudentSpeedMatchProgress(upperName);
+
+            const prevRangeBest = Number(smRec.bestTimes[sm.rangeKey] || 0);
+            const prevOverallBest = Number(smRec.bestOverallMs || 0);
+            const isNewRangeRecord = prevRangeBest === 0 || sm.finalTimeMs < prevRangeBest;
+            const isNewOverallRecord = prevOverallBest === 0 || sm.finalTimeMs < prevOverallBest;
+
+            if (isNewRangeRecord) {
+                smRec.bestTimes[sm.rangeKey] = sm.finalTimeMs;
+            }
+            if (isNewOverallRecord) {
+                smRec.bestOverallMs = sm.finalTimeMs;
+            }
+            smRec.totalRounds = (smRec.totalRounds || 0) + 1;
+            smRec.displayMode = sm.displayMode;
+            smRec.updatedAtMs = Date.now();
+            smRec.history.unshift({
+                rangeKey: sm.rangeKey,
+                rangeLabel: sm.rangeLabel,
+                displayMode: sm.displayMode,
+                timeMs: sm.finalTimeMs,
+                accuracyPct: accuracyPct,
+                mistakes: sm.mistakes,
+                maxStreak: sm.maxStreak,
+                createdAtMs: smRec.updatedAtMs
+            });
+            smRec.history = smRec.history.slice(0, 25);
+            store[upperName] = smRec;
+            saveSpeedMatchStore(store);
+
+            const prevMotivationBest = ensureStudentMotivation(upperName).rec.bestAccuracyPct;
+            const bestAccuracyImproved = accuracyPct >= (typeof prevMotivationBest === 'number' ? prevMotivationBest : -1);
+
+            const centiScore = Math.max(1, Math.min(100000, Math.round(sm.finalTimeMs / 10)));
+            const penaltySecText = sm.mistakes > 0 ? (' · +' + formatSpeedMatchTime(sm.penaltyMs) + ' penalti') : '';
+            const earned = saveSessionResultLocally({
+                mode: 'speedmatch',
+                modeLabel: 'Speed Match',
+                targetLabel: sm.rangeLabel,
+                bab: sm.bab || 0,
+                score: centiScore,
+                maxScore: 0,
+                accuracyPct: accuracyPct,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: formatSpeedMatchTime(sm.finalTimeMs) + ' · Akurasi ' + accuracyPct + '%' + penaltySecText
+            }, { skipStudentFirestoreSync: true });
+
+            const xpGained = (earned && earned.xpGained) || Math.max(15, Math.round(accuracyPct * 0.5) + stars * 10);
+            const bonusTicket = (earned && earned.bonusTicket) || 0;
+
+            if (smPlayArea) smPlayArea.classList.add('hidden');
+            if (smResultCard) smResultCard.classList.remove('hidden');
+            if (smResultSubtitle) {
+                smResultSubtitle.textContent = 'Speed Match · ' + sm.rangeLabel + ' (' + (sm.displayMode === 'kana-arti' ? 'Kana Saja' : 'Kanji/Kana') + ')';
+            }
+            if (smRecordBanner) {
+                smRecordBanner.classList.toggle('hidden', !isNewRangeRecord);
+            }
+            if (smFinalTimeVal) smFinalTimeVal.textContent = formatSpeedMatchTime(sm.finalTimeMs);
+            if (smFinalTimeSub) {
+                smFinalTimeSub.textContent = sm.mistakes > 0
+                    ? (sm.mistakes + ' salah (+' + formatSpeedMatchTime(sm.penaltyMs) + ')')
+                    : 'Tanpa salah';
+            }
+            if (smBestTimeVal) smBestTimeVal.textContent = formatSpeedMatchTime(smRec.bestTimes[sm.rangeKey] || sm.finalTimeMs);
+            if (smBestTimeSub) smBestTimeSub.textContent = sm.rangeLabel;
+            if (smResultAccVal) smResultAccVal.textContent = accuracyPct + '%';
+            if (smResultAccSub) smResultAccSub.textContent = '6 cocok / ' + sm.attempts + ' percobaan';
+            if (smResultXpVal) smResultXpVal.textContent = '+' + xpGained + ' XP';
+            if (smResultStreakSub) smResultStreakSub.textContent = 'Streak maks ' + sm.maxStreak + 'x';
+
+            if (smCloudStatus) {
+                smCloudStatus.textContent = 'Rekor tersimpan lokal di perangkat & disinkronkan saat ronde selesai.';
+            }
+
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
+            syncSpeedMatchRoundToFirestore({
+                rangeKey: sm.rangeKey,
+                rangeLabel: sm.rangeLabel,
+                finalTimeMs: sm.finalTimeMs,
+                accuracyPct: accuracyPct,
+                xpGained: xpGained,
+                bonusTicket: bonusTicket,
+                isNewRangeRecord: isNewRangeRecord,
+                isNewOverallRecord: isNewOverallRecord,
+                bestAccuracyImproved: bestAccuracyImproved,
+                smRec: smRec
+            }).then((synced) => {
+                if (smCloudStatus && state.speedMatch === sm) {
+                    smCloudStatus.textContent = synced
+                        ? 'Tersimpan lokal & diperbarui ke Firebase (hemat kuota).'
+                        : 'Tersimpan lokal di perangkat & server aplikasi.';
+                }
+            });
+        }
+
+        if (smModeKanjiBtn) smModeKanjiBtn.addEventListener('click', () => setSpeedMatchDisplayMode('kanji-arti'));
+        if (smModeKanaBtn) smModeKanaBtn.addEventListener('click', () => setSpeedMatchDisplayMode('kana-arti'));
+        if (smSingleBabSelect) smSingleBabSelect.addEventListener('change', () => updateSingleBabBestHint());
+        if (smStartSingleBabBtn) {
+            smStartSingleBabBtn.addEventListener('click', () => {
+                const b = parseInt((smSingleBabSelect && smSingleBabSelect.value) || '1', 10) || 1;
+                startSpeedMatchRound({
+                    rangeKey: 'bab_' + b,
+                    rangeLabel: 'Bab ' + b,
+                    babs: [b],
+                    bab: b,
+                    displayMode: speedMatchPreferredDisplayMode
+                });
+            });
+        }
+        if (smResumeBtn) smResumeBtn.addEventListener('click', resumeSavedSpeedMatchRound);
+        if (smDiscardResumeBtn) {
+            smDiscardResumeBtn.addEventListener('click', () => {
+                clearActiveSpeedMatchLocal();
+                renderSpeedMatchLobby();
+            });
+        }
+        if (smBackBtn) smBackBtn.addEventListener('click', goToDashboard);
+        if (smBackMenuBtn) smBackMenuBtn.addEventListener('click', goToDashboard);
+        if (smRestartHeaderBtn) {
+            smRestartHeaderBtn.addEventListener('click', () => {
+                if (!state.speedMatch) return;
+                startSpeedMatchRound({
+                    rangeKey: state.speedMatch.rangeKey,
+                    rangeLabel: state.speedMatch.rangeLabel,
+                    babs: state.speedMatch.babs,
+                    bab: state.speedMatch.bab,
+                    displayMode: state.speedMatch.displayMode
+                });
+            });
+        }
+        if (smPlayAgainBtn) {
+            smPlayAgainBtn.addEventListener('click', () => {
+                if (!state.speedMatch) return;
+                startSpeedMatchRound({
+                    rangeKey: state.speedMatch.rangeKey,
+                    rangeLabel: state.speedMatch.rangeLabel,
+                    babs: state.speedMatch.babs,
+                    bab: state.speedMatch.bab,
+                    displayMode: state.speedMatch.displayMode
+                });
+            });
+        }
+
         // ===== REALTIME PRESENCE (WEBSOCKET) =====
         let presenceWs = null;
         let presenceReconnectTimer = null;
@@ -21969,6 +23663,12 @@
                 activity = 'flashcard';
                 activityLabel = 'Flashcard · Bab ' + state.flashcard.bab;
                 progressText = 'Kartu ' + (state.flashcard.index + 1) + '/' + state.flashcard.deck.length;
+            } else if (state.view === 'speedmatch' && state.speedMatch) {
+                activity = 'speedmatch';
+                activityLabel = 'Speed Match · ' + state.speedMatch.rangeLabel;
+                progressText = state.speedMatch.isFinished
+                    ? ('Selesai · ' + formatSpeedMatchTime(state.speedMatch.finalTimeMs))
+                    : (state.speedMatch.matchedPairs + '/6 pasang');
             } else if (state.view === 'jft' && state.jft) {
                 activity = 'jft';
                 if (state.jft.isFinished) {

@@ -35,13 +35,22 @@ service cloud.firestore {
              (!('updatedAtMs' in fc) || fc.updatedAtMs is number);
     }
 
+    function isValidSpeedMatchProgress(sm) {
+      return sm is map &&
+             sm.keys().hasOnly(['bestTimes', 'bestOverallMs', 'totalRounds', 'updatedAtMs']) &&
+             (!('bestTimes' in sm) || (sm.bestTimes is map && sm.bestTimes.size() <= 40)) &&
+             (!('bestOverallMs' in sm) || (sm.bestOverallMs is number && sm.bestOverallMs >= 0 && sm.bestOverallMs <= 3600000)) &&
+             (!('totalRounds' in sm) || (sm.totalRounds is number && sm.totalRounds >= 0 && sm.totalRounds <= 1000000)) &&
+             (!('updatedAtMs' in sm) || sm.updatedAtMs is number);
+    }
+
     function isValidStudent(data) {
       return data.keys().hasAll(['studentName', 'role']) &&
              data.keys().hasOnly([
                'studentName', 'passwordPin', 'role', 'xp', 'sessions',
                'streakDays', 'tickets', 'stampsCount', 'stamps',
                'jftBestScore', 'jftBestLevel', 'bestAccuracyPct',
-               'bestExamLabel', 'adventure', 'flashcard',
+               'bestExamLabel', 'adventure', 'flashcard', 'speedMatch',
                'deviceType', 'updatedAtMs'
              ]) &&
              data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 60 &&
@@ -59,6 +68,7 @@ service cloud.firestore {
              (!('bestExamLabel' in data) || (data.bestExamLabel is string && data.bestExamLabel.size() <= 100)) &&
              (!('adventure' in data) || isValidAdventureProgress(data.adventure)) &&
              (!('flashcard' in data) || isValidFlashcardProgress(data.flashcard)) &&
+             (!('speedMatch' in data) || isValidSpeedMatchProgress(data.speedMatch)) &&
              (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 64)) &&
              (!('updatedAtMs' in data) || data.updatedAtMs is number);
     }

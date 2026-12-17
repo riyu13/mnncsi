@@ -16,7 +16,7 @@ const MAX_STUDENTS = 1000;
 const CACHE_TTL_MS = 8000;
 const MAX_GITHUB_RETRIES = 4;
 const ALLOWED_ACTIVITIES = new Set([
-    'idle', 'quiz', 'flashcard', 'adventure', 'convo',
+    'idle', 'quiz', 'flashcard', 'speedmatch', 'adventure', 'convo',
     'bunpou', 'choukai', 'mensetsu', 'blitz', 'timeattack', 'jft'
 ]);
 
@@ -292,6 +292,55 @@ function mergeFlashcardProgress(existingFc, incomingFc, preferIncoming = false) 
     };
 }
 
+function sanitizeSpeedMatchProgress(raw) {
+    const out = { bestTimes: {}, bestOverallMs: 0, totalRounds: 0, updatedAtMs: 0 };
+    if (!raw || typeof raw !== 'object') return out;
+    const rawTimes = raw.bestTimes && typeof raw.bestTimes === 'object' ? raw.bestTimes : {};
+    const tOut = createSafeRecord();
+    let minOverall = 0;
+    const keys = Object.keys(rawTimes).slice(0, 40);
+    for (const k of keys) {
+        if (isForbiddenKey(k)) continue;
+        const safeKey = sanitizeText(k, 24).replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!safeKey) continue;
+        const val = clampInt(rawTimes[k], 0, 3600000, 0);
+        if (val > 0) {
+            tOut[safeKey] = val;
+            if (minOverall === 0 || val < minOverall) minOverall = val;
+        }
+    }
+    const explicitOverall = clampInt(raw.bestOverallMs, 0, 3600000, 0);
+    out.bestTimes = JSON.parse(JSON.stringify(tOut));
+    out.bestOverallMs = minOverall > 0 ? (explicitOverall > 0 ? Math.min(minOverall, explicitOverall) : minOverall) : explicitOverall;
+    out.totalRounds = clampInt(raw.totalRounds, 0, 1000000, 0);
+    out.updatedAtMs = clampInt(raw.updatedAtMs, 0, Number.MAX_SAFE_INTEGER, 0);
+    return out;
+}
+
+function mergeSpeedMatchProgress(existingSm, incomingSm) {
+    const a = sanitizeSpeedMatchProgress(existingSm);
+    const b = sanitizeSpeedMatchProgress(incomingSm);
+    const bestTimes = { ...a.bestTimes };
+    for (const k of Object.keys(b.bestTimes)) {
+        if (isForbiddenKey(k)) continue;
+        const vB = b.bestTimes[k];
+        const vA = bestTimes[k];
+        if (vB > 0 && (!vA || vB < vA)) {
+            bestTimes[k] = vB;
+        }
+    }
+    let bestOverallMs = 0;
+    for (const v of Object.values(bestTimes)) {
+        if (v > 0 && (bestOverallMs === 0 || v < bestOverallMs)) bestOverallMs = v;
+    }
+    return {
+        bestTimes,
+        bestOverallMs,
+        totalRounds: Math.max(a.totalRounds, b.totalRounds),
+        updatedAtMs: Math.max(a.updatedAtMs || 0, b.updatedAtMs || 0)
+    };
+}
+
 function sanitizeStudentRecord(nameKey, raw) {
     const studentName = normalizeStudentName(nameKey || (raw && raw.studentName)) || 'SISWA';
     const today = getTodayDateKey();
@@ -312,6 +361,7 @@ function sanitizeStudentRecord(nameKey, raw) {
         jftBest: sanitizeJftBest(r.jftBest),
         adventure: sanitizeAdventure(r.adventure),
         flashcard: sanitizeFlashcardProgress(r.flashcard),
+        speedMatch: sanitizeSpeedMatchProgress(r.speedMatch),
         bestAccuracyPct: typeof r.bestAccuracyPct === 'number' && Number.isFinite(r.bestAccuracyPct) ? clampInt(r.bestAccuracyPct, -1, 100, -1) : -1,
         bestExamLabel: sanitizeText(r.bestExamLabel, 100),
         deviceType: sanitizeText(r.deviceType, 64),
@@ -440,6 +490,7 @@ function mergeStudentRecords(existing, incoming, options = {}) {
         jftBest,
         adventure: mergeAdventure(a.adventure, b.adventure),
         flashcard: mergeFlashcardProgress(a.flashcard, b.flashcard, preferIncomingFlashcard),
+        speedMatch: mergeSpeedMatchProgress(a.speedMatch, b.speedMatch),
         bestAccuracyPct,
         bestExamLabel,
         deviceType: b.deviceType || a.deviceType || '',
