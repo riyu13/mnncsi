@@ -7,6 +7,33 @@
     <meta name="description" content="みんなの日本語 CSI" />
     <script>
         (function () {
+            function isExtNoise(msg, src) {
+                var m = String(msg || '');
+                var s = String(src || '');
+                if (/^(chrome|moz|safari)-extension:\/\//i.test(s) || s.indexOf('extension://') !== -1) return true;
+                if (m.indexOf('Cannot set property fetch of #<Window>') !== -1) return true;
+                if (m.indexOf('chrome-extension://') !== -1 || m.indexOf('moz-extension://') !== -1) return true;
+                return false;
+            }
+            window.addEventListener('error', function (ev) {
+                try {
+                    var src = (ev && (ev.filename || (ev.target && ev.target.src))) || '';
+                    var msg = (ev && (ev.message || (ev.error && (ev.error.message || ev.error.stack)))) || '';
+                    if (isExtNoise(msg, src)) {
+                        if (ev.preventDefault) ev.preventDefault();
+                        return true;
+                    }
+                } catch (_e) {}
+            }, true);
+            window.addEventListener('unhandledrejection', function (ev) {
+                try {
+                    var r = ev && ev.reason;
+                    var msg = (r && (r.message || r.stack)) ? (String(r.message || '') + ' ' + String(r.stack || '')) : String(r || '');
+                    if (isExtNoise(msg, msg)) {
+                        if (ev.preventDefault) ev.preventDefault();
+                    }
+                } catch (_e) {}
+            });
             try {
                 var saved = localStorage.getItem('csi_theme');
                 if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -8135,25 +8162,32 @@
 
         function scheduleFlashcardSync(preferIncoming) {
             if (preferIncoming) fcPendingPreferIncoming = true;
+            if (typeof markFirestoreStudentDirty === 'function') {
+                markFirestoreStudentDirty('flashcard');
+            }
             if (fcSyncTimerId) clearTimeout(fcSyncTimerId);
             fcSyncTimerId = setTimeout(() => {
                 const usePrefer = fcPendingPreferIncoming;
                 fcPendingPreferIncoming = false;
                 fcSyncTimerId = null;
                 if (typeof syncStudentProgressToServer === 'function') {
-                    syncStudentProgressToServer(false, usePrefer);
+                    syncStudentProgressToServer(false, usePrefer, { syncFirestore: false });
                 }
-            }, 700);
+            }, 2500);
         }
 
-        function flushFlashcardSync() {
-            if (!fcSyncTimerId) return;
-            clearTimeout(fcSyncTimerId);
-            fcSyncTimerId = null;
+        function flushFlashcardSync(options) {
+            const opts = options && typeof options === 'object' ? options : {};
+            const hasPendingTimer = Boolean(fcSyncTimerId);
+            if (fcSyncTimerId) {
+                clearTimeout(fcSyncTimerId);
+                fcSyncTimerId = null;
+            }
             const usePrefer = fcPendingPreferIncoming;
             fcPendingPreferIncoming = false;
-            if (state.user && typeof syncStudentProgressToServer === 'function') {
-                syncStudentProgressToServer(false, usePrefer);
+            const shouldSyncFs = Boolean(opts.syncFirestore && typeof firestoreStudentDirty !== 'undefined' && firestoreStudentDirty);
+            if ((hasPendingTimer || shouldSyncFs) && state.user && typeof syncStudentProgressToServer === 'function') {
+                syncStudentProgressToServer(false, usePrefer, { syncFirestore: shouldSyncFs });
             }
         }
 
@@ -8538,10 +8572,13 @@
                     detailsSummary: exam.correctCount + '/' + totalAnswered + ' benar'
                 });
                 if (goCloudStatus) {
-                    goCloudStatus.classList.add('ok');
-                    goCloudStatus.textContent = '+' + (earned && earned.xpGained ? earned.xpGained : 0) + ' XP';
+                    const deferredMsg = typeof getFirestoreDeferredNotice === 'function' ? getFirestoreDeferredNotice() : '';
+                    goCloudStatus.classList.toggle('ok', !deferredMsg);
+                    goCloudStatus.textContent = '+' + (earned && earned.xpGained ? earned.xpGained : 0) + ' XP' +
+                        (deferredMsg ? (' · ' + deferredMsg) : '');
                 }
             } else if (goCloudStatus) {
+                goCloudStatus.classList.remove('ok');
                 goCloudStatus.textContent = '';
             }
         }
@@ -19622,6 +19659,19 @@
         // ===== SHARED GITHUB DATABASE SYNC =====
         let sharedFetchInFlight = null;
         let advSyncTimerId = null;
+        let firestoreStudentDirty = false;
+        let lastSyncedServerStudentJson = '';
+        let cachedStudentsSummary = null;
+        let studentsSummaryDirty = true;
+
+        function markFirestoreStudentDirty() {
+            firestoreStudentDirty = true;
+            studentsSummaryDirty = true;
+        }
+
+        function invalidateMonitorStudentsCache() {
+            studentsSummaryDirty = true;
+        }
 
         function buildCurrentStudentPayload() {
             const upperName = getUpperStudentName();
@@ -19645,6 +19695,9 @@
         function applySharedDbSnapshot(payload, options) {
             if (!payload || typeof payload !== 'object') return;
             const opts = options && typeof options === 'object' ? options : {};
+            let didStudentsChange = false;
+            let didResultsChange = false;
+            let didCustomChange = false;
 
             if (payload.students && typeof payload.students === 'object') {
                 const mStore = loadMotivationStore();
@@ -19756,15 +19809,19 @@
                     }
                 });
 
+                const prevMJson = JSON.stringify(mStore);
+                const prevJJson = JSON.stringify(jStore);
                 saveMotivationStore(mStore);
                 try { localStorage.setItem(JFT_BEST_KEY, JSON.stringify(jStore)); } catch (_e) {}
                 saveAdventureStore(aStore);
                 saveFlashcardStore(fcStore);
+                didStudentsChange = prevMJson !== JSON.stringify(mStore) || prevJJson !== JSON.stringify(jStore) || Object.keys(payload.students).length > 0;
             }
 
             if (Array.isArray(payload.results)) {
                 const deletedIds = loadDeletedResultIds();
                 const localList = loadLocalResults();
+                const prevSig = localList.length + ':' + (localList[0] ? (localList[0].id + '_' + localList[0].createdAtMs) : '');
                 const map = new Map();
                 for (let i = 0; i < payload.results.length; i++) {
                     const r = payload.results[i];
@@ -19780,6 +19837,8 @@
                 const mergedResults = Array.from(map.values())
                     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))
                     .slice(0, 500);
+                const nextSig = mergedResults.length + ':' + (mergedResults[0] ? (mergedResults[0].id + '_' + mergedResults[0].createdAtMs) : '');
+                didResultsChange = prevSig !== nextSig || payload.results.length !== localList.length;
                 try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(mergedResults)); } catch (_e) {}
             }
 
@@ -19789,10 +19848,17 @@
                 const localTs = Number(localCustom.updatedAtMs || 0);
                 if (remoteTs >= localTs) {
                     saveCustomBabStore(payload.customBabs);
-                    rebuildDataWithCustomOverrides();
-                    state.cachedTableItems = null;
-                    state.vocabTableDirty = true;
+                    if (remoteTs > localTs) {
+                        didCustomChange = true;
+                        rebuildDataWithCustomOverrides();
+                        state.cachedTableItems = null;
+                        state.vocabTableDirty = true;
+                    }
                 }
+            }
+
+            if (didStudentsChange || didResultsChange) {
+                invalidateMonitorStudentsCache();
             }
 
             if (state.user) {
@@ -19812,20 +19878,20 @@
                         renderFlashcard();
                     }
                 }
-                if (state.activityTab === 'home') renderMotivationHub();
-                else if (state.activityTab === 'speedmatch') {
+                if (state.activityTab === 'home' && (didStudentsChange || didResultsChange)) renderMotivationHub();
+                else if (state.activityTab === 'speedmatch' && didStudentsChange) {
                     if (typeof renderSpeedMatchLobby === 'function') renderSpeedMatchLobby();
                 }
-                else if (state.activityTab === 'jft') renderJftLobby();
-                else if (state.activityTab === 'monitor') {
+                else if (state.activityTab === 'jft' && (didStudentsChange || didResultsChange)) renderJftLobby();
+                else if (state.activityTab === 'monitor' && (didStudentsChange || didResultsChange)) {
                     state.monitorResults = loadLocalResults().sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                     renderMonitorTable();
-                } else if (state.activityTab === 'vocab') {
+                } else if (state.activityTab === 'vocab' && didCustomChange) {
                     ensureVocabTableReady();
-                } else {
+                } else if (didCustomChange || didStudentsChange) {
                     renderExamGrid();
                 }
-                if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
+                if (leaderboardModal && !leaderboardModal.classList.contains('hidden') && (didStudentsChange || didResultsChange)) {
                     renderLeaderboardRows();
                 }
             }
@@ -19850,10 +19916,10 @@
             if (forceRefresh && (now - lastFirestoreManualFetchAtMs >= 25000)) {
                 lastFirestoreManualFetchAtMs = now;
                 if (typeof fetchResultsFromFirestore === 'function') {
-                    firestoreTasks.push(fetchResultsFromFirestore());
+                    firestoreTasks.push(fetchResultsFromFirestore(false));
                 }
                 if (typeof fetchStudentsFromFirestore === 'function') {
-                    firestoreTasks.push(fetchStudentsFromFirestore());
+                    firestoreTasks.push(fetchStudentsFromFirestore(false));
                 }
             }
             const req = Promise.all([serverReq, ...firestoreTasks])
@@ -19891,13 +19957,52 @@
             }
         }
 
-        async function syncStudentProgressToServer(preferIncomingTickets, preferIncomingFlashcard) {
+        function buildServerStudentSyncSignature(payload) {
+            if (!payload) return '';
+            const fc = payload.flashcard && typeof payload.flashcard === 'object' ? payload.flashcard : {};
+            const fcBabsClean = {};
+            if (fc.babs && typeof fc.babs === 'object') {
+                Object.keys(fc.babs).forEach((bk) => {
+                    const b = fc.babs[bk];
+                    if (!b || typeof b !== 'object') return;
+                    fcBabsClean[bk] = {
+                        m: b.masteredWords || [],
+                        w: b.weakWords || [],
+                        i: b.lastIndex || 0,
+                        d: b.direction || 'jp-id',
+                        h: b.showHiragana !== false,
+                        o: b.orderMode || 'srs'
+                    };
+                });
+            }
+            return JSON.stringify({
+                n: payload.studentName,
+                xp: payload.motivation && payload.motivation.xp,
+                s: payload.motivation && payload.motivation.sessions,
+                t: payload.motivation && payload.motivation.tickets,
+                st: payload.motivation && payload.motivation.stamps,
+                dq: payload.motivation && payload.motivation.dailyQuests,
+                jft: payload.jftBest,
+                adv: payload.adventure,
+                fc: fcBabsClean,
+                sm: payload.speedMatch ? { b: payload.speedMatch.bestTimes, r: payload.speedMatch.totalRounds } : null,
+                dev: payload.deviceType
+            });
+        }
+
+        async function syncStudentProgressToServer(preferIncomingTickets, preferIncomingFlashcard, options) {
+            const opts = options && typeof options === 'object' ? options : {};
             const payload = buildCurrentStudentPayload();
             if (!payload) return null;
             payload.preferIncomingTickets = Boolean(preferIncomingTickets);
             payload.preferIncomingFlashcard = Boolean(preferIncomingFlashcard);
-            if (typeof syncStudentToFirestore === 'function') {
+            const serverSig = buildServerStudentSyncSignature(payload);
+            const shouldSyncFs = Boolean(opts.syncFirestore);
+            if (shouldSyncFs && typeof syncStudentToFirestore === 'function') {
                 syncStudentToFirestore();
+            }
+            if (!opts.force && !preferIncomingTickets && !preferIncomingFlashcard && serverSig === lastSyncedServerStudentJson) {
+                return null;
             }
             try {
                 const res = await fetch('/api/student/sync', {
@@ -19906,6 +20011,7 @@
                     body: JSON.stringify(payload)
                 });
                 if (!res.ok) return null;
+                lastSyncedServerStudentJson = serverSig;
                 const data = await res.json();
                 if (data && data.ok) {
                     applySharedDbSnapshot(data, {
@@ -19919,11 +20025,45 @@
         }
 
         function scheduleAdventureSync() {
+            markFirestoreStudentDirty('adventure');
             if (advSyncTimerId) clearTimeout(advSyncTimerId);
             advSyncTimerId = setTimeout(() => {
                 advSyncTimerId = null;
-                syncStudentProgressToServer(false);
-            }, 900);
+                syncStudentProgressToServer(false, false, { syncFirestore: false });
+            }, 2500);
+        }
+
+        function flushPendingStudentProgress(options) {
+            const opts = options && typeof options === 'object' ? options : {};
+            const hadTimer = Boolean(advSyncTimerId || fcSyncTimerId);
+            if (advSyncTimerId) {
+                clearTimeout(advSyncTimerId);
+                advSyncTimerId = null;
+            }
+            if (fcSyncTimerId) {
+                clearTimeout(fcSyncTimerId);
+                fcSyncTimerId = null;
+            }
+            const usePreferFc = fcPendingPreferIncoming;
+            fcPendingPreferIncoming = false;
+            if (!state.user || state.user.role === 'admin' || getUpperStudentName() === 'ADMIN') return;
+            const shouldSyncFs = Boolean(opts.syncFirestore && firestoreStudentDirty);
+            if (opts.beaconOnly) {
+                if ((hadTimer || firestoreStudentDirty) && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+                    const payload = buildCurrentStudentPayload();
+                    if (payload) {
+                        payload.preferIncomingFlashcard = Boolean(usePreferFc);
+                        try {
+                            const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+                            navigator.sendBeacon('/api/student/sync', blob);
+                        } catch (_e) {}
+                    }
+                }
+                return;
+            }
+            if (hadTimer || shouldSyncFs) {
+                syncStudentProgressToServer(false, usePreferFc, { syncFirestore: shouldSyncFs });
+            }
         }
 
         async function syncSessionToServer(localRec, options) {
@@ -19935,6 +20075,10 @@
             if (fcSyncTimerId) {
                 clearTimeout(fcSyncTimerId);
                 fcSyncTimerId = null;
+            }
+            if (advSyncTimerId) {
+                clearTimeout(advSyncTimerId);
+                advSyncTimerId = null;
             }
             fcPendingPreferIncoming = false;
             payload.preferIncomingFlashcard = preferFc;
@@ -19948,6 +20092,7 @@
                     body: JSON.stringify(payload)
                 });
                 if (!res.ok) return null;
+                lastSyncedServerStudentJson = buildServerStudentSyncSignature(payload);
                 const data = await res.json();
                 if (data && data.ok) {
                     applySharedDbSnapshot(data, {
@@ -20126,7 +20271,8 @@
             renderMotivationHub();
             openStampBookModal();
             speakJapaneseText(picked.speak);
-            syncStudentProgressToServer(true);
+            markFirestoreStudentDirty('stamp');
+            syncStudentProgressToServer(true, false, { syncFirestore: true, force: true });
         }
 
         function openLeaderboardModal() {
@@ -20253,6 +20399,7 @@
                 createdAtMs: Date.now()
             };
             saveLocalResult(localRec);
+            invalidateMonitorStudentsCache();
             const earned = recordMotivationProgress(entry);
             if (advSyncTimerId) {
                 clearTimeout(advSyncTimerId);
@@ -20260,7 +20407,15 @@
             }
             syncSessionToServer(localRec, { skipStudentFirestoreSync: Boolean(opts.skipStudentFirestoreSync) });
             if (typeof saveResultToFirestore === 'function') {
-                saveResultToFirestore(localRec);
+                saveResultToFirestore(localRec).then((saved) => {
+                    if (!saved && goCloudStatus && state.view === 'gameover' && typeof getFirestoreDeferredNotice === 'function') {
+                        const msg = getFirestoreDeferredNotice();
+                        if (msg) {
+                            goCloudStatus.classList.remove('ok');
+                            goCloudStatus.textContent = '+' + (earned && earned.xpGained ? earned.xpGained : 0) + ' XP · ' + msg;
+                        }
+                    }
+                });
             }
             return earned;
         }
@@ -20333,7 +20488,14 @@
             return Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
         }
 
+        let lastMonitorLiveRenderSig = '';
+        let lastMonitorStudentsRenderSig = '';
+        let lastMonitorResultsRenderSig = '';
+
         function getAllStudentsMonitorSummary() {
+            if (!studentsSummaryDirty && Array.isArray(cachedStudentsSummary)) {
+                return cachedStudentsSummary;
+            }
             const mStore = loadMotivationStore();
             const jStore = loadJftBestStore();
             const rList = loadLocalResults();
@@ -20446,7 +20608,9 @@
                 if (Number(u.updatedAtMs || 0) > entry.updatedAtMs) entry.updatedAtMs = Number(u.updatedAtMs || 0);
             });
 
-            return Array.from(map.values());
+            cachedStudentsSummary = Array.from(map.values());
+            studentsSummaryDirty = false;
+            return cachedStudentsSummary;
         }
 
         let lastMonitorStudentFilterKey = '';
@@ -20474,7 +20638,6 @@
             const users = Array.isArray(state.liveUsers) ? state.liveUsers : [];
             const studentUsers = users.filter((u) => u && u.role !== 'admin' && u.studentName !== 'ADMIN');
             const workingStudents = studentUsers.filter((u) => u.activity && u.activity !== 'idle');
-            const workingTotal = users.filter((u) => u && u.activity && u.activity !== 'idle').length;
 
             if (monStatOnline) monStatOnline.textContent = String(users.length);
             if (monStatWorking) monStatWorking.textContent = String(workingStudents.length);
@@ -20483,9 +20646,13 @@
             if (monitorLiveSection) monitorLiveSection.classList.toggle('hidden', !isAdmin);
             if (!isAdmin) return;
 
+            const deferredShort = typeof isFirestoreQuotaCooldownActive === 'function' && isFirestoreQuotaCooldownActive()
+                ? ' · Sinkronisasi cloud tertunda sementara (batas kuota)'
+                : '';
+
             if (monitorLiveSummary) {
                 monitorLiveSummary.textContent = workingStudents.length + ' siswa mengerjakan soal · ' +
-                    studentUsers.length + ' siswa online · ' + users.length + ' total aktif';
+                    studentUsers.length + ' siswa online · ' + users.length + ' total aktif' + deferredShort;
             }
             if (!monitorLiveTableBody) return;
 
@@ -20494,6 +20661,15 @@
                 ? users.filter((u) => u && u.activity && u.activity !== 'idle')
                 : users;
 
+            const upperMe = getUpperStudentName();
+            const liveSig = (workingOnly ? '1' : '0') + '|' + upperMe + '|' + list.map((u) =>
+                u.studentName + ':' + (u.role || '') + ':' + (u.activity || '') + ':' +
+                (u.activityLabel || '') + ':' + (u.progressText || '') + ':' +
+                (u.deviceType || '') + ':' + Math.floor(Number(u.updatedAtMs || 0) / 10000)
+            ).join(',');
+            if (liveSig === lastMonitorLiveRenderSig) return;
+            lastMonitorLiveRenderSig = liveSig;
+
             if (list.length === 0) {
                 monitorLiveTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">' +
                     (workingOnly ? 'Saat ini belum ada siswa yang sedang mengerjakan soal.' : 'Belum ada pengguna yang aktif online.') +
@@ -20501,7 +20677,6 @@
                 return;
             }
 
-            const upperMe = getUpperStudentName();
             monitorLiveTableBody.innerHTML = list.map((u, idx) => {
                 const isWorking = Boolean(u.activity && u.activity !== 'idle');
                 const isMe = u.studentName === upperMe;
@@ -20535,7 +20710,7 @@
             const q = monitorStudentSearch ? monitorStudentSearch.value.trim().toLowerCase() : '';
             const sortMode = monitorStudentSort ? monitorStudentSort.value : 'best_high';
 
-            let list = allList.filter((s) => {
+            const list = allList.filter((s) => {
                 if (!q) return true;
                 const hay = (s.studentName + ' ' + s.bestExamLabel + ' ' + s.deviceType + ' ' + s.activityLabel).toLowerCase();
                 return hay.includes(q);
@@ -20561,6 +20736,14 @@
             if (monitorStudentSummaryCount) {
                 monitorStudentSummaryCount.textContent = list.length + ' anak · ' + onlineCount + ' online sekarang';
             }
+
+            const studSig = q + '|' + sortMode + '|' + list.map((s) =>
+                s.studentName + ':' + (s.isOnline ? 1 : 0) + ':' + (s.isWorking ? 1 : 0) + ':' +
+                (s.activityLabel || '') + ':' + (s.progressText || '') + ':' + s.bestAccuracyPct + ':' +
+                s.jftBestScore + ':' + s.xp + ':' + s.examCount + ':' + s.sessions + ':' + (s.deviceType || '')
+            ).join(',');
+            if (studSig === lastMonitorStudentsRenderSig) return;
+            lastMonitorStudentsRenderSig = studSig;
 
             if (list.length === 0) {
                 monitorStudentsTableBody.innerHTML = '<tr><td colspan="8" class="empty-row">Belum ada data anak yang cocok.</td></tr>';
@@ -20603,7 +20786,7 @@
                         if (monitorStudentFilter) {
                             monitorStudentFilter.value = s.studentName;
                         }
-                        renderMonitorTable();
+                        renderMonitorResultsTableOnly();
                         if (monitorResultsSection && typeof monitorResultsSection.scrollIntoView === 'function') {
                             monitorResultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }
@@ -20615,11 +20798,9 @@
             monitorStudentsTableBody.appendChild(frag);
         }
 
-        function renderMonitorTable() {
-            const allStudentsList = getAllStudentsMonitorSummary();
-            syncMonitorStudentFilterOptions(allStudentsList);
-            renderMonitorLiveSection();
-            renderMonitorStudentsSection(allStudentsList);
+        function renderMonitorResultsTableOnly(allStudentsList) {
+            const listForOpts = Array.isArray(allStudentsList) ? allStudentsList : getAllStudentsMonitorSummary();
+            syncMonitorStudentFilterOptions(listForOpts);
 
             if (!monitorTableBody) return;
             const studentFilter = monitorStudentFilter ? monitorStudentFilter.value : 'all';
@@ -20688,18 +20869,33 @@
                 }
             }
 
+            const deferredTag = typeof isFirestoreQuotaCooldownActive === 'function' && isFirestoreQuotaCooldownActive()
+                ? ' · Sync cloud tertunda (kuota)'
+                : '';
+
             if (monStatTotal) monStatTotal.textContent = String(filtered.length);
             if (monStatAvgAcc) monStatAvgAcc.textContent = filtered.length > 0 ? Math.round(accSum / filtered.length) + '%' : '0%';
             if (monStatAvgVoice) monStatAvgVoice.textContent = voiceCount > 0 ? Math.round(voiceSum / voiceCount) + '%' : '—';
-            if (monitorCountText) monitorCountText.textContent = filtered.length + ' hasil';
+            if (monitorCountText) monitorCountText.textContent = filtered.length + ' hasil' + deferredTag;
+
+            const activeStudent = getUpperStudentName();
+            const isAdmin = isAdminDashboardUser();
+            const resultsSig = [
+                studentFilter, modeFilter, sortBy, qText,
+                onlineOnly ? Array.from(onlineSet).sort().join(',') : '',
+                activeStudent, isAdmin ? '1' : '0',
+                filtered.length, accSum,
+                filtered[0] ? filtered[0].id : '',
+                filtered[filtered.length - 1] ? filtered[filtered.length - 1].id : ''
+            ].join('|');
+            if (resultsSig === lastMonitorResultsRenderSig) return;
+            lastMonitorResultsRenderSig = resultsSig;
 
             if (filtered.length === 0) {
                 monitorTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">Belum ada hasil siswa yang tersimpan.</td></tr>';
                 return;
             }
 
-            const activeStudent = getUpperStudentName();
-            const isAdmin = isAdminDashboardUser();
             const frag = document.createDocumentFragment();
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
@@ -20732,9 +20928,18 @@
             monitorTableBody.appendChild(frag);
         }
 
+        function renderMonitorTable() {
+            const allStudentsList = getAllStudentsMonitorSummary();
+            renderMonitorLiveSection();
+            renderMonitorStudentsSection(allStudentsList);
+            renderMonitorResultsTableOnly(allStudentsList);
+        }
+
         async function handleDeleteMonitorRecord(rec) {
             if (!rec || !state.user) return;
             markDeletedResultId(rec.id);
+            invalidateMonitorStudentsCache();
+            lastMonitorResultsRenderSig = '';
             const updated = loadLocalResults().filter((item) => item.id !== rec.id);
             try { localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(updated)); } catch (_e) {}
             state.monitorResults = state.monitorResults.filter((item) => item.id !== rec.id);
@@ -20762,10 +20967,14 @@
 
         function loadMonitorResults(forceServerRefresh) {
             if (!state.user) return;
+            invalidateMonitorStudentsCache();
             state.monitorResults = loadLocalResults().sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
             renderMonitorTable();
             if (forceServerRefresh) {
-                fetchPresenceSnapshot();
+                const isManual = forceServerRefresh === 'manual';
+                if (isManual || !presenceWs || presenceWs.readyState !== 1) {
+                    fetchPresenceSnapshot();
+                }
                 refreshSharedDb(true);
             }
         }
@@ -20882,6 +21091,7 @@
             WRITE: 'write'
         };
 
+        const FS_QUOTA_COOLDOWN_KEY = 'csi_fs_quota_cooldown_v1';
         let firestoreDb = null;
         let firestoreSdk = null;
         let firestoreConfig = null;
@@ -20889,6 +21099,54 @@
         let lastSyncedStudentFirestoreJson = '';
         let firestoreQuotaCooldownUntilMs = 0;
         let serverClockOffsetMs = 0;
+        let firestoreStudentsFetchInFlight = null;
+        let firestoreResultsFetchInFlight = null;
+        let lastFirestoreStudentsFetchAtMs = 0;
+        let lastFirestoreResultsFetchAtMs = 0;
+        let lastLiveUsersSig = '';
+        let lastPresenceHttpFetchAtMs = 0;
+
+        try {
+            const savedCooldown = Number(sessionStorage.getItem(FS_QUOTA_COOLDOWN_KEY) || 0);
+            if (Number.isFinite(savedCooldown) && savedCooldown > Date.now() && savedCooldown <= Date.now() + 10 * 60 * 1000) {
+                firestoreQuotaCooldownUntilMs = savedCooldown;
+            }
+        } catch (_e) {}
+
+        function setFirestoreQuotaCooldown(durationMs) {
+            const until = Date.now() + Math.max(60000, Math.min(10 * 60 * 1000, durationMs || 10 * 60 * 1000));
+            firestoreQuotaCooldownUntilMs = until;
+            try { sessionStorage.setItem(FS_QUOTA_COOLDOWN_KEY, String(until)); } catch (_e) {}
+            if (typeof updateSyncStatusIndicators === 'function') {
+                updateSyncStatusIndicators();
+            }
+        }
+
+        function isFirestoreQuotaCooldownActive() {
+            if (firestoreQuotaCooldownUntilMs > Date.now()) return true;
+            if (firestoreQuotaCooldownUntilMs > 0) {
+                firestoreQuotaCooldownUntilMs = 0;
+                try { sessionStorage.removeItem(FS_QUOTA_COOLDOWN_KEY); } catch (_e) {}
+            }
+            return false;
+        }
+
+        function getFirestoreDeferredNotice() {
+            if (!isFirestoreQuotaCooldownActive()) return '';
+            const remMin = Math.max(1, Math.ceil((firestoreQuotaCooldownUntilMs - Date.now()) / 60000));
+            return 'Sinkronisasi cloud tertunda sementara (~' + remMin + ' mnt, batas kuota harian). Data aman tersimpan di perangkat & server.';
+        }
+
+        function updateSyncStatusIndicators() {
+            if (state.view === 'dashboard' && state.activityTab === 'monitor') {
+                renderMonitorLiveSection();
+                if (monitorCountText) {
+                    const base = monitorCountText.textContent.split(' · Sync cloud')[0];
+                    const deferredTag = isFirestoreQuotaCooldownActive() ? ' · Sync cloud tertunda (kuota)' : '';
+                    monitorCountText.textContent = base + deferredTag;
+                }
+            }
+        }
 
         function getSyncedNowMs() {
             return Date.now() + serverClockOffsetMs;
@@ -20913,20 +21171,19 @@
 
         function canUseFirestore() {
             if (!firestoreDb || !firestoreSdk) return false;
-            if (firestoreQuotaCooldownUntilMs > Date.now()) return false;
-            if (firestoreQuotaCooldownUntilMs > 0) {
-                firestoreQuotaCooldownUntilMs = 0;
-            }
+            if (isFirestoreQuotaCooldownActive()) return false;
             return true;
         }
 
         function stopFirestoreListeners() {
             lastSyncedStudentFirestoreJson = '';
+            firestoreStudentDirty = false;
         }
 
         function handleFirestoreError(error, operationType, path) {
-            if (isFirestoreQuotaError(error)) {
-                firestoreQuotaCooldownUntilMs = Date.now() + 10 * 60 * 1000;
+            const quotaHit = isFirestoreQuotaError(error);
+            if (quotaHit) {
+                setFirestoreQuotaCooldown(10 * 60 * 1000);
             }
             const errInfo = {
                 error: error instanceof Error ? error.message : String(error),
@@ -20937,7 +21194,11 @@
                 operationType: operationType,
                 path: path || null
             };
-            console.error('Firestore Error: ', JSON.stringify(errInfo));
+            if (quotaHit) {
+                console.warn('Firestore Quota Cooldown: ', JSON.stringify(errInfo));
+            } else {
+                console.error('Firestore Error: ', JSON.stringify(errInfo));
+            }
             return errInfo;
         }
 
@@ -20959,16 +21220,18 @@
                 firestoreDb = fsMod.getFirestore(app, config.firestoreDatabaseId || 'mnncsi-db');
                 firestoreSdk = fsMod;
 
-                try {
-                    await fsMod.getDocFromServer(fsMod.doc(firestoreDb, 'test', 'connection'));
-                } catch (connErr) {
-                    if (isFirestoreQuotaError(connErr)) {
-                        firestoreQuotaCooldownUntilMs = Date.now() + 10 * 60 * 1000;
-                        return;
-                    }
-                    const msg = connErr && connErr.message ? connErr.message : String(connErr || '');
-                    if (msg.includes('the client is offline')) {
-                        console.error('Please check your Firebase configuration.');
+                if (!isFirestoreQuotaCooldownActive()) {
+                    try {
+                        await fsMod.getDocFromServer(fsMod.doc(firestoreDb, 'test', 'connection'));
+                    } catch (connErr) {
+                        if (isFirestoreQuotaError(connErr)) {
+                            setFirestoreQuotaCooldown(10 * 60 * 1000);
+                            return;
+                        }
+                        const msg = connErr && connErr.message ? connErr.message : String(connErr || '');
+                        if (msg.includes('the client is offline')) {
+                            console.error('Please check your Firebase configuration.');
+                        }
                     }
                 }
 
@@ -20981,8 +21244,8 @@
 
         function startFirestoreSessionSync() {
             if (!canUseFirestore() || !state.user || state.view === 'login') return;
-            fetchStudentsFromFirestore();
-            fetchResultsFromFirestore();
+            fetchStudentsFromFirestore(false);
+            fetchResultsFromFirestore(false);
         }
 
         function buildCompactAdventureForFirestore(advRaw) {
@@ -21031,12 +21294,30 @@
             return out;
         }
 
-        function buildCompactFlashcardForFirestore(fcRaw) {
+        function buildCompactFlashcardForFirestore(fcRaw, stripTimestamps) {
             const clean = sanitizeLocalFlashcardProgress(fcRaw);
-            return {
-                babs: clean.babs || {},
-                updatedAtMs: Number(clean.updatedAtMs || 0)
-            };
+            const rawBabs = clean.babs || {};
+            if (!stripTimestamps) {
+                return {
+                    babs: rawBabs,
+                    updatedAtMs: Number(clean.updatedAtMs || 0)
+                };
+            }
+            const cleanBabs = {};
+            Object.keys(rawBabs).forEach((bk) => {
+                const item = rawBabs[bk];
+                if (!item || typeof item !== 'object') return;
+                cleanBabs[bk] = {
+                    masteredWords: item.masteredWords || [],
+                    weakWords: item.weakWords || [],
+                    lastWordJp: item.lastWordJp || '',
+                    lastIndex: Number(item.lastIndex || 0),
+                    direction: item.direction || 'jp-id',
+                    showHiragana: item.showHiragana !== false,
+                    orderMode: item.orderMode || 'srs'
+                };
+            });
+            return { babs: cleanBabs };
         }
 
         function buildCompactSpeedMatchForFirestore(smRaw) {
@@ -21146,9 +21427,12 @@
         }
 
         async function syncStudentToFirestore() {
-            if (!canUseFirestore() || !state.user || state.view === 'login') return;
+            if (!canUseFirestore() || !state.user || state.view === 'login') {
+                firestoreStudentDirty = true;
+                return false;
+            }
             const upperName = getUpperStudentName();
-            if (!upperName || upperName === 'ADMIN' || state.user.role === 'admin') return;
+            if (!upperName || upperName === 'ADMIN' || state.user.role === 'admin') return false;
             const docId = toFirestoreDocId(upperName);
             const docPath = 'students/' + docId;
             try {
@@ -21159,8 +21443,9 @@
                 const advRaw = aStore[upperName] || aStore[(state.user && state.user.role) || 'siswa'] || { babs: {}, mastered: {} };
                 const fcRaw = getStudentFlashcardProgress();
                 const smRaw = typeof getStudentSpeedMatchProgress === 'function' ? getStudentSpeedMatchProgress() : null;
+                const compactSm = buildCompactSpeedMatchForFirestore(smRaw);
 
-                const stablePayload = {
+                const sigPayload = {
                     studentName: upperName.slice(0, 60),
                     role: 'siswa',
                     xp: Math.max(0, Math.round(Number(rec.xp || 0))),
@@ -21174,90 +21459,116 @@
                     bestAccuracyPct: Math.max(0, Math.min(100, Math.round(summary.bestAccuracyPct >= 0 ? summary.bestAccuracyPct : 0))),
                     bestExamLabel: String(summary.bestExamLabel || '').slice(0, 100),
                     adventure: buildCompactAdventureForFirestore(advRaw),
-                    flashcard: buildCompactFlashcardForFirestore(fcRaw),
-                    speedMatch: buildCompactSpeedMatchForFirestore(smRaw),
+                    flashcard: buildCompactFlashcardForFirestore(fcRaw, true),
+                    speedMatch: {
+                        bestTimes: compactSm.bestTimes,
+                        bestOverallMs: compactSm.bestOverallMs,
+                        totalRounds: compactSm.totalRounds
+                    },
                     deviceType: getDeviceLabel().slice(0, 64)
                 };
-                const signature = JSON.stringify(stablePayload);
-                if (signature === lastSyncedStudentFirestoreJson) return;
+                const signature = JSON.stringify(sigPayload);
+                if (signature === lastSyncedStudentFirestoreJson) {
+                    firestoreStudentDirty = false;
+                    return true;
+                }
 
                 const payload = {
-                    ...stablePayload,
+                    ...sigPayload,
+                    flashcard: buildCompactFlashcardForFirestore(fcRaw, false),
+                    speedMatch: compactSm,
                     updatedAtMs: getSyncedNowMs()
                 };
                 await setDoc(doc(firestoreDb, 'students', docId), payload, { merge: true });
                 lastSyncedStudentFirestoreJson = signature;
+                firestoreStudentDirty = false;
+                return true;
             } catch (err) {
+                firestoreStudentDirty = true;
                 handleFirestoreError(err, OperationType.WRITE, docPath);
+                return false;
             }
         }
 
-        async function fetchStudentsFromFirestore() {
+        async function fetchStudentsFromFirestore(force) {
             if (!canUseFirestore()) return {};
-            try {
-                const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'students'), orderBy('xp', 'desc'), limit(80));
-                const snap = await getDocs(q);
-                const studentsObj = {};
-                snap.forEach((d) => {
-                    const data = d.data();
-                    if (!data || !data.studentName || data.role === 'admin' || data.studentName === 'ADMIN') return;
-                    const key = String(data.studentName).trim().toUpperCase();
-                    if (!key) return;
-                    const jScore = Number(data.jftBestScore || 0);
-                    const studentEntry = {
-                        studentName: key,
-                        xp: Number(data.xp || 0),
-                        sessions: Number(data.sessions || 0),
-                        streakDays: Number(data.streakDays || 0),
-                        tickets: typeof data.tickets === 'number' ? data.tickets : 1,
-                        stamps: Array.isArray(data.stamps) ? data.stamps : [],
-                        jftBest: jScore > 0 ? {
-                            jft_250: {
-                                bestScore: jScore,
-                                bestLevel: String(data.jftBestLevel || evaluateJftScore(jScore).level),
-                                maxScore: 250,
-                                attempts: 1
-                            }
-                        } : {},
-                        bestAccuracyPct: typeof data.bestAccuracyPct === 'number' ? data.bestAccuracyPct : -1,
-                        bestExamLabel: data.bestExamLabel ? String(data.bestExamLabel) : '',
-                        deviceType: data.deviceType ? String(data.deviceType) : '',
-                        updatedAtMs: Number(data.updatedAtMs || 0)
-                    };
-                    if (data.adventure && typeof data.adventure === 'object') {
-                        studentEntry.adventure = data.adventure;
-                    }
-                    if (data.flashcard && typeof data.flashcard === 'object') {
-                        studentEntry.flashcard = data.flashcard;
-                    }
-                    if (data.speedMatch && typeof data.speedMatch === 'object') {
-                        studentEntry.speedMatch = data.speedMatch;
-                    }
-                    studentsObj[key] = studentEntry;
-                    if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
-                        const mStore = loadMotivationStore();
-                        const prevM = mStore[key] || getDefaultStudentMotivation();
-                        if (typeof prevM.bestAccuracyPct !== 'number' || data.bestAccuracyPct >= prevM.bestAccuracyPct) {
-                            prevM.bestAccuracyPct = data.bestAccuracyPct;
-                            if (data.bestExamLabel) prevM.bestExamLabel = String(data.bestExamLabel);
-                            mStore[key] = prevM;
-                            saveMotivationStore(mStore);
-                        }
-                    }
-                });
-                if (Object.keys(studentsObj).length > 0) {
-                    applySharedDbSnapshot({ students: studentsObj });
-                }
-                return studentsObj;
-            } catch (err) {
-                handleFirestoreError(err, OperationType.LIST, 'students');
+            if (firestoreStudentsFetchInFlight) return firestoreStudentsFetchInFlight;
+            const now = Date.now();
+            if (!force && (now - lastFirestoreStudentsFetchAtMs) < 25000) {
                 return {};
             }
+            lastFirestoreStudentsFetchAtMs = now;
+
+            const req = (async () => {
+                try {
+                    const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
+                    const q = query(collection(firestoreDb, 'students'), orderBy('xp', 'desc'), limit(80));
+                    const snap = await getDocs(q);
+                    const studentsObj = {};
+                    snap.forEach((d) => {
+                        const data = d.data();
+                        if (!data || !data.studentName || data.role === 'admin' || data.studentName === 'ADMIN') return;
+                        const key = String(data.studentName).trim().toUpperCase();
+                        if (!key) return;
+                        const jScore = Number(data.jftBestScore || 0);
+                        const studentEntry = {
+                            studentName: key,
+                            xp: Number(data.xp || 0),
+                            sessions: Number(data.sessions || 0),
+                            streakDays: Number(data.streakDays || 0),
+                            tickets: typeof data.tickets === 'number' ? data.tickets : 1,
+                            stamps: Array.isArray(data.stamps) ? data.stamps : [],
+                            jftBest: jScore > 0 ? {
+                                jft_250: {
+                                    bestScore: jScore,
+                                    bestLevel: String(data.jftBestLevel || evaluateJftScore(jScore).level),
+                                    maxScore: 250,
+                                    attempts: 1
+                                }
+                            } : {},
+                            bestAccuracyPct: typeof data.bestAccuracyPct === 'number' ? data.bestAccuracyPct : -1,
+                            bestExamLabel: data.bestExamLabel ? String(data.bestExamLabel) : '',
+                            deviceType: data.deviceType ? String(data.deviceType) : '',
+                            updatedAtMs: Number(data.updatedAtMs || 0)
+                        };
+                        if (data.adventure && typeof data.adventure === 'object') {
+                            studentEntry.adventure = data.adventure;
+                        }
+                        if (data.flashcard && typeof data.flashcard === 'object') {
+                            studentEntry.flashcard = data.flashcard;
+                        }
+                        if (data.speedMatch && typeof data.speedMatch === 'object') {
+                            studentEntry.speedMatch = data.speedMatch;
+                        }
+                        studentsObj[key] = studentEntry;
+                        if (typeof data.bestAccuracyPct === 'number' && data.bestAccuracyPct >= 0) {
+                            const mStore = loadMotivationStore();
+                            const prevM = mStore[key] || getDefaultStudentMotivation();
+                            if (typeof prevM.bestAccuracyPct !== 'number' || data.bestAccuracyPct >= prevM.bestAccuracyPct) {
+                                prevM.bestAccuracyPct = data.bestAccuracyPct;
+                                if (data.bestExamLabel) prevM.bestExamLabel = String(data.bestExamLabel);
+                                mStore[key] = prevM;
+                                saveMotivationStore(mStore);
+                            }
+                        }
+                    });
+                    if (Object.keys(studentsObj).length > 0) {
+                        applySharedDbSnapshot({ students: studentsObj });
+                    }
+                    return studentsObj;
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.LIST, 'students');
+                    return {};
+                } finally {
+                    if (firestoreStudentsFetchInFlight === req) firestoreStudentsFetchInFlight = null;
+                }
+            })();
+            firestoreStudentsFetchInFlight = req;
+            return req;
         }
 
         async function saveResultToFirestore(rec) {
-            if (!canUseFirestore() || !rec || !rec.id) return;
+            if (!canUseFirestore() || !rec || !rec.id) return false;
             const docPath = 'results/' + rec.id;
             try {
                 const { doc, setDoc } = firestoreSdk;
@@ -21278,41 +21589,58 @@
                     deviceType: String(rec.deviceType || getDeviceLabel()).slice(0, 64),
                     createdAtMs: Number(rec.createdAtMs || Date.now())
                 });
+                return true;
             } catch (err) {
                 handleFirestoreError(err, OperationType.WRITE, docPath);
+                return false;
             }
         }
 
         async function deleteResultFromFirestore(resultId) {
-            if (!canUseFirestore() || !resultId) return;
+            if (!canUseFirestore() || !resultId) return false;
             const docPath = 'results/' + resultId;
             try {
                 const { doc, deleteDoc } = firestoreSdk;
                 await deleteDoc(doc(firestoreDb, 'results', String(resultId)));
+                return true;
             } catch (err) {
                 handleFirestoreError(err, OperationType.DELETE, docPath);
+                return false;
             }
         }
 
-        async function fetchResultsFromFirestore() {
+        async function fetchResultsFromFirestore(force) {
             if (!canUseFirestore()) return [];
-            try {
-                const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
-                const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(80));
-                const snap = await getDocs(q);
-                const list = [];
-                snap.forEach((d) => {
-                    const data = d.data();
-                    if (data && data.id && data.studentName) list.push(data);
-                });
-                if (list.length > 0) {
-                    applySharedDbSnapshot({ results: list });
-                }
-                return list;
-            } catch (err) {
-                handleFirestoreError(err, OperationType.LIST, 'results');
+            if (firestoreResultsFetchInFlight) return firestoreResultsFetchInFlight;
+            const now = Date.now();
+            if (!force && (now - lastFirestoreResultsFetchAtMs) < 25000) {
                 return [];
             }
+            lastFirestoreResultsFetchAtMs = now;
+
+            const req = (async () => {
+                try {
+                    const { collection, query, orderBy, limit, getDocs } = firestoreSdk;
+                    const q = query(collection(firestoreDb, 'results'), orderBy('createdAtMs', 'desc'), limit(80));
+                    const snap = await getDocs(q);
+                    const list = [];
+                    snap.forEach((d) => {
+                        const data = d.data();
+                        if (data && data.id && data.studentName) list.push(data);
+                    });
+                    if (list.length > 0) {
+                        applySharedDbSnapshot({ results: list });
+                    }
+                    return list;
+                } catch (err) {
+                    handleFirestoreError(err, OperationType.LIST, 'results');
+                    return [];
+                } finally {
+                    if (firestoreResultsFetchInFlight === req) firestoreResultsFetchInFlight = null;
+                }
+            })();
+            firestoreResultsFetchInFlight = req;
+            return req;
         }
 
         function rebuildMergedLiveUsers() {
@@ -21366,13 +21694,36 @@
                 if (aWork !== bWork) return bWork - aWork;
                 return (b.updatedAtMs || 0) - (a.updatedAtMs || 0);
             });
-            renderLivePresenceUI();
-            if (state.user && state.view === 'dashboard') {
-                if (state.activityTab === 'home') renderHomeTopRanking();
-                else if (state.activityTab === 'monitor') renderMonitorTable();
-            }
-            if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
-                renderLeaderboardRows();
+
+            const nextSig = state.liveUsers.map((u) =>
+                u.studentName + ':' + (u.role || '') + ':' + (u.activity || '') + ':' +
+                (u.activityLabel || '') + ':' + (u.progressText || '') + ':' +
+                (u.deviceType || '') + ':' + Number(u.xp || 0) + ':' +
+                Number(u.bestAccuracyPct ?? -1) + ':' + Number(u.jftBestScore || 0)
+            ).join('|');
+            const changed = nextSig !== lastLiveUsersSig;
+            lastLiveUsersSig = nextSig;
+
+            if (changed) {
+                invalidateMonitorStudentsCache();
+                renderLivePresenceUI();
+                if (state.user && state.view === 'dashboard') {
+                    if (state.activityTab === 'home') renderHomeTopRanking();
+                    else if (state.activityTab === 'monitor') {
+                        const allStudentsList = getAllStudentsMonitorSummary();
+                        syncMonitorStudentFilterOptions(allStudentsList);
+                        renderMonitorLiveSection();
+                        renderMonitorStudentsSection(allStudentsList);
+                        if (monitorOnlineOnly && monitorOnlineOnly.checked) {
+                            renderMonitorResultsTableOnly(allStudentsList);
+                        }
+                    }
+                }
+                if (leaderboardModal && !leaderboardModal.classList.contains('hidden')) {
+                    renderLeaderboardRows();
+                }
+            } else if (state.user && state.view === 'dashboard' && state.activityTab === 'monitor') {
+                renderMonitorLiveSection();
             }
         }
 
@@ -21464,7 +21815,6 @@
             }
             if (!isSecretAdminLogin) {
                 syncStudentLoginToServer();
-                syncStudentToFirestore();
             }
             connectPresenceSocket();
             syncRealtimePresence(true);
@@ -21481,7 +21831,7 @@
             if (state.speedMatch && !state.speedMatch.isFinished && typeof saveActiveSpeedMatchToLocal === 'function') {
                 saveActiveSpeedMatchToLocal();
             }
-            flushFlashcardSync();
+            flushPendingStudentProgress({ syncFirestore: true });
             if (state.currentExam && state.currentExam.timerId) {
                 clearInterval(state.currentExam.timerId);
                 state.currentExam.timerId = null;
@@ -21517,6 +21867,7 @@
             if (state.speedMatch && !state.speedMatch.isFinished && typeof saveActiveSpeedMatchToLocal === 'function') {
                 saveActiveSpeedMatchToLocal();
             }
+            flushPendingStudentProgress({ syncFirestore: true });
             stopAllModeTimers();
             stopAdventureWalk();
             stopAdventureMic();
@@ -21590,7 +21941,7 @@
                         detailsSummary: fc.masteredIds.size + '/' + total + ' kartu dikuasai'
                     });
                 } else {
-                    flushFlashcardSync();
+                    flushFlashcardSync({ syncFirestore: true });
                 }
             }
             goToDashboard();
@@ -21730,15 +22081,33 @@
             });
         }
 
-        if (monitorStudentFilter) monitorStudentFilter.addEventListener('change', renderMonitorTable);
-        if (monitorSearchInput) monitorSearchInput.addEventListener('input', renderMonitorTable);
-        if (monitorModeFilter) monitorModeFilter.addEventListener('change', renderMonitorTable);
-        if (monitorSortSelect) monitorSortSelect.addEventListener('change', renderMonitorTable);
-        if (monitorOnlineOnly) monitorOnlineOnly.addEventListener('change', renderMonitorTable);
-        if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
+        let monitorResultsSearchTimer = null;
+        let monitorStudentsSearchTimer = null;
+        if (monitorStudentFilter) monitorStudentFilter.addEventListener('change', () => renderMonitorResultsTableOnly());
+        if (monitorSearchInput) {
+            monitorSearchInput.addEventListener('input', () => {
+                if (monitorResultsSearchTimer) clearTimeout(monitorResultsSearchTimer);
+                monitorResultsSearchTimer = setTimeout(() => {
+                    monitorResultsSearchTimer = null;
+                    renderMonitorResultsTableOnly();
+                }, 120);
+            });
+        }
+        if (monitorModeFilter) monitorModeFilter.addEventListener('change', () => renderMonitorResultsTableOnly());
+        if (monitorSortSelect) monitorSortSelect.addEventListener('change', () => renderMonitorResultsTableOnly());
+        if (monitorOnlineOnly) monitorOnlineOnly.addEventListener('change', () => renderMonitorResultsTableOnly());
+        if (monitorRefreshBtn) monitorRefreshBtn.addEventListener('click', () => loadMonitorResults('manual'));
         if (monitorWorkingOnly) monitorWorkingOnly.addEventListener('change', renderMonitorLiveSection);
-        if (monitorLiveRefreshBtn) monitorLiveRefreshBtn.addEventListener('click', () => loadMonitorResults(true));
-        if (monitorStudentSearch) monitorStudentSearch.addEventListener('input', () => renderMonitorStudentsSection());
+        if (monitorLiveRefreshBtn) monitorLiveRefreshBtn.addEventListener('click', () => loadMonitorResults('manual'));
+        if (monitorStudentSearch) {
+            monitorStudentSearch.addEventListener('input', () => {
+                if (monitorStudentsSearchTimer) clearTimeout(monitorStudentsSearchTimer);
+                monitorStudentsSearchTimer = setTimeout(() => {
+                    monitorStudentsSearchTimer = null;
+                    renderMonitorStudentsSection();
+                }, 120);
+            });
+        }
         if (monitorStudentSort) monitorStudentSort.addEventListener('change', () => renderMonitorStudentsSection());
 
         examMode.addEventListener('change', renderExamGrid);
@@ -23473,9 +23842,10 @@
                         throw updErr;
                     }
                 }
-                lastSyncedStudentFirestoreJson = '';
+                firestoreStudentDirty = false;
                 return true;
             } catch (err) {
+                firestoreStudentDirty = true;
                 handleFirestoreError(err, OperationType.WRITE, docPath);
                 return false;
             }
@@ -23567,7 +23937,9 @@
             if (smResultStreakSub) smResultStreakSub.textContent = 'Streak maks ' + sm.maxStreak + 'x';
 
             if (smCloudStatus) {
-                smCloudStatus.textContent = 'Rekor tersimpan lokal di perangkat & disinkronkan saat ronde selesai.';
+                const preDeferred = getFirestoreDeferredNotice();
+                smCloudStatus.classList.toggle('ok', !preDeferred);
+                smCloudStatus.textContent = preDeferred || 'Rekor tersimpan lokal di perangkat & disinkronkan saat ronde selesai.';
             }
 
             if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
@@ -23584,9 +23956,11 @@
                 smRec: smRec
             }).then((synced) => {
                 if (smCloudStatus && state.speedMatch === sm) {
+                    const postDeferred = getFirestoreDeferredNotice();
+                    smCloudStatus.classList.toggle('ok', synced);
                     smCloudStatus.textContent = synced
                         ? 'Tersimpan lokal & diperbarui ke Firebase (hemat kuota).'
-                        : 'Tersimpan lokal di perangkat & server aplikasi.';
+                        : (postDeferred || 'Tersimpan lokal di perangkat & server aplikasi.');
                 }
             });
         }
@@ -23931,6 +24305,7 @@
         }
 
         async function fetchPresenceSnapshot() {
+            lastPresenceHttpFetchAtMs = Date.now();
             try {
                 const payload = buildCurrentPresencePayload();
                 let res;
@@ -24022,6 +24397,7 @@
 
         window.addEventListener('pagehide', () => {
             if (state.user && state.view !== 'login') {
+                flushPendingStudentProgress({ beaconOnly: true });
                 sendPresenceLeave();
             }
         });
@@ -24029,14 +24405,20 @@
             if (document.visibilityState === 'visible' && state.user && state.view !== 'login') {
                 connectPresenceSocket();
                 syncRealtimePresence(true);
-                fetchPresenceSnapshot();
+                const wsHealthy = presenceWs && presenceWs.readyState === 1;
+                if (!wsHealthy || (Date.now() - lastPresenceHttpFetchAtMs) >= 15000) {
+                    fetchPresenceSnapshot();
+                }
             }
         });
         window.addEventListener('focus', () => {
             if (state.user && state.view !== 'login') {
                 connectPresenceSocket();
                 syncRealtimePresence(false);
-                fetchPresenceSnapshot();
+                const wsHealthy = presenceWs && presenceWs.readyState === 1;
+                if (!wsHealthy && (Date.now() - lastPresenceHttpFetchAtMs) >= 5000) {
+                    fetchPresenceSnapshot();
+                }
             }
         });
 
@@ -24045,7 +24427,10 @@
             if (!state.user) return;
             connectPresenceSocket();
             syncRealtimePresence(false);
-            fetchPresenceSnapshot();
+            const wsHealthy = presenceWs && presenceWs.readyState === 1;
+            if (!wsHealthy) {
+                fetchPresenceSnapshot();
+            }
         }, 5000);
 
         setInterval(() => {

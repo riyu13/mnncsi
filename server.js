@@ -1179,6 +1179,7 @@ function createApp(storageOptions = {}) {
                     jftBest: body.jftBest,
                     adventure: body.adventure,
                     flashcard: body.flashcard,
+                    speedMatch: body.speedMatch,
                     deviceType: body.deviceType
                 });
                 draft.students[studentName] = existing
@@ -1274,6 +1275,7 @@ function createApp(storageOptions = {}) {
                     jftBest: incomingJftBest,
                     adventure: body.adventure,
                     flashcard: body.flashcard,
+                    speedMatch: body.speedMatch,
                     deviceType: body.deviceType || record.deviceType
                 });
                 draft.students[studentName] = existingStudent
@@ -1312,6 +1314,7 @@ function createApp(storageOptions = {}) {
                     jftBest: body.jftBest,
                     adventure: body.adventure,
                     flashcard: body.flashcard,
+                    speedMatch: body.speedMatch,
                     deviceType: body.deviceType
                 });
                 draft.students[studentName] = existingStudent
