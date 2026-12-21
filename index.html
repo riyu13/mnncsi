@@ -4912,9 +4912,378 @@
         @media (prefers-reduced-motion: reduce) {
             .sm-card,
             .sm-card.is-matched-flash,
-            .sm-card.is-wrong {
+            .sm-card.is-wrong,
+            .kr-token {
                 animation: none !important;
                 transition: none !important;
+            }
+        }
+
+        /* ===== LATIHAN MEMBACA CEPAT HIRAGANA & KATAKANA (1 HALAMAN) ===== */
+        .kr-panel {
+            margin-bottom: 18px;
+        }
+
+        .kr-toolbar-card {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .kr-toolbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .kr-intro h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 2px;
+        }
+
+        .kr-intro p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .kr-action-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .kr-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 14px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .kr-control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .kr-control-lbl {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .kr-hud {
+            display: grid;
+            grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .kr-hud-box {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 58px;
+        }
+
+        .kr-hud-box.timer {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+        }
+
+        .kr-hud-lbl {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .kr-hud-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        .kr-hud-box.timer .kr-hud-val {
+            color: var(--orange);
+            font-size: 22px;
+        }
+
+        .kr-peek-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--navy-soft);
+            margin-bottom: 12px;
+            min-height: 46px;
+        }
+
+        .kr-peek-main {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .kr-peek-kana {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .kr-peek-romaji {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .kr-peek-arti {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .kr-peek-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .kr-sheet {
+            padding: 20px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            margin-bottom: 14px;
+        }
+
+        .kr-sheet-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kr-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 10px 8px;
+        }
+
+        .kr-flow.compact-space {
+            gap: 6px 2px;
+        }
+
+        .kr-flow.passage-mode {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .kr-token {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 11px;
+            min-height: 44px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-alt);
+            color: var(--heading);
+            text-align: center;
+            transition: border-color 140ms, background-color 140ms, transform 120ms;
+            user-select: none;
+        }
+
+        .kr-flow.compact-space .kr-token {
+            border-radius: 4px;
+            padding: 6px 5px;
+        }
+
+        .kr-token:hover {
+            border-color: var(--orange);
+            background: var(--surface-hover);
+        }
+
+        .kr-token.is-cursor {
+            border-color: var(--orange);
+            background: var(--orange-soft);
+            box-shadow: inset 0 0 0 1px var(--orange);
+        }
+
+        .kr-token.is-read {
+            border-color: var(--ok-border);
+            background: var(--ok-soft);
+        }
+
+        .kr-token.is-katakana .kr-token-jp {
+            color: var(--navy);
+        }
+
+        .kr-token-jp {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.45;
+            letter-spacing: 0.03em;
+        }
+
+        .kr-sheet.size-lg .kr-token-jp {
+            font-size: 26px;
+        }
+
+        .kr-sheet.size-xl .kr-token-jp {
+            font-size: 32px;
+        }
+
+        .kr-token-romaji {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        .kr-flow.passage-mode .kr-token {
+            align-items: flex-start;
+            text-align: left;
+            padding: 11px 14px;
+            width: 100%;
+        }
+
+        .kr-flow.passage-mode .kr-token-jp {
+            font-size: 19px;
+            line-height: 1.7;
+            word-break: break-word;
+        }
+
+        .kr-sheet.size-lg .kr-flow.passage-mode .kr-token-jp {
+            font-size: 23px;
+        }
+
+        .kr-sheet.size-xl .kr-flow.passage-mode .kr-token-jp {
+            font-size: 27px;
+        }
+
+        .kr-passage-row-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-subtle);
+            margin-bottom: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kr-sheet-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .kr-result-banner {
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--ok-border);
+            background: var(--ok-soft);
+            margin-bottom: 14px;
+        }
+
+        .kr-result-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .kr-result-head h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--heading);
+        }
+
+        .kr-result-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .kr-check-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .kr-check-q {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--heading);
+            text-align: center;
+            margin: 6px 0 10px;
+        }
+
+        .kr-check-opts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 680px) {
+            .kr-hud {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .kr-result-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .kr-sheet {
+                padding: 14px 12px;
             }
         }
     </style>
@@ -5006,6 +5375,7 @@
                         <button class="seg-btn" id="tabQuizBtn" type="button" role="tab" aria-selected="false">Ujian Kuis</button>
                         <button class="seg-btn" id="tabFlashcardBtn" type="button" role="tab" aria-selected="false">Flashcard</button>
                         <button class="seg-btn" id="tabSpeedMatchBtn" type="button" role="tab" aria-selected="false">Speed Match</button>
+                        <button class="seg-btn" id="tabKanaReadBtn" type="button" role="tab" aria-selected="false">Baca Cepat</button>
                         <button class="seg-btn" id="tabAdventureBtn" type="button" role="tab" aria-selected="false">Petualangan</button>
                         <button class="seg-btn" id="tabVocabBtn" type="button" role="tab" aria-selected="false">Kosakata</button>
                         <button class="seg-btn" id="tabJftBtn" type="button" role="tab" aria-selected="false">Simulasi JFT</button>
@@ -5148,6 +5518,7 @@
                                 <option value="blitz">Dengar &amp; Tangkap</option>
                                 <option value="timeattack">Time Attack</option>
                                 <option value="speedmatch">Speed Match</option>
+                                <option value="kanaread">Baca Cepat Kana</option>
                                 <option value="jft">Simulasi JFT</option>
                             </select>
                             <select class="select-control" id="monitorSortSelect" aria-label="Urutan riwayat nilai">
@@ -5260,6 +5631,7 @@
                                     <option value="blitz">Dengar &amp; Tangkap</option>
                                     <option value="timeattack">Time Attack</option>
                                     <option value="speedmatch">Speed Match</option>
+                                    <option value="kanaread">Baca Cepat Kana</option>
                                     <option value="flashcard">Flashcard</option>
                                 </select>
                                 <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
@@ -5274,6 +5646,7 @@
                         <button class="btn-retry" id="motivGoQuizBtn" type="button" style="min-height:40px;padding:8px 16px;font-size:13px;">Mulai Ujian Kuis</button>
                         <button class="motiv-action-btn" id="motivGoFlashcardBtn" type="button">Buka Flashcard</button>
                         <button class="motiv-action-btn" id="motivGoSpeedMatchBtn" type="button">Main Speed Match</button>
+                        <button class="motiv-action-btn" id="motivGoKanaReadBtn" type="button">Baca Cepat Kana</button>
                         <button class="motiv-action-btn" id="motivGoAdventureBtn" type="button">Masuk Petualangan</button>
                         <button class="motiv-action-btn" id="motivGoJftBtn" type="button">Simulasi JFT</button>
                     </div>
@@ -5323,6 +5696,166 @@
                         <span class="sm-history-meta" id="smLocalStatsMeta">0 ronde · Best Time: —</span>
                     </div>
                     <div class="sm-history-list" id="smHistoryList"></div>
+                </div>
+            </div>
+
+            <!-- Latihan Membaca Cepat Hiragana & Katakana (1 Halaman Acak) -->
+            <div class="kr-panel hidden" id="kanaReadPanel">
+                <div class="kr-toolbar-card">
+                    <div class="kr-toolbar-top">
+                        <div class="kr-intro">
+                            <h3>Baca Cepat · Hiragana &amp; Katakana (1 Halaman)</h3>
+                            <p>Semua teks diacak langsung dalam 1 halaman. Klik kata untuk mendengar suara &amp; intip bacaan, lalu uji kecepatan membacamu.</p>
+                        </div>
+                        <div class="kr-action-bar">
+                            <button class="fc-btn" id="krShuffleBtn" type="button">Acak Teks Baru</button>
+                            <button class="fc-btn" id="krSpeakPageBtn" type="button">Dengar Halaman</button>
+                            <button class="btn-retry" id="krTimerToggleBtn" type="button" style="min-height:40px;padding:8px 16px;font-size:13px;">Mulai Baca Cepat</button>
+                        </div>
+                    </div>
+
+                    <div class="kr-controls-row">
+                        <div class="kr-control-group">
+                            <span class="kr-control-lbl">Huruf:</span>
+                            <div class="segmented" role="tablist" aria-label="Pilih huruf baca cepat">
+                                <button class="seg-btn active" id="krScriptMixedBtn" type="button" role="tab" aria-selected="true">Campur</button>
+                                <button class="seg-btn" id="krScriptHiraBtn" type="button" role="tab" aria-selected="false">Hiragana</button>
+                                <button class="seg-btn" id="krScriptKataBtn" type="button" role="tab" aria-selected="false">Katakana</button>
+                            </div>
+                        </div>
+
+                        <div class="kr-control-group">
+                            <span class="kr-control-lbl">Format:</span>
+                            <div class="segmented" role="tablist" aria-label="Pilih format teks baca cepat">
+                                <button class="seg-btn active" id="krModeWordsBtn" type="button" role="tab" aria-selected="true">Kata Acak</button>
+                                <button class="seg-btn" id="krModePassageBtn" type="button" role="tab" aria-selected="false">Kalimat</button>
+                                <button class="seg-btn" id="krModeSyllablesBtn" type="button" role="tab" aria-selected="false">Suku Kata</button>
+                            </div>
+                        </div>
+
+                        <div class="kr-control-group">
+                            <select class="select-control" id="krLengthSelect" aria-label="Panjang teks per halaman">
+                                <option value="short">Ringkas (24)</option>
+                                <option value="medium" selected>Standar (36)</option>
+                                <option value="long">Penuh (48)</option>
+                            </select>
+                            <select class="select-control" id="krSizeSelect" aria-label="Ukuran huruf bacaan">
+                                <option value="md" selected>Huruf Normal</option>
+                                <option value="lg">Huruf Besar</option>
+                                <option value="xl">Huruf Ekstra</option>
+                            </select>
+                            <label class="fc-check">
+                                <input type="checkbox" id="krShowRomaji" />
+                                <span>Tampilkan Romaji</span>
+                            </label>
+                            <label class="fc-check">
+                                <input type="checkbox" id="krShowSpaces" checked />
+                                <span>Jeda Spasi</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kr-hud">
+                    <div class="kr-hud-box timer">
+                        <div class="kr-hud-lbl">Waktu Baca</div>
+                        <div class="kr-hud-val" id="krTimerDisplay">00.00s</div>
+                    </div>
+                    <div class="kr-hud-box">
+                        <div class="kr-hud-lbl">Kecepatan</div>
+                        <div class="kr-hud-val" id="krSpeedStat">0 KPM</div>
+                    </div>
+                    <div class="kr-hud-box">
+                        <div class="kr-hud-lbl">Panjang Halaman</div>
+                        <div class="kr-hud-val" id="krCharsStat">0 huruf</div>
+                    </div>
+                    <div class="kr-hud-box">
+                        <div class="kr-hud-lbl">Rekor Tercepat</div>
+                        <div class="kr-hud-val" id="krBestKpmStat">—</div>
+                    </div>
+                </div>
+
+                <div class="kr-result-banner hidden" id="krResultBanner">
+                    <div class="kr-result-head">
+                        <div>
+                            <h4 id="krResultTitle">Selesai Membaca 1 Halaman!</h4>
+                            <div style="font-size:12.5px;color:var(--text-muted);" id="krResultSub">Baca Cepat Kana</div>
+                        </div>
+                        <div class="kr-action-bar">
+                            <button class="fc-btn" id="krStartCheckBtn" type="button">Uji Baca (3 Kata)</button>
+                            <button class="fc-btn" id="krRepeatSameBtn" type="button">Ulangi Teks Ini</button>
+                            <button class="fc-btn primary" id="krNextRandomBtn" type="button">Acak Teks Baru</button>
+                        </div>
+                    </div>
+                    <div class="kr-result-metrics">
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Waktu Akhir</div>
+                            <div class="sm-metric-val accent" id="krResTimeVal">00.00s</div>
+                            <div class="sm-metric-sub" id="krResPeekSub">0 intip bantuan</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Kecepatan Baca</div>
+                            <div class="sm-metric-val ok" id="krResKpmVal">0 KPM</div>
+                            <div class="sm-metric-sub" id="krResWpmSub">0 kata/menit</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Rekor Terbaik</div>
+                            <div class="sm-metric-val" id="krResBestVal">0 KPM</div>
+                            <div class="sm-metric-sub" id="krResBestSub">Kategori ini</div>
+                        </div>
+                        <div class="sm-metric-box">
+                            <div class="sm-metric-lbl">Perolehan XP</div>
+                            <div class="sm-metric-val accent" id="krResXpVal">+0 XP</div>
+                            <div class="sm-metric-sub" id="krResCountSub">0 huruf dibaca</div>
+                        </div>
+                    </div>
+                    <div class="kr-check-box hidden" id="krQuickCheckBox">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
+                            <span id="krCheckProgress">Cek Baca Cepat · Soal 1/3</span>
+                            <span id="krCheckFeedback" style="font-weight:700;"></span>
+                        </div>
+                        <div class="kr-check-q" id="krCheckQuestion">—</div>
+                        <div class="kr-check-opts" id="krCheckOptions"></div>
+                    </div>
+                    <div class="cloud-save-status" id="krCloudStatus" style="margin-top:8px;"></div>
+                </div>
+
+                <div class="kr-peek-bar" id="krPeekBar">
+                    <div class="kr-peek-main">
+                        <span class="kr-peek-kana" id="krPeekKana">Klik kata/baris mana saja untuk intip bacaan &amp; dengar suara</span>
+                        <span class="kr-peek-romaji" id="krPeekRomaji"></span>
+                        <span class="kr-peek-arti" id="krPeekArti"></span>
+                    </div>
+                    <div class="kr-peek-actions">
+                        <label class="fc-check">
+                            <input type="checkbox" id="krSpeakOnTap" checked />
+                            <span>Suara Saat Diklik</span>
+                        </label>
+                        <button class="fc-btn" id="krNextCursorBtn" type="button" style="min-height:34px;padding:4px 10px;font-size:12px;">Lanjut Kursor</button>
+                    </div>
+                </div>
+
+                <div class="kr-sheet" id="krSheetBox">
+                    <div class="kr-sheet-head">
+                        <span id="krSheetMeta">Campur (Hiragana + Katakana) · 36 kata · 0 huruf</span>
+                        <span id="krCursorMeta">Kursor: 0 / 36 · Spasi/Panah kanan untuk maju</span>
+                    </div>
+                    <div class="kr-flow" id="krFlowContainer" aria-label="Halaman teks latihan membaca cepat Hiragana dan Katakana"></div>
+                    <div class="kr-sheet-footer">
+                        <span style="font-size:12.5px;color:var(--text-muted);" id="krFooterHint">Tip: Baca dari kiri ke kanan tanpa mengaktifkan Romaji, lalu klik Selesai Membaca untuk melihat kecepatanmu (huruf/menit).</span>
+                        <div class="kr-action-bar">
+                            <button class="fc-btn" id="krBottomShuffleBtn" type="button">Acak Lagi</button>
+                            <button class="fc-btn primary" id="krBottomFinishBtn" type="button">Selesai Membaca</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm-history-box" id="krLocalStatsBox">
+                    <div class="sm-history-head">
+                        <h4>Rekor &amp; Riwayat Membaca Cepat (Perangkat Ini)</h4>
+                        <span class="sm-history-meta" id="krLocalStatsMeta">0 sesi · Rekor Tertinggi: —</span>
+                    </div>
+                    <div class="sm-history-list" id="krHistoryList"></div>
                 </div>
             </div>
 
@@ -6507,6 +7040,7 @@
                             <option value="blitz">Dengar &amp; Tangkap</option>
                             <option value="timeattack">Time Attack</option>
                             <option value="speedmatch">Speed Match</option>
+                            <option value="kanaread">Baca Cepat Kana</option>
                             <option value="flashcard">Flashcard</option>
                         </select>
                         <button class="fc-btn" id="leaderboardRefreshBtn" type="button" style="min-height:34px;padding:6px 12px;font-size:12.5px;">Muat Ulang</button>
@@ -6592,18 +7126,20 @@
         const FLASHCARD_STORAGE_KEY = 'csi_flashcard_v1';
         const SPEED_MATCH_STORE_KEY = 'csi_speedmatch_store_v1';
         const SPEED_MATCH_ACTIVE_KEY = 'csi_speedmatch_active_v1';
+        const KANA_READ_STORE_KEY = 'csi_kanaread_store_v1';
         const DELETED_RESULTS_KEY = 'csi_deleted_result_ids_v1';
 
         const state = {
             view: 'login',
             user: null,
-            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'speedmatch' | 'adventure' | 'jft' | 'monitor'
+            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'speedmatch' | 'kanaread' | 'adventure' | 'jft' | 'monitor'
             advSubMode: 'forest', // 'forest' | 'convo' | 'bunpou' | 'choukai' | 'mensetsu' | 'blitz' | 'timeattack'
             convoMode: 'qa', // 'qa' | 'shadow'
             shadowPauseMs: 600,
             currentExam: null,
             flashcard: null,
             speedMatch: null,
+            kanaRead: null,
             adventure: null,
             jft: null,
             filteredBab: 'all',
@@ -6618,6 +7154,7 @@
             monitorResults: []
         };
         let advConvoSeqToken = 0;
+        let advBlitzSeqToken = 0;
         let advChoukaiSeqToken = 0;
         let jftAudioSeqToken = 0;
 
@@ -6652,6 +7189,7 @@
         const tabQuizBtn = $('tabQuizBtn');
         const tabFlashcardBtn = $('tabFlashcardBtn');
         const tabSpeedMatchBtn = $('tabSpeedMatchBtn');
+        const tabKanaReadBtn = $('tabKanaReadBtn');
         const tabAdventureBtn = $('tabAdventureBtn');
         const tabVocabBtn = $('tabVocabBtn');
         const tabJftBtn = $('tabJftBtn');
@@ -6659,9 +7197,62 @@
         const motivGoQuizBtn = $('motivGoQuizBtn');
         const motivGoFlashcardBtn = $('motivGoFlashcardBtn');
         const motivGoSpeedMatchBtn = $('motivGoSpeedMatchBtn');
+        const motivGoKanaReadBtn = $('motivGoKanaReadBtn');
         const motivGoAdventureBtn = $('motivGoAdventureBtn');
         const motivGoJftBtn = $('motivGoJftBtn');
         const speedMatchLobbyPanel = $('speedMatchLobbyPanel');
+        const kanaReadPanel = $('kanaReadPanel');
+        const krShuffleBtn = $('krShuffleBtn');
+        const krSpeakPageBtn = $('krSpeakPageBtn');
+        const krTimerToggleBtn = $('krTimerToggleBtn');
+        const krScriptMixedBtn = $('krScriptMixedBtn');
+        const krScriptHiraBtn = $('krScriptHiraBtn');
+        const krScriptKataBtn = $('krScriptKataBtn');
+        const krModeWordsBtn = $('krModeWordsBtn');
+        const krModePassageBtn = $('krModePassageBtn');
+        const krModeSyllablesBtn = $('krModeSyllablesBtn');
+        const krLengthSelect = $('krLengthSelect');
+        const krSizeSelect = $('krSizeSelect');
+        const krShowRomaji = $('krShowRomaji');
+        const krShowSpaces = $('krShowSpaces');
+        const krTimerDisplay = $('krTimerDisplay');
+        const krSpeedStat = $('krSpeedStat');
+        const krCharsStat = $('krCharsStat');
+        const krBestKpmStat = $('krBestKpmStat');
+        const krResultBanner = $('krResultBanner');
+        const krResultTitle = $('krResultTitle');
+        const krResultSub = $('krResultSub');
+        const krStartCheckBtn = $('krStartCheckBtn');
+        const krRepeatSameBtn = $('krRepeatSameBtn');
+        const krNextRandomBtn = $('krNextRandomBtn');
+        const krResTimeVal = $('krResTimeVal');
+        const krResPeekSub = $('krResPeekSub');
+        const krResKpmVal = $('krResKpmVal');
+        const krResWpmSub = $('krResWpmSub');
+        const krResBestVal = $('krResBestVal');
+        const krResBestSub = $('krResBestSub');
+        const krResXpVal = $('krResXpVal');
+        const krResCountSub = $('krResCountSub');
+        const krQuickCheckBox = $('krQuickCheckBox');
+        const krCheckProgress = $('krCheckProgress');
+        const krCheckFeedback = $('krCheckFeedback');
+        const krCheckQuestion = $('krCheckQuestion');
+        const krCheckOptions = $('krCheckOptions');
+        const krCloudStatus = $('krCloudStatus');
+        const krPeekKana = $('krPeekKana');
+        const krPeekRomaji = $('krPeekRomaji');
+        const krPeekArti = $('krPeekArti');
+        const krSpeakOnTap = $('krSpeakOnTap');
+        const krNextCursorBtn = $('krNextCursorBtn');
+        const krSheetBox = $('krSheetBox');
+        const krSheetMeta = $('krSheetMeta');
+        const krCursorMeta = $('krCursorMeta');
+        const krFlowContainer = $('krFlowContainer');
+        const krFooterHint = $('krFooterHint');
+        const krBottomShuffleBtn = $('krBottomShuffleBtn');
+        const krBottomFinishBtn = $('krBottomFinishBtn');
+        const krLocalStatsMeta = $('krLocalStatsMeta');
+        const krHistoryList = $('krHistoryList');
         const smModeKanjiBtn = $('smModeKanjiBtn');
         const smModeKanaBtn = $('smModeKanaBtn');
         const smResumeBanner = $('smResumeBanner');
@@ -7556,6 +8147,10 @@
                 tabSpeedMatchBtn.classList.toggle('active', activeTab === 'speedmatch');
                 tabSpeedMatchBtn.setAttribute('aria-selected', String(activeTab === 'speedmatch'));
             }
+            if (tabKanaReadBtn) {
+                tabKanaReadBtn.classList.toggle('active', activeTab === 'kanaread');
+                tabKanaReadBtn.setAttribute('aria-selected', String(activeTab === 'kanaread'));
+            }
             tabAdventureBtn.classList.toggle('active', activeTab === 'adventure');
             tabAdventureBtn.setAttribute('aria-selected', String(activeTab === 'adventure'));
             if (tabVocabBtn) {
@@ -7578,6 +8173,7 @@
             else if (activeTab === 'vocab') dashboardTitle.textContent = 'Daftar Kosakata';
             else if (activeTab === 'jft') dashboardTitle.textContent = 'Simulasi JFT';
             else if (activeTab === 'speedmatch') dashboardTitle.textContent = 'Speed Match · Cocokkan Kosakata';
+            else if (activeTab === 'kanaread') dashboardTitle.textContent = 'Baca Cepat · Hiragana & Katakana';
             else if (activeTab === 'monitor') {
                 const isAdminMonitor = Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
                 dashboardTitle.textContent = isAdminMonitor ? 'Monitor Admin · Siswa Online & Nilai' : 'Riwayat Nilai Bersama';
@@ -7596,9 +8192,10 @@
             advSubModeWrap.classList.toggle('hidden', activeTab !== 'adventure');
             if (motivationHub) motivationHub.classList.toggle('hidden', activeTab !== 'home');
             if (speedMatchLobbyPanel) speedMatchLobbyPanel.classList.toggle('hidden', activeTab !== 'speedmatch');
+            if (kanaReadPanel) kanaReadPanel.classList.toggle('hidden', activeTab !== 'kanaread');
             if (jftLobbyPanel) jftLobbyPanel.classList.toggle('hidden', activeTab !== 'jft');
             if (monitorPanel) monitorPanel.classList.toggle('hidden', activeTab !== 'monitor');
-            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab' || activeTab === 'speedmatch');
+            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab' || activeTab === 'speedmatch' || activeTab === 'kanaread');
             if (vocabSectionBox) vocabSectionBox.classList.toggle('hidden', activeTab !== 'vocab');
 
             advModeForestBtn.classList.toggle('active', state.advSubMode === 'forest');
@@ -7841,6 +8438,8 @@
                 ensureVocabTableReady();
             } else if (tab === 'speedmatch') {
                 if (typeof renderSpeedMatchLobby === 'function') renderSpeedMatchLobby();
+            } else if (tab === 'kanaread') {
+                if (typeof openKanaReadPage === 'function') openKanaReadPage();
             } else if (tab === 'jft') {
                 renderJftLobby();
             } else if (tab === 'monitor') {
@@ -7852,8 +8451,12 @@
 
         function switchActivityTab(tabName) {
             if (!state.user) return;
+            if (state.activityTab === 'kanaread' && tabName !== 'kanaread' && typeof stopKanaReadTimer === 'function') {
+                stopKanaReadTimer(true);
+            }
             state.activityTab = tabName;
             renderActiveDashboardPanel();
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
             if (tabName === 'home' || tabName === 'jft' || tabName === 'monitor') {
                 refreshSharedDb(false);
             }
@@ -9194,11 +9797,18 @@
 
         const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         let sharedTtsAudio = null;
+        let unlockTtsAudio = null;
         let ttsAudioUnlocked = false;
+        let ttsUnlockInFlight = false;
         let ttsSpeakingActive = false;
         let ttsPlayToken = 0;
         let ttsActiveTimerIds = [];
         let cachedJaVoice = null;
+        let activeSpeechUtterances = [];
+        let lastSpeechCancelAt = 0;
+        const ttsClientBlobCache = new Map();
+        const ttsPendingFetches = new Map();
+        const MAX_CLIENT_TTS_CACHE = 120;
 
         function clearTtsTimers() {
             for (let i = 0; i < ttsActiveTimerIds.length; i++) {
@@ -9211,6 +9821,34 @@
             const id = setTimeout(fn, ms);
             ttsActiveTimerIds.push(id);
             return id;
+        }
+
+        function notifyTtsPlaybackIssue(reason) {
+            const adv = state.adventure;
+            if (!adv) return;
+            const msg = reason === 'blocked'
+                ? 'Browser menahan audio otomatis. Klik Putar Ulang / Dengar untuk memutar suara.'
+                : 'Audio sedang gagal dimuat. Klik Putar Ulang / Dengar untuk mencoba lagi.';
+            if (adv.phase === 'blitz' && typeof advBlitzStatusLine !== 'undefined' && advBlitzStatusLine && !adv.isLocked) {
+                advBlitzStatusLine.classList.add('error');
+                advBlitzStatusLine.textContent = msg;
+            } else if (adv.phase === 'convo' && typeof advConvoStatusLine !== 'undefined' && advConvoStatusLine && !adv.isLocked && !adv.isWaitingContinue) {
+                advConvoStatusLine.classList.add('error');
+                advConvoStatusLine.textContent = msg;
+            }
+        }
+
+        function clearTtsBlockedHint() {
+            const adv = state.adventure;
+            if (!adv) return;
+            const isTtsHint = (txt) => /Browser menahan audio otomatis|Audio sedang gagal dimuat/i.test(String(txt || ''));
+            if (adv.phase === 'blitz' && typeof advBlitzStatusLine !== 'undefined' && advBlitzStatusLine && isTtsHint(advBlitzStatusLine.textContent)) {
+                advBlitzStatusLine.textContent = '';
+                advBlitzStatusLine.classList.remove('error');
+            } else if (adv.phase === 'convo' && typeof advConvoStatusLine !== 'undefined' && advConvoStatusLine && isTtsHint(advConvoStatusLine.textContent)) {
+                advConvoStatusLine.textContent = '';
+                advConvoStatusLine.classList.remove('error');
+            }
         }
 
         function resolveJapaneseSpeechVoice() {
@@ -9248,32 +9886,113 @@
             return sharedTtsAudio;
         }
 
-        function unlockSharedTtsAudio() {
-            const audio = ensureSharedTtsAudio();
-            if (!audio || ttsAudioUnlocked || ttsSpeakingActive) return;
-            ttsAudioUnlocked = true;
+        function ensureUnlockTtsAudio() {
+            if (unlockTtsAudio) return unlockTtsAudio;
             try {
-                audio.src = SILENT_WAV_DATA_URI;
-                audio.volume = 0;
-                const p = audio.play();
-                if (p && typeof p.then === 'function') {
-                    p.then(() => {
-                        if (!ttsSpeakingActive) {
-                            audio.pause();
-                            audio.volume = 1;
-                        }
-                    }).catch(() => {
-                        ttsAudioUnlocked = false;
-                        audio.volume = 1;
-                    });
-                }
+                unlockTtsAudio = new Audio();
+                unlockTtsAudio.preload = 'auto';
+                unlockTtsAudio.setAttribute('playsinline', '');
+                unlockTtsAudio.muted = true;
+                unlockTtsAudio.volume = 0;
             } catch (_e) {
-                ttsAudioUnlocked = false;
+                unlockTtsAudio = null;
+            }
+            return unlockTtsAudio;
+        }
+
+        function unlockSharedTtsAudio() {
+            // Keep unlock audio completely separate from sharedTtsAudio so pointerdown never aborts click playback.
+            if (!ttsAudioUnlocked && !ttsUnlockInFlight) {
+                const unlockEl = ensureUnlockTtsAudio();
+                if (unlockEl) {
+                    ttsUnlockInFlight = true;
+                    try {
+                        unlockEl.src = SILENT_WAV_DATA_URI;
+                        unlockEl.muted = true;
+                        unlockEl.volume = 0;
+                        const p = unlockEl.play();
+                        if (p && typeof p.then === 'function') {
+                            p.then(() => {
+                                ttsAudioUnlocked = true;
+                                ttsUnlockInFlight = false;
+                                try {
+                                    unlockEl.pause();
+                                    unlockEl.currentTime = 0;
+                                } catch (_e) {}
+                            }).catch(() => {
+                                ttsUnlockInFlight = false;
+                            });
+                        } else {
+                            ttsAudioUnlocked = true;
+                            ttsUnlockInFlight = false;
+                        }
+                    } catch (_e) {
+                        ttsUnlockInFlight = false;
+                    }
+                }
+            }
+            if (typeof window.speechSynthesis !== 'undefined') {
+                try {
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+                    resolveJapaneseSpeechVoice();
+                } catch (_e) {}
             }
         }
 
         document.addEventListener('pointerdown', unlockSharedTtsAudio, { passive: true, capture: true });
         document.addEventListener('keydown', unlockSharedTtsAudio, { passive: true, capture: true });
+
+        function fetchTtsBlobUrl(chunk) {
+            const key = String(chunk || '').trim();
+            if (!key) return Promise.resolve('');
+            const cached = ttsClientBlobCache.get(key);
+            if (cached) {
+                ttsClientBlobCache.delete(key);
+                ttsClientBlobCache.set(key, cached);
+                return Promise.resolve(cached);
+            }
+            const inflight = ttsPendingFetches.get(key);
+            if (inflight) return inflight;
+
+            const reqUrl = '/api/tts?tl=ja&q=' + encodeURIComponent(key);
+            const promise = fetch(reqUrl, { method: 'GET', cache: 'force-cache' })
+                .then((resp) => {
+                    if (!resp.ok) throw new Error('TTS HTTP ' + resp.status);
+                    const ct = String(resp.headers.get('content-type') || '').toLowerCase();
+                    if (ct && !ct.includes('audio') && !ct.includes('octet-stream')) {
+                        throw new Error('Invalid TTS content-type');
+                    }
+                    return resp.blob();
+                })
+                .then((blob) => {
+                    if (!blob || blob.size < 180) throw new Error('Empty TTS blob');
+                    const objUrl = URL.createObjectURL(blob);
+                    if (ttsClientBlobCache.size >= MAX_CLIENT_TTS_CACHE) {
+                        const oldestKey = ttsClientBlobCache.keys().next().value;
+                        if (oldestKey !== undefined) {
+                            const oldUrl = ttsClientBlobCache.get(oldestKey);
+                            ttsClientBlobCache.delete(oldestKey);
+                            try { URL.revokeObjectURL(oldUrl); } catch (_e) {}
+                        }
+                    }
+                    ttsClientBlobCache.set(key, objUrl);
+                    return objUrl;
+                })
+                .finally(() => {
+                    ttsPendingFetches.delete(key);
+                });
+
+            ttsPendingFetches.set(key, promise);
+            return promise;
+        }
+
+        function prefetchJapaneseTts(text) {
+            const chunks = splitTtsChunks(text, 150);
+            if (!chunks.length) return;
+            fetchTtsBlobUrl(chunks[0]).catch(() => {});
+        }
 
         function splitTtsChunks(rawText, maxLen) {
             const limit = maxLen || 150;
@@ -9305,43 +10024,63 @@
             return chunks;
         }
 
-        function speakChunkWithWebSpeech(chunk, speed, token, onChunkDone) {
+        function speakChunkWithWebSpeech(chunk, speed, token, onChunkDone, onFail) {
             if (token !== ttsPlayToken) return;
             if (typeof window.speechSynthesis === 'undefined') {
+                if (typeof onFail === 'function') onFail('unsupported');
                 onChunkDone();
                 return;
             }
             const jaVoice = resolveJapaneseSpeechVoice();
-            if (!jaVoice) {
-                onChunkDone();
-                return;
-            }
             try {
                 if (window.speechSynthesis.paused) {
                     window.speechSynthesis.resume();
                 }
                 let settled = false;
-                const settle = () => {
+                let utt = new SpeechSynthesisUtterance(chunk);
+                const releaseUtterance = () => {
+                    const idx = activeSpeechUtterances.indexOf(utt);
+                    if (idx !== -1) activeSpeechUtterances.splice(idx, 1);
+                };
+                const settle = (failed) => {
                     if (settled) return;
                     settled = true;
+                    releaseUtterance();
+                    if (failed && typeof onFail === 'function') onFail('speech-error');
                     onChunkDone();
                 };
-                const utt = new SpeechSynthesisUtterance(chunk);
-                utt.lang = jaVoice.lang || 'ja-JP';
-                utt.voice = jaVoice;
+
+                utt.lang = (jaVoice && jaVoice.lang) ? jaVoice.lang : 'ja-JP';
+                if (jaVoice) utt.voice = jaVoice;
                 utt.rate = speed;
-                utt.onend = settle;
-                utt.onerror = settle;
-                addTtsTimer(settle, Math.min(18000, Math.max(4500, Math.round((chunk.length * 260) / speed) + 2500)));
+                utt.onend = () => settle(false);
+                utt.onerror = () => settle(true);
+
+                // Retain reference at module scope so Chrome GC never kills queued utterances mid-speech.
+                activeSpeechUtterances.push(utt);
+                if (activeSpeechUtterances.length > 6) {
+                    activeSpeechUtterances.shift();
+                }
+
+                addTtsTimer(() => settle(false), Math.min(18000, Math.max(4500, Math.round((chunk.length * 260) / speed) + 3000)));
+                const sinceCancel = Date.now() - lastSpeechCancelAt;
+                const delayMs = sinceCancel < 120 ? Math.max(60, 120 - sinceCancel) : 20;
                 addTtsTimer(() => {
-                    if (token !== ttsPlayToken || settled) return;
+                    if (token !== ttsPlayToken || settled) {
+                        releaseUtterance();
+                        return;
+                    }
                     try {
+                        if (window.speechSynthesis.paused) {
+                            window.speechSynthesis.resume();
+                        }
                         window.speechSynthesis.speak(utt);
                     } catch (_e) {
-                        settle();
+                        settle(true);
                     }
-                }, 40);
+                }, delayMs);
             } catch (_e) {
+                if (typeof onFail === 'function') onFail('speech-error');
                 onChunkDone();
             }
         }
@@ -9355,12 +10094,17 @@
                     sharedTtsAudio.onended = null;
                     sharedTtsAudio.onerror = null;
                     sharedTtsAudio.onloadedmetadata = null;
+                    sharedTtsAudio.onplaying = null;
                     sharedTtsAudio.pause();
                 } catch (_e) {}
             }
             if (typeof window.speechSynthesis !== 'undefined') {
                 try {
-                    window.speechSynthesis.cancel();
+                    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                        window.speechSynthesis.cancel();
+                        lastSpeechCancelAt = Date.now();
+                    }
+                    activeSpeechUtterances = [];
                 } catch (_e) {}
             }
         }
@@ -9372,6 +10116,7 @@
                 return;
             }
             stopJapaneseSpeech();
+            clearTtsBlockedHint();
             const myToken = ttsPlayToken;
             const speed = typeof rate === 'number' && rate > 0 ? Math.max(0.5, Math.min(1.8, rate)) : 0.92;
             ttsSpeakingActive = true;
@@ -9389,6 +10134,16 @@
                 }
             };
 
+            const applyPlaybackRate = (el) => {
+                if (!el) return;
+                try {
+                    el.defaultPlaybackRate = speed;
+                    el.playbackRate = speed;
+                    if ('preservesPitch' in el) el.preservesPitch = true;
+                    if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = true;
+                } catch (_e) {}
+            };
+
             const playChunk = (idx) => {
                 if (myToken !== ttsPlayToken) return;
                 if (idx >= chunks.length) {
@@ -9398,74 +10153,145 @@
                 const chunk = chunks[idx];
                 const nextChunk = chunks[idx + 1];
                 if (nextChunk) {
-                    fetch('/api/tts?tl=ja&q=' + encodeURIComponent(nextChunk)).catch(() => {});
+                    fetchTtsBlobUrl(nextChunk).catch(() => {});
                 }
+
+                const playUrlOnElement = (targetAudio, srcUrl, attempt, isBlobUrl) => {
+                    if (myToken !== ttsPlayToken) return;
+                    let chunkDone = false;
+                    let guardTimer = null;
+                    const clearAudioHandlers = () => {
+                        targetAudio.onended = null;
+                        targetAudio.onerror = null;
+                        targetAudio.onloadedmetadata = null;
+                        targetAudio.onplaying = null;
+                        if (guardTimer) {
+                            clearTimeout(guardTimer);
+                            guardTimer = null;
+                        }
+                    };
+                    const nextStep = () => {
+                        if (chunkDone) return;
+                        chunkDone = true;
+                        clearAudioHandlers();
+                        if (myToken !== ttsPlayToken) return;
+                        playChunk(idx + 1);
+                    };
+                    const fallbackSpeech = (issueKind) => {
+                        if (chunkDone) return;
+                        chunkDone = true;
+                        clearAudioHandlers();
+                        if (myToken !== ttsPlayToken) return;
+                        if (issueKind === 'blocked') {
+                            notifyTtsPlaybackIssue('blocked');
+                        }
+                        speakChunkWithWebSpeech(
+                            chunk,
+                            speed,
+                            myToken,
+                            () => playChunk(idx + 1),
+                            issueKind === 'blocked' ? null : () => notifyTtsPlaybackIssue('network')
+                        );
+                    };
+                    const retryFreshOrFallback = (err) => {
+                        if (chunkDone || myToken !== ttsPlayToken) return;
+                        const errName = err && err.name ? String(err.name) : '';
+                        if (errName === 'NotAllowedError') {
+                            fallbackSpeech('blocked');
+                            return;
+                        }
+                        if (attempt === 0) {
+                            chunkDone = true;
+                            clearAudioHandlers();
+                            let freshEl = null;
+                            try {
+                                freshEl = new Audio();
+                                freshEl.preload = 'auto';
+                                freshEl.setAttribute('playsinline', '');
+                                sharedTtsAudio = freshEl;
+                            } catch (_e) {
+                                freshEl = null;
+                            }
+                            if (freshEl) {
+                                const retrySrc = isBlobUrl ? srcUrl : ('/api/tts?tl=ja&q=' + encodeURIComponent(chunk) + '&r=' + Date.now());
+                                addTtsTimer(() => {
+                                    playUrlOnElement(freshEl, retrySrc, 1, isBlobUrl);
+                                }, 45);
+                                return;
+                            }
+                        }
+                        fallbackSpeech('error');
+                    };
+
+                    guardTimer = addTtsTimer(
+                        nextStep,
+                        Math.min(18000, Math.max(6000, Math.round((chunk.length * 260) / speed) + 4000))
+                    );
+
+                    targetAudio.onloadedmetadata = () => {
+                        if (chunkDone || myToken !== ttsPlayToken) return;
+                        applyPlaybackRate(targetAudio);
+                        if (isFinite(targetAudio.duration) && targetAudio.duration > 0) {
+                            if (guardTimer) clearTimeout(guardTimer);
+                            guardTimer = addTtsTimer(nextStep, Math.ceil((targetAudio.duration / speed) * 1000) + 2800);
+                        }
+                    };
+                    targetAudio.onplaying = () => {
+                        if (chunkDone || myToken !== ttsPlayToken) return;
+                        ttsAudioUnlocked = true;
+                        clearTtsBlockedHint();
+                        applyPlaybackRate(targetAudio);
+                    };
+                    targetAudio.onended = nextStep;
+                    targetAudio.onerror = () => retryFreshOrFallback(null);
+
+                    try {
+                        targetAudio.muted = false;
+                        targetAudio.volume = 1;
+                        applyPlaybackRate(targetAudio);
+                        const canReuseSameSrc = targetAudio.getAttribute('data-tts-key') === chunk && targetAudio.src === srcUrl && targetAudio.readyState >= 1;
+                        if (canReuseSameSrc) {
+                            try { targetAudio.currentTime = 0; } catch (_e) {}
+                        } else {
+                            targetAudio.setAttribute('data-tts-key', chunk);
+                            targetAudio.src = srcUrl;
+                            try { targetAudio.load(); } catch (_e) {}
+                        }
+                        applyPlaybackRate(targetAudio);
+                        const playPromise = targetAudio.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.then(() => {
+                                ttsAudioUnlocked = true;
+                                clearTtsBlockedHint();
+                            }).catch((err) => {
+                                if (!chunkDone && myToken === ttsPlayToken) {
+                                    retryFreshOrFallback(err);
+                                }
+                            });
+                        }
+                    } catch (err) {
+                        retryFreshOrFallback(err);
+                    }
+                };
 
                 const audio = ensureSharedTtsAudio();
                 if (!audio) {
-                    speakChunkWithWebSpeech(chunk, speed, myToken, () => playChunk(idx + 1));
+                    speakChunkWithWebSpeech(chunk, speed, myToken, () => playChunk(idx + 1), () => notifyTtsPlaybackIssue('network'));
                     return;
                 }
 
-                let chunkDone = false;
-                let guardTimer = null;
-                const clearAudioHandlers = () => {
-                    audio.onended = null;
-                    audio.onerror = null;
-                    audio.onloadedmetadata = null;
-                    if (guardTimer) {
-                        clearTimeout(guardTimer);
-                        guardTimer = null;
-                    }
-                };
-                const nextStep = () => {
-                    if (chunkDone) return;
-                    chunkDone = true;
-                    clearAudioHandlers();
-                    if (myToken !== ttsPlayToken) return;
-                    playChunk(idx + 1);
-                };
-                const fallbackSpeech = () => {
-                    if (chunkDone) return;
-                    chunkDone = true;
-                    clearAudioHandlers();
-                    if (myToken !== ttsPlayToken) return;
-                    speakChunkWithWebSpeech(chunk, speed, myToken, () => playChunk(idx + 1));
-                };
-
-                guardTimer = addTtsTimer(
-                    nextStep,
-                    Math.min(18000, Math.max(5500, Math.round((chunk.length * 260) / speed) + 3500))
-                );
-
-                audio.onloadedmetadata = () => {
-                    if (chunkDone || myToken !== ttsPlayToken) return;
-                    if (isFinite(audio.duration) && audio.duration > 0) {
-                        if (guardTimer) clearTimeout(guardTimer);
-                        guardTimer = addTtsTimer(nextStep, Math.ceil((audio.duration / speed) * 1000) + 2500);
-                    }
-                };
-                audio.onended = nextStep;
-                audio.onerror = fallbackSpeech;
-
-                try {
-                    ttsAudioUnlocked = true;
-                    audio.volume = 1;
-                    audio.src = '/api/tts?tl=ja&q=' + encodeURIComponent(chunk);
-                    audio.playbackRate = speed;
-                    if ('preservesPitch' in audio) audio.preservesPitch = true;
-                    if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
-                    const playPromise = audio.play();
-                    if (playPromise && typeof playPromise.catch === 'function') {
-                        playPromise.catch(() => {
-                            if (!chunkDone && myToken === ttsPlayToken) {
-                                fallbackSpeech();
-                            }
-                        });
-                    }
-                } catch (_e) {
-                    fallbackSpeech();
+                // Prefer direct call on cached blob URL synchronously to keep Chrome user-gesture activation alive.
+                const cachedBlobUrl = ttsClientBlobCache.get(chunk);
+                if (cachedBlobUrl) {
+                    playUrlOnElement(audio, cachedBlobUrl, 0, true);
+                    return;
                 }
+
+                // Play directly from /api/tts on first play (preserves user-gesture activation in Chrome),
+                // and cache the blob in parallel for instant reliable replays.
+                const directUrl = '/api/tts?tl=ja&q=' + encodeURIComponent(chunk);
+                fetchTtsBlobUrl(chunk).catch(() => {});
+                playUrlOnElement(audio, directUrl, 0, false);
             };
 
             playChunk(0);
@@ -11871,8 +12697,18 @@
                 }, pauseMs);
             };
 
-            const estMs = Math.min(8000, Math.max(1800, targetText.length * 140));
-            safetyTimer = setTimeout(afterModelDone, estMs);
+            const estMs = Math.min(25000, Math.max(6000, targetText.length * 280 + 4000));
+            const scheduleSafety = () => {
+                safetyTimer = setTimeout(() => {
+                    if (triggered || myToken !== advConvoSeqToken) return;
+                    if (ttsSpeakingActive) {
+                        safetyTimer = setTimeout(afterModelDone, 2500);
+                        return;
+                    }
+                    afterModelDone();
+                }, estMs);
+            };
+            scheduleSafety();
             speakJapaneseText(targetText, afterModelDone, 0.92);
         }
 
@@ -12327,9 +13163,11 @@
 
         function stopAllModeTimers() {
             advConvoSeqToken++;
+            advBlitzSeqToken++;
             advChoukaiSeqToken++;
             stopJftTimer();
             if (typeof stopSpeedMatchTimer === 'function') stopSpeedMatchTimer();
+            if (typeof stopKanaReadTimer === 'function') stopKanaReadTimer(true);
             if (advModeTimerId) {
                 clearInterval(advModeTimerId);
                 advModeTimerId = null;
@@ -13143,9 +13981,12 @@
                 }
             }
 
+            const myBlitzToken = advBlitzSeqToken;
             let timerArmed = false;
             const armTimer = () => {
-                if (timerArmed) return;
+                if (timerArmed || myBlitzToken !== advBlitzSeqToken) return;
+                const curAdv = state.adventure;
+                if (!curAdv || curAdv.phase !== 'blitz' || !curAdv.blitz || curAdv.isLocked || curAdv.blitz.isFinished) return;
                 timerArmed = true;
                 if (advModeDelayTimerId) {
                     clearTimeout(advModeDelayTimerId);
@@ -13153,8 +13994,12 @@
                 }
                 startBlitzTurnTimer();
             };
+            const nextItem = bz.queue[bz.index + 1];
+            if (nextItem && typeof prefetchJapaneseTts === 'function') {
+                prefetchJapaneseTts(nextItem.kanji || nextItem.jp);
+            }
             speakJapaneseText(item.kanji || item.jp, armTimer);
-            advModeDelayTimerId = setTimeout(armTimer, 1600);
+            advModeDelayTimerId = setTimeout(armTimer, 2600);
         }
 
         function resolveBlitzAnswer(isCorrect, statusLabel) {
@@ -13199,8 +14044,10 @@
             advBlitzRevealText.textContent = (item.kanji || item.jp) + ' = ' + item.arti;
             advBlitzRevealText.classList.remove('hidden');
 
-            setTimeout(() => {
-                if (!state.adventure || state.adventure.phase !== 'blitz') return;
+            const myBlitzToken = advBlitzSeqToken;
+            advModeDelayTimerId = setTimeout(() => {
+                advModeDelayTimerId = null;
+                if (myBlitzToken !== advBlitzSeqToken || !state.adventure || state.adventure.phase !== 'blitz') return;
                 bz.index++;
                 renderBlitzQuestion();
             }, isCorrect ? 650 : 1150);
@@ -19358,6 +20205,7 @@
             { id: 'blitz', label: 'Dengar & Tangkap', short: 'Dengar & Tangkap' },
             { id: 'timeattack', label: 'Time Attack', short: 'Time Attack' },
             { id: 'speedmatch', label: 'Speed Match', short: 'Speed Match' },
+            { id: 'kanaread', label: 'Baca Cepat Kana', short: 'Baca Cepat' },
             { id: 'flashcard', label: 'Flashcard', short: 'Flashcard' }
         ];
 
@@ -19420,7 +20268,7 @@
                     if (stars > prev.bestStars) prev.bestStars = stars;
 
                     let isBetter = false;
-                    if (modeId === 'jft') {
+                    if (modeId === 'jft' || modeId === 'kanaread') {
                         isBetter = (score > prev.bestScore || (score === prev.bestScore && pct > prev.bestAccuracyPct));
                     } else if (modeId === 'speedmatch') {
                         if (score > 0 && (prev.bestScore <= 0 || score < prev.bestScore)) isBetter = true;
@@ -19440,7 +20288,7 @@
             }
 
             return Array.from(map.values()).sort((a, b) => {
-                if (modeId === 'jft') {
+                if (modeId === 'jft' || modeId === 'kanaread') {
                     return (b.bestScore - a.bestScore) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
                 }
                 if (modeId === 'speedmatch') {
@@ -19460,6 +20308,9 @@
             if (modeId === 'speedmatch') {
                 return (row.bestScore > 0 ? formatSpeedMatchCentis(row.bestScore) : '—') + ' · ' + row.bestAccuracyPct + '%';
             }
+            if (modeId === 'kanaread') {
+                return (row.bestScore || 0) + ' KPM · ' + row.bestAccuracyPct + '%';
+            }
             if (modeId === 'timeattack') {
                 return row.bestAccuracyPct + '% · Skor ' + row.bestScore;
             }
@@ -19474,12 +20325,15 @@
             if (modeId && modeId !== 'all') {
                 const mainMetric = modeId === 'jft'
                     ? (row.bestScore + '/250')
-                    : (modeId === 'speedmatch' && row.bestScore > 0 ? formatSpeedMatchCentis(row.bestScore) : (row.bestAccuracyPct + '%'));
+                    : (modeId === 'speedmatch' && row.bestScore > 0
+                        ? formatSpeedMatchCentis(row.bestScore)
+                        : (modeId === 'kanaread' && row.bestScore > 0 ? (row.bestScore + ' KPM') : (row.bestAccuracyPct + '%')));
                 const targetChip = row.bestTargetLabel
                     ? ('<span class="top-rank-jft">' + escapeHtml(row.bestTargetLabel) + '</span>')
                     : '';
                 const subParts = [row.attempts + 'x ujian'];
                 if (modeId === 'speedmatch') subParts.push('Akurasi ' + row.bestAccuracyPct + '%');
+                else if (modeId === 'kanaread') subParts.push('Mandiri ' + row.bestAccuracyPct + '%');
                 else if (row.bestMaxScore > 0 && modeId !== 'jft') subParts.push(row.bestScore + '/' + row.bestMaxScore);
                 if (row.bestVoiceAccPct >= 0) subParts.push('Suara ' + row.bestVoiceAccPct + '%');
                 return (
@@ -19595,7 +20449,9 @@
                         ? ('<div style="font-weight:800;color:var(--heading);">' + row.bestScore + '/250</div><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(evaluateJftScore(row.bestScore).level) + ' · ' + row.bestAccuracyPct + '%</div>')
                         : (modeId === 'speedmatch' && row.bestScore > 0
                             ? ('<div style="font-weight:800;color:var(--heading);">' + formatSpeedMatchCentis(row.bestScore) + '</div><div style="font-size:11px;color:var(--text-muted);">Akurasi ' + row.bestAccuracyPct + '%</div>')
-                            : ('<div style="font-weight:800;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' + (row.bestMaxScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">' + row.bestScore + '/' + row.bestMaxScore + '</div>' : (row.bestScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">Skor ' + row.bestScore + '</div>' : ''))));
+                            : (modeId === 'kanaread' && row.bestScore > 0
+                                ? ('<div style="font-weight:800;color:var(--heading);">' + row.bestScore + ' KPM</div><div style="font-size:11px;color:var(--text-muted);">Mandiri ' + row.bestAccuracyPct + '%</div>')
+                                : ('<div style="font-weight:800;color:var(--heading);">' + row.bestAccuracyPct + '%</div>' + (row.bestMaxScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">' + row.bestScore + '/' + row.bestMaxScore + '</div>' : (row.bestScore > 0 ? '<div style="font-size:11px;color:var(--text-muted);">Skor ' + row.bestScore + '</div>' : '')))));
                     const voiceText = row.bestVoiceAccPct >= 0 ? (row.bestVoiceAccPct + '%') : '—';
                     return (
                         '<tr' + (isMe ? ' style="background:var(--orange-soft);"' : '') + '>' +
@@ -20466,6 +21322,10 @@
             if (r.mode === 'speedmatch' && score > 0) {
                 return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + formatSpeedMatchCentis(score) + '</div>' +
                     '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">Akurasi ' + pct + '%' + (starLabel ? (' · <span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>') : '') + '</div>';
+            }
+            if (r.mode === 'kanaread' && score > 0) {
+                return '<div style="font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;">' + score + ' KPM</div>' +
+                    '<div style="font-size:11.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">Mandiri ' + pct + '%' + (starLabel ? (' · <span style="color:var(--orange);">' + escapeHtml(starLabel) + '</span>') : '') + '</div>';
             }
             const subParts = [];
             if (maxScore > 0) subParts.push(score + '/' + maxScore);
@@ -21850,6 +22710,7 @@
             state.currentExam = null;
             state.flashcard = null;
             state.speedMatch = null;
+            state.kanaRead = null;
             state.adventure = null;
             state.jft = null;
             state.cachedTableItems = null;
@@ -21962,6 +22823,10 @@
             tabSpeedMatchBtn.addEventListener('click', () => switchActivityTab('speedmatch'));
         }
 
+        if (tabKanaReadBtn) {
+            tabKanaReadBtn.addEventListener('click', () => switchActivityTab('kanaread'));
+        }
+
         tabAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
 
         if (tabVocabBtn) {
@@ -21980,6 +22845,9 @@
         }
         if (motivGoSpeedMatchBtn) {
             motivGoSpeedMatchBtn.addEventListener('click', () => switchActivityTab('speedmatch'));
+        }
+        if (motivGoKanaReadBtn) {
+            motivGoKanaReadBtn.addEventListener('click', () => switchActivityTab('kanaread'));
         }
         if (motivGoAdventureBtn) {
             motivGoAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
@@ -22513,12 +23381,20 @@
         // Conversation practice events
         advConvoSpeakBtn.addEventListener('click', () => {
             const c = state.adventure && state.adventure.convo && state.adventure.convo.currentQ && state.adventure.convo.currentQ.convo;
-            if (c) speakJapaneseText(c.tanya_kanji || c.tanya_jp);
+            if (c) {
+                stopAdventureMic();
+                setMicUIState('idle');
+                speakJapaneseText(c.tanya_kanji || c.tanya_jp);
+            }
         });
         if (advConvoJawabSpeakBtn) {
             advConvoJawabSpeakBtn.addEventListener('click', () => {
                 const c = state.adventure && state.adventure.convo && state.adventure.convo.currentQ && state.adventure.convo.currentQ.convo;
-                if (c) speakJapaneseText(c.jawab_kanji || c.jawab_jp);
+                if (c) {
+                    stopAdventureMic();
+                    setMicUIState('idle');
+                    speakJapaneseText(c.jawab_kanji || c.jawab_jp);
+                }
             });
         }
         if (advConvoPassageSpeakBtn) {
@@ -22527,7 +23403,11 @@
                 if (!cq || !cq.isConvoPassage || !cq.passageState) return;
                 const ps = cq.passageState;
                 const para = ps.story && ps.story.paragraf && ps.story.paragraf[ps.paraIndex];
-                if (para) speakJapaneseText(para.kanji || para.hira);
+                if (para) {
+                    stopAdventureMic();
+                    setMicUIState('idle');
+                    speakJapaneseText(para.kanji || para.hira);
+                }
             });
         }
         if (advConvoPassageNextBtn) {
@@ -22544,7 +23424,11 @@
         }
         advConvoCorrSpeakBtn.addEventListener('click', () => {
             const c = state.adventure && state.adventure.convo && state.adventure.convo.currentQ && state.adventure.convo.currentQ.convo;
-            if (c) speakJapaneseText(c.jawab_kanji || c.jawab_jp);
+            if (c) {
+                stopAdventureMic();
+                setMicUIState('idle');
+                speakJapaneseText(c.jawab_kanji || c.jawab_jp);
+            }
         });
         advConvoMicBtn.addEventListener('click', () => {
             if (!state.adventure || state.adventure.phase !== 'convo') return;
@@ -24014,6 +24898,1104 @@
             });
         }
 
+        // ===== LATIHAN MEMBACA CEPAT HIRAGANA & KATAKANA (1 HALAMAN ACAK) =====
+        const CURATED_KATAKANA_BANK = [
+            { kana: 'コーヒー', arti: 'Kopi' },
+            { kana: 'スーパー', arti: 'Supermarket' },
+            { kana: 'レストラン', arti: 'Restoran' },
+            { kana: 'コンビニ', arti: 'Minimarket 24 jam' },
+            { kana: 'スマホ', arti: 'Smartphone / HP' },
+            { kana: 'パソコン', arti: 'Laptop / Komputer' },
+            { kana: 'インターネット', arti: 'Internet' },
+            { kana: 'メッセージ', arti: 'Pesan' },
+            { kana: 'スケジュール', arti: 'Jadwal' },
+            { kana: 'ミーティング', arti: 'Rapat' },
+            { kana: 'プレゼント', arti: 'Hadiah' },
+            { kana: 'パスポート', arti: 'Paspor' },
+            { kana: 'ホテル', arti: 'Hotel' },
+            { kana: 'タクシー', arti: 'Taksi' },
+            { kana: 'エレベーター', arti: 'Lift' },
+            { kana: 'エスカレーター', arti: 'Eskalator' },
+            { kana: 'クレジットカード', arti: 'Kartu kredit' },
+            { kana: 'キャッシュカード', arti: 'Kartu ATM' },
+            { kana: 'エアコン', arti: 'AC / Pendingin ruangan' },
+            { kana: 'シャワー', arti: 'Shower mandi' },
+            { kana: 'マンション', arti: 'Apartemen beton' },
+            { kana: 'アパート', arti: 'Apartemen kayu' },
+            { kana: 'メニュー', arti: 'Menu makanan' },
+            { kana: 'デザート', arti: 'Makanan penutup' },
+            { kana: 'フルーツ', arti: 'Buah-buahan' },
+            { kana: 'サラダ', arti: 'Salad' },
+            { kana: 'サンドイッチ', arti: 'Roti isi' },
+            { kana: 'アイスクリーム', arti: 'Es krim' },
+            { kana: 'チョコレート', arti: 'Cokelat' },
+            { kana: 'ハンバーガー', arti: 'Hamburger' },
+            { kana: 'ジュース', arti: 'Jus' },
+            { kana: 'シャツ', arti: 'Kemeja' },
+            { kana: 'ネクタイ', arti: 'Dasi' },
+            { kana: 'スポーツ', arti: 'Olahraga' },
+            { kana: 'サッカー', arti: 'Sepak bola' },
+            { kana: 'テニス', arti: 'Tenis' },
+            { kana: 'カメラ', arti: 'Kamera' },
+            { kana: 'ノート', arti: 'Buku catatan' },
+            { kana: 'ペン', arti: 'Pena' },
+            { kana: 'ボールペン', arti: 'Bolpoin' },
+            { kana: 'テーブル', arti: 'Meja makan' },
+            { kana: 'ベッド', arti: 'Tempat tidur' },
+            { kana: 'ドア', arti: 'Pintu' },
+            { kana: 'テレビ', arti: 'Televisi' },
+            { kana: 'ラジオ', arti: 'Radio' },
+            { kana: 'ニュース', arti: 'Berita' },
+            { kana: 'テスト', arti: 'Ujian / Tes' },
+            { kana: 'アルバイト', arti: 'Kerja paruh waktu' },
+            { kana: 'エンジニア', arti: 'Insinyur' },
+            { kana: 'ボランティア', arti: 'Sukarelawan' },
+            { kana: 'インドネシア', arti: 'Indonesia' },
+            { kana: 'アメリカ', arti: 'Amerika' },
+            { kana: 'エネルギー', arti: 'Energi' },
+            { kana: 'システム', arti: 'Sistem' },
+            { kana: 'データ', arti: 'Data' },
+            { kana: 'パーティー', arti: 'Pesta' },
+            { kana: 'チケット', arti: 'Tiket' },
+            { kana: 'ハンカチ', arti: 'Sapu tangan' },
+            { kana: 'サンダル', arti: 'Sandal' },
+            { kana: 'カレンダー', arti: 'Kalender' }
+        ];
+
+        const CURATED_HIRAGANA_BANK = [
+            { kana: 'がっこう', arti: 'Sekolah' },
+            { kana: 'びょういん', arti: 'Rumah sakit' },
+            { kana: 'きょうしつ', arti: 'Ruang kelas' },
+            { kana: 'としょかん', arti: 'Perpustakaan' },
+            { kana: 'しゅくだい', arti: 'Pekerjaan rumah (PR)' },
+            { kana: 'べんきょう', arti: 'Belajar' },
+            { kana: 'ともだち', arti: 'Teman' },
+            { kana: 'せんせい', arti: 'Guru' },
+            { kana: 'かいしゃいん', arti: 'Karyawan perusahaan' },
+            { kana: 'でんしゃ', arti: 'Kereta listrik' },
+            { kana: 'じてんしゃ', arti: 'Sepeda' },
+            { kana: 'しんかんせん', arti: 'Kereta cepat Shinkansen' },
+            { kana: 'ひこうき', arti: 'Pesawat terbang' },
+            { kana: 'ゆうびんきょく', arti: 'Kantor pos' },
+            { kana: 'じどうはんばいき', arti: 'Mesin jual otomatis' },
+            { kana: 'おてあらい', arti: 'Toilet / Kamar kecil' },
+            { kana: 'だいどころ', arti: 'Dapur' },
+            { kana: 'れいぞうこ', arti: 'Kulkas' },
+            { kana: 'あさごはん', arti: 'Sarapan pagi' },
+            { kana: 'ひるごはん', arti: 'Makan siang' },
+            { kana: 'ばんごはん', arti: 'Makan malam' },
+            { kana: 'くだもの', arti: 'Buah-buahan' },
+            { kana: 'おんがく', arti: 'Musik' },
+            { kana: 'りょうり', arti: 'Masakan' },
+            { kana: 'りょこう', arti: 'Wisata / Perjalanan' },
+            { kana: 'たんじょうび', arti: 'Hari ulang tahun' },
+            { kana: 'にちようび', arti: 'Hari Minggu' },
+            { kana: 'げつようび', arti: 'Hari Senin' },
+            { kana: 'あたたかい', arti: 'Hangat' },
+            { kana: 'おもしろい', arti: 'Menarik' },
+            { kana: 'むずかしい', arti: 'Sulit' },
+            { kana: 'いそがしい', arti: 'Sibuk' },
+            { kana: 'にぎやか', arti: 'Ramai' },
+            { kana: 'しずか', arti: 'Tenang / Sunyi' },
+            { kana: 'げんき', arti: 'Sehat / Semangat' },
+            { kana: 'いっしょに', arti: 'Bersama-sama' },
+            { kana: 'ときどき', arti: 'Kadang-kadang' },
+            { kana: 'ありがとうございます', arti: 'Terima kasih banyak' },
+            { kana: 'おめでとうございます', arti: 'Selamat!' },
+            { kana: 'きをつけて', arti: 'Hati-hati' },
+            { kana: 'やくそく', arti: 'Janji' },
+            { kana: 'しゃしん', arti: 'Foto' },
+            { kana: 'きっぷ', arti: 'Karcis / Tiket' },
+            { kana: 'ざっし', arti: 'Majalah' },
+            { kana: 'おみやげ', arti: 'Oleh-oleh' },
+            { kana: 'ちかてつ', arti: 'Kereta bawah tanah' }
+        ];
+
+        const CURATED_KANA_SENTENCES = [
+            { kana: 'まいあさ しちじに おきて、パンと コーヒーを たべます。', arti: 'Setiap pagi bangun jam 7, lalu makan roti dan minum kopi.' },
+            { kana: 'えきの まえの コンビニで おにぎりと ジュースを かいました。', arti: 'Saya membeli onigiri dan jus di minimarket depan stasiun.' },
+            { kana: 'どようびに ともだちと スーパーへ かいものに いきます。', arti: 'Hari Sabtu pergi berbelanja ke supermarket bersama teman.' },
+            { kana: 'あたらしい パソコンで にほんごの テストを べんきょうします。', arti: 'Saya belajar tes bahasa Jepang dengan komputer baru.' },
+            { kana: 'ひるやすみに レストランで カレーライスと サラダを たべました。', arti: 'Saat istirahat siang saya makan nasi kari dan salad di restoran.' },
+            { kana: 'あめが ふっていますから、タクシーで ホテルへ かえります。', arti: 'Karena turun hujan, saya pulang ke hotel naik taksi.' },
+            { kana: 'わたしの しゅみは サッカーと アニメを みることです。', arti: 'Hobi saya adalah sepak bola dan menonton anime.' },
+            { kana: 'きょうしつの エアコンを つけて、ノートに ひらがなを かきます。', arti: 'Menyalakan AC ruang kelas, lalu menulis hiragana di buku catatan.' },
+            { kana: 'らいしゅう ひこうきで インドネシアから にほんへ いきます。', arti: 'Minggu depan pergi dari Indonesia ke Jepang naik pesawat.' },
+            { kana: 'パスポートと チケットを かばんの なかに いれましたか。', arti: 'Apakah paspor dan tiket sudah dimasukkan ke dalam tas?' },
+            { kana: 'しゅうまつに デパートで プレゼントと ネクタイを みました。', arti: 'Pada akhir pekan melihat hadiah dan dasi di department store.' },
+            { kana: 'スマホの メッセージを よんでから、すぐ メールを おくります。', arti: 'Setelah membaca pesan di smartphone, segera mengirim email.' },
+            { kana: 'カフェの テーブルの うえに カメラと めがねが あります。', arti: 'Di atas meja kafe ada kamera dan kacamata.' },
+            { kana: 'にちようびの ごご、こうえんで テニスと ジョギングを します。', arti: 'Minggu siang, bermain tenis dan jogging di taman.' },
+            { kana: 'アルバイトの スケジュールを カレンダーに かいて おきます。', arti: 'Saya menuliskan jadwal kerja paruh waktu di kalender.' },
+            { kana: 'しょくどうの メニューの なかで ラーメンが いちばん すきです。', arti: 'Di antara menu kantin, saya paling suka ramen.' },
+            { kana: 'シャワーを あびてから、ベッドで おんがくを ききます。', arti: 'Setelah mandi shower, saya mendengarkan musik di tempat tidur.' },
+            { kana: 'かいしゃの ミーティングは じゅうじから エレベーターの よこの へやです。', arti: 'Rapat perusahaan mulai jam 10 di ruang sebelah lift.' }
+        ];
+
+        const KANA_SYLLABLE_CONFUSION_BANK = {
+            hiragana: [
+                'あ', 'お', 'め', 'ぬ', 'わ', 'れ', 'ね', 'は', 'ほ', 'ま',
+                'さ', 'き', 'ち', 'ら', 'る', 'ろ', 'つ', 'す', 'し', 'て',
+                'と', 'そ', 'ん', 'え', 'い', 'こ', 'た', 'な', 'に', 'ふ',
+                'が', 'ぎ', 'ぐ', 'げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ',
+                'だ', 'で', 'ど', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ',
+                'ぷ', 'ぺ', 'ぽ', 'きゃ', 'きゅ', 'きょ', 'しゃ', 'しゅ', 'しょ',
+                'ちゃ', 'ちゅ', 'ちょ', 'にゃ', 'ひゃ', 'みゃ', 'りゃ', 'じゃ', 'じょ',
+                'っあ', 'っき', 'っしゃ', 'っち', 'っぱ', 'おう', 'ゆう', 'きょう'
+            ],
+            katakana: [
+                'シ', 'ツ', 'ソ', 'ン', 'ノ', 'ア', 'マ', 'ク', 'ケ', 'タ',
+                'ワ', 'ウ', 'ラ', 'フ', 'コ', 'ユ', 'ヨ', 'ヌ', 'ス', 'ネ',
+                'ホ', 'オ', 'ナ', 'メ', 'チ', 'テ', 'ト', 'ハ', 'ヒ', 'ヘ',
+                'ガ', 'ギ', 'グ', 'ゲ', 'ゴ', 'ザ', 'ジ', 'ズ', 'ゼ', 'ゾ',
+                'ダ', 'デ', 'ド', 'バ', 'ビ', 'ブ', 'ベ', 'ボ', 'パ', 'ピ',
+                'プ', 'ペ', 'ポ', 'キャ', 'キュ', 'キョ', 'シャ', 'シュ', 'ショ',
+                'チャ', 'チュ', 'チョ', 'ジャ', 'ジュ', 'ジョ', 'ティ', 'ディ', 'ファ',
+                'フィ', 'フェ', 'フォ', 'ウィ', 'ウェ', 'ヴァ', 'ッ', 'カー', 'スー', 'トー'
+            ]
+        };
+
+        const EXTENDED_KANA_DIGRAPHS = {
+            'きゃ':'kya','きゅ':'kyu','きょ':'kyo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+            'しゃ':'sha','しゅ':'shu','しょ':'sho','じゃ':'ja','じゅ':'ju','じょ':'jo',
+            'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+            'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','びゃ':'bya','びゅ':'byu','びょ':'byo',
+            'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
+            'りゃ':'rya','りゅ':'ryu','りょ':'ryo',
+            'てぃ':'ti','でぃ':'di','とぅ':'tu','どぅ':'du',
+            'ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo',
+            'うぃ':'wi','うぇ':'we','うぉ':'wo',
+            'しぇ':'she','じぇ':'je','ちぇ':'che',
+            'つぁ':'tsa','つぃ':'tsi','つぇ':'tse','つぉ':'tso',
+            'ゔぁ':'va','ゔぃ':'vi','ゔ':'vu','ゔぇ':'ve','ゔぉ':'vo'
+        };
+
+        let kanaReadRafId = null;
+        let kanaReadSpeakingPage = false;
+        let kanaReadCheckState = null;
+
+        function hiraganaToKatakana(str) {
+            return String(str || '').replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+        }
+
+        function formatKanaReadingRomaji(jpText, isSentence) {
+            const raw = String(jpText || '').trim();
+            if (!raw) return '';
+            const tokens = raw.split(/\s+/);
+            const converted = tokens.map((tok) => {
+                const hira = katakanaToHiragana(tok).replace(/ヴ/g, 'ゔ');
+                let out = '';
+                let lastVowel = '';
+                for (let i = 0; i < hira.length; i++) {
+                    const ch = hira[i];
+                    if (ch === 'ー') {
+                        if (lastVowel) out += lastVowel;
+                        continue;
+                    }
+                    if (ch === 'っ') {
+                        const next2 = EXTENDED_KANA_DIGRAPHS[hira.slice(i + 1, i + 3)] || KANA_ROMAJI_MAP[hira.slice(i + 1, i + 3)] || KANA_ROMAJI_MAP[hira[i + 1]] || '';
+                        if (next2) out += next2[0];
+                        continue;
+                    }
+                    const pair = hira.slice(i, i + 2);
+                    const mappedPair = EXTENDED_KANA_DIGRAPHS[pair] || KANA_ROMAJI_MAP[pair];
+                    if (mappedPair) {
+                        out += mappedPair;
+                        lastVowel = mappedPair.slice(-1);
+                        i++;
+                        continue;
+                    }
+                    const single = EXTENDED_KANA_DIGRAPHS[ch] || KANA_ROMAJI_MAP[ch];
+                    if (single) {
+                        out += single;
+                        lastVowel = single.slice(-1);
+                    } else if (/[、,。．.!?！？「」『』・]/.test(ch)) {
+                        out += ch === '。' ? '.' : (ch === '、' ? ',' : (ch === '・' ? ' ' : ch));
+                        lastVowel = '';
+                    } else {
+                        out += ch;
+                        lastVowel = '';
+                    }
+                }
+                if (isSentence && (tok === 'は' || tok === 'ハ')) return 'wa';
+                if (isSentence && (tok === 'へ' || tok === 'ヘ')) return 'e';
+                if (isSentence && (tok === 'を' || tok === 'ヲ')) return 'o';
+                return out;
+            });
+            return converted.join(' ').replace(/\s+([,.!?])/g, '$1').trim();
+        }
+
+        function countKanaCharsInText(str) {
+            const matches = String(str || '').match(/[\u3041-\u309f\u30a1-\u30ff]/g);
+            return matches ? matches.length : 0;
+        }
+
+        function loadKanaReadStore() {
+            try {
+                const raw = localStorage.getItem(KANA_READ_STORE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (_e) {
+                return {};
+            }
+        }
+
+        function saveKanaReadStore(store) {
+            try {
+                localStorage.setItem(KANA_READ_STORE_KEY, JSON.stringify(store));
+            } catch (_e) {}
+        }
+
+        function getStudentKanaReadRecord(studentName) {
+            const key = String(studentName || getUpperStudentName() || 'SISWA').trim().toUpperCase();
+            const store = loadKanaReadStore();
+            const raw = store[key];
+            if (!raw || typeof raw !== 'object') {
+                return {
+                    bestKpmByCat: {},
+                    bestOverallKpm: 0,
+                    totalSessions: 0,
+                    prefs: { script: 'mixed', mode: 'words', length: 'medium', size: 'md', showRomaji: false, showSpaces: true, speakOnTap: true },
+                    history: []
+                };
+            }
+            const bestKpmByCat = (raw.bestKpmByCat && typeof raw.bestKpmByCat === 'object') ? { ...raw.bestKpmByCat } : {};
+            let maxKpm = Math.max(0, Math.round(Number(raw.bestOverallKpm || 0)));
+            Object.values(bestKpmByCat).forEach((v) => {
+                const n = Math.round(Number(v || 0));
+                if (n > maxKpm) maxKpm = n;
+            });
+            return {
+                bestKpmByCat: bestKpmByCat,
+                bestOverallKpm: maxKpm,
+                totalSessions: Math.max(0, Math.round(Number(raw.totalSessions || 0))),
+                prefs: (raw.prefs && typeof raw.prefs === 'object') ? raw.prefs : { script: 'mixed', mode: 'words', length: 'medium', size: 'md', showRomaji: false, showSpaces: true, speakOnTap: true },
+                history: Array.isArray(raw.history) ? raw.history.slice(0, 25) : []
+            };
+        }
+
+        function getKanaReadCategoryKey(script, mode) {
+            return String(script || 'mixed') + '_' + String(mode || 'words');
+        }
+
+        function getKanaReadScriptLabel(script) {
+            if (script === 'hiragana') return 'Hiragana Saja';
+            if (script === 'katakana') return 'Katakana Saja';
+            return 'Campur (Hiragana + Katakana)';
+        }
+
+        function getKanaReadModeLabel(mode) {
+            if (mode === 'passage') return 'Kalimat & Paragraf';
+            if (mode === 'syllables') return 'Suku Kata & Huruf';
+            return 'Kata Acak';
+        }
+
+        function syncKanaReadLengthOptions(mode) {
+            if (!krLengthSelect) return;
+            const opts = krLengthSelect.options;
+            if (mode === 'passage') {
+                if (opts[0]) opts[0].textContent = 'Ringkas (6 kalimat)';
+                if (opts[1]) opts[1].textContent = 'Standar (8 kalimat)';
+                if (opts[2]) opts[2].textContent = 'Penuh (10 kalimat)';
+            } else if (mode === 'syllables') {
+                if (opts[0]) opts[0].textContent = 'Ringkas (40 huruf)';
+                if (opts[1]) opts[1].textContent = 'Standar (60 huruf)';
+                if (opts[2]) opts[2].textContent = 'Penuh (80 huruf)';
+            } else {
+                if (opts[0]) opts[0].textContent = 'Ringkas (24 kata)';
+                if (opts[1]) opts[1].textContent = 'Standar (36 kata)';
+                if (opts[2]) opts[2].textContent = 'Penuh (48 kata)';
+            }
+        }
+
+        function getKanaReadTargetCount(mode, lenKey) {
+            if (mode === 'passage') {
+                return lenKey === 'short' ? 6 : (lenKey === 'long' ? 10 : 8);
+            }
+            if (mode === 'syllables') {
+                return lenKey === 'short' ? 40 : (lenKey === 'long' ? 80 : 60);
+            }
+            return lenKey === 'short' ? 24 : (lenKey === 'long' ? 48 : 36);
+        }
+
+        function buildKanaReadItems(script, mode, count) {
+            loadVocabData();
+            const cleanPureKana = (text) => String(text || '')
+                .replace(/[～~〜]/g, '')
+                .replace(/（[^）]*）?/g, '')
+                .replace(/\([^)]*\)?/g, '')
+                .split(/[、,／/]+/)[0]
+                .trim();
+
+            if (mode === 'syllables') {
+                const hPool = KANA_SYLLABLE_CONFUSION_BANK.hiragana;
+                const kPool = KANA_SYLLABLE_CONFUSION_BANK.katakana;
+                let sourcePool = [];
+                if (script === 'hiragana') sourcePool = hPool.slice();
+                else if (script === 'katakana') sourcePool = kPool.slice();
+                else sourcePool = hPool.slice(0, 42).concat(kPool.slice(0, 42));
+                const out = [];
+                while (out.length < count) {
+                    const batch = shuffle(sourcePool.slice());
+                    for (let i = 0; i < batch.length && out.length < count; i++) {
+                        const tok = batch[i];
+                        const isKata = /[\u30a1-\u30ff]/.test(tok) && !/[\u3041-\u309f]/.test(tok);
+                        out.push({
+                            text: tok,
+                            romaji: formatKanaReadingRomaji(tok, false),
+                            arti: isKata ? 'Katakana' : 'Hiragana',
+                            isKatakana: isKata
+                        });
+                    }
+                }
+                return out;
+            }
+
+            if (mode === 'passage') {
+                const sentencePool = [];
+                const seenSent = new Set();
+                const pushSentence = (rawJp, arti) => {
+                    let text = String(rawJp || '').trim();
+                    if (!text || text.length < 6 || text.length > 90) return;
+                    if (/[\u4e00-\u9faf\u3400-\u4dbfa-zA-Z0-9]/.test(text)) return;
+                    if (script === 'hiragana') text = katakanaToHiragana(text);
+                    else if (script === 'katakana') text = hiraganaToKatakana(text);
+                    const key = text.replace(/\s+/g, '');
+                    if (seenSent.has(key)) return;
+                    seenSent.add(key);
+                    sentencePool.push({
+                        text: text,
+                        romaji: formatKanaReadingRomaji(text, true),
+                        arti: String(arti || '').trim(),
+                        isKatakana: script === 'katakana'
+                    });
+                };
+
+                for (let i = 0; i < CURATED_KANA_SENTENCES.length; i++) {
+                    pushSentence(CURATED_KANA_SENTENCES[i].kana, CURATED_KANA_SENTENCES[i].arti);
+                }
+                if (typeof STORY_DATA !== 'undefined' && Array.isArray(STORY_DATA)) {
+                    for (let i = 0; i < STORY_DATA.length; i++) {
+                        const st = STORY_DATA[i];
+                        const paras = Array.isArray(st && st[2]) ? st[2] : [];
+                        for (let p = 0; p < paras.length; p++) {
+                            if (paras[p] && paras[p][1]) pushSentence(paras[p][1], paras[p][2] || '');
+                        }
+                    }
+                }
+                return shuffle(sentencePool).slice(0, count);
+            }
+
+            // mode === 'words': balance Hiragana & Katakana real words
+            const hiraWords = [];
+            const kataWords = [];
+            const seenHira = new Set();
+            const seenKata = new Set();
+
+            const addWord = (rawJp, arti) => {
+                const w = cleanPureKana(rawJp);
+                if (!w || w.length < 2 || w.length > 14) return;
+                if (/[\u4e00-\u9faf\u3400-\u4dbfa-zA-Z0-9\s]/.test(w)) return;
+                const hasHira = /[\u3041-\u309f]/.test(w);
+                const hasKata = /[\u30a1-\u30ff]/.test(w);
+                if (hasKata && !hasHira) {
+                    if (!seenKata.has(w)) {
+                        seenKata.add(w);
+                        kataWords.push({ text: w, romaji: formatKanaReadingRomaji(w, false), arti: String(arti || '').trim(), isKatakana: true });
+                    }
+                } else if (hasHira && !hasKata) {
+                    if (!seenHira.has(w)) {
+                        seenHira.add(w);
+                        hiraWords.push({ text: w, romaji: formatKanaReadingRomaji(w, false), arti: String(arti || '').trim(), isKatakana: false });
+                    }
+                }
+            };
+
+            for (let i = 0; i < CURATED_KATAKANA_BANK.length; i++) addWord(CURATED_KATAKANA_BANK[i].kana, CURATED_KATAKANA_BANK[i].arti);
+            for (let i = 0; i < CURATED_HIRAGANA_BANK.length; i++) addWord(CURATED_HIRAGANA_BANK[i].kana, CURATED_HIRAGANA_BANK[i].arti);
+            for (let i = 0; i < VOCAB_DATA.length; i++) {
+                const v = VOCAB_DATA[i];
+                if (v && v.jp) addWord(v.jp, v.arti || '');
+            }
+
+            if (script === 'hiragana') {
+                return shuffle(hiraWords).slice(0, count);
+            }
+            if (script === 'katakana') {
+                return shuffle(kataWords).slice(0, count);
+            }
+            const half = Math.ceil(count / 2);
+            const pickedH = shuffle(hiraWords).slice(0, half);
+            const pickedK = shuffle(kataWords).slice(0, count - pickedH.length);
+            return shuffle(pickedH.concat(pickedK));
+        }
+
+        function ensureKanaReadState() {
+            const upperName = getUpperStudentName() || 'SISWA';
+            const rec = getStudentKanaReadRecord(upperName);
+            const prefs = rec.prefs || {};
+            if (!state.kanaRead) {
+                state.kanaRead = {
+                    script: (prefs.script === 'hiragana' || prefs.script === 'katakana') ? prefs.script : 'mixed',
+                    mode: (prefs.mode === 'passage' || prefs.mode === 'syllables') ? prefs.mode : 'words',
+                    length: (prefs.length === 'short' || prefs.length === 'long') ? prefs.length : 'medium',
+                    size: (prefs.size === 'lg' || prefs.size === 'xl') ? prefs.size : 'md',
+                    showRomaji: Boolean(prefs.showRomaji),
+                    showSpaces: prefs.showSpaces !== false,
+                    speakOnTap: prefs.speakOnTap !== false,
+                    items: [],
+                    totalChars: 0,
+                    cursorIdx: -1,
+                    peekedIndices: new Set(),
+                    isRunning: false,
+                    isFinished: false,
+                    startedAtPerf: 0,
+                    elapsedMs: 0,
+                    finalKpm: 0
+                };
+            }
+            return state.kanaRead;
+        }
+
+        function saveKanaReadPrefs() {
+            const kr = state.kanaRead;
+            const upper = getUpperStudentName();
+            if (!kr || !upper) return;
+            const store = loadKanaReadStore();
+            const rec = getStudentKanaReadRecord(upper);
+            rec.prefs = {
+                script: kr.script,
+                mode: kr.mode,
+                length: kr.length,
+                size: kr.size,
+                showRomaji: Boolean(kr.showRomaji),
+                showSpaces: Boolean(kr.showSpaces),
+                speakOnTap: Boolean(kr.speakOnTap)
+            };
+            store[upper] = rec;
+            saveKanaReadStore(store);
+        }
+
+        function stopKanaReadTimer(keepElapsed) {
+            if (kanaReadRafId) {
+                cancelAnimationFrame(kanaReadRafId);
+                kanaReadRafId = null;
+            }
+            if (kanaReadSpeakingPage) {
+                kanaReadSpeakingPage = false;
+                stopJapaneseSpeech();
+                if (krSpeakPageBtn) krSpeakPageBtn.textContent = 'Dengar Halaman';
+            }
+            const kr = state.kanaRead;
+            if (kr && kr.isRunning) {
+                if (keepElapsed && kr.startedAtPerf > 0) {
+                    kr.elapsedMs = Math.max(0, Math.round(performance.now() - kr.startedAtPerf));
+                }
+                kr.isRunning = false;
+                kr.startedAtPerf = 0;
+                updateKanaReadHud();
+            }
+        }
+
+        function shuffleNewKanaReadPage(keepPrefsSaved) {
+            const kr = ensureKanaReadState();
+            stopKanaReadTimer(false);
+            const count = getKanaReadTargetCount(kr.mode, kr.length);
+            const items = buildKanaReadItems(kr.script, kr.mode, count);
+            let totalChars = 0;
+            for (let i = 0; i < items.length; i++) {
+                totalChars += countKanaCharsInText(items[i].text);
+            }
+            kr.items = items;
+            kr.totalChars = totalChars;
+            kr.cursorIdx = -1;
+            kr.peekedIndices = new Set();
+            kr.isRunning = false;
+            kr.isFinished = false;
+            kr.startedAtPerf = 0;
+            kr.elapsedMs = 0;
+            kr.finalKpm = 0;
+            kanaReadCheckState = null;
+
+            if (krResultBanner) krResultBanner.classList.add('hidden');
+            if (krQuickCheckBox) krQuickCheckBox.classList.add('hidden');
+            if (keepPrefsSaved) saveKanaReadPrefs();
+            resetKanaReadPeekBar();
+            renderKanaReadPage();
+        }
+
+        function repeatCurrentKanaReadPage() {
+            const kr = ensureKanaReadState();
+            stopKanaReadTimer(false);
+            kr.cursorIdx = -1;
+            kr.peekedIndices = new Set();
+            kr.isRunning = false;
+            kr.isFinished = false;
+            kr.startedAtPerf = 0;
+            kr.elapsedMs = 0;
+            kr.finalKpm = 0;
+            kanaReadCheckState = null;
+            if (krResultBanner) krResultBanner.classList.add('hidden');
+            if (krQuickCheckBox) krQuickCheckBox.classList.add('hidden');
+            resetKanaReadPeekBar();
+            renderKanaReadPage();
+            startKanaReadStopwatch();
+        }
+
+        function resetKanaReadPeekBar() {
+            if (krPeekKana) krPeekKana.textContent = 'Klik kata/baris mana saja untuk intip bacaan & dengar suara';
+            if (krPeekRomaji) krPeekRomaji.textContent = '';
+            if (krPeekArti) krPeekArti.textContent = '';
+        }
+
+        function openKanaReadPage() {
+            if (!state.user || !kanaReadPanel) return;
+            const kr = ensureKanaReadState();
+            if (!Array.isArray(kr.items) || kr.items.length === 0) {
+                shuffleNewKanaReadPage(false);
+            } else {
+                renderKanaReadPage();
+            }
+        }
+
+        function startKanaReadStopwatch() {
+            const kr = ensureKanaReadState();
+            if (kr.isRunning) return;
+            if (kr.isFinished) {
+                kr.isFinished = false;
+                kr.elapsedMs = 0;
+                kr.cursorIdx = -1;
+                kr.peekedIndices = new Set();
+                if (krResultBanner) krResultBanner.classList.add('hidden');
+            }
+            kr.isRunning = true;
+            kr.startedAtPerf = performance.now() - (kr.elapsedMs || 0);
+            updateKanaReadHud();
+
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
+            if (kanaReadRafId) cancelAnimationFrame(kanaReadRafId);
+            const tick = () => {
+                const cur = state.kanaRead;
+                if (!cur || !cur.isRunning || state.view !== 'dashboard' || state.activityTab !== 'kanaread') {
+                    kanaReadRafId = null;
+                    return;
+                }
+                const liveMs = Math.max(0, performance.now() - cur.startedAtPerf);
+                cur.elapsedMs = Math.round(liveMs);
+                if (krTimerDisplay) krTimerDisplay.textContent = formatSpeedMatchTime(liveMs);
+                if (krSpeedStat && liveMs >= 500) {
+                    const liveKpm = Math.round((cur.totalChars * 60000) / liveMs);
+                    krSpeedStat.textContent = liveKpm + ' KPM';
+                }
+                kanaReadRafId = requestAnimationFrame(tick);
+            };
+            kanaReadRafId = requestAnimationFrame(tick);
+        }
+
+        function updateKanaReadHud() {
+            const kr = state.kanaRead;
+            if (!kr) return;
+            const upperName = getUpperStudentName() || 'SISWA';
+            const rec = getStudentKanaReadRecord(upperName);
+            const catKey = getKanaReadCategoryKey(kr.script, kr.mode);
+            const bestCat = Number(rec.bestKpmByCat[catKey] || 0);
+
+            if (krTimerDisplay) krTimerDisplay.textContent = formatSpeedMatchTime(kr.elapsedMs || 0);
+            if (krCharsStat) krCharsStat.textContent = kr.totalChars + ' huruf';
+            if (krBestKpmStat) krBestKpmStat.textContent = bestCat > 0 ? (bestCat + ' KPM') : '—';
+            if (krSpeedStat) {
+                if (kr.isFinished && kr.finalKpm > 0) {
+                    krSpeedStat.textContent = kr.finalKpm + ' KPM';
+                } else if (kr.elapsedMs >= 500 && kr.totalChars > 0) {
+                    krSpeedStat.textContent = Math.round((kr.totalChars * 60000) / kr.elapsedMs) + ' KPM';
+                } else {
+                    krSpeedStat.textContent = '0 KPM';
+                }
+            }
+            if (krTimerToggleBtn) {
+                if (kr.isRunning) {
+                    krTimerToggleBtn.textContent = 'Selesai Membaca';
+                    krTimerToggleBtn.style.background = 'var(--ok)';
+                } else {
+                    krTimerToggleBtn.textContent = kr.isFinished ? 'Baca Lagi' : 'Mulai Baca Cepat';
+                    krTimerToggleBtn.style.background = '';
+                }
+            }
+            if (krBottomFinishBtn) {
+                krBottomFinishBtn.textContent = kr.isRunning ? 'Selesai Membaca' : (kr.isFinished ? 'Sudah Selesai' : 'Mulai & Hitung Waktu');
+            }
+        }
+
+        function selectKanaReadToken(idx, triggerAudio) {
+            const kr = state.kanaRead;
+            if (!kr || !kr.items || idx < 0 || idx >= kr.items.length) return;
+            kr.cursorIdx = idx;
+            const item = kr.items[idx];
+            if (!kr.showRomaji && !kr.isFinished) {
+                kr.peekedIndices.add(idx);
+            }
+            if (krPeekKana) krPeekKana.textContent = item.text;
+            if (krPeekRomaji) krPeekRomaji.textContent = item.romaji || '';
+            if (krPeekArti) krPeekArti.textContent = item.arti ? ('· ' + item.arti) : '';
+
+            if (triggerAudio && kr.speakOnTap) {
+                speakJapaneseText(item.text, null, 0.96);
+            }
+            renderKanaReadSheetTokensOnly();
+        }
+
+        function renderKanaReadSheetTokensOnly() {
+            const kr = state.kanaRead;
+            if (!kr || !krFlowContainer) return;
+            if (krCursorMeta) {
+                const pos = kr.cursorIdx >= 0 ? (kr.cursorIdx + 1) : 0;
+                krCursorMeta.textContent = 'Kursor: ' + pos + ' / ' + kr.items.length + ' · Spasi/Panah kanan untuk maju';
+            }
+            const children = krFlowContainer.children;
+            if (children.length === kr.items.length) {
+                for (let i = 0; i < children.length; i++) {
+                    const el = children[i];
+                    el.classList.toggle('is-cursor', i === kr.cursorIdx);
+                    el.classList.toggle('is-read', kr.cursorIdx >= 0 && i < kr.cursorIdx);
+                }
+                return;
+            }
+            renderKanaReadPage();
+        }
+
+        function renderKanaReadHistory() {
+            const upperName = getUpperStudentName() || 'SISWA';
+            const rec = getStudentKanaReadRecord(upperName);
+            if (krLocalStatsMeta) {
+                krLocalStatsMeta.textContent = rec.totalSessions + ' sesi · Rekor Tertinggi: ' + (rec.bestOverallKpm > 0 ? (rec.bestOverallKpm + ' KPM') : '—');
+            }
+            if (!krHistoryList) return;
+            const hist = Array.isArray(rec.history) ? rec.history.slice(0, 6) : [];
+            if (hist.length === 0) {
+                krHistoryList.innerHTML = '<div style="font-size:12.5px;color:var(--text-subtle);">Belum ada riwayat membaca cepat di perangkat ini. Klik Mulai Baca Cepat untuk mencatat kecepatanmu!</div>';
+                return;
+            }
+            krHistoryList.innerHTML = hist.map((h) => {
+                const label = getKanaReadScriptLabel(h.script) + ' · ' + getKanaReadModeLabel(h.mode);
+                return (
+                    '<div class="sm-history-row">' +
+                        '<span class="sm-history-left">' + escapeHtml(label) + '</span>' +
+                        '<span class="sm-history-right">' +
+                            '<span>' + Math.round(Number(h.chars || 0)) + ' huruf (' + escapeHtml(formatSpeedMatchTime(h.timeMs || 0)) + ')</span>' +
+                            '<span class="sm-history-time">' + Math.round(Number(h.kpm || 0)) + ' KPM</span>' +
+                        '</span>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        function renderKanaReadPage() {
+            const kr = ensureKanaReadState();
+            syncKanaReadLengthOptions(kr.mode);
+
+            if (krScriptMixedBtn) {
+                krScriptMixedBtn.classList.toggle('active', kr.script === 'mixed');
+                krScriptMixedBtn.setAttribute('aria-selected', String(kr.script === 'mixed'));
+            }
+            if (krScriptHiraBtn) {
+                krScriptHiraBtn.classList.toggle('active', kr.script === 'hiragana');
+                krScriptHiraBtn.setAttribute('aria-selected', String(kr.script === 'hiragana'));
+            }
+            if (krScriptKataBtn) {
+                krScriptKataBtn.classList.toggle('active', kr.script === 'katakana');
+                krScriptKataBtn.setAttribute('aria-selected', String(kr.script === 'katakana'));
+            }
+
+            if (krModeWordsBtn) {
+                krModeWordsBtn.classList.toggle('active', kr.mode === 'words');
+                krModeWordsBtn.setAttribute('aria-selected', String(kr.mode === 'words'));
+            }
+            if (krModePassageBtn) {
+                krModePassageBtn.classList.toggle('active', kr.mode === 'passage');
+                krModePassageBtn.setAttribute('aria-selected', String(kr.mode === 'passage'));
+            }
+            if (krModeSyllablesBtn) {
+                krModeSyllablesBtn.classList.toggle('active', kr.mode === 'syllables');
+                krModeSyllablesBtn.setAttribute('aria-selected', String(kr.mode === 'syllables'));
+            }
+
+            if (krLengthSelect) krLengthSelect.value = kr.length;
+            if (krSizeSelect) krSizeSelect.value = kr.size;
+            if (krShowRomaji) krShowRomaji.checked = Boolean(kr.showRomaji);
+            if (krShowSpaces) krShowSpaces.checked = Boolean(kr.showSpaces);
+            if (krSpeakOnTap) krSpeakOnTap.checked = Boolean(kr.speakOnTap);
+
+            if (krSheetBox) {
+                krSheetBox.classList.toggle('size-lg', kr.size === 'lg');
+                krSheetBox.classList.toggle('size-xl', kr.size === 'xl');
+            }
+            if (krSheetMeta) {
+                const unitLbl = kr.mode === 'passage' ? 'kalimat' : (kr.mode === 'syllables' ? 'butir' : 'kata');
+                krSheetMeta.textContent = getKanaReadScriptLabel(kr.script) + ' · ' + kr.items.length + ' ' + unitLbl + ' · ' + kr.totalChars + ' huruf Kana';
+            }
+            if (krCursorMeta) {
+                const pos = kr.cursorIdx >= 0 ? (kr.cursorIdx + 1) : 0;
+                krCursorMeta.textContent = 'Kursor: ' + pos + ' / ' + kr.items.length + ' · Spasi/Panah kanan untuk maju';
+            }
+
+            if (krFlowContainer) {
+                krFlowContainer.classList.toggle('passage-mode', kr.mode === 'passage');
+                krFlowContainer.classList.toggle('compact-space', !kr.showSpaces && kr.mode !== 'passage');
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < kr.items.length; i++) {
+                    const item = kr.items[i];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'kr-token';
+                    if (item.isKatakana) btn.classList.add('is-katakana');
+                    if (i === kr.cursorIdx) btn.classList.add('is-cursor');
+                    else if (kr.cursorIdx >= 0 && i < kr.cursorIdx) btn.classList.add('is-read');
+
+                    let inner = '';
+                    if (kr.mode === 'passage') {
+                        inner += '<span class="kr-passage-row-num">Baris ' + (i + 1) + '</span>';
+                    }
+                    inner += '<span class="kr-token-jp">' + escapeHtml(item.text) + '</span>';
+                    if (kr.showRomaji && item.romaji) {
+                        inner += '<span class="kr-token-romaji">' + escapeHtml(item.romaji) + '</span>';
+                    }
+                    btn.innerHTML = inner;
+                    btn.addEventListener('click', () => selectKanaReadToken(i, true));
+                    frag.appendChild(btn);
+                }
+                krFlowContainer.innerHTML = '';
+                krFlowContainer.appendChild(frag);
+            }
+
+            updateKanaReadHud();
+            renderKanaReadHistory();
+        }
+
+        function finishKanaReadSession() {
+            const kr = ensureKanaReadState();
+            if (!kr.isRunning) {
+                if (kr.isFinished) {
+                    repeatCurrentKanaReadPage();
+                } else {
+                    startKanaReadStopwatch();
+                }
+                return;
+            }
+            const nowPerf = performance.now();
+            const elapsedMs = Math.max(200, Math.round(nowPerf - (kr.startedAtPerf || nowPerf)));
+            stopKanaReadTimer(false);
+            kr.elapsedMs = elapsedMs;
+            kr.isFinished = true;
+
+            const kpm = Math.max(1, Math.min(2500, Math.round((kr.totalChars * 60000) / elapsedMs)));
+            const wpm = Math.max(1, Math.min(1200, Math.round((kr.items.length * 60000) / elapsedMs)));
+            kr.finalKpm = kpm;
+
+            const peekCount = kr.peekedIndices ? kr.peekedIndices.size : 0;
+            const independencePct = kr.showRomaji
+                ? 70
+                : Math.max(40, Math.min(100, Math.round(100 - (peekCount / Math.max(1, kr.items.length)) * 60)));
+
+            if (elapsedMs < 3500 || kr.totalChars < 12) {
+                if (krResultBanner) krResultBanner.classList.remove('hidden');
+                if (krResultTitle) krResultTitle.textContent = 'Terlalu Cepat untuk Dicatat (< 3,5 dtk)';
+                if (krResultSub) krResultSub.textContent = 'Baca seluruh teks halaman dengan jelas lalu tekan Selesai Membaca.';
+                if (krResTimeVal) krResTimeVal.textContent = formatSpeedMatchTime(elapsedMs);
+                if (krResPeekSub) krResPeekSub.textContent = peekCount + ' intip bantuan';
+                if (krResKpmVal) krResKpmVal.textContent = kpm + ' KPM';
+                if (krResWpmSub) krResWpmSub.textContent = wpm + ' kata/menit';
+                if (krResBestVal) krResBestVal.textContent = '—';
+                if (krResBestSub) krResBestSub.textContent = 'Belum tercatat';
+                if (krResXpVal) krResXpVal.textContent = '+0 XP';
+                if (krResCountSub) krResCountSub.textContent = kr.totalChars + ' huruf';
+                if (krCloudStatus) {
+                    krCloudStatus.classList.remove('ok');
+                    krCloudStatus.textContent = 'Durasi minimal 3,5 detik agar rekor & XP tercatat valid.';
+                }
+                updateKanaReadHud();
+                return;
+            }
+
+            const upperName = getUpperStudentName() || 'SISWA';
+            const store = loadKanaReadStore();
+            const rec = getStudentKanaReadRecord(upperName);
+            const catKey = getKanaReadCategoryKey(kr.script, kr.mode);
+            const prevBest = Number(rec.bestKpmByCat[catKey] || 0);
+            const isNewRecord = kpm > prevBest;
+            if (isNewRecord) rec.bestKpmByCat[catKey] = kpm;
+            if (kpm > rec.bestOverallKpm) rec.bestOverallKpm = kpm;
+            rec.totalSessions = (rec.totalSessions || 0) + 1;
+            rec.history.unshift({
+                script: kr.script,
+                mode: kr.mode,
+                chars: kr.totalChars,
+                timeMs: elapsedMs,
+                kpm: kpm,
+                peekCount: peekCount,
+                createdAtMs: Date.now()
+            });
+            rec.history = rec.history.slice(0, 25);
+            store[upperName] = rec;
+            saveKanaReadStore(store);
+
+            const stars = kpm >= 160 && independencePct >= 85 ? 3 : (kpm >= 90 && independencePct >= 70 ? 2 : 1);
+            const targetLbl = getKanaReadScriptLabel(kr.script) + ' · ' + getKanaReadModeLabel(kr.mode);
+            const earned = saveSessionResultLocally({
+                mode: 'kanaread',
+                modeLabel: 'Baca Cepat Kana',
+                targetLabel: targetLbl,
+                bab: 0,
+                score: kpm,
+                maxScore: 0,
+                accuracyPct: independencePct,
+                voiceAccPct: -1,
+                stars: stars,
+                detailsSummary: kpm + ' KPM · ' + kr.totalChars + ' huruf (' + formatSpeedMatchTime(elapsedMs) + ')'
+            });
+
+            const xpGained = (earned && earned.xpGained) || Math.max(15, stars * 12);
+
+            if (krResultBanner) krResultBanner.classList.remove('hidden');
+            if (krResultTitle) {
+                krResultTitle.textContent = isNewRecord ? 'Rekor Kecepatan Baru! ' + kpm + ' KPM' : 'Selesai Membaca 1 Halaman!';
+            }
+            if (krResultSub) krResultSub.textContent = targetLbl;
+            if (krResTimeVal) krResTimeVal.textContent = formatSpeedMatchTime(elapsedMs);
+            if (krResPeekSub) krResPeekSub.textContent = peekCount + ' intip · Mandiri ' + independencePct + '%';
+            if (krResKpmVal) krResKpmVal.textContent = kpm + ' KPM';
+            if (krResWpmSub) krResWpmSub.textContent = wpm + ' butir/menit';
+            if (krResBestVal) krResBestVal.textContent = (rec.bestKpmByCat[catKey] || kpm) + ' KPM';
+            if (krResBestSub) krResBestSub.textContent = isNewRecord ? 'Rekor pribadi baru!' : 'Terbaik kategori ini';
+            if (krResXpVal) krResXpVal.textContent = '+' + xpGained + ' XP';
+            if (krResCountSub) krResCountSub.textContent = kr.totalChars + ' huruf dibaca';
+
+            if (krCloudStatus) {
+                const deferred = typeof getFirestoreDeferredNotice === 'function' ? getFirestoreDeferredNotice() : '';
+                krCloudStatus.classList.toggle('ok', !deferred);
+                krCloudStatus.textContent = deferred || 'Tersimpan lokal & diperbarui saat sesi membaca selesai.';
+            }
+
+            updateKanaReadHud();
+            renderKanaReadHistory();
+            if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
+        }
+
+        function startKanaReadQuickCheck() {
+            const kr = state.kanaRead;
+            if (!kr || !Array.isArray(kr.items) || kr.items.length < 4 || !krQuickCheckBox) return;
+            const candidates = shuffle(kr.items.filter((x) => x && x.text && x.romaji && x.text.length <= 18));
+            const picked = (candidates.length >= 3 ? candidates : shuffle(kr.items.slice())).slice(0, 3);
+            if (picked.length === 0) return;
+
+            kanaReadCheckState = {
+                questions: picked.map((item) => {
+                    const correctRomaji = item.romaji || formatKanaReadingRomaji(item.text, false);
+                    const pool = shuffle(
+                        kr.items
+                            .map((x) => x.romaji || formatKanaReadingRomaji(x.text, false))
+                            .filter((r) => r && r !== correctRomaji)
+                    );
+                    const uniqueDistractors = [];
+                    const seen = new Set([correctRomaji]);
+                    for (let i = 0; i < pool.length && uniqueDistractors.length < 3; i++) {
+                        if (!seen.has(pool[i])) {
+                            seen.add(pool[i]);
+                            uniqueDistractors.push(pool[i]);
+                        }
+                    }
+                    const fallbackDistractors = ['kakikukeko', 'sashisuseso', 'tachitsuteto', 'koohii', 'suupaa', 'arigatou'];
+                    for (let i = 0; uniqueDistractors.length < 3 && i < fallbackDistractors.length; i++) {
+                        if (!seen.has(fallbackDistractors[i])) {
+                            seen.add(fallbackDistractors[i]);
+                            uniqueDistractors.push(fallbackDistractors[i]);
+                        }
+                    }
+                    return {
+                        kana: item.text,
+                        correct: correctRomaji,
+                        options: shuffle([correctRomaji].concat(uniqueDistractors))
+                    };
+                }),
+                idx: 0,
+                correctCount: 0,
+                locked: false
+            };
+            krQuickCheckBox.classList.remove('hidden');
+            renderKanaReadQuickCheck();
+        }
+
+        function renderKanaReadQuickCheck() {
+            const st = kanaReadCheckState;
+            if (!st || !krQuickCheckBox) return;
+            if (st.idx >= st.questions.length) {
+                if (krCheckProgress) krCheckProgress.textContent = 'Cek Baca Selesai!';
+                if (krCheckQuestion) krCheckQuestion.textContent = st.correctCount + ' / ' + st.questions.length + ' Benar';
+                if (krCheckFeedback) {
+                    krCheckFeedback.style.color = st.correctCount === st.questions.length ? 'var(--ok)' : 'var(--orange)';
+                    krCheckFeedback.textContent = st.correctCount === st.questions.length ? 'Bacaan sangat akurat!' : 'Bagus, terus berlatih!';
+                }
+                if (krCheckOptions) krCheckOptions.innerHTML = '';
+                return;
+            }
+            const q = st.questions[st.idx];
+            if (krCheckProgress) krCheckProgress.textContent = 'Cek Baca Cepat · Soal ' + (st.idx + 1) + '/' + st.questions.length;
+            if (krCheckFeedback) krCheckFeedback.textContent = '';
+            if (krCheckQuestion) krCheckQuestion.textContent = q.kana;
+            if (krCheckOptions) {
+                krCheckOptions.innerHTML = '';
+                for (let i = 0; i < q.options.length; i++) {
+                    const opt = q.options[i];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.addEventListener('click', () => {
+                        if (st.locked) return;
+                        st.locked = true;
+                        const isOk = opt === q.correct;
+                        if (isOk) {
+                            st.correctCount += 1;
+                            btn.style.borderColor = 'var(--ok)';
+                            btn.style.background = 'var(--ok-soft)';
+                            if (krCheckFeedback) {
+                                krCheckFeedback.style.color = 'var(--ok)';
+                                krCheckFeedback.textContent = 'Benar!';
+                            }
+                            playTone(720, 0.09, 'triangle', 0.1);
+                        } else {
+                            btn.style.borderColor = 'var(--err)';
+                            btn.style.background = 'var(--err-soft)';
+                            if (krCheckFeedback) {
+                                krCheckFeedback.style.color = 'var(--err)';
+                                krCheckFeedback.textContent = 'Bacaan: ' + q.correct;
+                            }
+                            playTone(230, 0.11, 'sawtooth', 0.07);
+                        }
+                        setTimeout(() => {
+                            st.idx += 1;
+                            st.locked = false;
+                            renderKanaReadQuickCheck();
+                        }, 650);
+                    });
+                    krCheckOptions.appendChild(btn);
+                }
+            }
+        }
+
+        function setKanaReadScript(nextScript) {
+            const kr = ensureKanaReadState();
+            const val = (nextScript === 'hiragana' || nextScript === 'katakana') ? nextScript : 'mixed';
+            if (kr.script === val) return;
+            kr.script = val;
+            shuffleNewKanaReadPage(true);
+        }
+
+        function setKanaReadMode(nextMode) {
+            const kr = ensureKanaReadState();
+            const val = (nextMode === 'passage' || nextMode === 'syllables') ? nextMode : 'words';
+            if (kr.mode === val) return;
+            kr.mode = val;
+            shuffleNewKanaReadPage(true);
+        }
+
+        if (krScriptMixedBtn) krScriptMixedBtn.addEventListener('click', () => setKanaReadScript('mixed'));
+        if (krScriptHiraBtn) krScriptHiraBtn.addEventListener('click', () => setKanaReadScript('hiragana'));
+        if (krScriptKataBtn) krScriptKataBtn.addEventListener('click', () => setKanaReadScript('katakana'));
+
+        if (krModeWordsBtn) krModeWordsBtn.addEventListener('click', () => setKanaReadMode('words'));
+        if (krModePassageBtn) krModePassageBtn.addEventListener('click', () => setKanaReadMode('passage'));
+        if (krModeSyllablesBtn) krModeSyllablesBtn.addEventListener('click', () => setKanaReadMode('syllables'));
+
+        if (krLengthSelect) {
+            krLengthSelect.addEventListener('change', () => {
+                const kr = ensureKanaReadState();
+                kr.length = krLengthSelect.value || 'medium';
+                shuffleNewKanaReadPage(true);
+            });
+        }
+        if (krSizeSelect) {
+            krSizeSelect.addEventListener('change', () => {
+                const kr = ensureKanaReadState();
+                kr.size = krSizeSelect.value || 'md';
+                saveKanaReadPrefs();
+                renderKanaReadPage();
+            });
+        }
+        if (krShowRomaji) {
+            krShowRomaji.addEventListener('change', () => {
+                const kr = ensureKanaReadState();
+                kr.showRomaji = Boolean(krShowRomaji.checked);
+                saveKanaReadPrefs();
+                renderKanaReadPage();
+            });
+        }
+        if (krShowSpaces) {
+            krShowSpaces.addEventListener('change', () => {
+                const kr = ensureKanaReadState();
+                kr.showSpaces = Boolean(krShowSpaces.checked);
+                saveKanaReadPrefs();
+                renderKanaReadPage();
+            });
+        }
+        if (krSpeakOnTap) {
+            krSpeakOnTap.addEventListener('change', () => {
+                const kr = ensureKanaReadState();
+                kr.speakOnTap = Boolean(krSpeakOnTap.checked);
+                saveKanaReadPrefs();
+            });
+        }
+        if (krShuffleBtn) krShuffleBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
+        if (krBottomShuffleBtn) krBottomShuffleBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
+        if (krNextRandomBtn) krNextRandomBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
+        if (krRepeatSameBtn) krRepeatSameBtn.addEventListener('click', repeatCurrentKanaReadPage);
+        if (krTimerToggleBtn) krTimerToggleBtn.addEventListener('click', finishKanaReadSession);
+        if (krBottomFinishBtn) krBottomFinishBtn.addEventListener('click', finishKanaReadSession);
+        if (krStartCheckBtn) krStartCheckBtn.addEventListener('click', startKanaReadQuickCheck);
+        if (krNextCursorBtn) {
+            krNextCursorBtn.addEventListener('click', () => {
+                const kr = ensureKanaReadState();
+                if (!kr.items.length) return;
+                const next = kr.cursorIdx + 1 < kr.items.length ? kr.cursorIdx + 1 : 0;
+                selectKanaReadToken(next, false);
+            });
+        }
+        if (krSpeakPageBtn) {
+            krSpeakPageBtn.addEventListener('click', () => {
+                const kr = ensureKanaReadState();
+                if (kanaReadSpeakingPage) {
+                    kanaReadSpeakingPage = false;
+                    stopJapaneseSpeech();
+                    krSpeakPageBtn.textContent = 'Dengar Halaman';
+                    return;
+                }
+                const fullText = kr.items.slice(0, 30).map((it) => String(it.text || '').replace(/[。]+$/, '')).join('。 ');
+                if (!fullText) return;
+                kanaReadSpeakingPage = true;
+                krSpeakPageBtn.textContent = 'Hentikan Suara';
+                speakJapaneseText(fullText, () => {
+                    kanaReadSpeakingPage = false;
+                    if (krSpeakPageBtn) krSpeakPageBtn.textContent = 'Dengar Halaman';
+                }, 0.92);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!state.user || state.view !== 'dashboard' || state.activityTab !== 'kanaread') return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+            const kr = state.kanaRead;
+            if (!kr || !kr.items || kr.items.length === 0) return;
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                const next = kr.cursorIdx + 1 < kr.items.length ? kr.cursorIdx + 1 : kr.items.length - 1;
+                selectKanaReadToken(next, false);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prev = kr.cursorIdx > 0 ? kr.cursorIdx - 1 : 0;
+                selectKanaReadToken(prev, false);
+            }
+        });
+
         // ===== REALTIME PRESENCE (WEBSOCKET) =====
         let presenceWs = null;
         let presenceReconnectTimer = null;
@@ -24106,9 +26088,19 @@
                 activityLabel = 'Baru Selesai Latihan';
                 progressText = '';
             } else if (state.view === 'dashboard') {
-                activity = 'idle';
-                activityLabel = 'Di Beranda';
-                progressText = '';
+                if (state.activityTab === 'kanaread') {
+                    activity = 'kanaread';
+                    const kr = state.kanaRead;
+                    const sLabel = kr ? getKanaReadScriptLabel(kr.script) : 'Hiragana & Katakana';
+                    activityLabel = 'Baca Cepat Kana · ' + sLabel;
+                    progressText = kr && kr.isRunning
+                        ? ('Membaca (' + Math.max(0, kr.cursorIdx + 1) + '/' + (kr.items ? kr.items.length : 0) + ')')
+                        : (kr && kr.isFinished && kr.finalKpm > 0 ? ('Selesai · ' + kr.finalKpm + ' KPM') : 'Latihan Membaca');
+                } else {
+                    activity = 'idle';
+                    activityLabel = 'Di Beranda';
+                    progressText = '';
+                }
             }
 
             const isAdmin = state.user.role === 'admin' || upperName === 'ADMIN';

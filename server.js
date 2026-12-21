@@ -16,7 +16,7 @@ const MAX_STUDENTS = 1000;
 const CACHE_TTL_MS = 8000;
 const MAX_GITHUB_RETRIES = 4;
 const ALLOWED_ACTIVITIES = new Set([
-    'idle', 'quiz', 'flashcard', 'speedmatch', 'adventure', 'convo',
+    'idle', 'quiz', 'flashcard', 'speedmatch', 'kanaread', 'adventure', 'convo',
     'bunpou', 'choukai', 'mensetsu', 'blitz', 'timeattack', 'jft'
 ]);
 
@@ -1412,18 +1412,58 @@ function createApp(storageOptions = {}) {
     });
 
     const ttsCache = new Map();
-    const MAX_TTS_CACHE = 300;
+    const MAX_TTS_CACHE = 400;
+
+    function sendTtsAudioResponse(req, res, entry) {
+        const buf = entry.buffer;
+        const total = buf.length;
+        res.set('Content-Type', entry.contentType || 'audio/mpeg');
+        res.set('Cache-Control', 'public, max-age=86400');
+        res.set('Accept-Ranges', 'bytes');
+        res.set('X-Content-Type-Options', 'nosniff');
+
+        const rangeHeader = String(req.headers.range || '').trim();
+        if (rangeHeader) {
+            const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader);
+            if (!match) {
+                res.set('Content-Range', `bytes */${total}`);
+                return res.status(416).end();
+            }
+            const startRaw = match[1];
+            const endRaw = match[2];
+            let start = startRaw ? parseInt(startRaw, 10) : 0;
+            let end = endRaw ? parseInt(endRaw, 10) : (total - 1);
+            if (!startRaw && endRaw) {
+                const suffixLen = parseInt(endRaw, 10);
+                start = Math.max(0, total - suffixLen);
+                end = total - 1;
+            }
+            if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start >= total || end < start) {
+                res.set('Content-Range', `bytes */${total}`);
+                return res.status(416).end();
+            }
+            end = Math.min(end, total - 1);
+            const chunk = buf.subarray(start, end + 1);
+            res.set('Content-Range', `bytes ${start}-${end}/${total}`);
+            res.set('Content-Length', String(chunk.length));
+            return res.status(206).send(chunk);
+        }
+
+        res.set('Content-Length', String(total));
+        return res.status(200).send(buf);
+    }
 
     async function fetchTtsAudioBuffer(text, lang) {
         const encoded = encodeURIComponent(text);
         const urls = [
             `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encoded}`,
-            `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(lang)}&q=${encoded}`
+            `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(lang)}&q=${encoded}`,
+            `https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(lang)}&q=${encoded}`
         ];
         for (const url of urls) {
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 7000);
+                const timer = setTimeout(() => controller.abort(), 8000);
                 const resp = await fetch(url, {
                     headers: {
                         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
@@ -1445,7 +1485,7 @@ function createApp(storageOptions = {}) {
     }
 
     app.get('/api/tts', async (req, res) => {
-        const rawQ = sanitizeText(req.query.q, 220);
+        const rawQ = sanitizeText(req.query.q, 220).replace(/\s+/g, ' ').trim();
         const rawLang = String(req.query.tl || req.query.lang || 'ja').trim().toLowerCase();
         const lang = rawLang === 'id' ? 'id' : 'ja';
         if (!rawQ) {
@@ -1454,9 +1494,7 @@ function createApp(storageOptions = {}) {
         const cacheKey = `${lang}:${rawQ}`;
         const cached = ttsCache.get(cacheKey);
         if (cached) {
-            res.set('Content-Type', cached.contentType);
-            res.set('Cache-Control', 'public, max-age=86400');
-            return res.send(cached.buffer);
+            return sendTtsAudioResponse(req, res, cached);
         }
         const fetched = await fetchTtsAudioBuffer(rawQ, lang);
         if (!fetched) {
@@ -1467,9 +1505,7 @@ function createApp(storageOptions = {}) {
             if (oldestKey !== undefined) ttsCache.delete(oldestKey);
         }
         ttsCache.set(cacheKey, fetched);
-        res.set('Content-Type', fetched.contentType);
-        res.set('Cache-Control', 'public, max-age=86400');
-        return res.send(fetched.buffer);
+        return sendTtsAudioResponse(req, res, fetched);
     });
 
     app.use(express.static(__dirname, { index: 'index.html' }));
