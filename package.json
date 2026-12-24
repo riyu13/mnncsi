@@ -12,6 +12,7 @@
   "dependencies": {
     "express": "^4.21.2",
     "firebase": "^13.5.0",
+    "three": "^0.188.0",
     "ws": "^8.23.2"
   }
 }

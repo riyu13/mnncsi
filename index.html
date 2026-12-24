@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>みんなの日本語 CSI</title>
     <meta name="description" content="みんなの日本語 CSI" />
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "/vendor/three/three.module.js",
+                "three/addons/": "/vendor/three-addons/"
+            }
+        }
+    </script>
     <script>
         (function () {
             function isExtNoise(msg, src) {
@@ -4988,9 +4996,14 @@
 
         .kr-hud {
             display: grid;
-            grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr));
+            grid-template-columns: 1.15fr 1.1fr repeat(3, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 12px;
+        }
+        @media (max-width: 820px) {
+            .kr-hud {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .kr-hud-box {
@@ -5154,6 +5167,149 @@
             background: var(--ok-soft);
         }
 
+        .kr-token.is-correct {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            box-shadow: inset 0 0 0 1px var(--ok);
+        }
+
+        .kr-token.is-skipped {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.09);
+            opacity: 0.78;
+        }
+
+        .kr-token-pts {
+            display: inline-block;
+            margin-top: 2px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--ok);
+            letter-spacing: 0.02em;
+        }
+
+        .kr-token.is-skipped .kr-token-pts {
+            color: var(--orange);
+        }
+
+        .kr-token.is-wrong-flash {
+            border-color: #dc2626 !important;
+            background: rgba(220, 38, 38, 0.14) !important;
+            animation: krWrongShake 0.34s ease;
+        }
+
+        @keyframes krWrongShake {
+            0%, 100% { transform: translateX(0); }
+            22% { transform: translateX(-5px); }
+            46% { transform: translateX(5px); }
+            72% { transform: translateX(-3px); }
+        }
+
+        .kr-mic-wrong {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--heading);
+            background: rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            border-radius: 99px;
+            padding: 3px 9px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .kr-mic-wrong.is-danger {
+            color: #991b1b;
+            background: rgba(220, 38, 38, 0.16);
+            border-color: rgba(220, 38, 38, 0.45);
+        }
+
+        .kr-hud-box.is-danger {
+            border-color: rgba(220, 38, 38, 0.45);
+            background: rgba(220, 38, 38, 0.08);
+        }
+
+        .kr-hud-box.is-danger .kr-hud-val {
+            color: #b91c1c;
+        }
+
+        .kr-mic-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--ok-border);
+            background: var(--ok-soft);
+            margin-bottom: 12px;
+        }
+
+        .kr-mic-bar.is-warn {
+            border-color: rgba(245, 158, 11, 0.6);
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .kr-mic-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .kr-mic-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ok);
+            flex-shrink: 0;
+        }
+
+        .kr-mic-bar.is-warn .kr-mic-dot {
+            background: var(--orange);
+        }
+
+        .kr-mic-status {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .kr-mic-transcript {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            max-width: 340px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .kr-mic-meter {
+            width: 96px;
+            height: 8px;
+            border-radius: 99px;
+            background: rgba(15, 23, 42, 0.14);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .kr-mic-meter-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--ok);
+            transition: width 60ms linear;
+            border-radius: 99px;
+        }
+
+        .kr-mic-btn-active {
+            background: var(--ok) !important;
+            color: #ffffff !important;
+            border-color: var(--ok) !important;
+        }
+
         .kr-token.is-katakana .kr-token-jp {
             color: var(--navy);
         }
@@ -5230,6 +5386,15 @@
             margin-bottom: 14px;
         }
 
+        .kr-result-banner.is-failed {
+            border-color: rgba(220, 38, 38, 0.55);
+            background: rgba(220, 38, 38, 0.08);
+        }
+
+        .kr-result-banner.is-failed .kr-result-head h4 {
+            color: #b91c1c;
+        }
+
         .kr-result-head {
             display: flex;
             justify-content: space-between;
@@ -5284,6 +5449,700 @@
             }
             .kr-sheet {
                 padding: 14px 12px;
+            }
+        }
+
+        /* ===== GAME 3D: SAMURAI QUEST ===== */
+        .g3d-lobby-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .g3d-lobby-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .g3d-lobby-head h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--heading);
+        }
+        .g3d-lobby-head p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            max-width: 60ch;
+            line-height: 1.5;
+        }
+        .g3d-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .g3d-mode-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.16s ease;
+            text-align: left;
+            color: var(--text);
+        }
+        .g3d-mode-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--orange);
+        }
+        .g3d-mode-card.active {
+            background: var(--surface);
+            border-color: var(--orange);
+            box-shadow: 0 0 0 2px rgba(232, 110, 27, 0.16);
+        }
+        .g3d-mode-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--heading);
+        }
+        .g3d-mode-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.48;
+        }
+        .g3d-mode-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--orange);
+        }
+        .g3d-launch-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .g3d-launch-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .g3d-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .g3d-stat-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .g3d-stat-lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .g3d-stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            margin-top: 2px;
+        }
+
+        /* Full-stage 3D viewport section */
+        .g3d-stage-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .g3d-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .g3d-topbar-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .g3d-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .g3d-viewport {
+            position: relative;
+            width: 100%;
+            height: min(72vh, 620px);
+            min-height: 390px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #5c8ec0;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .g3d-canvas-mount {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .g3d-dmg-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            box-shadow: inset 0 0 90px rgba(220, 38, 38, 0.85);
+            opacity: 0;
+            transition: opacity 0.08s linear;
+        }
+
+        /* Minimal combat HUD (no backdrop-filter over WebGL) */
+        .g3d-hud-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 6;
+            flex-wrap: wrap;
+        }
+        .g3d-vitals-card {
+            background: rgba(15, 23, 38, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 8px 11px;
+            min-width: 192px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .g3d-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .g3d-bar-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #e2e8f0;
+            width: 28px;
+            letter-spacing: 0.03em;
+        }
+        .g3d-bar-track {
+            flex: 1;
+            height: 9px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .g3d-bar-fill {
+            height: 100%;
+            width: 100%;
+            transition: width 0.1s linear;
+            border-radius: 99px;
+        }
+        .g3d-bar-fill.hp {
+            background: #22c55e;
+        }
+        .g3d-bar-fill.hp.low {
+            background: #ef4444;
+        }
+        .g3d-bar-fill.spirit {
+            background: #38bdf8;
+        }
+        .g3d-bar-fill.spirit.ready {
+            background: #f472b6;
+        }
+        .g3d-bar-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f8fafc;
+            min-width: 34px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .g3d-hud-strip {
+            background: rgba(15, 23, 38, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 7px 12px;
+            color: #f8fafc;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+        .g3d-hud-strip .sep {
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 400;
+        }
+        .g3d-hud-strip .accent {
+            color: #fbbf24;
+        }
+
+        /* Boss HP Bar */
+        .g3d-boss-wrap {
+            position: absolute;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(440px, 84%);
+            background: rgba(24, 14, 22, 0.88);
+            border: 1px solid rgba(239, 68, 68, 0.65);
+            border-radius: 10px;
+            padding: 7px 12px;
+            pointer-events: none;
+            z-index: 6;
+        }
+        .g3d-boss-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fecaca;
+            margin-bottom: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+        .g3d-boss-track {
+            height: 11px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+        .g3d-boss-fill {
+            height: 100%;
+            background: #dc2626;
+            width: 100%;
+            transition: width 0.12s linear;
+        }
+        .g3d-boss-fill.enraged {
+            background: #f97316;
+        }
+
+        .g3d-wave-banner {
+            position: absolute;
+            top: 128px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 38, 0.9);
+            border: 1px solid rgba(251, 191, 36, 0.72);
+            border-radius: 10px;
+            padding: 7px 18px;
+            color: #fef3c7;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            pointer-events: none;
+            z-index: 7;
+            white-space: nowrap;
+        }
+        .g3d-target-pill {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.9);
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 5px 14px;
+            color: #ffffff;
+            text-align: center;
+            pointer-events: none;
+            z-index: 7;
+            min-width: 150px;
+            max-width: 280px;
+        }
+        .g3d-target-pill.fever {
+            border-color: #fde047;
+            background: rgba(120, 53, 15, 0.92);
+        }
+        .g3d-target-kicker {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #fcd34d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .g3d-target-jp {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.18;
+            color: #ffffff;
+        }
+        .g3d-target-sub {
+            font-size: 11px;
+            color: #fde68a;
+            font-weight: 600;
+        }
+        .g3d-fever-badge {
+            background: #fde047;
+            color: #451a03;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 99px;
+        }
+        .g3d-learned-wrap {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            text-align: left;
+        }
+        .g3d-learned-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .g3d-learned-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 82px;
+            overflow-y: auto;
+        }
+        .g3d-learned-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+        .g3d-toast {
+            position: absolute;
+            top: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(11, 45, 82, 0.92);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 5px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 7;
+            white-space: nowrap;
+        }
+        .g3d-toast.ok {
+            background: rgba(6, 95, 70, 0.94);
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+        .g3d-toast.warn {
+            background: rgba(154, 52, 18, 0.94);
+            border-color: rgba(251, 191, 36, 0.55);
+        }
+        @media (max-width: 720px) {
+            .g3d-target-pill {
+                top: 68px;
+                padding: 4px 11px;
+                min-width: 132px;
+            }
+            .g3d-target-jp {
+                font-size: 17px;
+            }
+            .g3d-boss-wrap {
+                top: 128px;
+            }
+            .g3d-wave-banner {
+                top: 174px;
+            }
+            .g3d-toast {
+                top: 212px;
+            }
+        }
+
+        /* Collapsible bottom combat dock */
+        .g3d-dock-wrap {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 10px;
+            z-index: 8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+        }
+        .g3d-dock-wrap > * {
+            pointer-events: auto;
+        }
+        .g3d-dock-wrap.collapsed .g3d-dock {
+            display: none;
+        }
+        .g3d-dock-toggle {
+            background: rgba(15, 23, 38, 0.86);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 3px 11px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .g3d-dock {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .g3d-dpad {
+            background: rgba(15, 23, 38, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 40px);
+            grid-template-rows: repeat(3, 36px);
+            gap: 4px;
+        }
+        .g3d-dpad-btn {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .g3d-dpad-btn:active,
+        .g3d-dpad-btn.active {
+            background: rgba(232, 110, 27, 0.88);
+        }
+        .g3d-dpad-spacer {
+            pointer-events: none;
+        }
+        .g3d-action-cluster {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        .g3d-action-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .g3d-act-btn {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(15, 23, 38, 0.86);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            touch-action: none;
+        }
+        .g3d-act-btn.attack {
+            background: #c8342b;
+            border-color: #fca5a5;
+            min-height: 52px;
+            padding: 10px 18px;
+            font-size: 13.5px;
+        }
+        .g3d-act-btn.dash {
+            background: #0284c7;
+            border-color: #7dd3fc;
+        }
+        .g3d-act-btn.special {
+            background: #be185d;
+            border-color: #f9a8d4;
+        }
+        .g3d-act-btn.special.locked {
+            background: rgba(30, 41, 59, 0.72);
+            border-color: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.48);
+        }
+        .g3d-act-btn:active {
+            transform: scale(0.95);
+        }
+        .g3d-ctrl-hint {
+            background: rgba(15, 23, 38, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 11px;
+            color: rgba(241, 245, 249, 0.86);
+            white-space: nowrap;
+        }
+
+        /* Overlays (Pause, Game Over, Segel Kosakata) */
+        .g3d-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 20, 36, 0.76);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 12;
+        }
+        .g3d-overlay-card {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 24px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .g3d-overlay-card h3 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--heading);
+        }
+        .g3d-overlay-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .g3d-quiz-word {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 12px;
+        }
+        .g3d-quiz-jp {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--heading);
+            line-height: 1.25;
+        }
+        .g3d-quiz-sub {
+            font-size: 13px;
+            color: var(--orange);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .g3d-quiz-opts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .g3d-quiz-opt {
+            min-height: 44px;
+            padding: 10px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--heading);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.14s ease, background 0.14s ease;
+        }
+        .g3d-quiz-opt:hover {
+            border-color: var(--orange);
+            background: var(--surface);
+        }
+        .g3d-result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .g3d-result-item {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 10px;
+        }
+        .g3d-result-lbl {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+        .g3d-result-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+        }
+        .g3d-overlay-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 720px) {
+            .g3d-mode-grid {
+                grid-template-columns: 1fr;
+            }
+            .g3d-stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .g3d-viewport {
+                height: 68vh;
+                min-height: 400px;
+            }
+            .g3d-ctrl-hint {
+                display: none;
+            }
+            .g3d-vitals-card {
+                min-width: 158px;
+                padding: 6px 9px;
+            }
+            .g3d-hud-strip {
+                font-size: 11.5px;
+                padding: 6px 9px;
+                gap: 6px;
+            }
+            .g3d-act-btn.attack {
+                padding: 8px 14px;
+                min-height: 46px;
+            }
+            .g3d-quiz-opts {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -5376,6 +6235,7 @@
                         <button class="seg-btn" id="tabFlashcardBtn" type="button" role="tab" aria-selected="false">Flashcard</button>
                         <button class="seg-btn" id="tabSpeedMatchBtn" type="button" role="tab" aria-selected="false">Speed Match</button>
                         <button class="seg-btn" id="tabKanaReadBtn" type="button" role="tab" aria-selected="false">Baca Cepat</button>
+                        <button class="seg-btn" id="tabGame3dBtn" type="button" role="tab" aria-selected="false">Game 3D</button>
                         <button class="seg-btn" id="tabAdventureBtn" type="button" role="tab" aria-selected="false">Petualangan</button>
                         <button class="seg-btn" id="tabVocabBtn" type="button" role="tab" aria-selected="false">Kosakata</button>
                         <button class="seg-btn" id="tabJftBtn" type="button" role="tab" aria-selected="false">Simulasi JFT</button>
@@ -5519,6 +6379,7 @@
                                 <option value="timeattack">Time Attack</option>
                                 <option value="speedmatch">Speed Match</option>
                                 <option value="kanaread">Baca Cepat Kana</option>
+                                <option value="game3d">Game 3D (Samurai Quest)</option>
                                 <option value="jft">Simulasi JFT</option>
                             </select>
                             <select class="select-control" id="monitorSortSelect" aria-label="Urutan riwayat nilai">
@@ -5632,6 +6493,7 @@
                                     <option value="timeattack">Time Attack</option>
                                     <option value="speedmatch">Speed Match</option>
                                     <option value="kanaread">Baca Cepat Kana</option>
+                                    <option value="game3d">Game 3D (Samurai Quest)</option>
                                     <option value="flashcard">Flashcard</option>
                                 </select>
                                 <button class="fc-btn" id="homeRankRefreshBtn" type="button" style="min-height:30px;padding:4px 10px;font-size:12px;">Muat Ulang</button>
@@ -5647,6 +6509,7 @@
                         <button class="motiv-action-btn" id="motivGoFlashcardBtn" type="button">Buka Flashcard</button>
                         <button class="motiv-action-btn" id="motivGoSpeedMatchBtn" type="button">Main Speed Match</button>
                         <button class="motiv-action-btn" id="motivGoKanaReadBtn" type="button">Baca Cepat Kana</button>
+                        <button class="motiv-action-btn" id="motivGoGame3dBtn" type="button">Game 3D Seru</button>
                         <button class="motiv-action-btn" id="motivGoAdventureBtn" type="button">Masuk Petualangan</button>
                         <button class="motiv-action-btn" id="motivGoJftBtn" type="button">Simulasi JFT</button>
                     </div>
@@ -5699,6 +6562,54 @@
                 </div>
             </div>
 
+            <!-- Lobby Game 3D: Samurai Quest -->
+            <div class="g3d-lobby-panel hidden" id="game3dLobbyPanel">
+                <div class="g3d-lobby-head">
+                    <div>
+                        <h3>Samurai Quest 3D · Petualangan &amp; Pertarungan</h3>
+                        <p>Jelajahi arena kuil pegunungan 360°, tebas gelombang Yokai Daruma, tangkis bola api Oni Penyihir, hindari gelombang kejut Samurai Golem, dan kalahkan bos raksasa <strong>Raja Oni Merah</strong> setiap gelombang kelipatan 3!</p>
+                    </div>
+                </div>
+
+                <div class="g3d-mode-grid">
+                    <button type="button" class="g3d-mode-card active" id="g3dModeArcadeBtn">
+                        <div class="g3d-mode-title">Petualangan Kosakata (Ramai &amp; Seru)</div>
+                        <div class="g3d-mode-desc">Setiap musuh membawa arti kosakata di atas kepalanya! Tebas musuh yang cocok dengan <strong>Target Kata</strong> di layar untuk bonus <strong>+180 skor</strong>, +10 HP, suara Jepang, &amp; <em>Gulungan Kata</em> emas. Kumpulkan 10× Combo untuk <strong>Mode Demam 2×!</strong></div>
+                        <div class="g3d-mode-meta">WASD Gerak · Spasi/Klik Serang · Shift Dash · E/L Jurus</div>
+                    </button>
+                    <button type="button" class="g3d-mode-card" id="g3dModeVocabBtn">
+                        <div class="g3d-mode-title">Duel Kosakata + Bos (Ekstra Sulit)</div>
+                        <div class="g3d-mode-desc">Semua keseruan perburuan kata &amp; <em>Gulungan Kata</em>, ditambah <strong>Segel Kosakata</strong> sebelum gelombang bos. Jawab benar untuk <em>Petir Samurai</em> penghancur musuh + pulih 25 HP!</div>
+                        <div class="g3d-mode-meta">Tantangan bos lebih padat · Bonus +150 skor per segel benar</div>
+                    </button>
+                </div>
+
+                <div class="g3d-launch-bar">
+                    <div class="g3d-launch-controls">
+                        <label for="g3dBabSelect" style="font-size:13px;font-weight:700;color:var(--heading);">Materi Bab:</label>
+                        <select class="select-control" id="g3dBabSelect" aria-label="Pilih bab untuk Game 3D">
+                            <option value="all">Semua Bab Terbuka</option>
+                        </select>
+                    </div>
+                    <button class="btn-retry" id="g3dLaunchBtn" type="button" style="min-height:42px;padding:10px 24px;">Mulai Petualangan 3D</button>
+                </div>
+
+                <div class="g3d-stats-row">
+                    <div class="g3d-stat-box">
+                        <div class="g3d-stat-lbl">Skor Tertinggi</div>
+                        <div class="g3d-stat-val" id="g3dBestScoreStat">0</div>
+                    </div>
+                    <div class="g3d-stat-box">
+                        <div class="g3d-stat-lbl">Gelombang Maks</div>
+                        <div class="g3d-stat-val" id="g3dMaxWaveStat">0</div>
+                    </div>
+                    <div class="g3d-stat-box">
+                        <div class="g3d-stat-lbl">Bos Dikalahkan</div>
+                        <div class="g3d-stat-val" id="g3dBossKillsStat">0</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Latihan Membaca Cepat Hiragana & Katakana (1 Halaman Acak) -->
             <div class="kr-panel hidden" id="kanaReadPanel">
                 <div class="kr-toolbar-card">
@@ -5710,6 +6621,7 @@
                         <div class="kr-action-bar">
                             <button class="fc-btn" id="krShuffleBtn" type="button">Acak Teks Baru</button>
                             <button class="fc-btn" id="krSpeakPageBtn" type="button">Dengar Halaman</button>
+                            <button class="fc-btn primary" id="krMicToggleBtn" type="button" style="min-height:40px;padding:8px 14px;font-size:13px;">🎤 Mulai Mic &amp; Baca</button>
                             <button class="btn-retry" id="krTimerToggleBtn" type="button" style="min-height:40px;padding:8px 16px;font-size:13px;">Mulai Baca Cepat</button>
                         </div>
                     </div>
@@ -5762,6 +6674,10 @@
                         <div class="kr-hud-val" id="krTimerDisplay">00.00s</div>
                     </div>
                     <div class="kr-hud-box">
+                        <div class="kr-hud-lbl">Skor &amp; Benar</div>
+                        <div class="kr-hud-val" id="krScoreStat">0 poin</div>
+                    </div>
+                    <div class="kr-hud-box">
                         <div class="kr-hud-lbl">Kecepatan</div>
                         <div class="kr-hud-val" id="krSpeedStat">0 KPM</div>
                     </div>
@@ -5772,6 +6688,22 @@
                     <div class="kr-hud-box">
                         <div class="kr-hud-lbl">Rekor Tercepat</div>
                         <div class="kr-hud-val" id="krBestKpmStat">—</div>
+                    </div>
+                </div>
+
+                <div class="kr-mic-bar hidden" id="krMicBar" role="status" aria-live="polite">
+                    <div class="kr-mic-left">
+                        <span class="kr-mic-dot"></span>
+                        <span class="kr-mic-status" id="krMicStatusText">Mic siap digunakan</span>
+                        <div class="kr-mic-meter" aria-label="Level suara mikrofon">
+                            <div class="kr-mic-meter-fill" id="krMicLevelFill"></div>
+                        </div>
+                        <span class="kr-mic-wrong" id="krMicWrongBadge">Salah: 0/10</span>
+                        <span class="kr-mic-transcript" id="krMicTranscript"></span>
+                    </div>
+                    <div class="kr-peek-actions">
+                        <button class="fc-btn" id="krMicSkipBtn" type="button" style="min-height:32px;padding:4px 10px;font-size:12px;">Lewati Kata</button>
+                        <button class="fc-btn" id="krMicStopBtn" type="button" style="min-height:32px;padding:4px 10px;font-size:12px;">Matikan Mic</button>
                     </div>
                 </div>
 
@@ -5799,9 +6731,9 @@
                             <div class="sm-metric-sub" id="krResWpmSub">0 kata/menit</div>
                         </div>
                         <div class="sm-metric-box">
-                            <div class="sm-metric-lbl">Rekor Terbaik</div>
-                            <div class="sm-metric-val" id="krResBestVal">0 KPM</div>
-                            <div class="sm-metric-sub" id="krResBestSub">Kategori ini</div>
+                            <div class="sm-metric-lbl">Skor &amp; Benar</div>
+                            <div class="sm-metric-val ok" id="krResBestVal">0 poin</div>
+                            <div class="sm-metric-sub" id="krResBestSub">0/0 kata benar</div>
                         </div>
                         <div class="sm-metric-box">
                             <div class="sm-metric-lbl">Perolehan XP</div>
@@ -6074,6 +7006,146 @@
                         <button class="btn-dashboard" id="smBackMenuBtn" type="button">Kembali ke Menu</button>
                     </div>
                     <div class="cloud-save-status" id="smCloudStatus"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GAME 3D: SAMURAI QUEST ===== -->
+        <section id="game3dSection" class="hidden">
+            <div class="g3d-stage-wrap">
+                <div class="g3d-topbar">
+                    <div>
+                        <div class="chapter-label" id="g3dStageTitle">Samurai Quest 3D · Petualangan Bebas</div>
+                        <div class="g3d-topbar-meta"><span class="score-student-inline" data-student-name></span> · <span id="g3dStageMeta">Rekor: 0</span></div>
+                    </div>
+                    <div class="g3d-topbar-actions">
+                        <button class="fc-btn" id="g3dSoundBtn" type="button">Suara: Nyala</button>
+                        <button class="fc-btn" id="g3dPauseBtn" type="button">Jeda</button>
+                        <button class="quit-btn" id="g3dExitBtn" type="button">Kembali</button>
+                    </div>
+                </div>
+
+                <div class="g3d-viewport" id="g3dViewport">
+                    <div class="g3d-canvas-mount" id="g3dCanvasMount"></div>
+                    <div class="g3d-dmg-vignette" id="g3dDmgVignette"></div>
+
+                    <div class="g3d-hud-top">
+                        <div class="g3d-vitals-card">
+                            <div class="g3d-bar-row">
+                                <span class="g3d-bar-tag">HP</span>
+                                <div class="g3d-bar-track"><div class="g3d-bar-fill hp" id="g3dHpFill"></div></div>
+                                <span class="g3d-bar-num" id="g3dHpNum">100</span>
+                            </div>
+                            <div class="g3d-bar-row">
+                                <span class="g3d-bar-tag">ROH</span>
+                                <div class="g3d-bar-track"><div class="g3d-bar-fill spirit" id="g3dSpiritFill"></div></div>
+                                <span class="g3d-bar-num" id="g3dSpiritNum">50%</span>
+                            </div>
+                        </div>
+
+                        <div class="g3d-hud-strip">
+                            <span>Wave <strong id="g3dHudWave">1</strong></span>
+                            <span class="sep">·</span>
+                            <span>Skor <strong id="g3dHudScore">0</strong></span>
+                            <span class="sep">·</span>
+                            <span class="accent">Kalah <strong id="g3dHudKills">0</strong></span>
+                            <span class="sep">·</span>
+                            <span>Combo <strong id="g3dHudCombo">0×</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="g3d-target-pill hidden" id="g3dTargetCard">
+                        <div class="g3d-target-kicker">
+                            <span>TEBAS ARTI</span>
+                            <span id="g3dTargetStreak"></span>
+                            <span class="g3d-fever-badge hidden" id="g3dFeverBadge">DEMAM 2×!</span>
+                        </div>
+                        <div class="g3d-target-jp" id="g3dTargetJp"></div>
+                        <div class="g3d-target-sub" id="g3dTargetSub"></div>
+                    </div>
+
+                    <div class="g3d-boss-wrap hidden" id="g3dBossBarWrap">
+                        <div class="g3d-boss-head">
+                            <span id="g3dBossName">Raja Oni Merah</span>
+                            <span id="g3dBossHpText">0 / 0</span>
+                        </div>
+                        <div class="g3d-boss-track"><div class="g3d-boss-fill" id="g3dBossFill"></div></div>
+                    </div>
+
+                    <div class="g3d-wave-banner hidden" id="g3dWaveBanner"></div>
+                    <div class="g3d-toast hidden" id="g3dToast"></div>
+
+                    <div class="g3d-dock-wrap" id="g3dDockWrap">
+                        <button class="g3d-dock-toggle" id="g3dDockToggleBtn" type="button">▾ Sembunyikan Kontrol</button>
+                        <div class="g3d-dock" id="g3dDock">
+                            <div class="g3d-dpad" aria-label="Arah gerak">
+                                <div class="g3d-dpad-spacer"></div>
+                                <button class="g3d-dpad-btn" id="g3dPadUp" type="button" aria-label="Maju">▲</button>
+                                <div class="g3d-dpad-spacer"></div>
+                                <button class="g3d-dpad-btn" id="g3dPadLeft" type="button" aria-label="Kiri">◀</button>
+                                <div class="g3d-dpad-spacer"></div>
+                                <button class="g3d-dpad-btn" id="g3dPadRight" type="button" aria-label="Kanan">▶</button>
+                                <div class="g3d-dpad-spacer"></div>
+                                <button class="g3d-dpad-btn" id="g3dPadDown" type="button" aria-label="Mundur">▼</button>
+                                <div class="g3d-dpad-spacer"></div>
+                            </div>
+                            <div class="g3d-action-cluster">
+                                <div class="g3d-ctrl-hint">WASD Gerak · Spasi/Klik Serang · Shift Dash · E/L Jurus · P Jeda · H Dock</div>
+                                <div class="g3d-action-row">
+                                    <button class="g3d-act-btn dash" id="g3dDashBtn" type="button">Dash</button>
+                                    <button class="g3d-act-btn special" id="g3dSpecialBtn" type="button">Jurus (50%)</button>
+                                    <button class="g3d-act-btn attack" id="g3dAttackBtn" type="button">⚔ Serang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segel Kosakata Quiz Modal (Duel Kosakata mode) -->
+                    <div class="g3d-overlay hidden" id="g3dQuizOverlay">
+                        <div class="g3d-overlay-card">
+                            <h3 id="g3dQuizTitle">Segel Kosakata!</h3>
+                            <p id="g3dQuizDesc">Jawab benar untuk melepaskan <strong>Petir Samurai</strong> (+25 HP &amp; +150 skor)!</p>
+                            <div class="g3d-quiz-word">
+                                <div class="g3d-quiz-jp" id="g3dQuizJp"></div>
+                                <div class="g3d-quiz-sub" id="g3dQuizSub"></div>
+                            </div>
+                            <div class="g3d-quiz-opts" id="g3dQuizOpts"></div>
+                        </div>
+                    </div>
+
+                    <div class="g3d-overlay hidden" id="g3dOverlay">
+                        <div class="g3d-overlay-card">
+                            <h3 id="g3dOverlayTitle">Samurai Quest 3D</h3>
+                            <p id="g3dOverlayDesc">Siap menghadapi gelombang Yokai &amp; Raja Oni Merah?</p>
+                            <div class="g3d-result-grid hidden" id="g3dResultGrid">
+                                <div class="g3d-result-item">
+                                    <div class="g3d-result-lbl">Skor Akhir</div>
+                                    <div class="g3d-result-val" id="g3dResScore">0</div>
+                                </div>
+                                <div class="g3d-result-item">
+                                    <div class="g3d-result-lbl">Rekor Terbaik</div>
+                                    <div class="g3d-result-val" id="g3dResBest">0</div>
+                                </div>
+                                <div class="g3d-result-item">
+                                    <div class="g3d-result-lbl">Wave / Kalah</div>
+                                    <div class="g3d-result-val" id="g3dResWaveKills">W1 / 0</div>
+                                </div>
+                                <div class="g3d-result-item">
+                                    <div class="g3d-result-lbl" id="g3dResExtraLbl">Bos / Tangkis</div>
+                                    <div class="g3d-result-val" id="g3dResExtra">0 / 0</div>
+                                </div>
+                            </div>
+                            <div class="g3d-learned-wrap hidden" id="g3dLearnedWrap">
+                                <div class="g3d-learned-title">Kosakata yang Kamu Tebas / Ambil:</div>
+                                <div class="g3d-learned-list" id="g3dLearnedList"></div>
+                            </div>
+                            <div class="g3d-overlay-actions">
+                                <button class="btn-retry" id="g3dOverlayPrimaryBtn" type="button">Main Lagi</button>
+                                <button class="btn-dashboard" id="g3dOverlayBackBtn" type="button">Kembali ke Menu</button>
+                            </div>
+                            <div class="cloud-save-status" id="g3dCloudStatus"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -7041,6 +8113,7 @@
                             <option value="timeattack">Time Attack</option>
                             <option value="speedmatch">Speed Match</option>
                             <option value="kanaread">Baca Cepat Kana</option>
+                            <option value="game3d">Game 3D (Samurai Quest)</option>
                             <option value="flashcard">Flashcard</option>
                         </select>
                         <button class="fc-btn" id="leaderboardRefreshBtn" type="button" style="min-height:34px;padding:6px 12px;font-size:12.5px;">Muat Ulang</button>
@@ -7127,12 +8200,13 @@
         const SPEED_MATCH_STORE_KEY = 'csi_speedmatch_store_v1';
         const SPEED_MATCH_ACTIVE_KEY = 'csi_speedmatch_active_v1';
         const KANA_READ_STORE_KEY = 'csi_kanaread_store_v1';
+        const GAME3D_STORE_KEY = 'csi_samurai3d_stats_v1';
         const DELETED_RESULTS_KEY = 'csi_deleted_result_ids_v1';
 
         const state = {
             view: 'login',
             user: null,
-            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'speedmatch' | 'kanaread' | 'adventure' | 'jft' | 'monitor'
+            activityTab: 'home', // 'home' | 'quiz' | 'flashcard' | 'speedmatch' | 'kanaread' | 'game3d' | 'adventure' | 'jft' | 'monitor'
             advSubMode: 'forest', // 'forest' | 'convo' | 'bunpou' | 'choukai' | 'mensetsu' | 'blitz' | 'timeattack'
             convoMode: 'qa', // 'qa' | 'shadow'
             shadowPauseMs: 600,
@@ -7140,6 +8214,7 @@
             flashcard: null,
             speedMatch: null,
             kanaRead: null,
+            game3dMode: 'adventure',
             adventure: null,
             jft: null,
             filteredBab: 'all',
@@ -7163,6 +8238,7 @@
         const dashboardSection = $('dashboardSection');
         const flashcardSection = $('flashcardSection');
         const speedMatchSection = $('speedMatchSection');
+        const game3dSection = $('game3dSection');
         const quizSection = $('quizSection');
         const gameoverSection = $('gameoverSection');
         const adventureSection = $('adventureSection');
@@ -7190,6 +8266,7 @@
         const tabFlashcardBtn = $('tabFlashcardBtn');
         const tabSpeedMatchBtn = $('tabSpeedMatchBtn');
         const tabKanaReadBtn = $('tabKanaReadBtn');
+        const tabGame3dBtn = $('tabGame3dBtn');
         const tabAdventureBtn = $('tabAdventureBtn');
         const tabVocabBtn = $('tabVocabBtn');
         const tabJftBtn = $('tabJftBtn');
@@ -7198,12 +8275,15 @@
         const motivGoFlashcardBtn = $('motivGoFlashcardBtn');
         const motivGoSpeedMatchBtn = $('motivGoSpeedMatchBtn');
         const motivGoKanaReadBtn = $('motivGoKanaReadBtn');
+        const motivGoGame3dBtn = $('motivGoGame3dBtn');
         const motivGoAdventureBtn = $('motivGoAdventureBtn');
         const motivGoJftBtn = $('motivGoJftBtn');
         const speedMatchLobbyPanel = $('speedMatchLobbyPanel');
+        const game3dLobbyPanel = $('game3dLobbyPanel');
         const kanaReadPanel = $('kanaReadPanel');
         const krShuffleBtn = $('krShuffleBtn');
         const krSpeakPageBtn = $('krSpeakPageBtn');
+        const krMicToggleBtn = $('krMicToggleBtn');
         const krTimerToggleBtn = $('krTimerToggleBtn');
         const krScriptMixedBtn = $('krScriptMixedBtn');
         const krScriptHiraBtn = $('krScriptHiraBtn');
@@ -7216,9 +8296,17 @@
         const krShowRomaji = $('krShowRomaji');
         const krShowSpaces = $('krShowSpaces');
         const krTimerDisplay = $('krTimerDisplay');
+        const krScoreStat = $('krScoreStat');
         const krSpeedStat = $('krSpeedStat');
         const krCharsStat = $('krCharsStat');
         const krBestKpmStat = $('krBestKpmStat');
+        const krMicBar = $('krMicBar');
+        const krMicStatusText = $('krMicStatusText');
+        const krMicLevelFill = $('krMicLevelFill');
+        const krMicWrongBadge = $('krMicWrongBadge');
+        const krMicTranscript = $('krMicTranscript');
+        const krMicSkipBtn = $('krMicSkipBtn');
+        const krMicStopBtn = $('krMicStopBtn');
         const krResultBanner = $('krResultBanner');
         const krResultTitle = $('krResultTitle');
         const krResultSub = $('krResultSub');
@@ -8115,6 +9203,7 @@
             dashboardSection.classList.toggle('hidden', view !== 'dashboard');
             flashcardSection.classList.toggle('hidden', view !== 'flashcard');
             if (speedMatchSection) speedMatchSection.classList.toggle('hidden', view !== 'speedmatch');
+            if (game3dSection) game3dSection.classList.toggle('hidden', view !== 'game3d');
             quizSection.classList.toggle('hidden', view !== 'quiz');
             gameoverSection.classList.toggle('hidden', view !== 'gameover');
             adventureSection.classList.toggle('hidden', view !== 'adventure');
@@ -8151,6 +9240,10 @@
                 tabKanaReadBtn.classList.toggle('active', activeTab === 'kanaread');
                 tabKanaReadBtn.setAttribute('aria-selected', String(activeTab === 'kanaread'));
             }
+            if (tabGame3dBtn) {
+                tabGame3dBtn.classList.toggle('active', activeTab === 'game3d');
+                tabGame3dBtn.setAttribute('aria-selected', String(activeTab === 'game3d'));
+            }
             tabAdventureBtn.classList.toggle('active', activeTab === 'adventure');
             tabAdventureBtn.setAttribute('aria-selected', String(activeTab === 'adventure'));
             if (tabVocabBtn) {
@@ -8174,6 +9267,7 @@
             else if (activeTab === 'jft') dashboardTitle.textContent = 'Simulasi JFT';
             else if (activeTab === 'speedmatch') dashboardTitle.textContent = 'Speed Match · Cocokkan Kosakata';
             else if (activeTab === 'kanaread') dashboardTitle.textContent = 'Baca Cepat · Hiragana & Katakana';
+            else if (activeTab === 'game3d') dashboardTitle.textContent = 'Samurai Quest 3D · Petualangan & Serang';
             else if (activeTab === 'monitor') {
                 const isAdminMonitor = Boolean(state.user && (state.user.role === 'admin' || state.user.canManageJson));
                 dashboardTitle.textContent = isAdminMonitor ? 'Monitor Admin · Siswa Online & Nilai' : 'Riwayat Nilai Bersama';
@@ -8192,10 +9286,11 @@
             advSubModeWrap.classList.toggle('hidden', activeTab !== 'adventure');
             if (motivationHub) motivationHub.classList.toggle('hidden', activeTab !== 'home');
             if (speedMatchLobbyPanel) speedMatchLobbyPanel.classList.toggle('hidden', activeTab !== 'speedmatch');
+            if (game3dLobbyPanel) game3dLobbyPanel.classList.toggle('hidden', activeTab !== 'game3d');
             if (kanaReadPanel) kanaReadPanel.classList.toggle('hidden', activeTab !== 'kanaread');
             if (jftLobbyPanel) jftLobbyPanel.classList.toggle('hidden', activeTab !== 'jft');
             if (monitorPanel) monitorPanel.classList.toggle('hidden', activeTab !== 'monitor');
-            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab' || activeTab === 'speedmatch' || activeTab === 'kanaread');
+            if (examGrid) examGrid.classList.toggle('hidden', activeTab === 'monitor' || activeTab === 'home' || activeTab === 'jft' || activeTab === 'vocab' || activeTab === 'speedmatch' || activeTab === 'kanaread' || activeTab === 'game3d');
             if (vocabSectionBox) vocabSectionBox.classList.toggle('hidden', activeTab !== 'vocab');
 
             advModeForestBtn.classList.toggle('active', state.advSubMode === 'forest');
@@ -8440,6 +9535,8 @@
                 if (typeof renderSpeedMatchLobby === 'function') renderSpeedMatchLobby();
             } else if (tab === 'kanaread') {
                 if (typeof openKanaReadPage === 'function') openKanaReadPage();
+            } else if (tab === 'game3d') {
+                if (typeof renderGame3dLobby === 'function') renderGame3dLobby();
             } else if (tab === 'jft') {
                 renderJftLobby();
             } else if (tab === 'monitor') {
@@ -13168,6 +14265,7 @@
             stopJftTimer();
             if (typeof stopSpeedMatchTimer === 'function') stopSpeedMatchTimer();
             if (typeof stopKanaReadTimer === 'function') stopKanaReadTimer(true);
+            if (typeof pauseGame3dIfActive === 'function') pauseGame3dIfActive();
             if (advModeTimerId) {
                 clearInterval(advModeTimerId);
                 advModeTimerId = null;
@@ -20206,6 +21304,7 @@
             { id: 'timeattack', label: 'Time Attack', short: 'Time Attack' },
             { id: 'speedmatch', label: 'Speed Match', short: 'Speed Match' },
             { id: 'kanaread', label: 'Baca Cepat Kana', short: 'Baca Cepat' },
+            { id: 'game3d', label: 'Game 3D (Samurai Quest)', short: 'Game 3D' },
             { id: 'flashcard', label: 'Flashcard', short: 'Flashcard' }
         ];
 
@@ -20268,7 +21367,7 @@
                     if (stars > prev.bestStars) prev.bestStars = stars;
 
                     let isBetter = false;
-                    if (modeId === 'jft' || modeId === 'kanaread') {
+                    if (modeId === 'jft' || modeId === 'kanaread' || modeId === 'game3d') {
                         isBetter = (score > prev.bestScore || (score === prev.bestScore && pct > prev.bestAccuracyPct));
                     } else if (modeId === 'speedmatch') {
                         if (score > 0 && (prev.bestScore <= 0 || score < prev.bestScore)) isBetter = true;
@@ -20288,7 +21387,7 @@
             }
 
             return Array.from(map.values()).sort((a, b) => {
-                if (modeId === 'jft' || modeId === 'kanaread') {
+                if (modeId === 'jft' || modeId === 'kanaread' || modeId === 'game3d') {
                     return (b.bestScore - a.bestScore) || (b.bestAccuracyPct - a.bestAccuracyPct) || (b.attempts - a.attempts) || (b.bestCreatedAtMs - a.bestCreatedAtMs);
                 }
                 if (modeId === 'speedmatch') {
@@ -20311,6 +21410,9 @@
             if (modeId === 'kanaread') {
                 return (row.bestScore || 0) + ' KPM · ' + row.bestAccuracyPct + '%';
             }
+            if (modeId === 'game3d') {
+                return (row.bestScore || 0) + ' pts';
+            }
             if (modeId === 'timeattack') {
                 return row.bestAccuracyPct + '% · Skor ' + row.bestScore;
             }
@@ -20327,13 +21429,14 @@
                     ? (row.bestScore + '/250')
                     : (modeId === 'speedmatch' && row.bestScore > 0
                         ? formatSpeedMatchCentis(row.bestScore)
-                        : (modeId === 'kanaread' && row.bestScore > 0 ? (row.bestScore + ' KPM') : (row.bestAccuracyPct + '%')));
+                        : (modeId === 'kanaread' && row.bestScore > 0 ? (row.bestScore + ' KPM') : (modeId === 'game3d' ? ((row.bestScore || 0) + ' pts') : (row.bestAccuracyPct + '%'))));
                 const targetChip = row.bestTargetLabel
                     ? ('<span class="top-rank-jft">' + escapeHtml(row.bestTargetLabel) + '</span>')
                     : '';
-                const subParts = [row.attempts + 'x ujian'];
+                const subParts = [row.attempts + (modeId === 'game3d' ? 'x main' : 'x ujian')];
                 if (modeId === 'speedmatch') subParts.push('Akurasi ' + row.bestAccuracyPct + '%');
                 else if (modeId === 'kanaread') subParts.push('Mandiri ' + row.bestAccuracyPct + '%');
+                else if (modeId === 'game3d') subParts.push('Samurai Quest 3D');
                 else if (row.bestMaxScore > 0 && modeId !== 'jft') subParts.push(row.bestScore + '/' + row.bestMaxScore);
                 if (row.bestVoiceAccPct >= 0) subParts.push('Suara ' + row.bestVoiceAccPct + '%');
                 return (
@@ -22827,6 +23930,10 @@
             tabKanaReadBtn.addEventListener('click', () => switchActivityTab('kanaread'));
         }
 
+        if (tabGame3dBtn) {
+            tabGame3dBtn.addEventListener('click', () => switchActivityTab('game3d'));
+        }
+
         tabAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
 
         if (tabVocabBtn) {
@@ -22848,6 +23955,9 @@
         }
         if (motivGoKanaReadBtn) {
             motivGoKanaReadBtn.addEventListener('click', () => switchActivityTab('kanaread'));
+        }
+        if (motivGoGame3dBtn) {
+            motivGoGame3dBtn.addEventListener('click', () => switchActivityTab('game3d'));
         }
         if (motivGoAdventureBtn) {
             motivGoAdventureBtn.addEventListener('click', () => switchActivityTab('adventure'));
@@ -25347,14 +26457,485 @@
                     totalChars: 0,
                     cursorIdx: -1,
                     peekedIndices: new Set(),
+                    scoredStatus: [],
+                    correctCount: 0,
+                    skippedCount: 0,
+                    wrongCount: 0,
+                    scorePts: 0,
+                    micActive: false,
+                    micMode: 'off',
+                    micUsed: false,
+                    lastTranscript: '',
                     isRunning: false,
                     isFinished: false,
+                    isFailed: false,
+                    failReason: '',
                     startedAtPerf: 0,
                     elapsedMs: 0,
                     finalKpm: 0
                 };
             }
+            if (!Array.isArray(state.kanaRead.scoredStatus)) state.kanaRead.scoredStatus = [];
+            if (typeof state.kanaRead.wrongCount !== 'number') state.kanaRead.wrongCount = 0;
+            if (typeof state.kanaRead.isFailed !== 'boolean') state.kanaRead.isFailed = false;
+            if (typeof state.kanaRead.failReason !== 'string') state.kanaRead.failReason = '';
             return state.kanaRead;
+        }
+
+        // ===== KANA READ UNIVERSAL MICROPHONE ENGINE (Web Speech + getUserMedia VAD Fallback) =====
+        const KR_MAX_WRONG_COUNT = 10;
+        let krSpeechRec = null;
+        let krMicStream = null;
+        let krMicAudioCtx = null;
+        let krMicAnalyser = null;
+        let krMicMeterRaf = null;
+        let krVadSpeaking = false;
+        let krVadSpeechStartMs = 0;
+        let krVadSilenceStartMs = 0;
+        let krProcessedFinalIdx = 0;
+        let krCreditedResultIndices = new Set();
+        let krLastInterimCreditKey = '';
+        let krSttAutoRestart = false;
+        let krSttRestartTimer = null;
+
+        function setKrMicBanner(show, text, isWarn) {
+            if (!krMicBar) return;
+            krMicBar.classList.toggle('hidden', !show);
+            krMicBar.classList.toggle('is-warn', Boolean(isWarn));
+            if (krMicStatusText && text) krMicStatusText.textContent = text;
+        }
+
+        function stopKanaReadMic(keepBanner) {
+            krSttAutoRestart = false;
+            if (krSttRestartTimer) {
+                clearTimeout(krSttRestartTimer);
+                krSttRestartTimer = null;
+            }
+            if (krSpeechRec) {
+                try {
+                    krSpeechRec.onresult = null;
+                    krSpeechRec.onerror = null;
+                    krSpeechRec.onend = null;
+                    krSpeechRec.stop();
+                } catch (_e) {}
+                krSpeechRec = null;
+            }
+            if (krMicMeterRaf) {
+                cancelAnimationFrame(krMicMeterRaf);
+                krMicMeterRaf = null;
+            }
+            if (krMicStream) {
+                try {
+                    krMicStream.getTracks().forEach((tr) => tr.stop());
+                } catch (_e) {}
+                krMicStream = null;
+            }
+            if (krMicAudioCtx) {
+                try { krMicAudioCtx.close().catch(() => {}); } catch (_e) {}
+                krMicAudioCtx = null;
+            }
+            krMicAnalyser = null;
+            krVadSpeaking = false;
+            krVadSpeechStartMs = 0;
+            krVadSilenceStartMs = 0;
+            if (krMicLevelFill) krMicLevelFill.style.width = '0%';
+            const kr = state.kanaRead;
+            if (kr) {
+                kr.micActive = false;
+                kr.micMode = 'off';
+            }
+            if (!keepBanner && krMicBar) {
+                krMicBar.classList.add('hidden');
+            }
+            if (krMicToggleBtn) {
+                krMicToggleBtn.textContent = '🎤 Mulai Mic & Baca';
+                krMicToggleBtn.classList.remove('kr-mic-btn-active');
+            }
+        }
+
+        function findNextUnreadKrIndex(fromIdx) {
+            const kr = state.kanaRead;
+            if (!kr || !Array.isArray(kr.items)) return -1;
+            const start = Math.max(0, fromIdx);
+            for (let i = start; i < kr.items.length; i++) {
+                if (!kr.scoredStatus[i] || kr.scoredStatus[i] === 'pending') return i;
+            }
+            for (let i = 0; i < kr.items.length; i++) {
+                if (!kr.scoredStatus[i] || kr.scoredStatus[i] === 'pending') return i;
+            }
+            return -1;
+        }
+
+        function flashActiveKrTokenWrong() {
+            const kr = state.kanaRead;
+            if (!kr || !krFlowContainer || kr.cursorIdx < 0) return;
+            const el = krFlowContainer.children[kr.cursorIdx];
+            if (!el) return;
+            el.classList.remove('is-wrong-flash');
+            void el.offsetWidth;
+            el.classList.add('is-wrong-flash');
+            setTimeout(() => el.classList.remove('is-wrong-flash'), 400);
+        }
+
+        function registerKanaReadWrongPronunciation(spokenText) {
+            const kr = ensureKanaReadState();
+            if (!kr.isRunning || kr.isFinished || !kr.micActive) return;
+            kr.wrongCount = (kr.wrongCount || 0) + 1;
+            const clean = String(spokenText || '').trim();
+            if (clean) kr.lastTranscript = clean;
+            flashActiveKrTokenWrong();
+            playTone(210, 0.14, 'sawtooth', 0.08);
+            if (krMicTranscript) {
+                krMicTranscript.textContent = 'Salah (' + kr.wrongCount + '/' + KR_MAX_WRONG_COUNT + ')' + (clean ? (' · Terdengar: ' + clean) : '');
+            }
+            if (krPeekRomaji) {
+                krPeekRomaji.textContent = 'Salah ucap ' + kr.wrongCount + '/' + KR_MAX_WRONG_COUNT + ' · Ulangi kata yang disorot';
+            }
+            renderKanaReadSheetTokensOnly();
+            updateKanaReadHud();
+
+            if (kr.wrongCount >= KR_MAX_WRONG_COUNT) {
+                playTone(165, 0.24, 'sawtooth', 0.1);
+                finishKanaReadSession(false, 'max_wrong');
+            }
+        }
+
+        function markKanaReadWordResult(idx, status) {
+            const kr = ensureKanaReadState();
+            if (!kr.items || idx < 0 || idx >= kr.items.length) return;
+            const prev = kr.scoredStatus[idx] || 'pending';
+            if (prev === status) return;
+            if (prev === 'correct') {
+                kr.correctCount = Math.max(0, kr.correctCount - 1);
+                kr.scorePts = Math.max(0, kr.scorePts - 10);
+            } else if (prev === 'skipped') {
+                kr.skippedCount = Math.max(0, kr.skippedCount - 1);
+            }
+            kr.scoredStatus[idx] = status;
+            if (status === 'correct') {
+                kr.correctCount += 1;
+                kr.scorePts += 10;
+                playTone(760, 0.08, 'triangle', 0.09);
+            } else if (status === 'skipped') {
+                kr.skippedCount += 1;
+            }
+
+            const item = kr.items[idx];
+            if (krPeekKana) krPeekKana.textContent = item.text;
+            if (krPeekRomaji) krPeekRomaji.textContent = status === 'correct' ? ('✓ Benar +10 · ' + (item.romaji || '')) : ('Dilewati · ' + (item.romaji || ''));
+            if (krPeekArti) krPeekArti.textContent = item.arti ? ('· ' + item.arti) : '';
+
+            // Auto-complete ONLY when EVERY single word has been spoken correctly!
+            if (kr.correctCount >= kr.items.length && kr.items.length > 0) {
+                kr.cursorIdx = idx;
+                renderKanaReadSheetTokensOnly();
+                updateKanaReadHud();
+                playTone(880, 0.14, 'triangle', 0.11);
+                finishKanaReadSession(true, '');
+                return;
+            }
+
+            // If no pending words remain but not all words are spoken correctly -> FAIL
+            const nextIdx = findNextUnreadKrIndex(idx + 1);
+            if (nextIdx === -1) {
+                kr.cursorIdx = idx;
+                renderKanaReadSheetTokensOnly();
+                updateKanaReadHud();
+                playTone(170, 0.22, 'sawtooth', 0.09);
+                finishKanaReadSession(false, 'incomplete');
+                return;
+            }
+            kr.cursorIdx = nextIdx;
+            renderKanaReadSheetTokensOnly();
+            updateKanaReadHud();
+        }
+
+        function matchSpokenTranscriptToKrItem(transcriptRaw, item) {
+            if (!transcriptRaw || !item || !item.text) return false;
+            const spokenKana = normalizeJpText(convertKanjiTextToKana(digitsToJapaneseKana(transcriptRaw)));
+            const targetKana = normalizeJpText(convertKanjiTextToKana(digitsToJapaneseKana(item.text)));
+            if (!spokenKana || !targetKana) return false;
+
+            if (spokenKana.includes(targetKana)) return true;
+            const spokenRom = kanaToRomaji(spokenKana);
+            const targetRom = kanaToRomaji(targetKana);
+            if (targetRom && spokenRom.includes(targetRom)) return true;
+
+            if (targetKana.length <= 2) {
+                return spokenKana === targetKana || (targetRom.length >= 2 && spokenRom.endsWith(targetRom));
+            }
+            const simK = typeof levenshteinSimilarity === 'function' ? levenshteinSimilarity(spokenKana, targetKana) : 0;
+            const simR = (typeof phoneticSimilarity === 'function' && targetRom && spokenRom) ? phoneticSimilarity(spokenRom, targetRom) : 0;
+            const thr = targetKana.length >= 6 ? 0.56 : 0.62;
+            return simK >= thr || simR >= thr;
+        }
+
+        function evaluateKanaReadTranscript(transcriptRaw, isFinal) {
+            const kr = state.kanaRead;
+            if (!kr || !kr.isRunning || !kr.items.length) return;
+            const text = String(transcriptRaw || '').trim();
+            if (!text) return;
+            kr.lastTranscript = text;
+            if (krMicTranscript) krMicTranscript.textContent = 'Terdengar: ' + text;
+
+            if (kr.cursorIdx < 0) {
+                kr.cursorIdx = findNextUnreadKrIndex(0);
+            }
+            if (kr.cursorIdx < 0) return;
+
+            // Check active word and look ahead up to 2 words in case STT skipped a tiny syllable
+            const maxLook = kr.mode === 'passage' ? 1 : (isFinal ? 3 : 2);
+            let checked = 0;
+            for (let i = kr.cursorIdx; i < kr.items.length && checked < maxLook; i++) {
+                if (kr.scoredStatus[i] === 'correct' || kr.scoredStatus[i] === 'skipped') continue;
+                checked++;
+                const item = kr.items[i];
+                const dedupKey = i + '|' + text;
+                if (!isFinal && krLastInterimCreditKey === dedupKey) continue;
+                if (matchSpokenTranscriptToKrItem(text, item)) {
+                    krLastInterimCreditKey = dedupKey;
+                    // Leave earlier unmatched words as pending so EVERY word must be spoken correctly
+                    markKanaReadWordResult(i, 'correct');
+                    return;
+                }
+            }
+        }
+
+        async function startKrAudioLevelMeter(enableVadFallback) {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return false;
+            }
+            try {
+                if (krMicMeterRaf) {
+                    cancelAnimationFrame(krMicMeterRaf);
+                    krMicMeterRaf = null;
+                }
+                if (krMicAudioCtx) {
+                    try { krMicAudioCtx.close().catch(() => {}); } catch (_e) {}
+                    krMicAudioCtx = null;
+                    krMicAnalyser = null;
+                }
+                if (!krMicStream) {
+                    krMicStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+                }
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return true;
+                krMicAudioCtx = new AC();
+                if (krMicAudioCtx.state === 'suspended') {
+                    await krMicAudioCtx.resume().catch(() => {});
+                }
+                const src = krMicAudioCtx.createMediaStreamSource(krMicStream);
+                krMicAnalyser = krMicAudioCtx.createAnalyser();
+                krMicAnalyser.fftSize = 512;
+                src.connect(krMicAnalyser);
+                const data = new Uint8Array(krMicAnalyser.frequencyBinCount);
+
+                const pump = () => {
+                    const kr = state.kanaRead;
+                    if (!kr || !kr.micActive || !krMicAnalyser) {
+                        krMicMeterRaf = null;
+                        return;
+                    }
+                    krMicAnalyser.getByteTimeDomainData(data);
+                    let sumSq = 0;
+                    for (let i = 0; i < data.length; i++) {
+                        const v = (data[i] - 128) / 128;
+                        sumSq += v * v;
+                    }
+                    const rms = Math.sqrt(sumSq / data.length);
+                    const pct = Math.min(100, Math.round(rms * 360));
+                    if (krMicLevelFill) krMicLevelFill.style.width = pct + '%';
+
+                    // Universal VAD fallback for Firefox / Brave / WebView without native STT
+                    if (enableVadFallback && kr.micMode === 'vad' && kr.isRunning) {
+                        const now = performance.now();
+                        const speakingThreshold = kr.mode === 'passage' ? 0.042 : 0.048;
+                        if (rms >= speakingThreshold) {
+                            if (!krVadSpeaking) {
+                                krVadSpeaking = true;
+                                krVadSpeechStartMs = now;
+                            }
+                            krVadSilenceStartMs = 0;
+                        } else if (krVadSpeaking) {
+                            if (!krVadSilenceStartMs) krVadSilenceStartMs = now;
+                            const minSpeech = kr.mode === 'passage' ? 380 : 170;
+                            const pauseNeeded = kr.mode === 'passage' ? 680 : 360;
+                            if (now - krVadSilenceStartMs >= pauseNeeded) {
+                                const speechDur = krVadSilenceStartMs - krVadSpeechStartMs;
+                                krVadSpeaking = false;
+                                krVadSilenceStartMs = 0;
+                                if (speechDur >= minSpeech && kr.cursorIdx >= 0) {
+                                    markKanaReadWordResult(kr.cursorIdx, 'correct');
+                                }
+                            }
+                        }
+                    }
+                    krMicMeterRaf = requestAnimationFrame(pump);
+                };
+                krMicMeterRaf = requestAnimationFrame(pump);
+                return true;
+            } catch (err) {
+                const msg = (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'))
+                    ? 'Izin mikrofon ditolak browser. Izinkan mikrofon lalu coba lagi.'
+                    : 'Mikrofon tidak terdeteksi di perangkat ini. Kamu tetap bisa baca manual.';
+                if (enableVadFallback) {
+                    stopKanaReadMic(true);
+                }
+                setKrMicBanner(true, msg, true);
+                return false;
+            }
+        }
+
+        function activateKrVadFallback(reasonText) {
+            const kr = ensureKanaReadState();
+            if (krSpeechRec) {
+                try {
+                    krSpeechRec.onresult = null;
+                    krSpeechRec.onerror = null;
+                    krSpeechRec.onend = null;
+                    krSpeechRec.stop();
+                } catch (_e) {}
+                krSpeechRec = null;
+            }
+            krSttAutoRestart = false;
+            kr.micActive = true;
+            kr.micMode = 'vad';
+            kr.micUsed = true;
+            if (krMicToggleBtn) {
+                krMicToggleBtn.textContent = '⏹ Hentikan Mic';
+                krMicToggleBtn.classList.add('kr-mic-btn-active');
+            }
+            setKrMicBanner(true, reasonText || 'Mic Universal Aktif · Ucapkan setiap kata dengan jelas', false);
+            if (krMicTranscript) krMicTranscript.textContent = 'Mendeteksi suara otomatis...';
+            if (kr.cursorIdx < 0) kr.cursorIdx = findNextUnreadKrIndex(0);
+            renderKanaReadSheetTokensOnly();
+            startKrAudioLevelMeter(true);
+        }
+
+        async function startKanaReadMic() {
+            const kr = ensureKanaReadState();
+            if (kr.micActive) {
+                stopKanaReadMic(false);
+                return;
+            }
+            if (kanaReadSpeakingPage) {
+                kanaReadSpeakingPage = false;
+                stopJapaneseSpeech();
+                if (krSpeakPageBtn) krSpeakPageBtn.textContent = 'Dengar Halaman';
+            }
+            if (kr.isFinished) {
+                repeatCurrentKanaReadPage(true);
+            }
+            if (!kr.items.length) return;
+            if (kr.cursorIdx < 0) kr.cursorIdx = findNextUnreadKrIndex(0);
+            if (!kr.isRunning) startKanaReadStopwatch();
+
+            kr.micUsed = true;
+            kr.micActive = true;
+            if (krMicToggleBtn) {
+                krMicToggleBtn.textContent = '⏹ Hentikan Mic';
+                krMicToggleBtn.classList.add('kr-mic-btn-active');
+            }
+            renderKanaReadSheetTokensOnly();
+
+            // Check if native Web Speech API exists (Chrome, Edge, Safari, Opera, Android Chrome)
+            if (!SpeechRecognitionCtor) {
+                activateKrVadFallback('Mic Universal Aktif · Ucapkan kata satu per satu');
+                return;
+            }
+
+            try {
+                const rec = new SpeechRecognitionCtor();
+                rec.lang = 'ja-JP';
+                rec.continuous = true;
+                rec.interimResults = true;
+                rec.maxAlternatives = 3;
+                krProcessedFinalIdx = 0;
+                krCreditedResultIndices = new Set();
+                krLastInterimCreditKey = '';
+                krSttAutoRestart = true;
+                kr.micMode = 'stt';
+
+                rec.onresult = (event) => {
+                    const cur = state.kanaRead;
+                    if (!cur || !cur.isRunning || !cur.micActive) return;
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (!cur.isRunning || !cur.micActive) return;
+                        const res = event.results[i];
+                        const best = (res && res[0] && res[0].transcript) ? String(res[0].transcript).trim() : '';
+                        if (res.isFinal) {
+                            if (i >= krProcessedFinalIdx) {
+                                krProcessedFinalIdx = i + 1;
+                                // Skip if this utterance was already credited during interim recognition
+                                if (krCreditedResultIndices.has(i)) continue;
+                                // Try all alternatives for maximum fairness
+                                let matchedAny = false;
+                                for (let alt = 0; alt < Math.min(3, res.length); alt++) {
+                                    const cand = (res[alt] && res[alt].transcript) ? String(res[alt].transcript).trim() : '';
+                                    if (!cand) continue;
+                                    const prevCorrect = cur.correctCount;
+                                    evaluateKanaReadTranscript(cand, true);
+                                    if (cur.correctCount > prevCorrect) {
+                                        matchedAny = true;
+                                        krCreditedResultIndices.add(i);
+                                        break;
+                                    }
+                                }
+                                if (!matchedAny && best && /[\p{L}\p{N}\u3040-\u30ff\u4e00-\u9faf]/u.test(best)) {
+                                    registerKanaReadWrongPronunciation(best);
+                                }
+                            }
+                        } else if (best && !krCreditedResultIndices.has(i)) {
+                            const prevCorrect = cur.correctCount;
+                            evaluateKanaReadTranscript(best, false);
+                            if (cur.correctCount > prevCorrect) {
+                                krCreditedResultIndices.add(i);
+                            }
+                        }
+                    }
+                };
+
+                rec.onerror = (ev) => {
+                    const code = ev && ev.error ? String(ev.error) : '';
+                    if (code === 'not-allowed' || code === 'service-not-allowed') {
+                        // Fall back cleanly if service-not-allowed (common on Brave/restricted WebViews)
+                        if (code === 'service-not-allowed') {
+                            activateKrVadFallback('Mic Universal Aktif · Pengenalan otomatis diblokir browser');
+                        } else {
+                            stopKanaReadMic(true);
+                            setKrMicBanner(true, 'Izin mikrofon ditolak. Aktifkan izin mic di browser lalu tekan Mulai Mic.', true);
+                        }
+                    } else if (code === 'network' || code === 'language-not-supported') {
+                        activateKrVadFallback('Mic Universal Aktif · Mode offline/deteksi suara');
+                    }
+                };
+
+                rec.onend = () => {
+                    if (!krSttAutoRestart) return;
+                    const cur = state.kanaRead;
+                    if (!cur || !cur.isRunning || !cur.micActive || cur.micMode !== 'stt') return;
+                    if (krSttRestartTimer) clearTimeout(krSttRestartTimer);
+                    krSttRestartTimer = setTimeout(() => {
+                        if (!krSttAutoRestart || !cur.isRunning || !cur.micActive) return;
+                        try {
+                            krProcessedFinalIdx = 0;
+                            krCreditedResultIndices = new Set();
+                            rec.start();
+                        } catch (_e) {
+                            activateKrVadFallback('Mic Universal Aktif · Deteksi suara otomatis');
+                        }
+                    }, 180);
+                };
+
+                krSpeechRec = rec;
+                setKrMicBanner(true, 'Mic Aktif · Baca kata yang disorot dalam bahasa Jepang', false);
+                if (krMicTranscript) krMicTranscript.textContent = 'Mendengarkan...';
+                rec.start();
+                // Also run soft level meter without VAD override so student sees live mic wave
+                startKrAudioLevelMeter(false);
+            } catch (_err) {
+                activateKrVadFallback('Mic Universal Aktif · Deteksi suara otomatis');
+            }
         }
 
         function saveKanaReadPrefs() {
@@ -25377,6 +26958,7 @@
         }
 
         function stopKanaReadTimer(keepElapsed) {
+            stopKanaReadMic(false);
             if (kanaReadRafId) {
                 cancelAnimationFrame(kanaReadRafId);
                 kanaReadRafId = null;
@@ -25410,36 +26992,60 @@
             kr.totalChars = totalChars;
             kr.cursorIdx = -1;
             kr.peekedIndices = new Set();
+            kr.scoredStatus = items.map(() => 'pending');
+            kr.correctCount = 0;
+            kr.skippedCount = 0;
+            kr.wrongCount = 0;
+            kr.scorePts = 0;
+            kr.micUsed = false;
+            kr.lastTranscript = '';
             kr.isRunning = false;
             kr.isFinished = false;
+            kr.isFailed = false;
+            kr.failReason = '';
             kr.startedAtPerf = 0;
             kr.elapsedMs = 0;
             kr.finalKpm = 0;
             kanaReadCheckState = null;
 
-            if (krResultBanner) krResultBanner.classList.add('hidden');
+            if (krResultBanner) {
+                krResultBanner.classList.add('hidden');
+                krResultBanner.classList.remove('is-failed');
+            }
             if (krQuickCheckBox) krQuickCheckBox.classList.add('hidden');
             if (keepPrefsSaved) saveKanaReadPrefs();
             resetKanaReadPeekBar();
             renderKanaReadPage();
         }
 
-        function repeatCurrentKanaReadPage() {
+        function repeatCurrentKanaReadPage(skipAutoTimer) {
             const kr = ensureKanaReadState();
             stopKanaReadTimer(false);
             kr.cursorIdx = -1;
             kr.peekedIndices = new Set();
+            kr.scoredStatus = kr.items.map(() => 'pending');
+            kr.correctCount = 0;
+            kr.skippedCount = 0;
+            kr.wrongCount = 0;
+            kr.scorePts = 0;
+            kr.micUsed = false;
+            kr.lastTranscript = '';
             kr.isRunning = false;
             kr.isFinished = false;
+            kr.isFailed = false;
+            kr.failReason = '';
             kr.startedAtPerf = 0;
             kr.elapsedMs = 0;
             kr.finalKpm = 0;
             kanaReadCheckState = null;
-            if (krResultBanner) krResultBanner.classList.add('hidden');
+            if (krResultBanner) {
+                krResultBanner.classList.add('hidden');
+                krResultBanner.classList.remove('is-failed');
+            }
             if (krQuickCheckBox) krQuickCheckBox.classList.add('hidden');
             resetKanaReadPeekBar();
             renderKanaReadPage();
-            startKanaReadStopwatch();
+            if (!skipAutoTimer) startKanaReadStopwatch();
         }
 
         function resetKanaReadPeekBar() {
@@ -25501,10 +27107,26 @@
             const bestCat = Number(rec.bestKpmByCat[catKey] || 0);
 
             if (krTimerDisplay) krTimerDisplay.textContent = formatSpeedMatchTime(kr.elapsedMs || 0);
+            if (krScoreStat) {
+                const total = kr.items ? kr.items.length : 0;
+                const wrong = kr.wrongCount || 0;
+                krScoreStat.textContent = kr.correctCount > 0 || kr.micUsed || wrong > 0
+                    ? ((kr.scorePts || 0) + ' poin (' + (kr.correctCount || 0) + '/' + total + ')')
+                    : '0 poin';
+                const box = krScoreStat.closest('.kr-hud-box');
+                if (box) box.classList.toggle('is-danger', Boolean(kr.isFailed || wrong >= 7));
+            }
+            if (krMicWrongBadge) {
+                const wrong = kr.wrongCount || 0;
+                krMicWrongBadge.textContent = 'Salah: ' + wrong + '/' + KR_MAX_WRONG_COUNT;
+                krMicWrongBadge.classList.toggle('is-danger', wrong >= 7);
+            }
             if (krCharsStat) krCharsStat.textContent = kr.totalChars + ' huruf';
             if (krBestKpmStat) krBestKpmStat.textContent = bestCat > 0 ? (bestCat + ' KPM') : '—';
             if (krSpeedStat) {
-                if (kr.isFinished && kr.finalKpm > 0) {
+                if (kr.isFailed) {
+                    krSpeedStat.textContent = 'GAGAL';
+                } else if (kr.isFinished && kr.finalKpm > 0) {
                     krSpeedStat.textContent = kr.finalKpm + ' KPM';
                 } else if (kr.elapsedMs >= 500 && kr.totalChars > 0) {
                     krSpeedStat.textContent = Math.round((kr.totalChars * 60000) / kr.elapsedMs) + ' KPM';
@@ -25517,12 +27139,12 @@
                     krTimerToggleBtn.textContent = 'Selesai Membaca';
                     krTimerToggleBtn.style.background = 'var(--ok)';
                 } else {
-                    krTimerToggleBtn.textContent = kr.isFinished ? 'Baca Lagi' : 'Mulai Baca Cepat';
+                    krTimerToggleBtn.textContent = kr.isFailed ? 'Coba Lagi' : (kr.isFinished ? 'Baca Lagi' : 'Mulai Baca Cepat');
                     krTimerToggleBtn.style.background = '';
                 }
             }
             if (krBottomFinishBtn) {
-                krBottomFinishBtn.textContent = kr.isRunning ? 'Selesai Membaca' : (kr.isFinished ? 'Sudah Selesai' : 'Mulai & Hitung Waktu');
+                krBottomFinishBtn.textContent = kr.isRunning ? 'Selesai Membaca' : (kr.isFailed ? 'Coba Lagi' : (kr.isFinished ? 'Sudah Selesai' : 'Mulai & Hitung Waktu'));
             }
         }
 
@@ -25537,8 +27159,7 @@
             if (krPeekKana) krPeekKana.textContent = item.text;
             if (krPeekRomaji) krPeekRomaji.textContent = item.romaji || '';
             if (krPeekArti) krPeekArti.textContent = item.arti ? ('· ' + item.arti) : '';
-
-            if (triggerAudio && kr.speakOnTap) {
+            if (triggerAudio && kr.speakOnTap && !kr.micActive) {
                 speakJapaneseText(item.text, null, 0.96);
             }
             renderKanaReadSheetTokensOnly();
@@ -25549,14 +27170,30 @@
             if (!kr || !krFlowContainer) return;
             if (krCursorMeta) {
                 const pos = kr.cursorIdx >= 0 ? (kr.cursorIdx + 1) : 0;
-                krCursorMeta.textContent = 'Kursor: ' + pos + ' / ' + kr.items.length + ' · Spasi/Panah kanan untuk maju';
+                krCursorMeta.textContent = kr.micUsed
+                    ? ('Benar: ' + (kr.correctCount || 0) + '/' + kr.items.length + ' · Salah: ' + (kr.wrongCount || 0) + '/' + KR_MAX_WRONG_COUNT + ' · Skor: ' + (kr.scorePts || 0) + ' poin')
+                    : ('Kursor: ' + pos + ' / ' + kr.items.length + ' · Spasi/Panah kanan untuk maju');
             }
             const children = krFlowContainer.children;
             if (children.length === kr.items.length) {
                 for (let i = 0; i < children.length; i++) {
                     const el = children[i];
+                    const st = (kr.scoredStatus && kr.scoredStatus[i]) || 'pending';
                     el.classList.toggle('is-cursor', i === kr.cursorIdx);
-                    el.classList.toggle('is-read', kr.cursorIdx >= 0 && i < kr.cursorIdx);
+                    el.classList.toggle('is-correct', st === 'correct');
+                    el.classList.toggle('is-skipped', st === 'skipped');
+                    el.classList.toggle('is-read', st === 'pending' && kr.cursorIdx >= 0 && i < kr.cursorIdx);
+                    let badge = el.querySelector('.kr-token-pts');
+                    if (st === 'correct' || st === 'skipped') {
+                        if (!badge) {
+                            badge = document.createElement('span');
+                            badge.className = 'kr-token-pts';
+                            el.appendChild(badge);
+                        }
+                        badge.textContent = st === 'correct' ? '✓ +10' : 'Lewat';
+                    } else if (badge) {
+                        badge.remove();
+                    }
                 }
                 return;
             }
@@ -25665,17 +27302,18 @@
                 }
                 krFlowContainer.innerHTML = '';
                 krFlowContainer.appendChild(frag);
+                renderKanaReadSheetTokensOnly();
             }
 
             updateKanaReadHud();
             renderKanaReadHistory();
         }
 
-        function finishKanaReadSession() {
+        function finishKanaReadSession(autoFinishedByMic, failReason) {
             const kr = ensureKanaReadState();
             if (!kr.isRunning) {
                 if (kr.isFinished) {
-                    repeatCurrentKanaReadPage();
+                    repeatCurrentKanaReadPage(false);
                 } else {
                     startKanaReadStopwatch();
                 }
@@ -25683,34 +27321,87 @@
             }
             const nowPerf = performance.now();
             const elapsedMs = Math.max(200, Math.round(nowPerf - (kr.startedAtPerf || nowPerf)));
+            const totalItems = Math.max(1, kr.items.length);
+            const missingCount = Math.max(0, totalItems - (kr.correctCount || 0));
+            let resolvedFailReason = failReason || '';
+            if (!resolvedFailReason && kr.micUsed && missingCount > 0) {
+                resolvedFailReason = 'incomplete';
+            }
+            if (!resolvedFailReason && (kr.wrongCount || 0) >= KR_MAX_WRONG_COUNT) {
+                resolvedFailReason = 'max_wrong';
+            }
+
             stopKanaReadTimer(false);
             kr.elapsedMs = elapsedMs;
             kr.isFinished = true;
 
             const kpm = Math.max(1, Math.min(2500, Math.round((kr.totalChars * 60000) / elapsedMs)));
             const wpm = Math.max(1, Math.min(1200, Math.round((kr.items.length * 60000) / elapsedMs)));
+            const wordAccPct = kr.micUsed ? Math.round(((kr.correctCount || 0) / totalItems) * 100) : -1;
+            const peekCount = kr.peekedIndices ? kr.peekedIndices.size : 0;
+
+            if (resolvedFailReason) {
+                kr.isFailed = true;
+                kr.failReason = resolvedFailReason;
+                kr.finalKpm = 0;
+                if (krResultBanner) {
+                    krResultBanner.classList.remove('hidden');
+                    krResultBanner.classList.add('is-failed');
+                }
+                if (krResultTitle) {
+                    krResultTitle.textContent = resolvedFailReason === 'max_wrong'
+                        ? ('GAGAL · Salah Mengucapkan ' + KR_MAX_WRONG_COUNT + '×!')
+                        : 'GAGAL · Belum Semua Kata Terucap!';
+                }
+                if (krResultSub) {
+                    krResultSub.textContent = resolvedFailReason === 'max_wrong'
+                        ? ('Kamu mencapai batas ' + KR_MAX_WRONG_COUNT + ' kali salah ucap. Ulangi dan baca dengan jelas.')
+                        : (missingCount + ' kata belum terucap dengan benar. Semua kata wajib benar untuk lulus.');
+                }
+                if (krResTimeVal) krResTimeVal.textContent = formatSpeedMatchTime(elapsedMs);
+                if (krResPeekSub) krResPeekSub.textContent = 'Salah ucap: ' + (kr.wrongCount || 0) + '/' + KR_MAX_WRONG_COUNT;
+                if (krResKpmVal) krResKpmVal.textContent = 'GAGAL';
+                if (krResWpmSub) krResWpmSub.textContent = 'Rekor tidak dicatat';
+                if (krResBestVal) krResBestVal.textContent = (kr.scorePts || 0) + ' poin';
+                if (krResBestSub) krResBestSub.textContent = (kr.correctCount || 0) + '/' + totalItems + ' kata benar';
+                if (krResXpVal) krResXpVal.textContent = '+0 XP';
+                if (krResCountSub) krResCountSub.textContent = missingCount + ' kata belum benar';
+                if (krCloudStatus) {
+                    krCloudStatus.classList.remove('ok');
+                    krCloudStatus.textContent = 'Sesi gagal · Tekan Ulangi Teks Ini atau Acak Teks Baru untuk mencoba lagi.';
+                }
+                if (resolvedFailReason === 'incomplete') {
+                    playTone(170, 0.22, 'sawtooth', 0.09);
+                }
+                updateKanaReadHud();
+                return;
+            }
+
+            kr.isFailed = false;
+            kr.failReason = '';
+            if (krResultBanner) krResultBanner.classList.remove('is-failed');
             kr.finalKpm = kpm;
 
-            const peekCount = kr.peekedIndices ? kr.peekedIndices.size : 0;
-            const independencePct = kr.showRomaji
-                ? 70
-                : Math.max(40, Math.min(100, Math.round(100 - (peekCount / Math.max(1, kr.items.length)) * 60)));
+            const independencePct = kr.micUsed
+                ? wordAccPct
+                : (kr.showRomaji ? 70 : Math.max(40, Math.min(100, Math.round(100 - (peekCount / totalItems) * 60))));
 
-            if (elapsedMs < 3500 || kr.totalChars < 12) {
+            const minMs = kr.micUsed && kr.correctCount >= 3 ? 1500 : 3500;
+            if (elapsedMs < minMs || kr.totalChars < 12) {
                 if (krResultBanner) krResultBanner.classList.remove('hidden');
-                if (krResultTitle) krResultTitle.textContent = 'Terlalu Cepat untuk Dicatat (< 3,5 dtk)';
-                if (krResultSub) krResultSub.textContent = 'Baca seluruh teks halaman dengan jelas lalu tekan Selesai Membaca.';
+                if (krResultTitle) krResultTitle.textContent = 'Terlalu Cepat untuk Dicatat';
+                if (krResultSub) krResultSub.textContent = 'Baca seluruh teks halaman dengan jelas lalu selesai membaca.';
                 if (krResTimeVal) krResTimeVal.textContent = formatSpeedMatchTime(elapsedMs);
                 if (krResPeekSub) krResPeekSub.textContent = peekCount + ' intip bantuan';
                 if (krResKpmVal) krResKpmVal.textContent = kpm + ' KPM';
                 if (krResWpmSub) krResWpmSub.textContent = wpm + ' kata/menit';
-                if (krResBestVal) krResBestVal.textContent = '—';
-                if (krResBestSub) krResBestSub.textContent = 'Belum tercatat';
+                if (krResBestVal) krResBestVal.textContent = (kr.scorePts || 0) + ' poin';
+                if (krResBestSub) krResBestSub.textContent = (kr.correctCount || 0) + '/' + totalItems + ' kata benar';
                 if (krResXpVal) krResXpVal.textContent = '+0 XP';
                 if (krResCountSub) krResCountSub.textContent = kr.totalChars + ' huruf';
                 if (krCloudStatus) {
                     krCloudStatus.classList.remove('ok');
-                    krCloudStatus.textContent = 'Durasi minimal 3,5 detik agar rekor & XP tercatat valid.';
+                    krCloudStatus.textContent = 'Baca lebih lama atau gunakan mic agar rekor & XP tercatat valid.';
                 }
                 updateKanaReadHud();
                 return;
@@ -25731,6 +27422,8 @@
                 chars: kr.totalChars,
                 timeMs: elapsedMs,
                 kpm: kpm,
+                scorePts: kr.scorePts || 0,
+                correctCount: kr.correctCount || 0,
                 peekCount: peekCount,
                 createdAtMs: Date.now()
             });
@@ -25738,34 +27431,38 @@
             store[upperName] = rec;
             saveKanaReadStore(store);
 
-            const stars = kpm >= 160 && independencePct >= 85 ? 3 : (kpm >= 90 && independencePct >= 70 ? 2 : 1);
+            const stars = kpm >= 150 && independencePct >= 85 ? 3 : (kpm >= 85 && independencePct >= 65 ? 2 : 1);
             const targetLbl = getKanaReadScriptLabel(kr.script) + ' · ' + getKanaReadModeLabel(kr.mode);
             const earned = saveSessionResultLocally({
                 mode: 'kanaread',
                 modeLabel: 'Baca Cepat Kana',
                 targetLabel: targetLbl,
                 bab: 0,
-                score: kpm,
-                maxScore: 0,
+                score: kr.micUsed ? (kr.scorePts || kpm) : kpm,
+                maxScore: kr.micUsed ? totalItems * 10 : 0,
                 accuracyPct: independencePct,
-                voiceAccPct: -1,
+                voiceAccPct: wordAccPct,
                 stars: stars,
-                detailsSummary: kpm + ' KPM · ' + kr.totalChars + ' huruf (' + formatSpeedMatchTime(elapsedMs) + ')'
+                detailsSummary: (kr.micUsed ? ((kr.scorePts || 0) + ' poin (' + (kr.correctCount || 0) + '/' + totalItems + ' benar) · ') : '') + kpm + ' KPM · ' + kr.totalChars + ' huruf (' + formatSpeedMatchTime(elapsedMs) + ')'
             });
 
-            const xpGained = (earned && earned.xpGained) || Math.max(15, stars * 12);
+            const xpGained = (earned && earned.xpGained) || Math.max(15, stars * 12 + (kr.correctCount || 0));
 
             if (krResultBanner) krResultBanner.classList.remove('hidden');
             if (krResultTitle) {
-                krResultTitle.textContent = isNewRecord ? 'Rekor Kecepatan Baru! ' + kpm + ' KPM' : 'Selesai Membaca 1 Halaman!';
+                if (autoFinishedByMic) {
+                    krResultTitle.textContent = 'Semua Kata Terucap Benar! ' + (kr.scorePts || 0) + ' Poin';
+                } else {
+                    krResultTitle.textContent = isNewRecord ? 'Rekor Kecepatan Baru! ' + kpm + ' KPM' : 'Selesai Membaca 1 Halaman!';
+                }
             }
-            if (krResultSub) krResultSub.textContent = targetLbl;
+            if (krResultSub) krResultSub.textContent = targetLbl + (kr.micUsed ? ' · Mikrofon Otomatis' : '');
             if (krResTimeVal) krResTimeVal.textContent = formatSpeedMatchTime(elapsedMs);
-            if (krResPeekSub) krResPeekSub.textContent = peekCount + ' intip · Mandiri ' + independencePct + '%';
+            if (krResPeekSub) krResPeekSub.textContent = kr.micUsed ? ('Akurasi baca ' + wordAccPct + '%') : (peekCount + ' intip · Mandiri ' + independencePct + '%');
             if (krResKpmVal) krResKpmVal.textContent = kpm + ' KPM';
-            if (krResWpmSub) krResWpmSub.textContent = wpm + ' butir/menit';
-            if (krResBestVal) krResBestVal.textContent = (rec.bestKpmByCat[catKey] || kpm) + ' KPM';
-            if (krResBestSub) krResBestSub.textContent = isNewRecord ? 'Rekor pribadi baru!' : 'Terbaik kategori ini';
+            if (krResWpmSub) krResWpmSub.textContent = wpm + ' butir/menit · Rekor ' + (rec.bestKpmByCat[catKey] || kpm) + ' KPM';
+            if (krResBestVal) krResBestVal.textContent = kr.micUsed ? ((kr.scorePts || 0) + ' poin') : ((rec.bestKpmByCat[catKey] || kpm) + ' KPM');
+            if (krResBestSub) krResBestSub.textContent = kr.micUsed ? ((kr.correctCount || 0) + '/' + totalItems + ' kata benar') : (isNewRecord ? 'Rekor pribadi baru!' : 'Terbaik kategori ini');
             if (krResXpVal) krResXpVal.textContent = '+' + xpGained + ' XP';
             if (krResCountSub) krResCountSub.textContent = kr.totalChars + ' huruf dibaca';
 
@@ -25947,9 +27644,19 @@
         if (krShuffleBtn) krShuffleBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
         if (krBottomShuffleBtn) krBottomShuffleBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
         if (krNextRandomBtn) krNextRandomBtn.addEventListener('click', () => shuffleNewKanaReadPage(false));
-        if (krRepeatSameBtn) krRepeatSameBtn.addEventListener('click', repeatCurrentKanaReadPage);
-        if (krTimerToggleBtn) krTimerToggleBtn.addEventListener('click', finishKanaReadSession);
-        if (krBottomFinishBtn) krBottomFinishBtn.addEventListener('click', finishKanaReadSession);
+        if (krRepeatSameBtn) krRepeatSameBtn.addEventListener('click', () => repeatCurrentKanaReadPage(false));
+        if (krMicToggleBtn) krMicToggleBtn.addEventListener('click', startKanaReadMic);
+        if (krMicStopBtn) krMicStopBtn.addEventListener('click', () => stopKanaReadMic(false));
+        if (krMicSkipBtn) {
+            krMicSkipBtn.addEventListener('click', () => {
+                const kr = ensureKanaReadState();
+                if (!kr.items.length) return;
+                const targetIdx = kr.cursorIdx >= 0 ? kr.cursorIdx : findNextUnreadKrIndex(0);
+                if (targetIdx >= 0) markKanaReadWordResult(targetIdx, 'skipped');
+            });
+        }
+        if (krTimerToggleBtn) krTimerToggleBtn.addEventListener('click', () => finishKanaReadSession(false));
+        if (krBottomFinishBtn) krBottomFinishBtn.addEventListener('click', () => finishKanaReadSession(false));
         if (krStartCheckBtn) krStartCheckBtn.addEventListener('click', startKanaReadQuickCheck);
         if (krNextCursorBtn) {
             krNextCursorBtn.addEventListener('click', () => {
@@ -26087,6 +27794,10 @@
                 activity = 'idle';
                 activityLabel = 'Baru Selesai Latihan';
                 progressText = '';
+            } else if (state.view === 'game3d') {
+                activity = 'game3d';
+                activityLabel = 'Samurai Quest 3D · ' + (state.game3dMode === 'vocab' ? 'Duel Kosakata' : 'Petualangan');
+                progressText = samurai3dInstance ? ('Wave ' + (samurai3dInstance.wave || 1) + ' · Skor ' + Math.round(samurai3dInstance.score || 0)) : 'Bermain 3D';
             } else if (state.view === 'dashboard') {
                 if (state.activityTab === 'kanaread') {
                     activity = 'kanaread';
@@ -26096,6 +27807,10 @@
                     progressText = kr && kr.isRunning
                         ? ('Membaca (' + Math.max(0, kr.cursorIdx + 1) + '/' + (kr.items ? kr.items.length : 0) + ')')
                         : (kr && kr.isFinished && kr.finalKpm > 0 ? ('Selesai · ' + kr.finalKpm + ' KPM') : 'Latihan Membaca');
+                } else if (state.activityTab === 'game3d') {
+                    activity = 'game3d';
+                    activityLabel = 'Samurai Quest 3D (Lobi)';
+                    progressText = 'Pilih Mode';
                 } else {
                     activity = 'idle';
                     activityLabel = 'Di Beranda';
@@ -26433,6 +28148,584 @@
                 refreshSharedDb(false);
             }
         }, 30000);
+
+        // ===== GAME 3D: SAMURAI QUEST CONTROLLER =====
+        let samurai3dInstance = null;
+        let samurai3dModulePromise = null;
+        let samurai3dSoundEnabled = true;
+        let samurai3dLastNotice = '';
+        let samurai3dToastTimer = null;
+        const samurai3dPadState = { up: false, down: false, left: false, right: false };
+
+        function loadGame3dStore() {
+            const fallback = { bestScore: 0, maxWave: 0, totalKills: 0, bossKills: 0, totalRuns: 0 };
+            try {
+                let raw = localStorage.getItem(GAME3D_STORE_KEY);
+                if (!raw) {
+                    const legacyRaw = localStorage.getItem('csi_torii3d_stats_v1');
+                    if (legacyRaw) {
+                        const legacy = JSON.parse(legacyRaw);
+                        return {
+                            bestScore: Math.max(0, Number(legacy.bestScore) || 0),
+                            maxWave: 0,
+                            totalKills: 0,
+                            bossKills: 0,
+                            totalRuns: Math.max(0, Number(legacy.totalRuns) || 0)
+                        };
+                    }
+                    return fallback;
+                }
+                const parsed = JSON.parse(raw);
+                return {
+                    bestScore: Math.max(0, Number(parsed.bestScore) || 0),
+                    maxWave: Math.max(0, Number(parsed.maxWave) || 0),
+                    totalKills: Math.max(0, Number(parsed.totalKills) || 0),
+                    bossKills: Math.max(0, Number(parsed.bossKills) || 0),
+                    totalRuns: Math.max(0, Number(parsed.totalRuns) || 0)
+                };
+            } catch (_e) {
+                return fallback;
+            }
+        }
+
+        function saveGame3dStore(store) {
+            try {
+                localStorage.setItem(GAME3D_STORE_KEY, JSON.stringify(store));
+            } catch (_e) {}
+        }
+
+        function getGame3dVocabPool() {
+            const sel = $('g3dBabSelect');
+            const val = sel ? String(sel.value || 'all') : 'all';
+            const maxBab = (state.user && state.user.maxBab) ? state.user.maxBab : 50;
+            const out = [];
+            if (val === 'all') {
+                for (let b = 1; b <= maxBab; b++) {
+                    const list = VOCAB_BY_BAB.get(b) || [];
+                    for (let i = 0; i < list.length; i++) {
+                        if (list[i] && list[i].arti) out.push(list[i]);
+                    }
+                }
+            } else {
+                const babNum = parseInt(val, 10) || 1;
+                const list = VOCAB_BY_BAB.get(babNum) || [];
+                for (let i = 0; i < list.length; i++) {
+                    if (list[i] && list[i].arti) out.push(list[i]);
+                }
+            }
+            if (out.length < 4) {
+                const fallbackList = VOCAB_BY_BAB.get(1) || [];
+                return fallbackList.slice();
+            }
+            return out;
+        }
+
+        function populateGame3dBabSelect() {
+            const sel = $('g3dBabSelect');
+            if (!sel) return;
+            const prev = sel.value || 'all';
+            const maxBab = (state.user && state.user.maxBab) ? state.user.maxBab : 50;
+            let html = '<option value="all">Semua Bab Terbuka (1–' + maxBab + ')</option>';
+            for (let b = 1; b <= maxBab; b++) {
+                html += '<option value="' + b + '">Bab ' + b + '</option>';
+            }
+            sel.innerHTML = html;
+            if (prev === 'all' || (parseInt(prev, 10) >= 1 && parseInt(prev, 10) <= maxBab)) {
+                sel.value = prev;
+            }
+        }
+
+        function renderGame3dLobby() {
+            const store = loadGame3dStore();
+            const bestEl = $('g3dBestScoreStat');
+            const waveEl = $('g3dMaxWaveStat');
+            const bossEl = $('g3dBossKillsStat');
+            if (bestEl) bestEl.textContent = String(store.bestScore);
+            if (waveEl) waveEl.textContent = String(store.maxWave);
+            if (bossEl) bossEl.textContent = String(store.bossKills);
+            populateGame3dBabSelect();
+            const arcBtn = $('g3dModeArcadeBtn');
+            const vocBtn = $('g3dModeVocabBtn');
+            if (arcBtn) arcBtn.classList.toggle('active', state.game3dMode !== 'vocab');
+            if (vocBtn) vocBtn.classList.toggle('active', state.game3dMode === 'vocab');
+        }
+
+        function showGame3dToast(msg, tone) {
+            const el = $('g3dToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = 'g3d-toast' + (tone ? (' ' + tone) : '');
+            if (samurai3dToastTimer) clearTimeout(samurai3dToastTimer);
+            samurai3dToastTimer = setTimeout(() => {
+                if (el) el.classList.add('hidden');
+            }, 1700);
+        }
+
+        function pushGame3dPadMove() {
+            if (!samurai3dInstance) return;
+            const x = (samurai3dPadState.right ? 1 : 0) - (samurai3dPadState.left ? 1 : 0);
+            const y = (samurai3dPadState.down ? 1 : 0) - (samurai3dPadState.up ? 1 : 0);
+            samurai3dInstance.setTouchMove(x, y);
+        }
+
+        function updateGame3dHud(hud) {
+            const hpFill = $('g3dHpFill');
+            const hpNum = $('g3dHpNum');
+            const spFill = $('g3dSpiritFill');
+            const spNum = $('g3dSpiritNum');
+            const waveEl = $('g3dHudWave');
+            const scoreEl = $('g3dHudScore');
+            const killsEl = $('g3dHudKills');
+            const comboEl = $('g3dHudCombo');
+            const stageMeta = $('g3dStageMeta');
+            const dmgVig = $('g3dDmgVignette');
+            const bossWrap = $('g3dBossBarWrap');
+            const bossName = $('g3dBossName');
+            const bossHpText = $('g3dBossHpText');
+            const bossFill = $('g3dBossFill');
+            const waveBanner = $('g3dWaveBanner');
+            const specialBtn = $('g3dSpecialBtn');
+            const dashBtn = $('g3dDashBtn');
+            const pauseBtn = $('g3dPauseBtn');
+
+            const hpPct = Math.max(0, Math.min(100, (hud.hp / Math.max(1, hud.maxHp)) * 100));
+            const spPct = Math.max(0, Math.min(100, (hud.spirit / Math.max(1, hud.maxSpirit)) * 100));
+            if (hpFill) {
+                hpFill.style.width = hpPct + '%';
+                hpFill.classList.toggle('low', hpPct <= 35);
+            }
+            if (hpNum) hpNum.textContent = String(hud.hp);
+            if (spFill) {
+                spFill.style.width = spPct + '%';
+                spFill.classList.toggle('ready', !!hud.specialReady);
+            }
+            if (spNum) spNum.textContent = hud.spirit + '%';
+            if (waveEl) waveEl.textContent = String(hud.wave || 1);
+            if (scoreEl) scoreEl.textContent = String(hud.score || 0);
+            if (killsEl) killsEl.textContent = String(hud.kills || 0);
+            if (comboEl) comboEl.textContent = (hud.combo || 0) + '×';
+            if (stageMeta) {
+                const st = loadGame3dStore();
+                stageMeta.textContent = 'Rekor: ' + Math.max(st.bestScore, hud.score || 0) + ' · Sisa musuh: ' + (hud.enemiesLeft || 0);
+            }
+            if (dmgVig) dmgVig.style.opacity = String(Math.max(0, Math.min(0.85, hud.damageFlash || 0)));
+
+            if (bossWrap && bossName && bossHpText && bossFill) {
+                if (hud.boss) {
+                    bossWrap.classList.remove('hidden');
+                    bossName.textContent = hud.boss.name + (hud.boss.enraged ? ' [MURKA]' : '');
+                    bossHpText.textContent = hud.boss.hp + ' / ' + hud.boss.maxHp;
+                    bossFill.style.width = Math.max(0, Math.min(100, (hud.boss.hp / Math.max(1, hud.boss.maxHp)) * 100)) + '%';
+                    bossFill.classList.toggle('enraged', !!hud.boss.enraged);
+                } else {
+                    bossWrap.classList.add('hidden');
+                }
+            }
+
+            if (waveBanner) {
+                if (hud.waveBanner) {
+                    waveBanner.textContent = hud.waveBanner;
+                    waveBanner.classList.remove('hidden');
+                } else {
+                    waveBanner.classList.add('hidden');
+                }
+            }
+
+            if (hud.notice && hud.notice !== samurai3dLastNotice) {
+                samurai3dLastNotice = hud.notice;
+                const isWarn = /MURKA|BUTUH|-12/.test(hud.notice);
+                showGame3dToast(hud.notice, isWarn ? 'warn' : 'ok');
+            } else if (!hud.notice) {
+                samurai3dLastNotice = '';
+            }
+
+            if (specialBtn) {
+                specialBtn.classList.toggle('locked', !hud.specialReady);
+                specialBtn.textContent = hud.specialReady ? 'Jurus Badai!' : 'Jurus (50%)';
+            }
+            if (dashBtn) {
+                dashBtn.style.opacity = hud.dashReady ? '1' : '0.6';
+            }
+            if (pauseBtn) {
+                pauseBtn.textContent = hud.status === 'paused' ? 'Lanjut' : 'Jeda';
+            }
+
+            const targetCard = $('g3dTargetCard');
+            const targetJp = $('g3dTargetJp');
+            const targetSub = $('g3dTargetSub');
+            const targetStreak = $('g3dTargetStreak');
+            const feverBadge = $('g3dFeverBadge');
+            if (targetCard && targetJp && targetSub) {
+                if (hud.status === 'playing' && hud.targetWord && hud.targetWord.jp) {
+                    targetJp.textContent = hud.targetWord.jp;
+                    targetSub.textContent = hud.targetWord.sub || '';
+                    targetSub.classList.toggle('hidden', !hud.targetWord.sub);
+                    targetCard.classList.toggle('fever', !!hud.feverActive);
+                    if (targetStreak) {
+                        targetStreak.textContent = hud.vocabStreak > 0 ? ('· ' + hud.vocabStreak + '×') : '';
+                    }
+                    if (feverBadge) {
+                        feverBadge.classList.toggle('hidden', !hud.feverActive);
+                        if (hud.feverActive) feverBadge.textContent = 'DEMAM 2× ' + hud.feverTimer + 'd';
+                    }
+                    targetCard.classList.remove('hidden');
+                } else {
+                    targetCard.classList.add('hidden');
+                }
+            }
+        }
+
+        let samurai3dLastSpeakAt = 0;
+        function speakGame3dWord(wordObj) {
+            if (!samurai3dSoundEnabled || !wordObj) return;
+            const now = Date.now();
+            if (now - samurai3dLastSpeakAt < 1100) return;
+            samurai3dLastSpeakAt = now;
+            const say = wordObj.sub || wordObj.jp;
+            if (say && typeof speakJapaneseText === 'function') {
+                try { speakJapaneseText(say, null, 1.05); } catch (_e) {}
+            }
+        }
+
+        function openGame3dVocabSeal(info) {
+            const pool = getGame3dVocabPool();
+            if (!pool.length) {
+                if (samurai3dInstance) samurai3dInstance.resolveVocabChallenge(true);
+                return;
+            }
+            const target = pool[Math.floor(Math.random() * pool.length)];
+            const options = [target.arti];
+            let guard = 0;
+            while (options.length < 4 && guard < 40) {
+                guard++;
+                const cand = pool[Math.floor(Math.random() * pool.length)];
+                if (cand && cand.arti && options.indexOf(cand.arti) === -1) {
+                    options.push(cand.arti);
+                }
+            }
+            // Shuffle options
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = options[i];
+                options[i] = options[j];
+                options[j] = tmp;
+            }
+
+            const qOverlay = $('g3dQuizOverlay');
+            const qTitle = $('g3dQuizTitle');
+            const qJp = $('g3dQuizJp');
+            const qSub = $('g3dQuizSub');
+            const qOpts = $('g3dQuizOpts');
+
+            if (qTitle) qTitle.textContent = info && info.isBoss ? 'Segel Bos! Pecahkan untuk Petir Samurai' : ('Segel Kosakata · Wave ' + (info && info.wave ? info.wave : ''));
+            const hasKanji = target.kanji && target.kanji !== '-' && target.kanji !== target.jp;
+            if (qJp) qJp.textContent = hasKanji ? target.kanji : (target.jp || target.kanji || '');
+            if (qSub) qSub.textContent = hasKanji ? (target.jp || 'Pilih arti Bahasa Indonesia') : 'Pilih arti Bahasa Indonesia';
+
+            if (qOpts) {
+                qOpts.innerHTML = '';
+                options.forEach((optText) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'g3d-quiz-opt';
+                    btn.textContent = optText;
+                    btn.addEventListener('click', () => {
+                        if (qOverlay) qOverlay.classList.add('hidden');
+                        const correct = optText === target.arti;
+                        if (samurai3dInstance) samurai3dInstance.resolveVocabChallenge(correct);
+                    });
+                    qOpts.appendChild(btn);
+                });
+            }
+            if (qOverlay) qOverlay.classList.remove('hidden');
+        }
+
+        function handleGame3dPauseChange(paused) {
+            const overlay = $('g3dOverlay');
+            const titleEl = $('g3dOverlayTitle');
+            const descEl = $('g3dOverlayDesc');
+            const grid = $('g3dResultGrid');
+            const primaryBtn = $('g3dOverlayPrimaryBtn');
+            const cloudEl = $('g3dCloudStatus');
+            const pauseBtn = $('g3dPauseBtn');
+            if (pauseBtn) pauseBtn.textContent = paused ? 'Lanjut' : 'Jeda';
+            if (!overlay) return;
+            if (paused) {
+                if (titleEl) titleEl.textContent = 'Pertarungan Dijeda';
+                if (descEl) descEl.textContent = 'Istirahat sebentar, lalu kembali tebas Yokai dan Raja Oni.';
+                if (grid) grid.classList.add('hidden');
+                if (cloudEl) cloudEl.textContent = '';
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Lanjutkan';
+                    primaryBtn.dataset.action = 'resume';
+                }
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function handleGame3dOver(result) {
+            const qOverlay = $('g3dQuizOverlay');
+            if (qOverlay) qOverlay.classList.add('hidden');
+
+            const store = loadGame3dStore();
+            const isNewBest = result.score > store.bestScore;
+            if (isNewBest) store.bestScore = result.score;
+            if (result.wave > store.maxWave) store.maxWave = result.wave;
+            store.totalKills += result.kills || 0;
+            store.bossKills += result.bossKills || 0;
+            store.totalRuns += 1;
+            saveGame3dStore(store);
+
+            const overlay = $('g3dOverlay');
+            const titleEl = $('g3dOverlayTitle');
+            const descEl = $('g3dOverlayDesc');
+            const grid = $('g3dResultGrid');
+            const primaryBtn = $('g3dOverlayPrimaryBtn');
+            const resScore = $('g3dResScore');
+            const resBest = $('g3dResBest');
+            const resWaveKills = $('g3dResWaveKills');
+            const resExtraLbl = $('g3dResExtraLbl');
+            const resExtra = $('g3dResExtra');
+            const cloudEl = $('g3dCloudStatus');
+
+            if (titleEl) titleEl.textContent = isNewBest ? 'Rekor Baru Samurai Quest!' : 'Gugur di Medan Laga';
+            if (descEl) {
+                descEl.textContent = result.mode === 'vocab'
+                    ? ('Wave ' + result.wave + ' · Segel benar ' + result.vocabCorrect + '/' + (result.vocabCorrect + result.vocabWrong) + ' · Combo maks ' + result.maxCombo + '×')
+                    : ('Bertahan hingga Wave ' + result.wave + ' · Combo maks ' + result.maxCombo + '× · ' + result.durationSec + ' detik');
+            }
+            if (resScore) resScore.textContent = String(result.score);
+            if (resBest) resBest.textContent = String(store.bestScore);
+            if (resWaveKills) resWaveKills.textContent = 'W' + result.wave + ' / ' + result.kills;
+            if (resExtraLbl) resExtraLbl.textContent = result.mode === 'vocab' ? 'Kata / Segel' : 'Kata / Bos';
+            if (resExtra) {
+                resExtra.textContent = result.mode === 'vocab'
+                    ? ((result.vocabHits || 0) + ' / ' + result.vocabCorrect)
+                    : ((result.vocabHits || 0) + ' / ' + result.bossKills);
+            }
+            const learnedWrap = $('g3dLearnedWrap');
+            const learnedList = $('g3dLearnedList');
+            if (learnedWrap && learnedList) {
+                const words = Array.isArray(result.learnedWords) ? result.learnedWords : [];
+                if (words.length > 0) {
+                    learnedList.innerHTML = '';
+                    words.forEach((w) => {
+                        const chip = document.createElement('span');
+                        chip.className = 'g3d-learned-chip';
+                        chip.textContent = w.jp + ' = ' + w.arti;
+                        learnedList.appendChild(chip);
+                    });
+                    learnedWrap.classList.remove('hidden');
+                } else {
+                    learnedWrap.classList.add('hidden');
+                }
+            }
+            if (grid) grid.classList.remove('hidden');
+            if (primaryBtn) {
+                primaryBtn.textContent = 'Main Lagi';
+                primaryBtn.dataset.action = 'restart';
+            }
+            if (overlay) overlay.classList.remove('hidden');
+
+            // Sync concise summary ONCE at end of run (zero writes during active 3D combat)
+            if (state.user && typeof saveSessionResultLocally === 'function') {
+                const sel = $('g3dBabSelect');
+                const babLabel = (sel && sel.options && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text : 'Semua Bab';
+                const totalVocab = result.vocabCorrect + result.vocabWrong;
+                const earned = saveSessionResultLocally({
+                    mode: 'game3d',
+                    modeLabel: 'Game 3D (Samurai Quest)',
+                    targetLabel: result.mode === 'vocab' ? ('Duel Kosakata · ' + babLabel) : 'Petualangan Bebas',
+                    score: result.score,
+                    maxScore: Math.max(result.score, store.bestScore, 100),
+                    accuracyPct: result.mode === 'vocab' && totalVocab > 0 ? Math.round((result.vocabCorrect / totalVocab) * 100) : Math.min(100, Math.round((result.wave * 18) + (result.bossKills * 15))),
+                    stars: result.bossKills >= 1 || result.score >= 1200 ? 3 : (result.wave >= 3 || result.score >= 450 ? 2 : 1),
+                    streak: result.maxCombo,
+                    details: 'Wave ' + result.wave + ' · Kalah ' + result.kills + ' · Bos ' + result.bossKills
+                }, {
+                    cloudSync: isNewBest || result.bossKills > 0 || result.score >= 300
+                });
+                if (cloudEl) {
+                    cloudEl.textContent = earned && earned.xpGain > 0
+                        ? ('Tersimpan lokal · +' + earned.xpGain + ' XP')
+                        : 'Rekor disimpan di perangkat.';
+                }
+            } else if (cloudEl) {
+                cloudEl.textContent = 'Skor tersimpan di perangkat ini.';
+            }
+        }
+
+        function pauseGame3dIfActive() {
+            if (samurai3dInstance && samurai3dInstance.status === 'playing') {
+                samurai3dInstance.pause();
+            }
+        }
+
+        async function launchGame3d() {
+            if (!state.user) return;
+            stopAllModeTimers();
+            stopAdventureMic();
+            stopJapaneseSpeech();
+
+            const sel = $('g3dBabSelect');
+            const babLabel = (sel && sel.options && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text : 'Semua Bab';
+            const mode = state.game3dMode === 'vocab' ? 'vocab' : 'adventure';
+            const stageTitle = $('g3dStageTitle');
+            if (stageTitle) {
+                stageTitle.textContent = 'Samurai Quest 3D · ' + (mode === 'vocab' ? ('Duel Kosakata (' + babLabel + ')') : 'Petualangan Bebas');
+            }
+            const overlay = $('g3dOverlay');
+            const qOverlay = $('g3dQuizOverlay');
+            const titleEl = $('g3dOverlayTitle');
+            const descEl = $('g3dOverlayDesc');
+            const grid = $('g3dResultGrid');
+            const primaryBtn = $('g3dOverlayPrimaryBtn');
+            const cloudEl = $('g3dCloudStatus');
+            if (qOverlay) qOverlay.classList.add('hidden');
+            if (grid) grid.classList.add('hidden');
+            if (cloudEl) cloudEl.textContent = '';
+
+            showView('game3d');
+
+            try {
+                if (!samurai3dModulePromise) {
+                    if (titleEl) titleEl.textContent = 'Menyiapkan Arena 3D...';
+                    if (descEl) descEl.textContent = 'Memuat kuil pegunungan Samurai Quest 3D secara lokal.';
+                    if (overlay) overlay.classList.remove('hidden');
+                    samurai3dModulePromise = import('/game3d.js');
+                }
+                const mod = await samurai3dModulePromise;
+                const mountEl = $('g3dCanvasMount');
+                if (!samurai3dInstance && mountEl) {
+                    samurai3dInstance = new mod.SamuraiQuest3DGame(mountEl, {
+                        getVocabPool: getGame3dVocabPool,
+                        onHud: updateGame3dHud,
+                        onRunEnd: handleGame3dOver,
+                        onVocabChallenge: openGame3dVocabSeal,
+                        onWordMatched: speakGame3dWord,
+                        onPauseChange: handleGame3dPauseChange
+                    });
+                }
+                if (samurai3dInstance) {
+                    samurai3dInstance.setMuted(!samurai3dSoundEnabled);
+                    if (overlay) overlay.classList.add('hidden');
+                    samurai3dInstance.startGame(mode);
+                }
+                if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
+            } catch (_err) {
+                if (titleEl) titleEl.textContent = 'Gagal Memuat Arena 3D';
+                if (descEl) descEl.textContent = 'Pastikan browser mendukung WebGL lalu coba muat ulang halaman.';
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Coba Lagi';
+                    primaryBtn.dataset.action = 'restart';
+                }
+                if (overlay) overlay.classList.remove('hidden');
+            }
+        }
+
+        function bindGame3dEvents() {
+            const arcBtn = $('g3dModeArcadeBtn');
+            const vocBtn = $('g3dModeVocabBtn');
+            const launchBtn = $('g3dLaunchBtn');
+            const exitBtn = $('g3dExitBtn');
+            const backBtn = $('g3dOverlayBackBtn');
+            const primaryBtn = $('g3dOverlayPrimaryBtn');
+            const pauseBtn = $('g3dPauseBtn');
+            const soundBtn = $('g3dSoundBtn');
+            const dockToggleBtn = $('g3dDockToggleBtn');
+            const dockWrap = $('g3dDockWrap');
+            const attackBtn = $('g3dAttackBtn');
+            const dashBtn = $('g3dDashBtn');
+            const specialBtn = $('g3dSpecialBtn');
+
+            if (arcBtn) arcBtn.addEventListener('click', () => { state.game3dMode = 'adventure'; renderGame3dLobby(); });
+            if (vocBtn) vocBtn.addEventListener('click', () => { state.game3dMode = 'vocab'; renderGame3dLobby(); });
+            if (launchBtn) launchBtn.addEventListener('click', launchGame3d);
+
+            const goBackToGameLobby = () => {
+                const qOverlay = $('g3dQuizOverlay');
+                if (qOverlay) qOverlay.classList.add('hidden');
+                if (samurai3dInstance) {
+                    samurai3dInstance.dispose();
+                    samurai3dInstance = null;
+                }
+                samurai3dPadState.up = samurai3dPadState.down = samurai3dPadState.left = samurai3dPadState.right = false;
+                state.activityTab = 'game3d';
+                showView('dashboard');
+                renderActiveDashboardPanel();
+            };
+            if (exitBtn) exitBtn.addEventListener('click', goBackToGameLobby);
+            if (backBtn) backBtn.addEventListener('click', goBackToGameLobby);
+
+            if (primaryBtn) {
+                primaryBtn.addEventListener('click', () => {
+                    const action = primaryBtn.dataset.action || 'restart';
+                    if (action === 'resume' && samurai3dInstance) {
+                        samurai3dInstance.togglePause();
+                    } else {
+                        launchGame3d();
+                    }
+                });
+            }
+
+            if (pauseBtn) {
+                pauseBtn.addEventListener('click', () => {
+                    if (!samurai3dInstance) return;
+                    if (samurai3dInstance.status === 'playing' || samurai3dInstance.status === 'paused') {
+                        samurai3dInstance.togglePause();
+                    }
+                });
+            }
+
+            if (soundBtn) {
+                soundBtn.addEventListener('click', () => {
+                    samurai3dSoundEnabled = !samurai3dSoundEnabled;
+                    soundBtn.textContent = samurai3dSoundEnabled ? 'Suara: Nyala' : 'Suara: Mati';
+                    if (samurai3dInstance) samurai3dInstance.setMuted(!samurai3dSoundEnabled);
+                });
+            }
+
+            if (dockToggleBtn && dockWrap) {
+                dockToggleBtn.addEventListener('click', () => {
+                    const isCollapsed = dockWrap.classList.toggle('collapsed');
+                    dockToggleBtn.textContent = isCollapsed ? '▴ Tampilkan Kontrol' : '▾ Sembunyikan Kontrol';
+                });
+            }
+
+            // Touch/pointer D-pad bindings
+            const bindDir = (id, key) => {
+                const el = $(id);
+                if (!el) return;
+                const set = (on) => {
+                    samurai3dPadState[key] = on;
+                    el.classList.toggle('active', on);
+                    pushGame3dPadMove();
+                };
+                el.addEventListener('pointerdown', (e) => { e.preventDefault(); set(true); });
+                el.addEventListener('pointerup', () => set(false));
+                el.addEventListener('pointercancel', () => set(false));
+                el.addEventListener('pointerleave', () => set(false));
+            };
+            bindDir('g3dPadUp', 'up');
+            bindDir('g3dPadDown', 'down');
+            bindDir('g3dPadLeft', 'left');
+            bindDir('g3dPadRight', 'right');
+
+            if (attackBtn) attackBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (samurai3dInstance) samurai3dInstance.triggerAttack(); });
+            if (dashBtn) dashBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (samurai3dInstance) samurai3dInstance.triggerDash(); });
+            if (specialBtn) specialBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (samurai3dInstance) samurai3dInstance.triggerSpecial(); });
+
+            // Only 'H' toggle lives here — combat & WASD keys are handled inside SamuraiQuest3DGame
+            window.addEventListener('keydown', (e) => {
+                if (state.view !== 'game3d') return;
+                if (e.key === 'h' || e.key === 'H') {
+                    if (dockToggleBtn) dockToggleBtn.click();
+                }
+            });
+        }
+        bindGame3dEvents();
 
         showView('login');
     </script>

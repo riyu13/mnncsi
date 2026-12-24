@@ -16,7 +16,7 @@ const MAX_STUDENTS = 1000;
 const CACHE_TTL_MS = 8000;
 const MAX_GITHUB_RETRIES = 4;
 const ALLOWED_ACTIVITIES = new Set([
-    'idle', 'quiz', 'flashcard', 'speedmatch', 'kanaread', 'adventure', 'convo',
+    'idle', 'quiz', 'flashcard', 'speedmatch', 'kanaread', 'game3d', 'adventure', 'convo',
     'bunpou', 'choukai', 'mensetsu', 'blitz', 'timeattack', 'jft'
 ]);
 
@@ -1507,6 +1507,9 @@ function createApp(storageOptions = {}) {
         ttsCache.set(cacheKey, fetched);
         return sendTtsAudioResponse(req, res, fetched);
     });
+
+    app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules', 'three', 'build'), { maxAge: '7d' }));
+    app.use('/vendor/three-addons', express.static(path.join(__dirname, 'node_modules', 'three', 'examples', 'jsm'), { maxAge: '7d' }));
 
     app.use(express.static(__dirname, { index: 'index.html' }));
 
