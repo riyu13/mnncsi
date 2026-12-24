@@ -9198,6 +9198,10 @@
         }
 
         function showView(view) {
+            if (state.view === 'game3d' && view !== 'game3d' && typeof samurai3dInstance !== 'undefined' && samurai3dInstance) {
+                try { samurai3dInstance.dispose(); } catch (_e) {}
+                samurai3dInstance = null;
+            }
             state.view = view;
             loginSection.classList.toggle('hidden', view !== 'login');
             dashboardSection.classList.toggle('hidden', view !== 'dashboard');
@@ -28594,10 +28598,17 @@
                     if (titleEl) titleEl.textContent = 'Menyiapkan Arena 3D...';
                     if (descEl) descEl.textContent = 'Memuat kuil pegunungan Samurai Quest 3D secara lokal.';
                     if (overlay) overlay.classList.remove('hidden');
-                    samurai3dModulePromise = import('/game3d.js');
+                    samurai3dModulePromise = import('/game3d.js').catch((impErr) => {
+                        samurai3dModulePromise = null;
+                        throw impErr;
+                    });
                 }
                 const mod = await samurai3dModulePromise;
                 const mountEl = $('g3dCanvasMount');
+                if (samurai3dInstance && samurai3dInstance.contextLost) {
+                    try { samurai3dInstance.dispose(); } catch (_e) {}
+                    samurai3dInstance = null;
+                }
                 if (!samurai3dInstance && mountEl) {
                     samurai3dInstance = new mod.SamuraiQuest3DGame(mountEl, {
                         getVocabPool: getGame3dVocabPool,
@@ -28605,7 +28616,22 @@
                         onRunEnd: handleGame3dOver,
                         onVocabChallenge: openGame3dVocabSeal,
                         onWordMatched: speakGame3dWord,
-                        onPauseChange: handleGame3dPauseChange
+                        onPauseChange: handleGame3dPauseChange,
+                        onContextStatus: (lost) => {
+                            if (state.view !== 'game3d') return;
+                            if (lost) {
+                                if (titleEl) titleEl.textContent = 'Tampilan 3D Terhenti Sementara';
+                                if (descEl) descEl.textContent = 'Konteks WebGL terputus oleh browser/perangkat. Klik Coba Lagi untuk memulihkan arena.';
+                                if (grid) grid.classList.add('hidden');
+                                if (primaryBtn) {
+                                    primaryBtn.textContent = 'Coba Lagi';
+                                    primaryBtn.dataset.action = 'restart';
+                                }
+                                if (overlay) overlay.classList.remove('hidden');
+                            } else if (samurai3dInstance && samurai3dInstance.status === 'playing') {
+                                if (overlay) overlay.classList.add('hidden');
+                            }
+                        }
                     });
                 }
                 if (samurai3dInstance) {
@@ -28614,9 +28640,19 @@
                     samurai3dInstance.startGame(mode);
                 }
                 if (typeof syncRealtimePresence === 'function') syncRealtimePresence(false);
-            } catch (_err) {
-                if (titleEl) titleEl.textContent = 'Gagal Memuat Arena 3D';
-                if (descEl) descEl.textContent = 'Pastikan browser mendukung WebGL lalu coba muat ulang halaman.';
+            } catch (err) {
+                console.warn('Samurai Quest 3D WebGL error:', err);
+                if (samurai3dInstance) {
+                    try { samurai3dInstance.dispose(); } catch (_e) {}
+                    samurai3dInstance = null;
+                }
+                const isNoWebGl = err && err.code === 'WEBGL_UNAVAILABLE';
+                if (titleEl) titleEl.textContent = isNoWebGl ? 'WebGL Tidak Aktif di Browser' : 'Gagal Memuat Arena 3D';
+                if (descEl) {
+                    descEl.textContent = isNoWebGl
+                        ? 'Aktifkan akselerasi grafis (Hardware Acceleration) di pengaturan browser, atau buka halaman ini menggunakan Chrome/Edge/Safari terbaru.'
+                        : 'Terjadi kendala saat membuat tampilan 3D WebGL. Tutup tab berat lain lalu klik Coba Lagi.';
+                }
                 if (primaryBtn) {
                     primaryBtn.textContent = 'Coba Lagi';
                     primaryBtn.dataset.action = 'restart';
@@ -28722,6 +28758,12 @@
                 if (state.view !== 'game3d') return;
                 if (e.key === 'h' || e.key === 'H') {
                     if (dockToggleBtn) dockToggleBtn.click();
+                }
+            });
+            window.addEventListener('pagehide', () => {
+                if (samurai3dInstance) {
+                    try { samurai3dInstance.dispose(); } catch (_e) {}
+                    samurai3dInstance = null;
                 }
             });
         }

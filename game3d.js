@@ -327,7 +327,8 @@ function createSkyDomeMaterial() {
       varying vec3 vWorldDir;
       void main() {
         vec4 wp = modelMatrix * vec4(position, 1.0);
-        vWorldDir = normalize(position);
+        float pLen = length(position);
+        vWorldDir = pLen > 0.0001 ? (position / pLen) : vec3(0.0, 1.0, 0.0);
         gl_Position = projectionMatrix * viewMatrix * wp;
       }
     `,
@@ -339,15 +340,57 @@ function createSkyDomeMaterial() {
       uniform vec3 sunColor;
       varying vec3 vWorldDir;
       void main() {
-        float h = clamp(vWorldDir.y, 0.0, 1.0);
+        float dirLen = length(vWorldDir);
+        vec3 dir = dirLen > 0.0001 ? (vWorldDir / dirLen) : vec3(0.0, 1.0, 0.0);
+        float h = clamp(dir.y, 0.0, 1.0);
         vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.28, h));
         col = mix(col, topColor, smoothstep(0.24, 0.85, h));
-        float sunAmt = max(dot(normalize(vWorldDir), sunDir), 0.0);
-        col += sunColor * (pow(sunAmt, 14.0) * 0.28 + pow(sunAmt, 240.0) * 0.9);
+        float sunAmt = max(dot(dir, sunDir), 0.0001);
+        float glow = sunAmt > 0.001 ? (pow(sunAmt, 14.0) * 0.28 + pow(sunAmt, 240.0) * 0.9) : 0.0;
+        col += sunColor * glow;
         gl_FragColor = vec4(col, 1.0);
       }
     `
   });
+}
+
+function detectWebGlCapabilities() {
+  const probeCanvas = document.createElement('canvas');
+  probeCanvas.width = 1;
+  probeCanvas.height = 1;
+  const attrs = { failIfMajorPerformanceCaveat: false, alpha: false };
+  let gl = null;
+  let version = 0;
+  try {
+    gl = probeCanvas.getContext('webgl2', attrs);
+    if (gl) version = 2;
+  } catch (_) {}
+  if (!gl) {
+    try {
+      gl = probeCanvas.getContext('webgl', attrs) || probeCanvas.getContext('experimental-webgl', attrs);
+      if (gl) version = 1;
+    } catch (_) {}
+  }
+  if (!gl) {
+    return { supported: false, version: 0, isSoftwareGl: true, maxTextureSize: 1024 };
+  }
+  let isSoftwareGl = false;
+  let maxTextureSize = 2048;
+  try {
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpuStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const renStr = String(gl.getParameter(gl.RENDERER) || '');
+    isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render|ANGLE.*WARP/i.test(gpuStr + ' ' + renStr);
+    const maxTex = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    if (Number.isFinite(maxTex) && maxTex > 0) maxTextureSize = maxTex;
+  } catch (_) {
+    isSoftwareGl = false;
+  }
+  try {
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+  } catch (_) {}
+  return { supported: true, version, isSoftwareGl, maxTextureSize };
 }
 
 // ============================================================
@@ -708,6 +751,8 @@ export class SamuraiQuest3DGame {
     this.ambientTime = 0;
     this.isSoftwareGl = false;
     this.contextLost = false;
+    this.maxTextureSize = 2048;
+    this.renderErrorCount = 0;
 
     this._initScene();
     this._initSharedGeosAndMats();
@@ -721,9 +766,90 @@ export class SamuraiQuest3DGame {
     this._scheduleFrame();
   }
 
+  _createRendererWithFallback(caps) {
+    const attempts = [
+      () => new THREE.WebGLRenderer({
+        antialias: !caps.isSoftwareGl,
+        powerPreference: caps.isSoftwareGl ? 'default' : 'high-performance',
+        alpha: false,
+        failIfMajorPerformanceCaveat: false
+      }),
+      () => new THREE.WebGLRenderer({
+        antialias: false,
+        powerPreference: 'default',
+        alpha: false,
+        failIfMajorPerformanceCaveat: false
+      }),
+      () => {
+        const canvas = document.createElement('canvas');
+        const ctxAttrs = { antialias: false, alpha: false, depth: true, stencil: false, preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: false };
+        const gl = canvas.getContext('webgl2', ctxAttrs)
+          || canvas.getContext('webgl', ctxAttrs)
+          || canvas.getContext('experimental-webgl', ctxAttrs);
+        if (!gl) throw new Error('WebGL context unavailable');
+        return new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false });
+      }
+    ];
+    let lastErr = null;
+    for (let i = 0; i < attempts.length; i++) {
+      try {
+        const r = attempts[i]();
+        const gl = r.getContext ? r.getContext() : null;
+        if (gl && !gl.isContextLost()) {
+          return r;
+        }
+        try { r.dispose(); } catch (_) {}
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    const finalErr = new Error('WEBGL_UNAVAILABLE: Browser tidak dapat membuat konteks WebGL.');
+    finalErr.code = 'WEBGL_UNAVAILABLE';
+    finalErr.cause = lastErr;
+    throw finalErr;
+  }
+
+  _buildEnvironmentMap() {
+    if (!this.renderer || !this.scene || this.contextLost) return;
+    let pmrem = null;
+    let roomEnv = null;
+    try {
+      if (this.envTex) {
+        this.envTex.dispose();
+        this.envTex = null;
+      }
+      pmrem = new THREE.PMREMGenerator(this.renderer);
+      if (typeof pmrem.compileEquirectangularShader === 'function') {
+        pmrem.compileEquirectangularShader();
+      }
+      roomEnv = new RoomEnvironment();
+      const envTex = pmrem.fromScene(roomEnv, 0.04).texture;
+      this.scene.environment = envTex;
+      this.envTex = envTex;
+    } catch (_) {
+      this.scene.environment = null;
+    } finally {
+      if (roomEnv && typeof roomEnv.dispose === 'function') {
+        try { roomEnv.dispose(); } catch (_) {}
+      }
+      if (pmrem && typeof pmrem.dispose === 'function') {
+        try { pmrem.dispose(); } catch (_) {}
+      }
+    }
+  }
+
   _initScene() {
     const w = Math.max(320, this.container.clientWidth || 800);
     const h = Math.max(240, this.container.clientHeight || 480);
+
+    const caps = detectWebGlCapabilities();
+    if (!caps.supported) {
+      const err = new Error('WEBGL_UNAVAILABLE: WebGL tidak aktif atau tidak didukung di browser ini.');
+      err.code = 'WEBGL_UNAVAILABLE';
+      throw err;
+    }
+    this.isSoftwareGl = caps.isSoftwareGl;
+    this.maxTextureSize = caps.maxTextureSize || 2048;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#a7cceb');
@@ -734,31 +860,31 @@ export class SamuraiQuest3DGame {
     this.camera.lookAt(0, 1.2, 0);
     _camLookCur.set(0, 1.2, 0);
 
-    this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: 'high-performance',
-      alpha: false
-    });
+    this.renderer = this._createRendererWithFallback(caps);
 
-    // Detect software GL ONLY to dial down expensive GPU features
+    // Re-check active renderer string in case fallback selected a software adapter
     try {
       const gl = this.renderer.getContext();
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       const gpuStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
       const renStr = String(gl.getParameter(gl.RENDERER) || '');
-      this.isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpuStr + ' ' + renStr);
-    } catch (_) {
-      this.isSoftwareGl = false;
-    }
+      if (/SwiftShader|llvmpipe|softpipe|Software|Basic Render|ANGLE.*WARP/i.test(gpuStr + ' ' + renStr)) {
+        this.isSoftwareGl = true;
+      }
+      const maxTex = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      if (Number.isFinite(maxTex) && maxTex > 0) this.maxTextureSize = maxTex;
+    } catch (_) {}
 
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.setSize(w, h);
+    this.renderer.setSize(w, h, false);
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.maxAniso = this.renderer.capabilities.getMaxAnisotropy ? this.renderer.capabilities.getMaxAnisotropy() : 1;
+    this.maxAniso = this.renderer.capabilities && typeof this.renderer.capabilities.getMaxAnisotropy === 'function'
+      ? Math.min(8, this.renderer.capabilities.getMaxAnisotropy() || 1)
+      : 1;
 
     this.renderer.domElement.style.display = 'block';
     this.renderer.domElement.style.width = '100%';
@@ -768,13 +894,7 @@ export class SamuraiQuest3DGame {
     this.container.appendChild(this.renderer.domElement);
 
     // Environment map for crisp PBR katana/armor metallic highlights
-    try {
-      const pmrem = new THREE.PMREMGenerator(this.renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      this.scene.environment = envTex;
-      this.envTex = envTex;
-      pmrem.dispose();
-    } catch (_) {}
+    this._buildEnvironmentMap();
 
     // Sunlit Japanese sanctuary lighting rig
     const hemi = new THREE.HemisphereLight('#d9eeff', '#7c6f52', 0.85);
@@ -783,8 +903,9 @@ export class SamuraiQuest3DGame {
     this.sunLight = new THREE.DirectionalLight('#fff1d2', 2.05);
     this.sunLight.position.set(22, 34, 18);
     if (!this.isSoftwareGl) {
+      const shadowSize = Math.min(2048, this.maxTextureSize >= 2048 ? 2048 : 1024);
       this.sunLight.castShadow = true;
-      this.sunLight.shadow.mapSize.set(2048, 2048);
+      this.sunLight.shadow.mapSize.set(shadowSize, shadowSize);
       this.sunLight.shadow.camera.near = 6;
       this.sunLight.shadow.camera.far = 92;
       const d = 24;
@@ -819,6 +940,8 @@ export class SamuraiQuest3DGame {
 
     this.sparkGeo = new THREE.OctahedronGeometry(0.16, 0);
     this.projGeo = new THREE.SphereGeometry(0.36, 12, 10);
+    this.lightningGeo = new THREE.CylinderGeometry(0.18, 0.42, 18, 6);
+    this.afterimageGeo = new THREE.CylinderGeometry(0.32, 0.45, 1.85, 8);
     this.ringGeo = new THREE.RingGeometry(0.84, 1.0, 36);
     this.ringGeo.rotateX(-Math.PI / 2);
     this.fillDiscGeo = new THREE.CircleGeometry(1.0, 32);
@@ -2383,7 +2506,7 @@ export class SamuraiQuest3DGame {
 
   _spawnLightningBolt(x, z) {
     const bolt = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.18, 0.42, 18, 6),
+      this.lightningGeo,
       new THREE.MeshBasicMaterial({
         color: '#bae6fd',
         transparent: true,
@@ -2399,6 +2522,7 @@ export class SamuraiQuest3DGame {
 
   _spawnBurst(x, y, z, colorHex, count, speed) {
     const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 });
+    mat.userData.refCount = 0;
     for (let i = 0; i < count; i++) {
       if (this.particles.length > 140) break;
       const m = new THREE.Mesh(this.sparkGeo, mat);
@@ -2406,8 +2530,10 @@ export class SamuraiQuest3DGame {
       const a = Math.random() * Math.PI * 2;
       const sp = randRange(speed * 0.35, speed);
       this.scene.add(m);
+      mat.userData.refCount += 1;
       this.particles.push({
         mesh: m,
+        mat,
         vx: Math.cos(a) * sp,
         vy: randRange(2.4, 6.2),
         vz: Math.sin(a) * sp,
@@ -2415,6 +2541,7 @@ export class SamuraiQuest3DGame {
         maxLife: 0.48
       });
     }
+    if (mat.userData.refCount === 0) mat.dispose();
   }
 
   _spawnAfterimage(x, z, facing) {
@@ -2425,7 +2552,7 @@ export class SamuraiQuest3DGame {
       opacity: 0.42,
       depthWrite: false
     });
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.45, 1.85, 8), mat);
+    const m = new THREE.Mesh(this.afterimageGeo, mat);
     m.position.set(x, 0.95, z);
     m.rotation.y = facing;
     this.scene.add(m);
@@ -2571,13 +2698,28 @@ export class SamuraiQuest3DGame {
       if (pk.labelMat) pk.labelMat.dispose();
     });
     this.pickups = [];
-    this.shockwaves.forEach((s) => this.scene.remove(s.mesh));
+    this.shockwaves.forEach((s) => {
+      this.scene.remove(s.mesh);
+      if (s.mesh && s.mesh.material) s.mesh.material.dispose();
+    });
     this.shockwaves = [];
-    this.particles.forEach((pt) => this.scene.remove(pt.mesh));
+    this.particles.forEach((pt) => {
+      this.scene.remove(pt.mesh);
+      if (pt.mat) {
+        pt.mat.userData.refCount = (pt.mat.userData.refCount || 1) - 1;
+        if (pt.mat.userData.refCount <= 0) pt.mat.dispose();
+      }
+    });
     this.particles = [];
-    this.afterimages.forEach((af) => this.scene.remove(af.mesh));
+    this.afterimages.forEach((af) => {
+      this.scene.remove(af.mesh);
+      if (af.mat) af.mat.dispose();
+    });
     this.afterimages = [];
-    this.lightningBolts.forEach((lb) => this.scene.remove(lb.mesh));
+    this.lightningBolts.forEach((lb) => {
+      this.scene.remove(lb.mesh);
+      if (lb.mesh && lb.mesh.material) lb.mesh.material.dispose();
+    });
     this.lightningBolts = [];
     this.popups.forEach((pp) => {
       this.scene.remove(pp.sprite);
@@ -2644,20 +2786,42 @@ export class SamuraiQuest3DGame {
     };
 
     this._onResize = () => {
-      if (this.disposed || !this.container) return;
+      if (this.disposed || !this.container || !this.renderer || this.contextLost) return;
       const w = Math.max(320, this.container.clientWidth || 800);
       const h = Math.max(240, this.container.clientHeight || 480);
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
-      this.renderer.setSize(w, h);
+      this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.setSize(w, h, false);
     };
 
     this._onContextLost = (e) => {
-      e.preventDefault();
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
       this.contextLost = true;
+      this.keys.clear();
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = 0;
+      }
+      if (this.pendingTimer) {
+        clearTimeout(this.pendingTimer);
+        this.pendingTimer = null;
+      }
+      if (typeof this.cb.onContextStatus === 'function') {
+        this.cb.onContextStatus(true);
+      }
     };
     this._onContextRestored = () => {
+      if (this.disposed) return;
       this.contextLost = false;
+      this.renderErrorCount = 0;
+      this._buildEnvironmentMap();
+      this._onResize();
+      this.lastTime = performance.now();
+      if (typeof this.cb.onContextStatus === 'function') {
+        this.cb.onContextStatus(false);
+      }
+      this._scheduleFrame();
     };
 
     window.addEventListener('keydown', this._onKeyDown, { passive: false });
@@ -2678,44 +2842,56 @@ export class SamuraiQuest3DGame {
   // Simulation Loop
   // ============================================================
   _scheduleFrame() {
-    if (this.disposed) return;
-    if (this.isSoftwareGl) {
-      this.rafId = requestAnimationFrame(() => this._tick());
-    } else {
-      this.rafId = requestAnimationFrame(() => this._tick());
-    }
+    if (this.disposed || this.contextLost) return;
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.rafId = requestAnimationFrame(() => {
+      this.rafId = 0;
+      this._tick();
+    });
   }
 
   _afterDrawSoftwarePause() {
-    if (this.disposed) return;
+    if (this.disposed || this.contextLost) return;
     try {
-      const gl = this.renderer.getContext();
-      if (gl && gl.fenceSync) {
+      const gl = this.renderer && this.renderer.getContext ? this.renderer.getContext() : null;
+      if (gl && !gl.isContextLost() && typeof gl.fenceSync === 'function' && typeof gl.getSyncParameter === 'function') {
         const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-        gl.flush();
-        const poll = () => {
-          if (this.disposed) return;
-          const st = gl.clientWaitSync(sync, 0, 0);
-          if (st === gl.TIMEOUT_EXPIRED) {
-            this.pendingTimer = setTimeout(poll, 16);
-          } else {
-            gl.deleteSync(sync);
-            this.pendingTimer = setTimeout(() => this._scheduleFrame(), 65);
-          }
-        };
-        this.pendingTimer = setTimeout(poll, 16);
-        return;
+        if (sync) {
+          gl.flush();
+          let polls = 0;
+          const poll = () => {
+            if (this.disposed || this.contextLost || gl.isContextLost()) {
+              try { gl.deleteSync(sync); } catch (_) {}
+              return;
+            }
+            polls++;
+            let status = gl.SIGNALED;
+            try {
+              status = gl.getSyncParameter(sync, gl.SYNC_STATUS);
+            } catch (_) {
+              status = gl.SIGNALED;
+            }
+            if (status === gl.UNSIGNALED && polls < 25) {
+              this.pendingTimer = setTimeout(poll, 8);
+            } else {
+              try { gl.deleteSync(sync); } catch (_) {}
+              this.pendingTimer = setTimeout(() => this._scheduleFrame(), 80);
+            }
+          };
+          this.pendingTimer = setTimeout(poll, 8);
+          return;
+        }
       }
     } catch (_) {}
     this.pendingTimer = setTimeout(() => this._scheduleFrame(), 85);
   }
 
   _tick() {
-    if (this.disposed) return;
+    if (this.disposed || this.contextLost) return;
     const now = performance.now();
     const rawDt = (now - this.lastTime) / 1000;
     this.lastTime = now;
-    const dt = Math.min(rawDt, 0.05);
+    const dt = Math.min(Math.max(rawDt, 0), 0.05);
 
     this.ambientTime += dt;
     this._updatePetals(dt);
@@ -2737,8 +2913,27 @@ export class SamuraiQuest3DGame {
       this.playerGroup.rotation.y = Math.PI;
     }
 
-    if (!this.contextLost) {
-      this.renderer.render(this.scene, this.camera);
+    const gl = this.renderer && this.renderer.getContext ? this.renderer.getContext() : null;
+    if (gl && !gl.isContextLost()) {
+      try {
+        this.renderer.render(this.scene, this.camera);
+        this.renderErrorCount = 0;
+      } catch (_err) {
+        this.renderErrorCount = (this.renderErrorCount || 0) + 1;
+        if (this.renderErrorCount >= 3) {
+          this.contextLost = true;
+          if (typeof this.cb.onContextStatus === 'function') {
+            this.cb.onContextStatus(true);
+          }
+          return;
+        }
+      }
+    } else if (!this.contextLost) {
+      this.contextLost = true;
+      if (typeof this.cb.onContextStatus === 'function') {
+        this.cb.onContextStatus(true);
+      }
+      return;
     }
 
     this.hudEmitTimer += dt;
@@ -3299,6 +3494,10 @@ export class SamuraiQuest3DGame {
       pt.mesh.scale.setScalar(Math.max(0.01, pt.life / pt.maxLife));
       if (pt.life <= 0 || pt.mesh.position.y < 0.05) {
         this.scene.remove(pt.mesh);
+        if (pt.mat) {
+          pt.mat.userData.refCount = (pt.mat.userData.refCount || 1) - 1;
+          if (pt.mat.userData.refCount <= 0) pt.mat.dispose();
+        }
         this.particles.splice(i, 1);
       }
     }
@@ -3373,13 +3572,22 @@ export class SamuraiQuest3DGame {
   // ============================================================
   dispose() {
     this.disposed = true;
-    if (this.rafId) cancelAnimationFrame(this.rafId);
-    if (this.pendingTimer) clearTimeout(this.pendingTimer);
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
+    }
+    if (this.pendingTimer) {
+      clearTimeout(this.pendingTimer);
+      this.pendingTimer = null;
+    }
 
     window.removeEventListener('keydown', this._onKeyDown);
     window.removeEventListener('keyup', this._onKeyUp);
     window.removeEventListener('resize', this._onResize);
-    if (this.resizeObs) this.resizeObs.disconnect();
+    if (this.resizeObs) {
+      this.resizeObs.disconnect();
+      this.resizeObs = null;
+    }
 
     if (this.renderer && this.renderer.domElement) {
       this.renderer.domElement.removeEventListener('pointerdown', this._onPointerDown);
@@ -3391,20 +3599,65 @@ export class SamuraiQuest3DGame {
     this._clearEntities();
     this.audio.dispose();
 
+    const disposedGeos = new Set();
+    const disposedMats = new Set();
+    const disposedTexs = new Set();
+    const disposeTex = (t) => {
+      if (t && !disposedTexs.has(t) && typeof t.dispose === 'function') {
+        disposedTexs.add(t);
+        try { t.dispose(); } catch (_) {}
+      }
+    };
+    const disposeMat = (m) => {
+      if (!m || disposedMats.has(m)) return;
+      disposedMats.add(m);
+      ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'alphaMap', 'aoMap', 'envMap'].forEach((k) => {
+        if (m[k]) disposeTex(m[k]);
+      });
+      try { m.dispose(); } catch (_) {}
+    };
+    const disposeGeo = (g) => {
+      if (g && !disposedGeos.has(g) && typeof g.dispose === 'function') {
+        disposedGeos.add(g);
+        try { g.dispose(); } catch (_) {}
+      }
+    };
+
     if (this.scene) {
       this.scene.traverse((obj) => {
-        if (obj.geometry) obj.geometry.dispose();
+        if (obj.geometry) disposeGeo(obj.geometry);
         if (obj.material) {
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          mats.forEach((m) => {
-            if (m.map) m.map.dispose();
-            m.dispose();
-          });
+          mats.forEach(disposeMat);
         }
       });
+      this.scene.environment = null;
     }
-    if (this.envTex) this.envTex.dispose();
-    if (this.renderer) this.renderer.dispose();
+
+    [
+      this.shadowGeo, this.sparkGeo, this.projGeo, this.lightningGeo,
+      this.afterimageGeo, this.ringGeo, this.fillDiscGeo, this.hpBgGeo, this.hpFillGeo
+    ].forEach(disposeGeo);
+    [
+      this.shadowMat, this.hpBgMat, this.hpFillMatEnemy, this.hpFillMatElite,
+      this.fireballMat, this.deflectedMat, this.katanaMat, this.goldMat
+    ].forEach(disposeMat);
+    disposeTex(this.shadowTex);
+    disposeTex(this.envTex);
+    this.envTex = null;
+
+    if (this.renderer) {
+      try {
+        if (this.renderer.renderLists && typeof this.renderer.renderLists.dispose === 'function') {
+          this.renderer.renderLists.dispose();
+        }
+      } catch (_) {}
+      try { this.renderer.dispose(); } catch (_) {}
+      if (!this.contextLost && typeof this.renderer.forceContextLoss === 'function') {
+        try { this.renderer.forceContextLoss(); } catch (_) {}
+      }
+      this.renderer = null;
+    }
     if (this.container) this.container.innerHTML = '';
   }
 }
